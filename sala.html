@@ -141,14 +141,14 @@ const cercaDeGuardia = (x, y) => GUARDIAS.some(([gx, gy]) => ((x - gx) / 24) ** 
 const PLAZAS = (() => {                    // sitios del gentío [x, y, lo más que puede arrimarse], ordenados del fondo hacia el trono
   const out = [];
   const azarFijo = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
-  for (let i = 1; i <= 12; i++) for (let j = -3; j <= 9; j++) {   // rejilla apretada: el cordón los tiene arrinconados
+  for (let i = 1; i <= 14; i++) for (let j = -3; j <= 9; j++) {   // rejilla apretada: el cordón los tiene arrinconados
     if (!j) continue;                                      // la alfombra es de la fila
-    const [bx, by] = puesto((i + (j & 1 ? 0.5 : 0)) * 0.85);   // al tresbolillo, que no parezca un desfile
+    const [bx, by] = puesto((i + (j & 1 ? 0.5 : 0)) * 0.7);    // al tresbolillo, que no parezca un desfile
     const x = bx + LADO[0] * 12 * j + (azarFijo(i * 17 + j) - 0.5) * 4, y = by + LADO[1] * 12 * j + (azarFijo(i * 31 + j * 7) - 0.5) * 3;
     if (x < 5 || x > 86 || y > 195) continue;              // fuera de la sala o encima de los botones
     if (y < 143 - 0.5 * x) continue;                       // pegados a la pared están los cortesanos
     if (x > 58) continue;                                  // libre: el que tiene la palabra y el paso hacia la mesa del escriba
-    if (x > 36 && y > 170) continue;                       // el músico y su mesa, a la izquierda de la del escriba
+    if (y > 178 || (x > 44 && y > 170)) continue;          // la zona de secretarios: las tres mesas en fila, abajo
     if (cercaDeGuardia(x, y)) continue;
     let e = 0;                                             // cuánto puede adelantarse sin meterse en esas zonas
     while (e < ARRIMO && x + DIR[0] * (e + 1) <= 60 && !cercaDeGuardia(x + DIR[0] * (e + 1), y + DIR[1] * (e + 1))) e++;
@@ -395,7 +395,15 @@ const CORTE = [
   // dedo: arranca (y suena la música) o para y se queda de brazos cruzados. `toca` es la secuencia que repite
   // mientras suena.
   //   teclista   0 quieto, brazos cruzados · 1 cierra los ojos · 2-5 toca
-  { id: "teclista", hoja: "teclista", x: 47, y: 195, sombra: false, parpadea: 0, gestos: [[1, 1100]], toca: [[2, 620], [3, 620], [4, 800], [5, 620]] },
+  { id: "teclista", hoja: "teclista", x: 13, y: 195, sombra: false, parpadea: 0, gestos: [[1, 1100]], toca: [[2, 620], [3, 620], [4, 800], [5, 620]] },
+  // El tesorero: otro goblin de mesa, entre el músico y el escriba (los tres forman la zona de secretarios). Cuenta
+  // el oro del reino y sufre o disfruta cada sentencia según lo que le cueste al arca.
+  //   tesorero   0 quieto, manos sobre las monedas · 1 cierra los ojos · 2 mira una moneda con el monóculo · 3 la muerde
+  //              4 paga llorando · 5 se frota las manos · 6 se abraza al cofre, asustado · 7 echa la llave al cofre
+  //              8-10 cuenta monedas · 11 gira la llave, con sonrisa de lobo
+  { id: "tesorero", hoja: "tesorero", voz: "tesorero", x: 48, y: 195, sombra: false, parpadea: 1, habladora: 0.25,
+    gestos: [[2, 1000], [2, 500, 3, 800], [8, 320, 9, 320, 10, 320, 8, 320, 9, 320, 10, 320]],
+    reaccion: { conceder: [[4, 1500]], denegar: [[5, 1300]], matar: [[6, 1600]], mazmorra: [[7, 600], [11, 900]] } },
   // Cortesanos. Gemini no dibujó todas las reacciones de cada uno, así que cada ficha dice qué fotogramas tiene:
   //   bufon   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5 se tapa los ojos
   //   visir   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5-6 se tapa los ojos · 7 se frota las manos

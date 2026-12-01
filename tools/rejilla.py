@@ -4,10 +4,13 @@ tools/hoja.py separa los fotogramas buscando el fondo magenta que hay entre ello
 entre celdas, no puede. Aquí se corta por una rejilla fija (columnas x filas iguales), se recorta un margen de cada
 celda para dejar fuera las rayas y se tira lo que no esté pegado al dibujo principal.
 
-Uso:  python -P tools/rejilla.py <archivo en assets/raw> <nombre> <alto> <columnas> <filas> [colores] [fotogramas]
+Uso:  python -P tools/rejilla.py <archivo en assets/raw> <nombre> <alto> <columnas> <filas> [colores] [fotogramas] [ancla]
         alto        altura final en píxeles del primer fotograma elegido
         colores     tamaño de la paleta (por defecto 64)
         fotogramas  índices a conservar, separados por comas ("todos" por defecto)
+        ancla       "abajo" (por defecto: centra por la base) o "derecha" (personaje con mueble a su derecha: casa
+                    todos los fotogramas por la esquina de abajo a la derecha, que es del mueble y no se mueve,
+                    aunque el personaje saque un brazo o una pierna por el otro lado)
 Crea  assets/iso/<nombre>.png, _vista_<nombre>.png (x6) y actualiza sprites.js (const SPR)
 """
 import json
@@ -49,7 +52,17 @@ def main():
     if len(sys.argv) > 7 and sys.argv[7] != "todos":
         todos = [todos[int(i)] for i in sys.argv[7].split(",")]
 
-    hoja, info = tira(todos, alto, "abajo", colores=colores, borde=False)
+    if len(sys.argv) > 8 and sys.argv[8] == "derecha":
+        alto = round(alto * max(fr.size[1] for fr in todos) / todos[0].size[1])    # `alto` sigue siendo el del primero
+        w, h = max(fr.size[0] for fr in todos), max(fr.size[1] for fr in todos)
+        iguales = []
+        for fr in todos:
+            lienzo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            lienzo.paste(fr, (w - fr.size[0], h - fr.size[1]))
+            iguales.append(lienzo)
+        hoja, info = tira(iguales, alto, "caja", colores=colores, borde=False)
+    else:
+        hoja, info = tira(todos, alto, "abajo", colores=colores, borde=False)
     hoja.save(DESTINO / f"{nombre}.png")
     lienzo = Image.new("RGB", hoja.size, (70, 62, 92))
     lienzo.paste(hoja, (0, 0), hoja)
