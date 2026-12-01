@@ -15,7 +15,7 @@ const SPR = {
   "senor": {
     "w": 84,
     "h": 65,
-    "n": 16,
+    "n": 32,
     "px": 40
   },
   "guardia": {

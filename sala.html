@@ -390,6 +390,8 @@ function pintaBichos(t, dt) {
 //  Orden de fotogramas pactado para las hojas (así se le piden a Gemini):
 //    senor    0 quieto · 1 parpadeo · 2 aburrido · 3 tamborilea · 4 escucha · 5 mira a un lado · 6 se tapa la cara · 7 bosteza
 //             8-9 concede · 10-11 deniega · 12-13 mata (ojos encendidos) · 14-15 manda a la mazmorra
+//             16-31 cabeceo: los fotogramas en que habla, con la cabeza 1 y 2 píxeles más baja (tabla `cabeza`;
+//             los hace tools/senor.py, que además deja los ojos rojos en todos los gestos)
 //    guardia  0 firme · 1 parpadeo · 2 cambia el peso · 3 mira de reojo · 4-5 conceder · 6-7 denegar · 8-9 matar · 10-11 mazmorra · 12-15 anda
 //    reina    0 sentada · 1 parpadeo · 2 se abanica · 3 se mira las uñas · 4-5 conceder · 6-7 denegar · 8-9 matar · 10-11 mazmorra · 12-15 anda
 //    (los cuatro goblins secretarios llevan su orden apuntado en su ficha)
@@ -402,9 +404,12 @@ const SECRETARIOS = [[51, 183], [78, 196], [78, 170], [105, 183]];
 const BOCA_GOBLIN = [16, 27];
 const ESCRIBIR = [[3, 130], [4, 130], [3, 110], [4, 110], [3, 130], [4, 300], [5, 380], [6, 360]];
 const CORTE = [
+  // Cada sentencia la abre con un parpadeo (1) y la cierra volviendo por el fotograma de arranque del gesto.
   { id: "senor", hoja: "senor", voz: "senor", x: 98, y: 111, espejo: true, sombra: false, delante: [[145, 143, 22, 30]], parpadea: 1,
+    cabeza: { 0: [16, 17], 1: [18, 19], 8: [20, 21], 9: [22, 23], 10: [24, 25], 11: [26, 27], 14: [28, 29], 15: [30, 31] },
     gestos: [[2, 2600], [3, 1500], [5, 1200], [7, 1700], [6, 1500]], atiende: [[4, 1100]],
-    reaccion: { conceder: [[8, 350], [9, 700]], denegar: [[10, 350], [11, 700]], matar: [[12, 420], [13, 1100]], mazmorra: [[14, 800], [15, 450]] } },
+    reaccion: { conceder: [[1, 110], [8, 380], [9, 700], [8, 240]], denegar: [[1, 110], [10, 380], [11, 700], [10, 240]],
+                matar: [[1, 110], [12, 420], [13, 900], [12, 280]], mazmorra: [[1, 110], [14, 420], [15, 480], [14, 260], [15, 320]] } },
   { id: "guardiaIzq", hoja: "guardia", voz: "guardias", vozDe: { mazmorra: "mazmorraIzquierdo" }, x: 70, y: 111, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]],
     reaccion: { conceder: veces(2, [4, 220], [5, 220]), denegar: veces(2, [6, 260], [7, 260]), matar: veces(3, [8, 200], [9, 200]), mazmorra: [[3, 900]] } },
   { id: "guardiaDer", hoja: "guardia", voz: "guardias", vozDe: { mazmorra: "mazmorraDerecho" }, x: 125, y: 151, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]], anda: [12, 13, 14, 15],
@@ -626,7 +631,7 @@ function actua(a, t, dt) {
   a.parpadeo -= dt; a.gesto -= dt;
   if (a.parpadeo <= 0) { a.cola.push([a.parpadea, 140]); a.parpadeo = entre(1800, 5000); }
   else if (a.gesto <= 0 && a.gestos) { const gsto = azar(a.gestos); for (let i = 0; i < gsto.length; i += 2) a.cola.push([gsto[i], gsto[i + 1]]); a.gesto = entre(3500, 9000);
-    if (Math.random() < 0.18 && !ocupado && !a.ausente && !(sonando && !sonando.paused && !sonando.ended)) dice(a, fraseCorte(a.voz, "reposo"), t, true); }       // de vez en cuando suelta algo por su cuenta
+    if (Math.random() < 0.18 && !ocupado && !a.ausente && !conVoz()) dice(a, fraseCorte(a.voz, "reposo"), t, true); }       // de vez en cuando suelta algo por su cuenta
 }
 // ====================================================================================================
 //  HABLAR
@@ -658,6 +663,10 @@ function porDecir(donde, txt) {            // deja en `donde` el texto entero si
 }
 const destapa = (tr, n) => { tr.vis.data = tr.txt.slice(0, n); tr.resto.textContent = tr.txt.slice(n); };
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
+// El Señor Oscuro habla solo de viva voz: mientras suena un clip suyo mueve la cabeza (fotogramas de cabeceo de su
+// hoja, tabla `cabeza` de la ficha: [1 píxel abajo, 2 píxeles abajo]) al compás de CABECEO.
+const MS_CABEZA = 95, CABECEO = [0, 1, 2, 1, 0, 0, 1, 0];
+function conVoz() { return !!sonando && !sonando.paused && !sonando.ended; }
 function boca(hoja, meta, f, x, y, espejo, sube = 0) {
   const B = BOC[hoja], d = B && B.f[f];    // solo en los fotogramas en que la cara está donde en el de reposo
   if (!d) return;
@@ -669,7 +678,8 @@ function boca(hoja, meta, f, x, y, espejo, sube = 0) {
 // cercanos de cada trono; lo genera tools/sala.py). Cada ficha dice qué rectángulos suyos hay que repintar encima.
 function pintaActor(a) {
   if (a.oculto) return;                    // se ha ido de la sala (el verdugo, de tarde libre)
-  const f = Math.min(a.f, a.meta.n - 1);
+  let f = Math.min(a.f, a.meta.n - 1);
+  if (a.cabeza && a.cabeza[f] && conVoz()) { const baja = CABECEO[Math.floor(performance.now() / MS_CABEZA) % CABECEO.length]; if (baja) f = a.cabeza[f][baja - 1]; }
   if (a.mueble) { if (img[a.mueble]) sprite(a.mueble, a.meta, 0, a.x, a.y); sprite(a.hoja, a.meta, f, a.x, a.y); return; }
   const espejo = a.mira ? (a.miraDer ? a.mira < 0 : a.mira > 0) : a.espejo;   // miraDer: la hoja está dibujada mirando a la derecha
   if (a.sombra !== false) sombra(a.x + (a.sombraX || 0), a.y, a.sombra || 9);   // todos los que pisan el suelo; los sentados, no (sombra: false)
@@ -924,6 +934,7 @@ function sueltaFrase(i) {
   suena("suelta", i);
   const s = actor("senor"), cual = ultimaVoz.suelta;
   if (!s) return;
+  if (!s.ocupado) { s.cola = [[0, sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200]]; s.hasta = 0; }   // deja lo que hiciera y habla de frente
   bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });   // cuando habla él, la corte calla
   if (cual === CUENTA && quedan > 0) {     // el escriba le responde en cuanto acaba la pregunta
     const dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200;
@@ -1492,7 +1503,7 @@ function bucle(t) {
   hablan.clear(); lee(t);
   if (lectura && lectura.quien && bocaAbierta(lectura.h, t)) hablan.add(lectura.quien);
   for (const b of bocadillos) { dichas(b.h, t); if (bocaAbierta(b.h, t)) hablan.add(b.quien); }
-  if (sonando && !sonando.paused && !sonando.ended && Math.floor(t / MS_BOCA) % 2 === 0 && actor("senor")) hablan.add(actor("senor"));   // su voz
+  if (conVoz() && Math.floor(t / MS_BOCA) % 2 === 0 && actor("senor")) hablan.add(actor("senor"));   // su voz: le destellan los ojos
   if (preguntaMusica && t > preguntaMusica && tocando() && !anuncio && !cerrando && !ocupado && !bocadillos.some(b => b.deCorte)) {
     const m = corte.find(a => a.toca && !a.ausente && !a.oculto), frases = J.musica || [];
     preguntaMusica = 0;
