@@ -264,8 +264,9 @@ mes», buena parte de sus edictos y dos o tres cadenas largas. Los nombres son p
 | 361–365 | Las elecciones | Reflexión, votación, recuento, impugnaciones y resultado |
 
 - **Edictos:** uno por día, 365, todos surrealistas (regla ya decidida). Unos 12 de cada mes van con su tema.
-- **Elecciones (idea ya apuntada, sin decidir el detalle):** el resultado del día 365 depende de cómo se ha
-  gobernado; los stats ocultos siguen pendientes de decidir.
+- **Elecciones:** el resultado del día 365 depende de cómo se ha gobernado. El sistema (50 variables, crisis,
+  maneras de caer y los cinco días de elecciones) está en `sistema.md`. Cada mes del calendario despierta un
+  bloque de variables.
 
 ## 6. Orden de trabajo
 

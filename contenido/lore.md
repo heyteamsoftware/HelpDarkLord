@@ -7,6 +7,7 @@ Documento de trabajo. Todo lo que aparece aquí es **canon**: una petición nuev
 - **Penumbria**, antes Reino de Albaclara. Le cambiaron el nombre hace cinco años y la mitad de los carteles siguen con el antiguo tachado.
 - Manda **Su Tenebrosidad**, el Señor Oscuro (el jugador). Su nombre verdadero es tan terrible que nadie lo recuerda; en los papeles figura como «el abajo firmante».
 - El mal ganó la guerra y descubrió lo peor de la victoria: ahora hay que **gobernar**. Cada mañana hay cola en la sala del trono.
+- El Señor Oscuro se impuso a sus enemigos en el campo de batalla, pero **quería ser un buen gobernante**. Por eso hay audiencias, y por eso dentro de 365 días hay **elecciones**: el objetivo es llegar a ellas en el poder y ganarlas (ver `sistema.md`).
 - Tono: burocracia seria aplicada a problemas absurdos. Nadie en Penumbria cree que su petición sea un chiste.
 
 ## 2. Cómo se ganó la guerra
@@ -148,7 +149,7 @@ Para que miles de peticiones no se contradigan:
    - **Matado:** **la muerte no cierra el expediente.** Vuelve como fantasma o esqueleto (con su petición actualizada), o viene el heredero, la viuda o su abogado. Así ningún arco se rompe y matar tiene consecuencias cómicas, no agujeros.
 7. **Cruces entre razas.** Cada petición puede mencionar a otra raza (la bruja se queja del mago, el orco del elfo). Ver la tabla de fricciones en `razas.md`. Un cruce no es una cadena.
 8. **Lo que el reino NO tiene:** pólvora, imprenta (hay pregonero y cuervos), dinero de papel (monedas y vales), dioses que contesten. Los anacronismos solo valen si son burocráticos (sindicatos, hipotecas, seguros, ITE).
-9. **Temas → stats ocultos.** Cada petición lleva `temas`. Propuesta de correspondencia para cuando se diseñen los 20 stats: impuestos/subvención → Tesoro; guerra/ejército → Ejército; miedo → Terror; cosecha/comida → Hambre; brujas/magia/maldición → Magia; no-muertos/cementerio → Muertos; gremio/sindicato/trabajo → Orden laboral; resistencia/héroes/elegido → Rebelión; burocracia/registro → Papeleo; corte → humor de la Reina.
+9. **Temas → stats ocultos.** El sistema de variables está ya planteado en `sistema.md` (50 variables; manda ese documento). Lo que sigue es la primera correspondencia que se apuntó, por `temas`: impuestos/subvención → Tesoro; guerra/ejército → Ejército; miedo → Terror; cosecha/comida → Hambre; brujas/magia/maldición → Magia; no-muertos/cementerio → Muertos; gremio/sindicato/trabajo → Orden laboral; resistencia/héroes/elegido → Rebelión; burocracia/registro → Papeleo; corte → humor de la Reina.
 
 ## 11. Cadenas de la beta
 

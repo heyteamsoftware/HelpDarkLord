@@ -1,0 +1,339 @@
+# Hey King · el sistema de juego (v1)
+
+Qué hace que ganes o pierdas. **Todo es propuesta** salvo lo marcado como «decidido»; los números son de partida y
+se ajustarán con un simulador antes de tocar el juego.
+
+## 1. De qué va la partida
+
+**Decidido (usuario, 01-12-2026):**
+
+- El Señor Oscuro manda porque se impuso a sus enemigos en el campo de batalla, pero **quería ser un buen
+  gobernante**.
+- **Objetivo:** aguantar **365 días en el poder** y **ganar las elecciones**.
+- El sistema tiene **muchas variables** (hasta 50) y no es simple: relación con las razas, con la Reina, con los
+  funcionarios goblins, el tesoro, la popularidad, la usurpación del trono, las guerras…
+
+De ahí sale el dilema que sostiene todo lo demás:
+
+> **El miedo te mantiene en el trono; el cariño te gana las elecciones. No se pueden tener los dos a tope.**
+
+Un tirano llega al día 365 y pierde la votación. Un blando gana todas las encuestas y no llega a votarlas: lo
+derrocan antes. El buen gobernante es el que aguanta en medio.
+
+## 2. Las reglas del sistema
+
+1. **Solo hay cuatro botones.** Todo se mueve por lo que se decide en cada petición. No hay menús de gobierno.
+2. **Las peticiones ya llevan lo que hace falta.** Quién pide (raza, clase y su estamento), de qué va (`asunto`) y
+   lo que cuesta. Los efectos se calculan con tablas a partir de eso: las 7.300 no necesitan efectos escritos a
+   mano. Solo las especiales (cadenas, crisis) llevan los suyos.
+3. **Toda variable tiene dos maneras de ir mal:** por abajo y por arriba. Orcos enfadados se amotinan; orcos
+   demasiado contentos se creen que mandan.
+4. **Las variables tiran unas de otras cada noche** (punto 5). Lo que hoy es un gasto mañana es un motín.
+5. **Nada te mata por sorpresa.** Toda amenaza avisa tres veces antes de estallar, y cuando estalla es una crisis
+   de varios días que se puede salvar decidiendo bien.
+6. **Las consecuencias llegan por lo que ya existe:** el pergamino de la mañana, peticiones que solo vienen si pasa
+   algo, cortesanos que piden la palabra y los papeles de los secretarios. No hay eventos de sala nuevos.
+7. **No hay barras en pantalla.** El estado del reino se lee en los papeles y se oye en los comentarios (punto 7).
+
+## 3. Las 50 variables
+
+Todas van de 0 a 100 salvo el Tesoro (monedas) y la Mano (un eje). Entre paréntesis, el valor con el que empiezan.
+
+### A. Los diez pueblos (relación con cada raza)
+
+| # | Variable | Qué te da | Si baja | Si sube de más |
+|---|---|---|---|---|
+| 1 | Humanos (45) | Casi todos los impuestos y la siembra | Dejan de pagar; crece la Resistencia | Los orcos se ponen celosos |
+| 2 | Orcos (55) | El ejército | Motín | Se creen que mandan: quieren guerra |
+| 3 | Goblins (60) | El papeleo y el comercio | Todo se atasca | Enchufes: sube la Corrupción |
+| 4 | Enanos (50) | Las minas: el oro del Tesoro | Huelga minera | Los elfos se ofenden |
+| 5 | Elfos (25) | Cultura: te dan Legitimidad | Alimentan la Resistencia | Los orcos se ofenden |
+| 6 | Medianos (50) | La Despensa | Acaparan; contrabando | Engordan los precios |
+| 7 | Trolls (50) | Puentes y obras: por ellos pasa el comercio | Cortan los puentes | Suben el peaje a todo el reino |
+| 8 | Esqueletos (45) | Mano de obra barata | El FLE para: descanso eterno | Los vivos piden morirse |
+| 9 | Zombis (50) | La horda: hacen bulto en todo | Horda sin control: baja el Orden | Lo llenan todo |
+| 10 | Fantasmas (40) | Memoria: lo cuentan todo | Encantan la Torre: la Reina no duerme | Asustan gratis: te quitan el Miedo |
+
+- **Fricciones.** Lo que se concede a una raza le quita un tercio a su rival: orcos ↔ elfos, enanos ↔ elfos,
+  humanos ↔ orcos, medianos ↔ trolls, vivos ↔ no-muertos.
+- **Los zombis van con retraso:** todo lo que se les hace cuenta cinco días después.
+- **Cada MATAR añade un fantasma resentido** (la muerte no cierra el expediente): baja la relación con los
+  fantasmas y ese muerto puede volver a la cola.
+
+### B. Los siete estamentos (relación con cada oficio, sea de la raza que sea)
+
+| # | Variable | Quiénes | Si baja |
+|---|---|---|---|
+| 11 | El campo (50) | Campesinos, pastores, leñadores, pescadores | Baja la cosecha |
+| 12 | La villa (50) | Artesanos, taberneros, mercaderes, mineros | Sube la Huelga |
+| 13 | Los funcionarios (55) | Escribanos, recaudadores, inspectores, gestores | Sube el Papeleo |
+| 14 | Las armas (55) | Soldados, veteranos, guardias, mercenarios | Baja el Ejército |
+| 15 | La magia (45) | Brujas, magos, videntes, nigromantes | Maldiciones sin licencia; nadie levanta esqueletos |
+| 16 | La nobleza (40) | Nobles, princesas, mayordomos, embajadores | Sube la Conspiración |
+| 17 | La calle (50) | Mendigos, feriantes, bardos, niños, ladrones | Los bardos cantan contra ti: baja la Popularidad |
+
+Cada petición mueve a la vez su raza y su estamento: una elfa noble cuenta para los elfos y para la nobleza.
+
+### C. La Torre (los que están en la sala)
+
+| # | Variable | Qué quiere | Si baja |
+|---|---|---|---|
+| 18 | La Reina Belladona (50) | No aburrirse. Odia las rachas y la sangre en la alfombra | Se levanta y se va; alimenta la Conspiración |
+| 19 | La madre de la Reina (30) | Nada le parece bien. Pasa revista los jueves | Hunde el humor de la Reina toda la semana |
+| 20 | Tachón, el escriba (60) | Orden y papel: que se cumpla el edicto | «Pierde» expedientes; sus papeles se vuelven vagos |
+| 21 | El político (50) | Que le hagan caso y no hundir a un pueblo entero en un día | Te dice lo que quieres oír; apoya al rival |
+| 22 | El tesorero (50) | El arca llena | Maquilla las cuentas; sube la Corrupción |
+| 23 | El músico (50) | Que le guste su música a alguien | Toca mal: la Reina se aburre antes |
+| 24 | Úrsulo, el verdugo (35) | Trabajo: cada rayo le quita el oficio | Descuida la mazmorra: fugas |
+| 25 | Los guardias (60) | Cobrar y que no le toque siempre a Derecho | Miran para otro lado el día del golpe |
+
+**La lealtad de un secretario es la calidad de su papel.** Con el tesorero contento, su papel dice las monedas
+exactas; con el tesorero enfadado dice «vamos tirando». Lo mismo el político con los pueblos, el escriba con el
+archivo y el verdugo con la mazmorra. Los cuatro son goblins y primos: la relación con los goblins (3) tira de
+los cuatro.
+
+### D. El Estado
+
+| # | Variable | Qué es | Si se va de las manos |
+|---|---|---|---|
+| 26 | Tesoro | Las monedas del arca | Vacío: nadie cobra. Rebosante: Hacienda ahoga y baja la Popularidad |
+| 27 | Compromisos | Gasto fijo de cada día: pensiones, pagas y subvenciones concedidas, sopa de presos | Se comen el Tesoro sin que hagas nada |
+| 28 | Despensa (60) | Grano y sopa | Vacía: sube el Hambre |
+| 29 | Ejército (60) | Fuerza para una guerra | Débil: te invaden. Fuerte y parado: quiere guerra |
+| 30 | Paga de la tropa (40) | Cuánto se le debe al ejército (hoy cobra en vales de sopa) | Motín |
+| 31 | Orden público (60) | Que el reino funcione sin que mires | Bajo: saqueos. Alto de más: sube el Miedo y baja la Popularidad |
+| 32 | Mazmorra | Presos (ya existe: tiene aforo) | Llena: no cabe nadie y cuesta sopa |
+| 33 | Papeleo (40) | Expedientes atascados | Todo tarda: los efectos buenos llegan tarde |
+| 34 | Censo (100) | Súbditos vivos: contribuyentes y votantes | Cada muerto es un impuesto y un voto menos |
+| 35 | Cementerio (50) | Sitio para los muertos | Lleno: los muertos vuelven a casa |
+
+### E. La fama
+
+| # | Variable | Qué mide | Por abajo | Por arriba |
+|---|---|---|---|---|
+| 36 | Popularidad (40) | Cuánto te quiere el pueblo | Revuelta | Te pierden el respeto: baja el Miedo |
+| 37 | Miedo (60) | Cuánto te temen. Se olvida solo: baja cada noche | Conspiran sin esconderse | Nadie te vota |
+| 38 | Fama de justo (50) | Que casos iguales tengan sentencias iguales | Impugnan todo | — |
+| 39 | Palabra (50) | Edictos cumplidos | Nadie obedece los edictos | — |
+| 40 | Legitimidad (30) | ¿Gobernante o usurpador? Empieza baja: ganaste una guerra, no una votación | El Elegido tiene público | — |
+| 41 | Mano (0) | Eje de blando (−100) a de hierro (+100), según las últimas cien sentencias | Blando: te toman el pelo | De hierro: te odian |
+
+### F. Las amenazas (empiezan dormidas, en 0 a 20)
+
+| # | Variable | Qué la despierta | En qué acaba |
+|---|---|---|---|
+| 42 | Conspiración | Poco Miedo, Reina aburrida, nobleza y guardias descontentos, arca vacía | **Usurpación del trono** |
+| 43 | La Resistencia del Bien | Humanos y elfos enfadados, héroes consentidos | Atentado o levantamiento |
+| 44 | El Elegido | Poca Legitimidad, héroes matados (mártires), profecías concedidas | Tobías se despierta: batalla final |
+| 45 | Los Nostálgicos | Orcos sin paga o demasiado mimados, ejército parado | La guerra pequeña |
+| 46 | Tensión con el reino vecino | Ejército débil, elfos y enanos enfadados, poco Miedo | **Guerra** |
+| 47 | Huelga | La villa, los enanos y los esqueletos enfadados | Huelga general: no entra una moneda |
+| 48 | Hambre | Despensa vacía, campo y medianos enfadados | Hambruna y saqueos |
+| 49 | Corrupción | Goblins muy contentos, tesorero enfadado, mucho Papeleo | El Tesoro tiene un agujero y nadie sabe de cuánto |
+| 50 | El candidato rival | Sube con todo lo que haces mal; desde el mes 12 es la encuesta | Te gana las elecciones |
+
+## 4. Qué mueve cada sentencia
+
+Cada sentencia hace seis cosas, por este orden. Los números son de partida.
+
+**1. A quién.** Relación con su raza y con su estamento.
+
+| | Raza | Estamento | Miedo | Además |
+|---|---|---|---|---|
+| CONCEDER | +3 | +2 | −1 | Lo que cueste, y el asunto a su favor |
+| DENEGAR | −1 | −1 | 0 | Papeleo +1 (recurrirá), y el asunto en contra |
+| MAZMORRA | −3 | −2 | +2 | Un preso más (sopa cada día), Orden +1, guardias −1 |
+| MATAR | −6 | −3 | +4 | Censo −1, un fantasma más, verdugo −2, Reina −1, Papeleo +1 (acta por triplicado) |
+
+- **Repetir castiga.** La segunda vez en el día que se le hace lo mismo a una raza cuenta vez y media; desde la
+  tercera, doble. (Son las frases de «insiste» que ya dice el político.)
+- **Se acostumbran.** Por encima de 70, conceder suma la mitad. Por debajo de 30, denegar resta el doble.
+- **Los personajes con nombre pesan doble:** Grumbak es los herreros; Thorda, el sindicato.
+
+**2. De qué.** El asunto de la petición empuja una variable del Estado, a favor si se concede y en contra si no.
+
+| Asuntos | Mueven |
+|---|---|
+| impuestos, multa, licencia, herencia, seguro, precios | Tesoro (conceder es perdonar: el arca pierde) |
+| subvención, pensión, paga | Compromisos: gasto que se queda para siempre |
+| comida, animales | Despensa y Hambre |
+| ejército | Ejército y Nostálgicos |
+| héroes, profecías | Resistencia y el Elegido |
+| justicia, vecindad, lindes, vivienda | Orden público |
+| mazmorra, miedo | Miedo |
+| trabajo, gremio, horario | Huelga |
+| uniforme | Palabra (son leyes tuyas: la del negro, la de los pinchos) |
+| censo, cola, objetos perdidos | Papeleo |
+| cultura, fiestas, escuela, honor, familia | Popularidad y Legitimidad |
+| comercio, transporte, obras | Tesoro a la larga, y Corrupción |
+| muerte, almas | Cementerio y fantasmas |
+| magia | La magia (estamento) |
+| salud | Censo |
+| la corte | La Reina y la Torre |
+
+**3. Cuánto.** El coste en monedas, que ya existe (el papel del tesorero).
+
+**4. Quién mira.** Cada uno de la Torre reacciona según lo que quiere (tabla C): el tesorero sufre con cada gasto,
+Tachón con cada edicto roto, Úrsulo con cada rayo, la Reina con la cuarta sentencia igual seguida.
+
+**5. La ley del día.** Cumplir el edicto sube la Palabra; saltárselo la baja y enfada al escriba.
+
+**6. El precedente.** Si en los últimos diez días se le concedió a una raza lo que hoy se le niega a otra por el
+mismo asunto, baja la Fama de justo. Si se mantiene el criterio, sube.
+
+**Peticiones que cambian las reglas.** Unas pocas no mueven números: cambian cómo se cuenta. «El voto para los
+muertos» hace que esqueletos y fantasmas voten el día 362; «tres goblins cuentan como un adulto» divide por tres
+el censo goblin. Llevan su efecto escrito a mano.
+
+## 5. El cierre del día
+
+Cuando todos salen andando y la sala se queda vacía, el reino echa cuentas:
+
+1. **Tesoro** = lo que había + recaudación (según el Censo y la relación con humanos y enanos) − Compromisos −
+   sopa de presos − lo que se lleve la Corrupción.
+2. **Despensa** = + cosecha (el campo, los medianos y el mes del año) − lo que comen el Censo, el Ejército y los
+   presos. Si llega a cero, sube el **Hambre**.
+3. **Paga de la tropa:** si el Tesoro no llega, se paga en vales y la paga baja; con ella, los orcos y las armas.
+4. **Miedo** pierde 2 cada noche: el miedo se olvida. Hay que alimentarlo o aprender a vivir sin él.
+5. **Popularidad** se acerca un poco a la media de los diez pueblos, pesada por cuántos son.
+6. **Conspiración** sube si el Miedo está por debajo de 40, si la Reina, la nobleza o los guardias están por
+   debajo de 30 o si el Tesoro está vacío. Baja con el Miedo por encima de 60.
+7. **Resistencia** y **el Elegido** suben con humanos y elfos enfadados y con poca Legitimidad.
+8. **Nostálgicos** suben con la paga baja o con el Ejército fuerte y parado.
+9. **Tensión con el vecino** sube con el Ejército débil y baja con el Miedo.
+10. **Huelga, Hambre y Corrupción** suben según la tabla F.
+11. **Los jueves** pasa revista la madre de la Reina: mira la alfombra, el arca y la mazmorra, y su opinión fija
+    el humor de la Reina hasta el jueves siguiente.
+12. **El rival** suma un poco de todo lo que está en rojo.
+
+Lo que más se ha movido sale al día siguiente en el pergamino de la mañana, debajo del edicto: una o dos líneas
+(«Los enanos han dejado de cantar en la mina», «El arca suena a hueco»).
+
+## 6. Avisos, crisis y maneras de caer
+
+Toda amenaza pasa por tres escalones:
+
+| Nivel | Qué pasa |
+|---|---|
+| 60 · **rumor** | Lo dice el político o la Reina y sale en el pergamino de la mañana |
+| 80 · **crisis** | Empieza una cadena de peticiones de tres a siete días: los implicados vienen a la cola |
+| 100 · **desenlace** | Se resuelve según lo decidido en la crisis y cómo esté el reino |
+
+Las crisis posibles:
+
+| Crisis | La dispara | Si sale mal |
+|---|---|---|
+| **Golpe palaciego** | Conspiración. Lo encabeza quien peor esté: la Reina, la nobleza, el político o los guardias | **Usurpación: caes** |
+| **Revuelta** | Popularidad por los suelos y poco Orden | **Caes** |
+| **Bancarrota** | Tesoro a cero tres días seguidos | Motín de la tropa: **caes** si no hay guardias leales |
+| **La guerra pequeña** | Nostálgicos | Ganes o pierdas, cuesta Tesoro, Despensa y Censo |
+| **Guerra con el reino vecino** | Tensión | Dura de 10 a 20 días (ver abajo). Derrota: **caes** o pagas tributo |
+| **La batalla final, esta vez sí** | El Elegido | Tobías llega despierto: **caes** si la Legitimidad es baja |
+| **Huelga general** | Huelga | Días sin recaudación |
+| **Hambruna** | Hambre | Baja el Censo; saqueos |
+| **Los muertos vuelven a casa** | Cementerio lleno | Vivos y no-muertos enfrentados en cada casa |
+| **La Reina hace las maletas** | La Reina a cero | Se va con su madre… y puede volver de candidata |
+
+**Una guerra es un estado, no un botón.** Mientras dura, cambia quién viene a la cola (reclutas, viudas,
+proveedores, desertores), el Tesoro y la Despensa bajan cada noche y el pergamino da el parte. Se gana con
+Ejército, paga al día y aliados (los enanos ponen las armas, los trolls los puentes, los medianos el rancho).
+Ganarla da Miedo y Legitimidad; perderla es caer o quedar tributario.
+
+**Maneras de caer antes del día 365:** usurpación, revuelta, motín, derrota en guerra y la batalla final.
+
+## 7. Qué ve el jugador
+
+Nada de barras ni números en la sala. El estado del reino está en los papeles, **en palabras y con tendencia**:
+cinco escalones (para una raza: hostiles · resentidos · tibios · conformes · devotos) y una flecha de sube o baja.
+
+| Quién | Su papel | Qué cuenta |
+|---|---|---|
+| El escriba | Hoy · Archivo (ya existen) | Además: Censo, Papeleo, Palabra y Fama de justo |
+| El político | La corte (ya existe) | Los diez pueblos, los siete estamentos, Popularidad, rumores y, desde el mes 12, la encuesta |
+| El tesorero | El arca (ya existe) | Tesoro, Compromisos, Despensa y paga de la tropa |
+| El verdugo | La mazmorra (ya existe) | Presos, Orden, Miedo y fugas |
+| El músico | El ambiente (nuevo) | La Reina, su madre y cómo está cada uno de la Torre |
+| Pergamino de la mañana | Parte del reino | Lo que cambió anoche y los avisos |
+
+Y la voz: la Reina, el político y el tesorero ya comentan cada sentencia; pasan a decir la verdad de los números.
+
+## 8. Cómo se aprende: un bloque por mes
+
+Cincuenta variables de golpe no se entienden. Empiezan activas catorce (los diez pueblos, el Tesoro, la Reina, el Miedo y la
+Popularidad) y cada mes despierta un bloque, que es el tema del mes del calendario:
+
+| Mes | Tema | Despierta |
+|---|---|---|
+| 1 | Se abren las audiencias | Los diez pueblos, Tesoro, la Reina, Miedo y Popularidad |
+| 2 | La campaña de la renta | Compromisos, Corrupción, el tesorero |
+| 3 | El censo | Censo, Papeleo, los estamentos, el escriba |
+| 4 | La siembra | Despensa, Hambre, el campo |
+| 5 | Las maniobras | Ejército, paga, Nostálgicos, tensión con el vecino |
+| 6 | El verano de la armadura negra | Palabra, Fama de justo, Mano |
+| 7 | La feria | Huelga, la villa, la calle |
+| 8 | La cosecha | Orden público, mazmorra, el verdugo, los guardias |
+| 9 | El mes de los difuntos | Cementerio, Legitimidad, la Resistencia y el Elegido |
+| 10 | Las obras de la Torre | Conspiración, la nobleza, la madre de la Reina |
+| 11 | El invierno de la sopa | Todo a la vez: es el mes difícil |
+| 12 | La campaña electoral | El rival y la encuesta |
+
+Una variable dormida no puede hacerte caer. Las crisis graves no empiezan antes del mes 3.
+
+## 9. Las elecciones (días 361 a 365)
+
+| Día | Qué pasa |
+|---|---|
+| 361 · Reflexión | El escriba lee el resumen del mandato. No hay cola |
+| 362 · Votación | Vota cada pueblo según su relación contigo; pesa lo que quede de él en el Censo |
+| 363 · Recuento | Cuenta Tachón. Con Corrupción alta el recuento se tuerce, y no siempre a tu favor |
+| 364 · Impugnaciones | Con poca Fama de justo, te las impugnan todas |
+| 365 · Resultado | Sale el final |
+
+**Quién es el rival** lo decide la partida: es aquel a quien más has dado motivos. Puede ser la Reina, Tobías el
+Elegido, Grumbak, Thorda la sindicalista, el visir… o la vaca Margarita, si se le fue concediendo todo.
+
+**El voto por miedo cuenta la mitad.** Quien te teme te vota, pero se abstiene si puede.
+
+**Finales** (al menos ocho; se detallarán):
+
+- Reelegido por mayoría: el buen gobernante.
+- Reelegido por la mínima, con los votos de los muertos.
+- Reelegido por miedo: ganas, pero nadie te mira a la cara.
+- Reelegido por pucherazo: lo sabe Tachón y lo sabrá todo el reino.
+- Pierdes y entregas el trono con dignidad.
+- Pierdes y te quedan los guardias: empieza otra cosa.
+- Derrocado antes de tiempo (según quién: la Reina, los nobles, el Elegido, el reino vecino).
+
+## 10. Lo que hay que añadir al contenido
+
+- **Nada en las 7.300 peticiones corrientes:** raza, clase, asunto y coste ya están.
+- `efectos` en las especiales: lo que mueven a mano (`{"tension": 5}`) o la regla que cambian.
+- `si` en las que solo vienen si pasa algo (`{"hambre": ">60"}`): las de crisis y los rumores. Es el mismo campo
+  previsto en `lore.md` para las variantes de cadena.
+- Las diez cadenas de crisis y el parte de guerra.
+- Frases nuevas del pergamino de la mañana, del político y de la Reina, por variable y escalón.
+
+## 11. Orden de trabajo
+
+| Paso | Qué | Para qué |
+|---|---|---|
+| 1 | Validar este documento: la lista de 50 y las decisiones del punto 12 | Saber qué se construye |
+| 2 | **Simulador** (`tools/simula.py`): juega mil mandatos con jugadores de prueba (el que concede todo, el que niega todo, el tirano, el que tira al azar, el prudente) | Que ninguna estrategia tonta gane y que el prudente pueda ganar |
+| 3 | Motor en el juego con el bloque del mes 1 y los papeles en palabras | Probarlo jugando |
+| 4 | El cierre del día y el parte en el pergamino de la mañana | Que el reino se mueva solo |
+| 5 | Crisis como cadenas; después la guerra | Poder caer |
+| 6 | Elecciones y finales | Poder ganar |
+
+## 12. Decisiones abiertas
+
+1. **Qué pasa al caer antes del día 365.** Con una jornada por día real, volver al día 1 es perder meses.
+   Propuesta: el escriba encuentra un defecto de forma en el golpe (así se ganó la guerra) y **se repite el mes
+   desde su primer día**, con el reino como estaba entonces; las jornadas perdidas se recuperan seguidas, porque
+   los días se acumulan. Alternativas: empezar de cero, o seguir gobernando como títere del que te derrocó.
+2. **Palabras o números.** Propuesta: palabras y flecha en los papeles; ningún número salvo las monedas.
+3. **La lista de 50.** Qué sobra y qué falta. Fuera se han quedado, por ejemplo, las maldiciones sueltas y el
+   dragón Escaldo como variable propia.
+4. **El reino vecino.** No existe en el lore: hay que decidir quién es. Propuesta: lo que queda del bando de la
+   Luz al otro lado del río, que nunca firmó la rendición porque nadie llevó el formulario.
+5. **Ganar por miedo, ¿es ganar?** Propuesta: sí, pero es un final de segunda. El final bueno pide mayoría de
+   verdad, que es lo que quería el Señor Oscuro.
