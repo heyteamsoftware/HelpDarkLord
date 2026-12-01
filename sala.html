@@ -45,9 +45,14 @@
   #musica:active { filter: brightness(1.35); }
   #musicos { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }   /* zona pulsable sobre los músicos */
   .bocadillo { position: absolute; transform: translate(-50%, -100%); background: #f6ecc9; color: #17131f; font-weight: 700; pointer-events: none; text-transform: uppercase;
-               width: max-content; max-width: calc(var(--u) * 92); text-align: center;   /* las frases largas parten en dos líneas */
+               width: max-content; max-width: calc(var(--u) * 92); text-align: center; white-space: pre-line;   /* las líneas vienen ya partidas (ver parte) */
                border: calc(var(--u) * .67) solid #17131f; padding: 0 calc(var(--u) * 2); font-size: calc(var(--u) * 4.6); line-height: 1.15; z-index: 3; }
+  /* la muesca: un pico escalonado de 9 x 5 píxeles de la sala que cuelga del borde de abajo y señala a quien habla
+     (--muesca lo corre hacia él cuando el bocadillo ha tenido que apartarse del borde de la pantalla) */
+  .bocadillo::after { content: ""; position: absolute; top: 100%; left: calc(50% + var(--muesca, 0px)); transform: translateX(-50%);
+                      width: calc(var(--u) * 6); height: calc(var(--u) * 3.333); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2317131f' d='M0 0h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23f6ecc9' d='M1 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
   .bocadillo.corte { background: #e9d7ff; }
+  .bocadillo.corte::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2317131f' d='M0 0h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23e9d7ff' d='M1 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
   /* Jornada: el rótulo del día, las celdas de la mazmorra y el libro del escriba */
   #dia { position: absolute; left: 0; right: 0; top: calc(var(--u) * .3); text-align: center; font-size: calc(var(--u) * 3.6); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
          color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; pointer-events: none; z-index: 2; }
@@ -744,10 +749,20 @@ function vida(c, t, dt, i) {
     if (i > 0 && Math.random() < 0.35) dice(c, fraseCola(c.nombre), t);
   }
 }
-// Bocadillos: uno de la cola y uno de la corte como mucho a la vez.
+// Bocadillos: uno de la cola y uno de la corte como mucho a la vez. Estrechos: las frases se parten en dos o tres
+// líneas parejas (una sola si es corta), para que no crucen la sala de lado a lado.
+function parte(frase) {
+  const lineas = frase.length <= 18 ? 1 : frase.length <= 44 ? 2 : 3, palabras = frase.split(" ");
+  if (lineas === 1 || palabras.length === 1) return frase;
+  for (let ancho = Math.ceil(frase.length / lineas); ; ancho++) {       // el ancho más corto con el que cabe en esas líneas
+    const l = [""];
+    for (const p of palabras) { const u = l[l.length - 1]; if (u && u.length + 1 + p.length > ancho) l.push(p); else l[l.length - 1] = u ? u + " " + p : p; }
+    if (l.length <= lineas) return l.join("\n");
+  }
+}
 function dice(quien, frase, t, deCorte = false) {
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
-  const e = document.createElement("div"); e.className = "bocadillo" + (deCorte ? " corte" : ""); e.textContent = frase; juego.appendChild(e);
+  const e = document.createElement("div"); e.className = "bocadillo" + (deCorte ? " corte" : ""); e.textContent = parte(frase); juego.appendChild(e);
   bocadillos.push({ e, quien, deCorte, hasta: t + 1500 + frase.length * 45 });
 }
 function colaReacciona(d, t) {             // los que esperan también opinan de lo que acaban de ver
@@ -1420,8 +1435,10 @@ function bucle(t) {
     const q = b.quien, alto = (q.meta ? (q.boca ? q.boca[1] : q.meta.h / K) : ENT[q.nombre].h / K);
     if (t > b.hasta || q.estado === "ausente" || q.estado === "frito") { b.e.remove(); return false; }
     const medio = b.e.offsetWidth / 2 + 2;                 // que no se salga por los lados
-    const x = Math.max(medio, Math.min(juego.clientWidth - medio, (q.x + (q.boca ? q.boca[0] : 0)) * u));
-    b.e.style.left = x + "px"; b.e.style.top = (q.y - alto - 2) * u + "px"; return true;
+    const suyo = (q.x + (q.boca ? q.boca[0] : 0)) * u, x = Math.max(medio, Math.min(juego.clientWidth - medio, suyo));
+    const tope = Math.max(0, b.e.offsetWidth / 2 - 4.5 * u);       // la muesca señala a quien habla, sin salirse del bocadillo
+    b.e.style.setProperty("--muesca", Math.max(-tope, Math.min(tope, suyo - x)) + "px");
+    b.e.style.left = x + "px"; b.e.style.top = (q.y - alto - 3.6) * u + "px"; return true;
   });
   requestAnimationFrame(bucle);
 }
