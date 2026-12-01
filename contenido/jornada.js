@@ -41,6 +41,14 @@ rachas: {
   mazmorra: ["A ESTE PASO HABRÁ QUE AMPLIAR EL SÓTANO.", "LA MAZMORRA NO ES UN TRASTERO. BUENO, UN POCO SÍ.", "ABAJO VAN A TENER QUE HACER TURNOS PARA DORMIR."],
 },
 
+// CUENTA: lo que responde el escriba cuando el Señor Oscuro pregunta «¿Cuántos quedan?». {n} es el número de
+// súbditos que faltan por atender hoy (contando al que está delante). `pocos` es para cuando quedan 2 o 3.
+cuenta: {
+  quedan: ["Quedan {n}, mi señor", "{n}, mi señor. Los he contado dos veces", "Aún quedan {n}, mi señor. Lo siento", "{n} más, mi señor, y a cenar", "Quedan {n}. La cola llega hasta el foso"],
+  pocos:  ["Solo {n}, mi señor. Ya huele a cena", "Quedan {n}, mi señor. Casi estamos"],
+  uno:    ["Queda uno, mi señor", "El último, mi señor. Lo juro por mi pluma"],
+},
+
 // TESORO: lo que dice el tesorero cuando una sentencia le cuesta dinero al estado. Conceder algo que se paga
 // (por tema de la petición, o `conceder` si no hay frases de ese tema), mantener a un preso más (`mazmorra`),
 // perder a un contribuyente (`matar`) y, de vez en cuando, el alivio de denegar un gasto (`ahorro`).

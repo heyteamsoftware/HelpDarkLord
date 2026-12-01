@@ -48,14 +48,12 @@
                width: max-content; max-width: calc(var(--u) * 92); text-align: center;   /* las frases largas parten en dos líneas */
                border: calc(var(--u) * .67) solid #17131f; padding: 0 calc(var(--u) * 2); font-size: calc(var(--u) * 4.6); line-height: 1.15; z-index: 3; }
   .bocadillo.corte { background: #e9d7ff; }
-  /* cuántos quedan por atender hoy: lo lleva el escriba en un bocadillo fijo, por debajo de los que van y vienen */
-  #pendientes { font-size: calc(var(--u) * 3.9); z-index: 2; }
   /* Jornada: el rótulo del día, las celdas de la mazmorra y el libro del escriba */
   #dia { position: absolute; left: 0; right: 0; top: calc(var(--u) * .3); text-align: center; font-size: calc(var(--u) * 3.6); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
          color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; pointer-events: none; z-index: 2; }
   #celdas { position: absolute; left: 83%; top: 90.6%; font-size: calc(var(--u) * 3.4); font-weight: 700; color: #f6ecc9; background: #17131f; padding: 0 calc(var(--u) * 1); pointer-events: none; z-index: 2; }
   .boton.llena { background: rgba(13, 10, 18, .6); }
-  #zonaEscriba { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
+  #zonaEscriba, #zonaSenor { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
   #libro { position: absolute; left: 4%; right: 4%; top: 2.5%; bottom: 2.5%; z-index: 6; display: flex; flex-direction: column; background: #f1e3b8; color: #2a1b12;
            border: calc(var(--u) * 1.2) solid #3b2616; box-shadow: 0 0 0 calc(var(--u) * .7) #17131f, 0 0 calc(var(--u) * 14) #000; font-size: calc(var(--u) * 4.3); line-height: 1.2; }
   #libro[hidden] { display: none; }
@@ -102,8 +100,8 @@
   <button id="musica" aria-label="Quitar la música"></button>
   <button id="musicos" aria-label="Músicos" hidden></button>
   <button id="zonaEscriba" aria-label="Abrir el libro del escriba" hidden></button>
+  <button id="zonaSenor" aria-label="Preguntar cuántos quedan" hidden></button>
   <div id="dia"></div>
-  <div id="pendientes" class="bocadillo corte" hidden></div>
   <span id="celdas"></span>
   <div id="edicto" hidden role="button" aria-label="Edicto del día: toca para empezar">
     <div id="edictoHoja"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div>
@@ -814,9 +812,11 @@ const VOCES = {
   musica: ["assets/audio/musica.m4a"],         // y esto al volver a ponerla
 };
 // Frases sueltas del Señor Oscuro: cada cierto número de decisiones, entre un súbdito y el siguiente, suelta una al
-// azar (voz y bocadillo). Para añadir otra basta una línea más: [audio, lo que dice].
+// azar (voz y bocadillo). Para añadir otra basta una línea más: [audio, lo que dice]. A la marcada "cuenta" le responde
+// el escriba con los que quedan por atender hoy: es el contador de la jornada. Esa misma pregunta la hace también al
+// tocarle (zonaSenor). Si tras la sentencia ya va a hablar otro de la corte, la frase suelta espera a la siguiente.
 const SUELTAS = [
-  ["assets/audio/cuantos_quedan.m4a", "¿Cuántos quedan?"],
+  ["assets/audio/cuantos_quedan.m4a", "¿Cuántos quedan?", "cuenta"],
   ["assets/audio/sabandijas.m4a", "¿Desde cuándo admitimos a sabandijas en el reino?"],
   ["assets/audio/limpiado_trono.m4a", "¿Alguien ha limpiado el trono esta mañana?"],
 ];
@@ -826,26 +826,42 @@ let faltanSuelta = Math.round(entre(2, 4));
 const voces = {}, ultimaVoz = {};
 for (const d in VOCES) voces[d] = VOCES[d].map(u => { const a = new Audio(u); a.preload = "auto"; return a; });
 let sonando = null;
-function suena(d) {
+function suena(d, i) {                     // i: cuál de la lista (si no se dice, una al azar que no sea la de antes)
   const lista = voces[d];
   if (!lista) return;
-  let i;
-  do i = Math.floor(Math.random() * lista.length); while (lista.length > 1 && i === ultimaVoz[d]);
+  if (i === undefined) do i = Math.floor(Math.random() * lista.length); while (lista.length > 1 && i === ultimaVoz[d]);
   ultimaVoz[d] = i;
   if (sonando) sonando.pause();            // si aún hablaba la anterior, se corta
   sonando = lista[i]; sonando.currentTime = 0;
   sonando.play().catch(() => {});          // el navegador solo deja sonar tras una pulsación real
 }
-function sueltaFrase() {
+const CUENTA = SUELTAS.findIndex(s => s[2] === "cuenta");
+let preguntaHasta = 0;                         // hasta que el escriba no responde, no se vuelve a preguntar
+function sueltaFrase(i) {
   if (sonando && !sonando.ended && !sonando.paused) {      // aún está diciendo «¡Concedido!»: espera a que acabe
-    sonando.addEventListener("ended", () => setTimeout(sueltaFrase, 250), { once: true }); return;
+    sonando.addEventListener("ended", () => setTimeout(() => sueltaFrase(i), 250), { once: true }); return;
   }
   if (ocupado) return;                     // ya está despachando al siguiente: se la calla
-  suena("suelta");
-  const s = actor("senor");
+  const quedan = POR_DIA - hoy.n;
+  if (i === undefined && quedan <= 0 && ultimaVoz.suelta !== CUENTA) ultimaVoz.suelta = CUENTA;   // despachado el último no pregunta cuántos quedan
+  suena("suelta", i);
+  const s = actor("senor"), cual = ultimaVoz.suelta;
   if (!s) return;
   bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });   // cuando habla él, la corte calla
-  dice(s, SUELTAS[ultimaVoz.suelta][1], performance.now(), true);
+  dice(s, SUELTAS[cual][1], performance.now(), true);
+  if (cual === CUENTA && quedan > 0) {     // el escriba le responde en cuanto acaba la pregunta
+    const dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200;
+    preguntaHasta = performance.now() + dura + 2500;
+    setTimeout(respondeEscriba, dura + 250);
+  }
+}
+function respondeEscriba() {               // «Quedan 12, mi señor»: frases en contenido/jornada.js (cuenta)
+  const e = actor("escriba"), quedan = POR_DIA - hoy.n, C = J.cuenta || {};
+  if (!e || e.ausente || cerrado || quedan <= 0) return;
+  const lista = quedan === 1 ? C.uno : quedan <= 3 && C.pocos ? C.pocos : C.quedan;
+  const frase = lista && lista.length ? azar(lista).replace("{n}", quedan) : quedan === 1 ? "Queda uno, mi señor" : `Quedan ${quedan}, mi señor`;
+  quitaCorte(); dice(e, frase, performance.now(), true);
+  if (!e.ocupado) { e.cola = [[5, 900], [6, 450]]; e.hasta = 0; }     // levanta la hoja, la mira y la deja en el montón
 }
 function decide(d) {
   if (pausado) return;
@@ -879,7 +895,7 @@ function decide(d) {
     if (conVerdugo || (d === "mazmorra" && actor("guardiaDer"))) fila.forEach(o => { o.espera = Infinity; });   // nadie se mueve hasta que se lo llevan
     else avanza(d === "matar" ? 1500 : 300);               // tras una ejecución la cola tarda en atreverse a avanzar
     setTimeout(() => { ocupado = false; }, d === "matar" && !conVerdugo ? 1300 : 0);
-    if (--faltanSuelta <= 0) { faltanSuelta = Math.round(entre(...CADA_SUELTA)); setTimeout(sueltaFrase, d === "matar" ? 1900 : 600); }
+    if (--faltanSuelta <= 0 && !hablaLaCorte) { faltanSuelta = Math.round(entre(...CADA_SUELTA)); setTimeout(sueltaFrase, d === "matar" ? 1900 : 600); }
   }, 750);
 }
 // Música: se pone y se quita tocando al músico (#musicos es la zona pulsable que cubre a toda ficha con `toca`). El
@@ -1025,19 +1041,9 @@ let verdugoDeBaja = false, hachaSegura = false, pendienteRival = null, guardiasH
 const rotuloDia = document.getElementById("dia"), rotuloCeldas = document.getElementById("celdas");
 const botonMazmorra = document.querySelector(".boton[data-d=mazmorra]");
 function pintaDia() {
-  rotuloDia.textContent = `Día ${partida.dia}`;        // cuántos quedan por atender lo dice el escriba (ver pintaPendientes)
+  rotuloDia.textContent = `Día ${partida.dia}`;        // cuántos quedan por atender lo dice el escriba cuando el Señor Oscuro lo pregunta (ver sueltaFrase)
   rotuloCeldas.textContent = `${partida.presos.length}/${CELDAS}`;
   botonMazmorra.classList.toggle("llena", partida.presos.length >= CELDAS);
-}
-const pendientes = document.getElementById("pendientes");
-function pintaPendientes() {               // «QUEDAN 12»: sale del escriba mientras no esté diciendo otra cosa
-  const e = actor("escriba"), quedan = POR_DIA - hoy.n;
-  const ver = !!e && !e.oculto && !anuncio && !cerrado && quedan > 0 && !bocadillos.some(b => b.quien === e);
-  pendientes.hidden = !ver;
-  if (!ver) return;
-  const frase = quedan === 1 ? "Queda 1" : `Quedan ${quedan}`, boca = e.boca || [0, e.meta.h / K];
-  if (pendientes.textContent !== frase) pendientes.textContent = frase;
-  pendientes.style.left = (e.x + boca[0]) * u + "px"; pendientes.style.top = (e.y - boca[1] - 2) * u + "px";
 }
 const quitaCorte = () => { bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; }); };
 const dicho = (a, frase, ms = 0) => setTimeout(() => { if (a && frase) { quitaCorte(); dice(a, frase, performance.now(), true); } }, ms);
@@ -1115,7 +1121,7 @@ function aconseja(p) {
 // --- Los secretarios opinan de la sentencia. El tesorero, de lo que le cuesta al arca: conceder algo que se paga con
 // dinero, dar de comer a un preso más o perder a uno que pagaba impuestos. El político, de a quién enfada: cada raza
 // tiene detrás a los suyos (aldeas, clanes, gremio de no-muertos, aquelarre) y, si hoy ya se le ha hecho lo mismo a
-// otro de esa raza, avisa de adónde lleva insistir. Como mucho habla uno de los dos. Frases en contenido/jornada.js.
+// otro de esa raza, avisa de adónde lleva insistir. Como mucho habla uno de los dos, y solo si no habla otro. Frases en contenido/jornada.js.
 const TEMAS_DINERO = ["subvención", "pensiones", "impuestos", "paga", "tesoro", "multas", "seguros", "herencia"];
 const SUENA_A_DINERO = /subvenci|pensi[oó]n|indemniz|reembols|sueldo|salario|jornal|presupuesto|financ|monedas?|impuesto|tribut|exenci|\bbeca|compensaci|costee|\barca\b|tesoro|préstamo|deuda|multa/i;
 function opinan(c, d) {
@@ -1127,30 +1133,33 @@ function opinan(c, d) {
   const R = P[c.nombre] || P.general || {};
   const aviso = lleva >= 2 && (R.insiste || {})[d] ? [R.insiste[d], 0.85] : [R[d], d === "matar" || d === "mazmorra" ? 0.6 : 0.3];
   const hablan = [["tesorero", gasto], ["politico", aviso]].filter(([id, o]) => { const a = actor(id); return a && !a.oculto && o && o[0] && o[0].length && Math.random() < o[1]; });
-  if (!hablan.length) return;
+  if (!hablan.length) return false;
   const [id, [frases]] = azar(hablan);
   dicho(actor(id), azar(frases), 700);
+  return true;
 }
 
 // --- Lo que se apunta de cada sentencia: el recuento del día, el edicto, el consejo, la racha, la mazmorra, la cadena y el rival
+let hablaLaCorte = false;                  // tras esta sentencia ya va a hablar alguien de la corte: de uno en uno
 function anota(c, d, t) {
   const n = ++hoy.n, A = partida.archivo;
+  hablaLaCorte = false;
   hoy[d]++; turno++; A[d]++; A.razas[c.nombre] = (A.razas[c.nombre] || 0) + 1;
   let cumple = null;
   if (edicto) {
     cumple = !!edicto.regla({ raza: c.nombre, d, n, anterior: racha.d, musica: tocando() });
     hoy[cumple ? "cumplidas" : "rotas"]++;
-    if (!cumple) dicho(actor("escriba"), "¡CONTRA EL EDICTO!", 250);
+    if (!cumple) { dicho(actor("escriba"), "¡CONTRA EL EDICTO!", 250); hablaLaCorte = true; }
   }
   hoy.registro.push({ n, d, raza: c.nombre, quien: c.pide.quien || "", texto: c.pide.texto, cumple });
   if (c.consejo) {
     const { quien } = c.consejo, hecho = c.consejo.d === d, l = ((J.consejos || {}).respuesta || {})[quien];
     partida.lealtad[quien] += hecho ? 1 : -1;
-    if (l && cumple !== false && Math.random() < 0.7) dicho(actor(quien), azar(l[hecho ? "seguido" : "desoido"]), 1500);
+    if (l && cumple !== false && Math.random() < 0.7) { dicho(actor(quien), azar(l[hecho ? "seguido" : "desoido"]), 1500); hablaLaCorte = true; }
   }
   racha = racha.d === d ? { d, n: racha.n + 1 } : { d, n: 1 };
-  if (racha.n >= 3 && racha.n % 2 === 1 && (J.rachas || {})[d]) dicho(actor("senor"), azar(J.rachas[d]), 2800);
-  else if (cumple !== false && !c.consejo) opinan(c, d);  // si no habla ya el escriba, el consejero o el Señor
+  if (racha.n >= 3 && racha.n % 2 === 1 && (J.rachas || {})[d]) { if (!hablaLaCorte) dicho(actor("senor"), azar(J.rachas[d]), 2800); hablaLaCorte = true; }
+  else if (!hablaLaCorte && !c.consejo && faltanSuelta > 1 && opinan(c, d)) hablaLaCorte = true;   // si no habla ya el escriba, el consejero o el Señor
   if (d === "mazmorra") partida.presos.push({ quien: c.pide.quien || c.nombre, raza: c.nombre, dia: partida.dia });
   if (d === "matar" && c.pide.quien) partida.muertos.push(c.pide.quien);
   if (c.pide.cadena) partida.cadenas[c.pide.cadena.nombre] = { visto: c.pide.cadena.orden, turno };
@@ -1322,6 +1331,18 @@ function pintaLibro() {
 }
 libroCierra.onclick = cierraLibro;
 zonaEscriba.onclick = () => abreLibro("hoy");
+const zonaSenor = document.getElementById("zonaSenor");
+zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta cuántos quedan (y el escriba se lo dice)
+  if (pausado || anuncio || audiencia || ocupado || cerrando || cerrado || hoy.n >= POR_DIA || performance.now() < preguntaHasta) return;
+  preguntaHasta = performance.now() + 5000;
+  sueltaFrase(CUENTA);
+};
+function colocaSenor() {
+  const a = actor("senor");
+  if (!a) return;
+  Object.assign(zonaSenor.style, { left: (a.x - a.meta.px / K) / 134 * 100 + "%", top: (a.y - a.meta.h / K) / 240 * 100 + "%", width: a.meta.w / K / 134 * 100 + "%", height: a.meta.h / K / 240 * 100 + "%" });
+  zonaSenor.hidden = false;
+}
 function colocaEscriba() {                 // la zona pulsable, encima del escriba y su mesa
   const a = actor("escriba");
   if (!a) return;
@@ -1379,7 +1400,6 @@ function bucle(t) {
     const x = Math.max(medio, Math.min(juego.clientWidth - medio, (q.x + (q.boca ? q.boca[0] : 0)) * u));
     b.e.style.left = x + "px"; b.e.style.top = (q.y - alto - 2) * u + "px"; return true;
   });
-  pintaPendientes();
   requestAnimationFrame(bucle);
 }
 
@@ -1389,7 +1409,7 @@ const nombres = Object.keys(ENT);
 const hojas = [...new Set(CORTE.flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
 Promise.all([...nombres, "sala", "delante", "antorcha", ...hojas].map(carga)).then(() => {
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
-  despierta(); colocaMusicos(); colocaEscriba();
+  despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
   fila = nombres.map((n, i) => nuevo(n, i));
   window.__estado = () => ({ fila: fila.map(c => [c.nombre, Math.round(c.x), Math.round(c.y), c.estado]), fuera: fuera.map(c => [c.nombre, c.estado, Math.round(c.x), Math.round(c.y)]),
     corte: corte.map(a => [a.id, a.f, Math.round(a.x), Math.round(a.y)]), bichos: bichos.map(b => b.tipo), bocadillos: bocadillos.map(b => b.e.textContent), pergamino: window.__pergamino });
