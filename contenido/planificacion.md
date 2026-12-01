@@ -30,8 +30,11 @@ peticiones de ese día; y cuando se acaban, todo el mundo sale de la sala andand
 
 Cómo se concreta (propuesta):
 
-- **Una jornada por día real.** Al acabar las 20, la sala se vacía y no hay más audiencia hasta el día siguiente
-  (cambio a medianoche, hora del móvil). El libro del escriba y los papeles se pueden seguir consultando.
+- **Una jornada por día real.** Cada día real (cambio a medianoche, hora del móvil) abre una jornada nueva. Al
+  acabar las 20, la sala se vacía. El libro del escriba y los papeles se pueden seguir consultando.
+- **Los días no jugados se acumulan** (decidido, 01-12-2026). Quien falta tres días se encuentra tres jornadas
+  pendientes y las juega una detrás de otra, en su orden, hasta ponerse al día; entre una y otra la sala se vacía
+  y vuelve a llenarse. Nunca se puede jugar por adelantado: la jornada de mañana no existe hasta mañana.
 - **El día N es igual para todos.** Las 20 peticiones de cada día están fijadas de antemano, en orden. Así «todas
   diferentes» se cumple por construcción (cada petición vive en un solo día) y las cadenas caen donde deben.
 - **Fin de jornada.** Hoy los guardias desalojan a los que quedan y sale el acta. Pasa a ser: sale el acta y **se
@@ -292,10 +295,10 @@ Código y datos primero; las imágenes de Gemini, al final de cada fase. Y siemp
 
 ## 8. Decisiones cerradas (usuario, 01-12-2026: «sí a todo»)
 
-1. **Si un día no se juega,** no se pierde nada: la jornada espera y el mandato dura 365 jornadas jugadas, una por
-   día real como mucho.
-2. **Al acabar salen todos andando,** corte incluida, y la sala queda vacía hasta mañana. Hacen falta hojas de
-   andar del Señor Oscuro y de los cuatro goblins.
+1. **Si un día no se juega, se acumula.** Las jornadas pendientes se juegan seguidas, en su orden, hasta ponerse
+   al día (que se puedan jugar varias el mismo día es como lo he entendido). No se pierde ninguna petición.
+2. **Al acabar salen todos andando,** corte incluida, y la sala queda vacía. Hacen falta hojas de andar del
+   Señor Oscuro y de los cuatro goblins. La sala vacía se aprovechará más adelante (idea del usuario, sin concretar).
 3. **Las clases de cada raza** son las de la tabla del punto 3: 206 figuras, 52 imágenes de Gemini.
 4. **Los fantasmas** son la versión, hecha por código, de las figuras de los pueblos, y salen poco: uno al día como
    mucho.
