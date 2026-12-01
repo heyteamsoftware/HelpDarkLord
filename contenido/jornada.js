@@ -41,6 +41,10 @@ rachas: {
   mazmorra: ["A ESTE PASO HABRÁ QUE AMPLIAR EL SÓTANO.", "LA MAZMORRA NO ES UN TRASTERO. BUENO, UN POCO SÍ.", "ABAJO VAN A TENER QUE HACER TURNOS PARA DORMIR."],
 },
 
+// MÚSICA: lo que pregunta el músico al Señor Oscuro cada vez que empieza una pieza. Si no le gusta, el jugador toca
+// al músico y el Señor manda callar.
+musica: ["¿Os gusta la música, mi señor?", "¿Os agrada esta pieza, mi señor?", "¿Va bien así la música, mi señor?", "¿Es de vuestro gusto, mi señor? La he compuesto yo"],
+
 // AMANECER: al quitar el pergamino de la mañana, mientras entran los primeros súbditos, dos de los goblins
 // secretarios comentan el día, uno detrás de otro. {dia} es el día de mandato y {faltan} los días que quedan para
 // las elecciones.

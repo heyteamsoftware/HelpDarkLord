@@ -626,7 +626,7 @@ function actua(a, t, dt) {
   a.parpadeo -= dt; a.gesto -= dt;
   if (a.parpadeo <= 0) { a.cola.push([a.parpadea, 140]); a.parpadeo = entre(1800, 5000); }
   else if (a.gesto <= 0 && a.gestos) { const gsto = azar(a.gestos); for (let i = 0; i < gsto.length; i += 2) a.cola.push([gsto[i], gsto[i + 1]]); a.gesto = entre(3500, 9000);
-    if (Math.random() < 0.18 && !ocupado && !a.ausente) dice(a, fraseCorte(a.voz, "reposo"), t, true); }       // de vez en cuando suelta algo por su cuenta
+    if (Math.random() < 0.18 && !ocupado && !a.ausente && !(sonando && !sonando.paused && !sonando.ended)) dice(a, fraseCorte(a.voz, "reposo"), t, true); }       // de vez en cuando suelta algo por su cuenta
 }
 // ====================================================================================================
 //  HABLAR
@@ -815,6 +815,7 @@ function parte(frase) {
   }
 }
 function dice(quien, frase, t, deCorte = false) {
+  if (!quien || quien.id === "senor") return;              // el Señor Oscuro no lleva bocadillos: lo suyo es todo hablado (clips de voz)
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
   const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); juego.appendChild(e);
   bocadillos.push({ e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) });
@@ -839,13 +840,17 @@ let pista = Math.floor(Math.random() * PISTAS.length), bsoEmpezada = false;     
 const bso = new Audio(); bso.preload = "auto";
 const ponPista = () => { bso.src = PISTAS[pista][0]; bso.volume = VOLUMEN_BSO * PISTAS[pista][1]; };
 ponPista();
-bso.addEventListener("play", () => { bsoEmpezada = true; });
+// Cada vez que empieza una pista (la primera del día y cada cambio), el músico le pregunta al Señor Oscuro si le
+// gusta. La respuesta es cosa del jugador: si no, toca al músico y el Señor manda callar. Frases en jornada.js (musica).
+let preguntaMusica = 0;                    // desde cuándo puede preguntar (0 = no hay nada que preguntar)
+bso.addEventListener("play", () => { if (!bsoEmpezada) preguntaMusica = performance.now() + 5000; bsoEmpezada = true; });
 bso.addEventListener("ended", () => {
-  pista = (pista + 1) % PISTAS.length; ponPista();
+  pista = (pista + 1) % PISTAS.length; ponPista(); preguntaMusica = performance.now() + 5000;
   if (conMusica && !document.hidden) bso.play().catch(() => {});
 });
+const CLAVE_MUSICA = "heyking.musica.2";   // la música viene puesta; solo se recuerda si el jugador la quita (clave nueva el 01-12-2026: todos empiezan con ella)
 let conMusica = true;
-try { conMusica = localStorage.getItem("heyking.musica") !== "0"; } catch (e) { /* sin almacenamiento: empieza encendida */ }
+try { conMusica = localStorage.getItem(CLAVE_MUSICA) !== "0"; } catch (e) { /* sin almacenamiento: empieza encendida */ }
 const tocando = () => conMusica && !bso.paused;
 // Murmullo de la gente: otro bucle de fondo, por debajo de todo. Cuando el Señor Oscuro pide silencio se calla de
 // golpe junto con la música, pero la gente no aguanta: al poco vuelve a subir, despacio. Con la sala llena suena más.
@@ -883,7 +888,8 @@ const VOCES = {
   musica: ["assets/audio/musica.m4a"],         // y esto al volver a ponerla
 };
 // Frases sueltas del Señor Oscuro: cada cierto número de decisiones, entre un súbdito y el siguiente, suelta una al
-// azar (voz y bocadillo). Para añadir otra basta una línea más: [audio, lo que dice]. A la marcada "cuenta" le responde
+// azar, de viva voz (sin bocadillo: el texto se apunta solo para saber qué dice el audio). Para añadir otra basta una
+// línea más: [audio, lo que dice]. A la marcada "cuenta" le responde
 // el escriba con los que quedan por atender hoy: es el contador de la jornada. Esa misma pregunta la hace también al
 // tocarle (zonaSenor). Si tras la sentencia ya va a hablar otro de la corte, la frase suelta espera a la siguiente.
 const SUELTAS = [
@@ -919,7 +925,6 @@ function sueltaFrase(i) {
   const s = actor("senor"), cual = ultimaVoz.suelta;
   if (!s) return;
   bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });   // cuando habla él, la corte calla
-  dice(s, SUELTAS[cual][1], performance.now(), true);
   if (cual === CUENTA && quedan > 0) {     // el escriba le responde en cuanto acaba la pregunta
     const dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200;
     preguntaHasta = performance.now() + dura + 2500;
@@ -940,7 +945,7 @@ function decide(d) {
   if (audiencia) { decideCorte(d); return; }               // tiene la palabra un cortesano
   const c = fila[0];
   if (ocupado || cerrando || !c || !c.presentado || c.anda || c.espera > performance.now()) return;
-  if (d === "mazmorra" && partida.presos.length >= CELDAS) { dicho(actor("guardiaDer") || actor("senor"), "¡NO CABE NI UNO MÁS!"); return; }
+  if (d === "mazmorra" && partida.presos.length >= CELDAS) { dicho(actor("guardiaDer") || actor("escriba"), "¡NO CABE NI UNO MÁS!"); return; }
   ocupado = true;
   reacciona(d);
   suena(d);
@@ -979,7 +984,7 @@ function pintaMusica() {
 }
 function cambiaMusica() {
   conMusica = !tocando();                  // lo que cuenta es si está sonando de verdad
-  try { localStorage.setItem("heyking.musica", conMusica ? "1" : "0"); } catch (e) { /* no pasa nada: solo no se recuerda */ }
+  try { localStorage.setItem(CLAVE_MUSICA, conMusica ? "1" : "0"); } catch (e) { /* no pasa nada: solo no se recuerda */ }
   pintaMusica();
   if (conMusica) bso.play().catch(() => {});
   else { bso.pause(); calladoHasta = performance.now() + SILENCIO_DURA; silencioGuardias(performance.now()); }     // «¡Silencio!»: también se calla la gente... un rato
@@ -1255,8 +1260,8 @@ function anota(c, d, t) {
     hablaLaCorte = true;
   }
   racha = racha.d === d ? { d, n: racha.n + 1 } : { d, n: 1 };
-  if (racha.n >= 3 && racha.n % 2 === 1 && (J.rachas || {})[d]) { if (!hablaLaCorte) dicho(actor("senor"), azar(J.rachas[d]), 2800); hablaLaCorte = true; }
-  else if (!hablaLaCorte && !c.consejo && faltanSuelta > 1 && opinan(c, d)) hablaLaCorte = true;   // si no habla ya el escriba, el consejero o el Señor
+  // (las frases de racha del Señor Oscuro, JORNADA.rachas, están sin voz grabada: no se dicen hasta que la tengan)
+  if (!hablaLaCorte && !c.consejo && faltanSuelta > 1 && opinan(c, d)) hablaLaCorte = true;   // si no habla ya el escriba, el consejero o el Señor
   if (d === "mazmorra") partida.presos.push({ quien: c.pide.quien || c.nombre, raza: c.nombre, dia: partida.dia });
   if (d === "matar" && c.pide.quien) partida.muertos.push(c.pide.quien);
   if (c.pide.cadena) partida.cadenas[c.pide.cadena.nombre] = { visto: c.pide.cadena.orden, turno };
@@ -1302,7 +1307,7 @@ function pideLaCorte(t) {
 function decideCorte(d) {
   if (ocupado) return;
   const { def, a } = audiencia;
-  if (d !== "conceder" && d !== "denegar") { dicho(actor("senor"), "A LA CORTE NO SE LA TOCA. AÚN."); return; }
+  if (d !== "conceder" && d !== "denegar") { dicho(actor("escriba"), "A la corte no se la toca, mi señor. Aún."); return; }
   ocupado = true;
   reacciona(d); suena(d); estampa(d);
   setTimeout(() => {
@@ -1487,6 +1492,12 @@ function bucle(t) {
   hablan.clear(); lee(t);
   if (lectura && lectura.quien && bocaAbierta(lectura.h, t)) hablan.add(lectura.quien);
   for (const b of bocadillos) { dichas(b.h, t); if (bocaAbierta(b.h, t)) hablan.add(b.quien); }
+  if (sonando && !sonando.paused && !sonando.ended && Math.floor(t / MS_BOCA) % 2 === 0 && actor("senor")) hablan.add(actor("senor"));   // su voz
+  if (preguntaMusica && t > preguntaMusica && tocando() && !anuncio && !cerrando && !ocupado && !bocadillos.some(b => b.deCorte)) {
+    const m = corte.find(a => a.toca && !a.ausente && !a.oculto), frases = J.musica || [];
+    preguntaMusica = 0;
+    if (m && frases.length) dice(m, azar(frases), t, true);
+  }
   // todo lo que pisa el suelo se pinta de atrás adelante
   const escena = [...fila, ...fuera].map(c => ({ y: c.y, pinta: () => pintaSubdito(c, t) }))
     .concat(corte.map(a => ({ y: a.y, pinta: () => pintaActor(a) })));
