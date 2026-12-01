@@ -215,6 +215,13 @@ const PLAZAS = (() => {                    // sitios del gentío [x, y, lo más 
   return out.sort((a, b) => Math.hypot(a[0] - fx, a[1] - fy) - Math.hypot(b[0] - fx, b[1] - fy));
 })();
 const AFORO = LINEA + PLAZAS.length;
+// Los primeros días casi nadie sabe aún que hay audiencias: viene poca gente y despacio, y la cola es una fila normal
+// sobre la alfombra. Cada día se corre más la voz, y el día RODAJE la sala ya se llena hasta el AFORO, como siempre
+// (con sus refuerzos y su desalojo). Sube un poco cada día: 5 (la fila), 6, 8, 10 (ya hacen falta refuerzos), 12, 15 y 18.
+const RODAJE = 7;                          // día del mandato en que la sala ya se llena del todo
+const rodaje = () => Math.min(1, Math.max(0, (partida.dia - 1) / (RODAJE - 1)));
+const topeDeHoy = () => Math.round(LINEA + (AFORO - LINEA) * rodaje() ** 1.5);   // cuántos llegan a juntarse hoy esperando
+const calmaDeHoy = () => 2 - rodaje();    // cuánto más tardan en llegar: el doble el día 1, lo de siempre desde el día RODAJE
 // Por dónde se va cada uno, siempre hacia la derecha. Los despachados (concedido o denegado) se van por su pie en
 // línea recta, en diagonal: pasan POR DELANTE del guardia de la derecha y por detrás de los secretarios. A los
 // detenidos se los lleva el guardia por detrás de su puesto. (Por la izquierda se entra... y se sale corriendo
@@ -1806,10 +1813,11 @@ function bucle(t) {
     if (p.presentado) { escribe(p.pide, p); sinResponder += dt; }
   }
   if (cerrando && !cerrado && t > cerrando && !desalojando && !ocupado) finJornada(t);
-  // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta llenar la sala
+  // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta el tope del día
+  // (los primeros días, poco más que la fila; desde el día RODAJE, hasta llenar la sala)
   if (t > llegada && !desalojando && !cerrando && !anuncio) {
     if (fila.length < MINIMA) { entra(t); llegada = t + 900; }
-    else if (sinResponder > PACIENCIA && fila.length < AFORO) { entra(t); llegada = t + entre(...LLEGA); }
+    else if (sinResponder > PACIENCIA * calmaDeHoy() && fila.length < topeDeHoy()) { entra(t); llegada = t + entre(...LLEGA) * calmaDeHoy(); }
   }
   if (!desalojando) {
     if (!reforzado && fila.length >= GENTIO) refuerza(true); else if (reforzado && fila.length <= CALMA && t > guardiasHasta) refuerza(false);
