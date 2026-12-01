@@ -3,6 +3,22 @@
 //
 // Los EDICTOS del día están en contenido/edictos.js (son datos: a quién tocan y qué sentencias prohíben).
 const JORNADA = {
+// TUTORIAL: el manual del trono. El día 1, antes del primer edicto, Tachón le planta delante al Señor Oscuro una hoja
+// por paso, y en la sala se ilumina de qué habla (`foco`: una de las cuatro sentencias o uno de los cuatro goblins;
+// sin foco, la sala entera a oscuras). Lo firma Tachón: habla él. {celdas} y {sueltan} son los números de la mazmorra.
+tutorial: [
+  { titulo: "Manual del trono", texto: "Ganasteis la guerra, mi señor. Enhorabuena. Ahora viene lo peor: gobernar. Cada día hay veinte en la cola y cuatro maneras de quitároslos de encima." },
+  { foco: "denegar", titulo: "Denegar", texto: "Decir que no. Es gratis y no mancha. El súbdito se va como vino, pero con peor cara." },
+  { foco: "conceder", titulo: "Conceder", texto: "Decir que sí. El súbdito se va contento y el arca, un poco menos: casi todo lo que se concede cuesta monedas." },
+  { foco: "matar", titulo: "Matar", texto: "Un rayo por los ojos. Del súbdito quedan las botas. La cola aprende mucho y la Reina se queja de la alfombra." },
+  { foco: "mazmorra", titulo: "Mazmorra", texto: "A la sombra, con sopa. Solo hay {celdas} celdas y cada amanecer salen {sueltan}: mirad el número antes de mandar a nadie." },
+  { foco: "escriba", titulo: "Tachón, el escriba", texto: "Un servidor. Lo apunto todo por triplicado. Tocadme y os enseño lo que lleváis sentenciado hoy, y el archivo entero." },
+  { foco: "tesorero", titulo: "El tesorero", texto: "Mi primo. Cuenta las monedas y sufre con cada una. Tocadle para ver lo que ha salido hoy del arca." },
+  { foco: "politico", titulo: "El político", texto: "Mi otro primo. Sabe quién os quiere y quién os la tiene guardada. Tocadle para ver cómo anda la corte." },
+  { foco: "musico", titulo: "El músico", texto: "También primo. Toca mientras gobernáis. Si os cansa, tocadle a él y se calla. Si lo echáis de menos, otra vez." },
+  { titulo: "Y ya está", texto: "No se puede gobernar mal: se puede gobernar raro. Cada mañana os traeré el edicto del día, que es ley aunque no lo parezca. Que pase el primero." },
+],
+
 // RACHAS: lo que suelta el Señor Oscuro cuando lleva tres (o más) sentencias iguales seguidas.
 rachas: {
   conceder: ["¿OTRA VEZ CONCEDIENDO? ME ESTOY ABLANDANDO.", "TRES FAVORES SEGUIDOS. ¿SIGO SIENDO MALVADO?", "A ESTE PASO ME PONEN UNA ESTATUA. QUÉ ASCO."],

@@ -274,8 +274,9 @@ más goblin:
 usuario el 01-12-2026: dan consejos sobre qué va bien y qué va mal en el reino, **con palabras y de forma clara**.
 
 - Los ministros son los goblins de la sala, cada uno con su cartera: el tesorero (el arca, los impuestos y la
-  despensa), el político (los pueblos, los oficios y la popularidad), el escriba (el censo, el papeleo y la
-  palabra dada) y el verdugo (el orden, la mazmorra y el miedo).
+  despensa), el político (los pueblos, los oficios y la popularidad), el escriba (el censo, el papeleo, la
+  palabra dada y lo que le cuenta el verdugo del orden y la mazmorra) y el músico (el ambiente de la Torre: la
+  Reina, su madre y el miedo que dais). Son los mismos cuatro que presenta el manual del trono el día 1.
 - Cada consejo dice **pocas cosas**: lo que mejor va, lo que peor va y un consejo para la semana. Nunca la lista
   entera de variables.
 - **Primero la frase clara, después la cosilla del goblin.** «Los orcos están enfadados: lleváis ocho días sin

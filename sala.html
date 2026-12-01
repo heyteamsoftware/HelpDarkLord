@@ -115,6 +115,27 @@
   #libroCierra { align-self: center; margin: calc(var(--u) * 1.6) 0 calc(var(--u) * .6); border: calc(var(--u) * .7) solid #5a1010; background: #8a1a1a; color: #f6ecc9; padding: calc(var(--u) * 1.6) calc(var(--u) * 7);
                  font-size: calc(var(--u) * 4.4); letter-spacing: .06em; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; }      /* el lacre */
   #libroCierra:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
+  /* El manual del trono (tutorial del día 1): un rollo por paso y, en la sala, un foco sobre lo que explica. El foco es
+     una caja hueca cuya sombra oscurece todo lo demás; late para que se vea dónde hay que mirar. */
+  #tutorial { position: absolute; inset: 0; z-index: 7; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #tutorial[hidden] { display: none; }
+  #tutorial.fuera { pointer-events: none; }
+  #foco { position: absolute; box-sizing: border-box; pointer-events: none; box-shadow: 0 0 0 300vmax rgba(13, 10, 18, .74);
+          outline: calc(var(--u) * .8) solid #f6ecc9; transition: left .2s, top .2s, width .2s, height .2s; animation: late .8s steps(2) infinite; }
+  #foco.nada { outline-color: transparent; }
+  #tutorial.fuera #foco { box-shadow: 0 0 0 300vmax transparent; outline-color: transparent; transition: box-shadow .2s; }
+  @keyframes late { 50% { outline-offset: calc(var(--u) * 1.4); } }
+  #tutorialHoja { position: absolute; left: 1.5%; right: 1.5%; font-weight: 700; text-transform: uppercase; text-align: center;
+                  display: grid; grid-template-rows: 1fr; animation: desenrolla .42s steps(10); }
+  #tutorialHoja .dentro { min-height: 0; overflow: hidden; }
+  #tutorial.fuera #tutorialHoja { animation: enrolla .22s steps(6) forwards; }
+  #tutorialHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 1.5); }
+  #tutorialHoja .raya { width: 60%; margin: calc(var(--u) * 2) auto calc(var(--u) * 2.6); border-top: calc(var(--u) * .5) solid #8a1a1a; }
+  #tutorialHoja .texto { font-size: calc(var(--u) * 5.4); line-height: 1.18; letter-spacing: .02em; }
+  #tutorialHoja .pie { margin-top: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 1.5); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; }
+  #tutorialSalta { display: block; margin: calc(var(--u) * 2.6) auto 0; padding: 0 calc(var(--u) * 1); font: inherit; font-size: calc(var(--u) * 3.3); text-transform: uppercase; letter-spacing: .06em;
+                   color: #8a7448; background: transparent; border: 0; border-bottom: calc(var(--u) * .4) solid #b79c63; cursor: pointer; }
+  #tutorialSalta[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -137,6 +158,10 @@
   <span id="celdas"></span>
   <div id="edicto" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
     <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
+  </div>
+  <div id="tutorial" hidden role="button" aria-label="Manual del trono: toca para seguir">
+    <div id="foco"></div>
+    <div id="tutorialHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie"><span class="cuenta"></span><button id="tutorialSalta">Saltar el manual</button></div></div></div>
   </div>
   <div id="libro" hidden>
     <div id="libroRollo" class="rollo"><div class="dentro">
@@ -1462,6 +1487,7 @@ function empiezaDia() {
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
   capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;
   llegada = Infinity;
+  if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) capaEdicto.hidden = true;   // el día 1, antes que el edicto, el manual del trono
 }
 
 // --- Cadenas: los capítulos de una misma historia vuelven en orden, unas peticiones después del anterior. Si al
@@ -1791,6 +1817,51 @@ function colocaZona(zona, id) {             // la zona pulsable, encima del pers
   zona.hidden = false;
 }
 function colocaEscriba() { colocaZona(zonaEscriba, "escriba"); colocaZona(zonaVerdugo, "verdugo"); colocaZona(zonaPolitico, "politico"); colocaZona(zonaTesorero, "tesorero"); }
+
+// --- El manual del trono: el tutorial del día 1. Antes del primer edicto, Tachón le planta delante al Señor Oscuro un
+// pergamino por paso (contenido/jornada.js, tutorial) y en la sala se ilumina de qué habla: las cuatro sentencias y los
+// cuatro goblins. Un toque pasa de hoja y se puede saltar. Sale una sola vez por partida (partida.tutorial), o siempre
+// que la dirección lleve ?tutorial (para volver a verlo). Mientras está, el pergamino de la mañana espera escondido.
+const capaTutorial = document.getElementById("tutorial"), focoTutorial = document.getElementById("foco"), hojaTutorial = document.getElementById("tutorialHoja");
+const tutorialSalta = document.getElementById("tutorialSalta"), marcoJuego = document.getElementById("juego");
+let pasosTutorial = [], pasoTutorial = 0, tutorialForzado = new URLSearchParams(location.search).has("tutorial");
+function focoDe(clave) {                    // lo que se ilumina: null, nada (la sala a oscuras); undefined, no está en la sala y su hoja se salta
+  if (!clave) return null;
+  const e = { escriba: zonaEscriba, tesorero: zonaTesorero, politico: zonaPolitico, musico: zonaMusicos.hidden ? botonMusica : zonaMusicos }[clave] || document.querySelector(`.boton[data-d="${clave}"]`);
+  return e && !e.hidden ? e : undefined;
+}
+function abreTutorial() {
+  pasosTutorial = (J.tutorial || []).filter(p => focoDe(p.foco) !== undefined);
+  if (!pasosTutorial.length) return false;
+  tutorialForzado = false; pasoTutorial = 0;
+  capaTutorial.classList.remove("fuera"); capaTutorial.hidden = false;
+  pintaTutorial();
+  return true;
+}
+function pintaTutorial() {
+  const p = pasosTutorial[pasoTutorial], e = focoDe(p.foco), ultimo = pasoTutorial === pasosTutorial.length - 1;
+  hojaTutorial.querySelector(".titulo").textContent = p.titulo;
+  hojaTutorial.querySelector(".texto").textContent = p.texto.replace("{celdas}", CELDAS).replace("{sueltan}", SUELTAN);
+  hojaTutorial.querySelector(".cuenta").textContent = `${ultimo ? "Toca para empezar" : "Toca para seguir"} · ${pasoTutorial + 1} de ${pasosTutorial.length}`;
+  tutorialSalta.hidden = ultimo;
+  focoTutorial.classList.toggle("nada", !e);
+  let arriba = true;                         // la hoja va donde no tape lo que señala
+  if (e) {
+    const j = marcoJuego.getBoundingClientRect(), r = e.getBoundingClientRect(), m = j.width * 0.012;
+    Object.assign(focoTutorial.style, { left: (r.left - j.left - m) / j.width * 100 + "%", top: (r.top - j.top - m) / j.height * 100 + "%",
+      width: (r.width + 2 * m) / j.width * 100 + "%", height: (r.height + 2 * m) / j.height * 100 + "%" });
+    arriba = r.top + r.height / 2 - j.top > j.height * 0.45;
+  } else Object.assign(focoTutorial.style, { left: "50%", top: "70%", width: "0%", height: "0%" });
+  hojaTutorial.style.top = arriba ? "4%" : "52%";
+}
+function sigueTutorial(salta) {
+  if (capaTutorial.hidden || capaTutorial.classList.contains("fuera")) return;
+  if (!salta && ++pasoTutorial < pasosTutorial.length) { pintaTutorial(); return; }
+  partida.tutorial = true; guarda();
+  enrolla(capaTutorial, () => { capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false; });   // y ahora sí, el pergamino de la mañana
+}
+capaTutorial.addEventListener("click", () => sigueTutorial(false));
+tutorialSalta.addEventListener("click", ev => { ev.stopPropagation(); sigueTutorial(true); });
 
 // ====================================================================================================
 //  BUCLE
