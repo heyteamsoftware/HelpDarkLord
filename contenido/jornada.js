@@ -3,15 +3,16 @@
 //
 // EDICTOS: uno al día, lo lee el escriba al empezar. Tienen que ser totalmente surrealistas... y comprobables.
 //   regla(c) devuelve true si la decisión CUMPLE el edicto.  c = { raza, d, n, anterior, musica }
-//     raza      campesino · orco · esqueleto · bruja
+//     raza      campesino · orco · esqueleto · bruja  (el nombre de la hoja de sprites con la que sale, ver npcs.js)
 //     d         conceder · denegar · matar · mazmorra
 //     n         número de la petición en el día (1 a 20)
 //     anterior  la decisión de la petición de antes (null en la primera)
 //     musica    true si el músico está tocando
 // Texto: 140 caracteres como mucho (va en el pergamino).
+//   dia: el día del mandato que le toca (1 a 365). Los que aún no lo tienen salen por turno los días sin edicto propio.
 const JORNADA = {
 edictos: [
-  { id: "gallinas",  texto: "Hasta medianoche los orcos son legalmente gallinas. A una gallina no se la encierra: se la despluma o se la deja.",
+  { id: "gallinas", dia: 1, texto: "Hasta medianoche los orcos son legalmente gallinas. A una gallina no se la encierra: se la despluma o se la deja.",
     regla: c => !(c.raza === "orco" && c.d === "mazmorra") },
   { id: "muertos",   texto: "Los muertos no pueden morir en horario de oficina. Hoy no se ejecuta a ningún esqueleto, por redundante.",
     regla: c => !(c.raza === "esqueleto" && c.d === "matar") },

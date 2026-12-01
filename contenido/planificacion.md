@@ -1,8 +1,8 @@
 # Hey King · planificación del año (v1)
 
 Primera planificación del contenido de un mandato entero: cuánto hay que escribir, quién viene a la cola y cómo se
-reparte en el calendario. **Todo lo que no esté marcado como «decidido» es propuesta** y se cambia aquí antes de
-escribir una sola petición nueva. El reparto de súbditos sale de `contenido/npcs.js` (se comprueba y se cuenta con
+reparte en el calendario. **Validada por el usuario el 01-12-2026 («sí a todo»)**: las decisiones están en el punto 8
+y las fases 1 y 2 (las 300 pasadas al modelo nuevo y el día 1 escrito) ya están hechas. El reparto de súbditos sale de `contenido/npcs.js` (se comprueba y se cuenta con
 `python -P tools/reparto.py`, que además reescribe las tablas del punto 3).
 
 ## 1. Las cuentas
@@ -175,6 +175,11 @@ viva, tratada por código (pálida, translúcida y sin pies). Consecuencias:
 
 ### Entrada escalonada
 
+**Dobles provisionales.** Mientras solo haya cuatro hojas dibujadas (campesino, bruja, orco y esqueleto), el juego
+saca a cada figura con la suya o con la de un doble de su raza (`hojas` y `dobles` en `npcs.js`): cualquier orco
+sale con el orco, la gente del campo con el campesino. Quien no tiene hoja ni doble no viene todavía. Según se
+dibuje cada figura, pasa de `dobles` a `hojas`.
+
 No hace falta tener las 206 figuras el primer día. Propuesta: **unas 60 figuras en el mes 1** (15 imágenes) y
 **unas 13 nuevas cada mes** (3 o 4 imágenes). El primer mes presenta las diez razas con sus clases más claras; los
 oficios raros van llegando a lo largo del año y cada llegada es una novedad (y un edicto: «desde hoy los zombis
@@ -193,6 +198,8 @@ A los campos de hoy (`id, quien, saludo, texto, temas, cadena`) se añaden:
 |---|---|---|
 | `dia`, `orden` | En qué día del mandato sale y en qué puesto de los 20 | Calendario fijo |
 | `raza`, `clase`, `sexo` | La figura que la trae | Sprite y voz del texto (ella/él) |
+| `de` | Solo en los fantasmas: la raza del vivo que fue (`clase` y `sexo` son los suyos) | Sacar al fantasma de la hoja del vivo |
+| `tanda` | `mes` o `edicto`, en las que van con el tema del mes o con el edicto del día | Comprobar el reparto del día |
 | `asunto` | Uno de los asuntos de ventanilla de la lista de abajo | Repartir y no repetir |
 | `mecanismo` | Cuál de los 10 mecanismos de `humor.md` usa | Variar el ritmo |
 | `gancho` | El corazón del chiste en dos o tres palabras («vaca que opina», «nabos con tentáculos») | Que ninguna idea salga dos veces |
@@ -224,7 +231,7 @@ y la ventanilla · la corte
 | De cadena | 3 | 1.095 | Eslabones de arcos en marcha (unas 200 cadenas de 4 a 8 eslabones) |
 | Del mes | 2 | 730 | Tocan el tema del mes |
 | Del edicto | 2 | 730 | Llegan sabiendo el edicto del día: le sacan partido o lo sufren |
-| Mínima | 1 | 365 | Menos de 40 letras, entre dos largas («¿Puedo ir al baño?») |
+| Mínima | 1 | 365 | 60 letras como mucho, entre dos largas («¿Puedo ir al baño?») |
 
 Aparte, una **reserva de unas 150 peticiones sin fecha** para cubrir huecos: cuando a un eslabón de cadena le
 tocaba venir a alguien que el jugador mató o tiene en la mazmorra y no hay variante escrita.
@@ -239,7 +246,7 @@ mes», buena parte de sus edictos y dos o tres cadenas largas. Los nombres son p
 
 | Días | Mes | De qué va |
 |---|---|---|
-| 1–30 | La toma de posesión | Presentación del reino: cada raza trae su problema de fondo |
+| 1–30 | Se abren las audiencias | Tras cinco años mandando, el Señor Oscuro abre ventanilla: cada raza trae su problema de fondo |
 | 31–60 | La campaña de la renta | Hacienda Tenebrosa cobra a vivos, muertos y dudosos |
 | 61–90 | El censo | Quién cuenta como persona, como vivo y como uno solo |
 | 91–120 | La siembra | El campo, la lluvia de sangre y lo que brota |
@@ -263,9 +270,9 @@ Código y datos primero; las imágenes de Gemini, al final de cada fase. Y siemp
 
 | Fase | Qué se hace | Sale |
 |---|---|---|
-| 0 | Validar este documento: 20 al día, día real y las clases de cada raza (las razas ya están decididas) | El reparto cerrado |
-| 1 | Pasar las 300 peticiones actuales al modelo nuevo (raza, clase, sexo, asunto, mecanismo, gancho), reescribir las 30 de vampiros y demonios para otras razas y ampliar `comprobar.py` con las reglas del punto 4 | Base limpia y vigilada |
-| 2 | **Día 1 completo** (20 peticiones, edicto, saludos) como muestra de tono | Un día para probar |
+| 0 ✔ | Validar este documento: 20 al día, día real y las clases de cada raza (las razas ya están decididas) | El reparto cerrado |
+| 1 ✔ | Pasar las 300 peticiones actuales al modelo nuevo (raza, clase, sexo, asunto, mecanismo, gancho), reescribir las 30 de vampiros y demonios para otras razas y ampliar `comprobar.py` con las reglas del punto 4 | Base limpia y vigilada |
+| 2 ✔ | **Día 1 completo** (20 peticiones, edicto, saludos) como muestra de tono. Se ve con `python -P contenido/comprobar.py --dia 1` | Un día para probar (falta validar el tono) |
 | 3 | Semana 1 (140) y las primeras 60 figuras en Gemini (15 imágenes) | Una semana jugable |
 | 4 | Mes 1 (600) con sus cadenas y sus 30 edictos; calendario real y salida andando en el juego | **La beta** |
 | 5 | Meses 2 a 12, a 600 peticiones y unas 13 figuras por mes; los cinco días de elecciones | El año |
@@ -274,22 +281,26 @@ Código y datos primero; las imágenes de Gemini, al final de cada fase. Y siemp
 
 - **Fin de jornada:** era «los guardias desalojan a todos»; ahora todos se van andando.
 - **`raza`:** campesino, bruja y mago dejan de ser razas y pasan a ser clases (casi siempre de humanos). `razas.md`
-  se reescribirá con las diez cuando las clases estén validadas.
+  ya está reescrito con las diez.
 - **Vampiros y demonios salen de la cola.** Afecta a 30 de las 300 peticiones y a tres cadenas (el conde Vladimiro
-  en `impuesto-respiración`, Baldomero en `monstruo` y el comprador de almas en `alma-defectuosa`). Propuesta: no
-  tirarlas, sino pasarlas a quien encaje (el conde que no respira desde 1200 funciona igual como fantasma noble).
-  En `lore.md` el Consulado del Infierno queda como sitio del que se habla y del que nadie viene.
+  en `impuesto-respiración`, Baldomero en `monstruo` y el comprador de almas en `alma-defectuosa`). Hecho: no se
+  han tirado, se han pasado a quien encajaba (el conde que no respira desde 1200 es ahora un fantasma noble,
+  Baldomero es un orco reconvertido y las almas las compran los goblins). En `lore.md` el Consulado del Infierno
+  queda como sitio del que se habla y del que nadie viene.
 - **Elección de peticiones:** hoy salen al azar entre las que tienen sprite; pasan a ir fijadas por día.
 - **Beta:** eran 300 peticiones (15 días); se propone que la beta sea el mes 1 entero (600).
 
-## 8. Decisiones abiertas
+## 8. Decisiones cerradas (usuario, 01-12-2026: «sí a todo»)
 
-1. **Si un día no se juega.** Propuesta: no se pierde nada; la jornada espera y el mandato dura 365 jornadas
-   jugadas, una por día real como mucho. Alternativas: que el día perdido se pierda (rompe cadenas y el «todas
-   diferentes» deja de verse entero) o que las atrasadas se puedan jugar seguidas.
-2. **Quién sale andando al acabar.** Lo he entendido como todos, corte incluida, y la sala vacía hasta mañana. Si
-   es solo la gente de la cola, no hacen falta hojas nuevas del Señor Oscuro ni de los goblins.
-3. **Las clases de cada raza.** Qué figuras sobran o faltan en la tabla del punto 3. Son 206 figuras, 52
-   imágenes de Gemini; se puede bajar quitando clases.
-4. **Cuánto salen los fantasmas.** Propuesta: pocos, uno al día como mucho (unos 365 al año), para que sigan
-   siendo una rareza. Es un número: si deben salir más, se sube.
+1. **Si un día no se juega,** no se pierde nada: la jornada espera y el mandato dura 365 jornadas jugadas, una por
+   día real como mucho.
+2. **Al acabar salen todos andando,** corte incluida, y la sala queda vacía hasta mañana. Hacen falta hojas de
+   andar del Señor Oscuro y de los cuatro goblins.
+3. **Las clases de cada raza** son las de la tabla del punto 3: 206 figuras, 52 imágenes de Gemini.
+4. **Los fantasmas** son la versión, hecha por código, de las figuras de los pueblos, y salen poco: uno al día como
+   mucho.
+5. **Las 30 peticiones de vampiros y demonios** no se tiran: se han reescrito para otras razas.
+6. **Mes 1:** el Señor Oscuro lleva cinco años mandando, así que el mes no es «la toma de posesión» sino «Se abren
+   las audiencias».
+
+Queda por validar el **tono del día 1** antes de escribir la semana 1.

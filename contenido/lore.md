@@ -32,7 +32,7 @@ La Guerra de la Luz y la Sombra duró cuarenta años y terminó un martes, **hac
 | **Cementerio Municipal** | Sobreocupado, con goteras | Esqueletos, fantasmas |
 | **Pantano de la Desgana** | Nadie ha conseguido terminar de explorarlo | Trolls, cosas |
 | **El Puente de Gorgo** | Único paso del río… hasta que hicieron otro al lado | Gorgo |
-| **El Sótano** | Consulado del Infierno, bajo el Ministerio | Demonios en comisión de servicios |
+| **El Sótano** | Consulado del Infierno, bajo el Ministerio | Se habla de él, pero de allí no viene nadie a la cola |
 
 ## 4. La corte fija
 
@@ -48,7 +48,7 @@ Todas tienen ventanilla, horario imposible y formulario propio.
 
 - **Hacienda Tenebrosa.** Recauda. Es lo único del reino que da miedo de verdad, incluido el Señor Oscuro.
 - **Ministerio de Maldiciones y Aguas.** Competencias mezcladas por un error de imprenta que nadie corrigió.
-- **Ministerio del Miedo.** Subsecretaría de Sustos Menores y **Negociado de Monstruos de Debajo de la Cama** (demonios menores con plaza fija).
+- **Ministerio del Miedo.** Subsecretaría de Sustos Menores y **Negociado de Monstruos de Debajo de la Cama** (orcos reconvertidos tras la guerra, con plaza fija).
 - **Oficina de Profecías Caducadas.** Archiva las que no se cumplieron. Está llena.
 - **Registro de Almas.** Quién tiene alma, a quién se la vendió y cuántas veces.
 - **Dirección General de Mazmorras.** Llena, con lista de espera. Dan sopa.
@@ -91,7 +91,7 @@ Todas tienen ventanilla, horario imposible y formulario propio.
 | 6 | **Mog y Zog** | orcos | Gemelos con un cerebro a medias, por días alternos | cerebro |
 | 7 | **Don Óseo Calavérez** | esqueleto | 300 años muerto y sigue pagando el impuesto de respiración | impuesto-respiración |
 | 8 | **Hilaria** | humana | Inspectora de Hacienda. Siempre encuentra un motivo para cobrar | impuesto-respiración |
-| 9 | **Conde Vladimiro Hemoglobín** | vampiro | Aristócrata pesado. No respira desde 1200 | impuesto-respiración |
+| 9 | **Conde Vladimiro de Corrientes** | fantasma (noble humano) | Aristócrata pesado. No respira desde 1200, el año en que se murió | impuesto-respiración |
 | 10 | **Brígida Verrugosa** | bruja | Su escoba suspendió la ITE por exceso de barrer | escoba |
 | 11 | **Doña Remedios** | bruja | Decana del Colegio de Brujas. Cuatrocientos años cotizando disgustos | — |
 | 12 | **Pepín** | goblin | Inventor. También se llaman Pepín sus 299 primos | — |
@@ -104,7 +104,7 @@ Todas tienen ventanilla, horario imposible y formulario propio.
 | 19 | **Fray Lucio** | humano | Último clérigo de la luz. Clandestino, pero brilla | elegido |
 | 20 | **Úrsulo** | humano | Verdugo en paro desde lo de los rayos | verdugo |
 | 21 | **Princesa Clotilde** | humana | Rescatada a su pesar. Quiere volver a la torre | princesa |
-| 22 | **Baldomero** | demonio menor | Monstruo de debajo de la cama. El niño le lee cuentos | monstruo |
+| 22 | **Baldomero** | orco (veterano) | Orco reconvertido en monstruo de debajo de la cama. El niño le lee cuentos | monstruo |
 | 23 | **Gorgo** | troll | Troll de puente con competencia desleal | — |
 | 24 | **Eustaquio** | fantasma | No sabe que está muerto. Cree que la gente es maleducada | — |
 | 25 | **Florián** | humano | Bardo. Solo le rima mazmorra con cotorra | corte |

@@ -1,8 +1,21 @@
 """Valida el contenido escrito de Hey King.
 
-Uso:  python -P contenido/comprobar.py
-Mira  contenido/peticiones.js (const PETICIONES_BETA) y contenido/comentarios.js (const COMENTARIOS)
+Uso:  python -P contenido/comprobar.py            comprueba todo
+      python -P contenido/comprobar.py --dia 1    además enseña ese día entero, en su orden
+Mira  contenido/peticiones.js (const PETICIONES_BETA), contenido/npcs.js (const NPCS: quién puede venir),
+      contenido/comentarios.js (const COMENTARIOS) y los edictos con día de contenido/jornada.js.
 Sale con código 1 si algo no cumple.
+
+Lo que vigila de las peticiones (ver contenido/planificacion.md, punto 4):
+  · quien viene es una figura del reparto: raza + clase + sexo; un fantasma lo es de una figura de los pueblos (`de`)
+  · texto y saludo únicos, dentro de su largo, y siempre se pide algo
+  · asunto y mecanismo de sus listas cerradas; una «mínima» no pasa de MAX_MINIMA letras
+  · gancho único en todo el año, salvo dentro de una misma cadena
+  · ningún par de textos comparte más de la mitad de sus tríos de palabras
+  · figura + asunto + mecanismo no se repite
+  · cada día con fecha: 20 peticiones en orden, ninguna figura dos veces, tres de una raza como mucho, un fantasma
+    como mucho, nunca el mismo mecanismo dos veces seguidas, y su reparto (3 de cadena, 2 del mes, 2 del edicto,
+    alguna mínima) con su edicto del día
 """
 import collections
 import json
@@ -12,15 +25,22 @@ import sys
 import unicodedata
 
 AQUI = pathlib.Path(__file__).resolve().parent
-TOTAL = 300
+TOTAL = 316
+POR_DIA = 20
 MAX_TEXTO = 140           # límite duro del pergamino
 MAX_SALUDO = 60           # el saludo va aparte, en su renglón
+MAX_MINIMA = 60           # la petición mínima: muy corta, entre dos largas
+MAX_PARECIDO = 0.5        # parte de los tríos de palabras que dos textos pueden compartir
 # toda petición tiene que pedir algo que el Señor Oscuro pueda conceder o denegar
 PIDE = re.compile(r"solicit|\bpid[oe]|\bpedimos|exij|exig|reclam|¿|permiso|\brecurre", re.I)
 MAX_BOCADILLO = 22
 MAX_REINA = 40
-DISPONIBLES = ("campesino", "orco", "esqueleto", "bruja")      # razas con sprite ya hecho
-RAZAS = DISPONIBLES + ("goblin", "enano", "mago", "vampiro", "troll", "fantasma", "elfo", "demonio", "humano")
+ASUNTOS = ("impuestos subvencion pension paga multa licencia censo herencia seguro vivienda vecindad lindes trabajo gremio "
+           "horario uniforme comercio precios comida salud escuela familia honor justicia mazmorra ejercito heroes magia "
+           "profecias almas muerte miedo cultura fiestas obras transporte animales perdidos cola corte").split()
+MECANISMOS = "papeleo desproporcion literal remate logica oficina cuento confesion escalada minima".split()
+TANDAS = ("mes", "edicto")
+REPARTO_DIA = {"cadena": 3, "mes": 2, "edicto": 2}          # lo demás, sueltas; y al menos una mínima
 DECISIONES = ("conceder", "denegar", "matar", "mazmorra")
 CORTESANOS = ("bufon", "visir", "verdugo", "mago", "noble", "bardo")
 
@@ -44,20 +64,55 @@ def llano(t):
     return "".join(c for c in t if c.isalnum() or c == " ").split()
 
 
+def reparto():
+    """El reparto de contenido/npcs.js: razas, figuras (raza, clase, sexo) y qué hoja de sprites lleva cada una."""
+    n = carga("npcs.js", "{", "}")
+    figuras = set()
+    for raza, lista in n["figuras"].items():
+        for f in lista:
+            clase, sexos = f.split(":")[:2]
+            figuras.update((raza, clase, s) for s in sexos)
+    for clave in list(n["hojas"]) + list(n["dobles"]):
+        trozos = clave.split("/")
+        if trozos[0] not in n["razas"] or (len(trozos) > 1 and trozos[1] not in n["clases"]) or (len(trozos) == 3 and tuple(trozos) not in figuras):
+            mal(f"npcs.js: hoja o doble de algo que no existe: {clave}")
+    return n, figuras
+
+
+def hoja(n, raza, clase, sexo):
+    """La hoja de sprites con la que sale hoy esa figura (la suya o la de su doble), o None si aún no puede venir."""
+    for clave in (f"{raza}/{clase}/{sexo}", ):
+        if clave in n["hojas"]:
+            return n["hojas"][clave]
+    for clave in (f"{raza}/{clase}/{sexo}", f"{raza}/{clase}", raza):
+        if clave in n["dobles"]:
+            return n["dobles"][clave]
+    return None
+
+
+def trios(t):
+    w = llano(t)
+    return {" ".join(w[i:i + 3]) for i in range(len(w) - 2)}
+
+
 def peticiones():
     ps = carga("peticiones.js", "[", "]")
+    n, figuras = reparto()
+    razas = list(n["razas"])
+    pueblos = [r for r in razas if n["razas"][r]["grupo"] == "pueblos"]
     if len(ps) != TOTAL:
         mal(f"hay {len(ps)} peticiones y deben ser {TOTAL}")
     ids = collections.Counter(p["id"] for p in ps)
-    for i, n in ids.items():
-        if n > 1:
+    for i, veces in ids.items():
+        if veces > 1:
             mal(f"id repetido: {i}")
-    vistos, saludos = {}, {}
+    vistos, saludos, ganchos, huecos, buenas = {}, {}, {}, {}, []
     for p in ps:
-        falta = [k for k in ("id", "raza", "quien", "saludo", "texto", "temas") if k not in p]
+        falta = [k for k in ("id", "raza", "clase", "sexo", "quien", "saludo", "texto", "asunto", "mecanismo", "gancho", "temas") if k not in p]
         if falta:
             mal(f"{p.get('id')}: faltan campos {falta}")
             continue
+        buenas.append(p)
         t = p["texto"]
         if len(t) > MAX_TEXTO:
             mal(f"{p['id']}: {len(t)} caracteres (máximo {MAX_TEXTO}): {t}")
@@ -78,8 +133,6 @@ def peticiones():
             mal(f"{p['id']}: lleva comillas, y las pone el juego")
         if t != t.strip() or "  " in t:
             mal(f"{p['id']}: espacios de sobra")
-        if p["raza"] not in RAZAS:
-            mal(f"{p['id']}: raza desconocida {p['raza']}")
         if not p["temas"] or not all(isinstance(x, str) and x for x in p["temas"]):
             mal(f"{p['id']}: temas vacíos")
         clave = " ".join(llano(t))
@@ -87,16 +140,65 @@ def peticiones():
             mal(f"{p['id']}: mismo texto que {vistos[clave]}")
         vistos[clave] = p["id"]
 
-    por_raza = collections.Counter(p["raza"] for p in ps)
-    ya = sum(por_raza[r] for r in DISPONIBLES)
+        # quién viene: una figura del reparto; el fantasma, la versión de una figura de los pueblos
+        if p["raza"] not in razas:
+            mal(f"{p['id']}: raza desconocida {p['raza']}")
+            continue
+        version = n["razas"][p["raza"]].get("version")
+        viva = p.get("de") if version else p["raza"]
+        if version and viva not in pueblos:
+            mal(f"{p['id']}: un {p['raza']} tiene que serlo de alguien de los pueblos (de: {viva})")
+        if not version and "de" in p:
+            mal(f"{p['id']}: «de» solo lo llevan los fantasmas")
+        if (viva, p["clase"], p["sexo"]) not in figuras:
+            mal(f"{p['id']}: la figura {viva}/{p['clase']}/{p['sexo']} no está en el reparto")
+        p["_figura"] = (p["raza"] + "<" if version else "") + f"{viva}/{p['clase']}/{p['sexo']}"
+        p["_hoja"] = None if version else hoja(n, p["raza"], p["clase"], p["sexo"])
+
+        # de qué va y cómo hace gracia
+        if p["asunto"] not in ASUNTOS:
+            mal(f"{p['id']}: asunto desconocido {p['asunto']}")
+        if p["mecanismo"] not in MECANISMOS:
+            mal(f"{p['id']}: mecanismo desconocido {p['mecanismo']}")
+        if p["mecanismo"] == "minima" and len(t) > MAX_MINIMA:
+            mal(f"{p['id']}: es mínima y tiene {len(t)} letras (máximo {MAX_MINIMA})")
+        cadena = p["cadena"]["nombre"] if "cadena" in p else None
+        g = " ".join(llano(p["gancho"]))
+        if not g:
+            mal(f"{p['id']}: gancho vacío")
+        elif g in ganchos and (cadena is None or ganchos[g][1] != cadena):
+            mal(f"{p['id']}: mismo gancho que {ganchos[g][0]}: {p['gancho']}")
+        ganchos.setdefault(g, (p["id"], cadena))
+        hueco = (p["_figura"], p["asunto"], p["mecanismo"])
+        if hueco in huecos:
+            mal(f"{p['id']}: misma figura, asunto y mecanismo que {huecos[hueco]}: {' · '.join(hueco)}")
+        huecos[hueco] = p["id"]
+        if "tanda" in p and p["tanda"] not in TANDAS:
+            mal(f"{p['id']}: tanda desconocida {p['tanda']}")
+
+    # parecido: tríos de palabras compartidos (con índice, para que aguante las 7.300)
+    de_quien, juntos, mios = collections.defaultdict(list), collections.Counter(), {}
+    for p in buenas:
+        mios[p["id"]] = trios(p["texto"])
+        for tr in mios[p["id"]]:
+            for otro in de_quien[tr]:
+                juntos[otro, p["id"]] += 1
+            de_quien[tr].append(p["id"])
+    for (a, b), comunes in juntos.items():
+        if comunes / min(len(mios[a]), len(mios[b])) > MAX_PARECIDO:
+            mal(f"{b} se parece demasiado a {a}: comparten {comunes} tríos de palabras")
+
+    por_hoja = collections.Counter(p.get("_hoja") for p in buenas)
+    hojas = sorted(set(n["hojas"].values()) | set(n["dobles"].values()))
+    ya = sum(por_hoja[h] for h in hojas)
     if ya < 150:
-        mal(f"solo {ya} peticiones con razas disponibles ya (mínimo 150)")
-    for r in DISPONIBLES:
-        if por_raza[r] < 30:
-            mal(f"raza {r} mal repartida: {por_raza[r]}")
+        mal(f"solo {ya} peticiones pueden salir ya, con hoja o doble (mínimo 150)")
+    for h in hojas:
+        if por_hoja[h] < 30:
+            mal(f"hoja {h} con pocas peticiones: {por_hoja[h]}")
 
     cadenas = collections.defaultdict(list)
-    for p in ps:
+    for p in buenas:
         if "cadena" in p:
             cadenas[p["cadena"]["nombre"]].append(p["cadena"]["orden"])
     for nombre, ordenes in cadenas.items():
@@ -107,11 +209,72 @@ def peticiones():
     if len(cadenas) < 8:
         mal(f"solo hay {len(cadenas)} cadenas (mínimo 8)")
 
-    largos = [len(p["texto"]) for p in ps]
+    dias = calendario(buenas)
+    if "--dia" in sys.argv:                            # enseña un día entero, en su orden
+        for p in dias.get(int(sys.argv[sys.argv.index("--dia") + 1]), []):
+            print(f"{p['orden']:>2}. {p['quien']} ({p['_figura']}) · {p['asunto']}, {p['mecanismo']}"
+                  + (f" · cadena {p['cadena']['nombre']} {p['cadena']['orden']}" if "cadena" in p else "") + (f" · {p['tanda']}" if "tanda" in p else ""))
+            print(f"    {p['saludo']}\n    {p['texto']}")
+
+    largos = [len(p["texto"]) for p in buenas]
+    por_raza = collections.Counter(p["raza"] for p in buenas)
+    por_mec = collections.Counter(p["mecanismo"] for p in buenas)
+    usados = {p["asunto"] for p in buenas}
     print(f"peticiones: {len(ps)} · letras: mín {min(largos)}, media {sum(largos) // len(largos)}, máx {max(largos)}"
-          f" · cortas (<60): {sum(n < 60 for n in largos)} · al límite (>125): {sum(n > 125 for n in largos)}")
-    print("por raza:", ", ".join(f"{r} {por_raza[r]}" for r in RAZAS), f"· disponibles ya: {ya}")
-    print(f"cadenas ({len(cadenas)}):", ", ".join(f"{n} ×{len(o)}" for n, o in cadenas.items()))
+          f" · cortas (<60): {sum(x < 60 for x in largos)} · al límite (>125): {sum(x > 125 for x in largos)}")
+    print("por raza:", ", ".join(f"{r} {por_raza[r]}" for r in razas),
+          f"· ella {sum(p['sexo'] == 'f' for p in buenas)}, él {sum(p['sexo'] == 'm' for p in buenas)}")
+    print(f"figuras con alguna petición: {len({p['_figura'] for p in buenas if '<' not in p.get('_figura', '<')})} de {len(figuras)}"
+          f" · pueden salir ya: {ya} (" + ", ".join(f"{h} {por_hoja[h]}" for h in hojas) + ")")
+    print("por mecanismo:", ", ".join(f"{m} {por_mec[m]}" for m in MECANISMOS))
+    print("asuntos sin estrenar:", ", ".join(a for a in ASUNTOS if a not in usados) or "ninguno")
+    print(f"cadenas ({len(cadenas)}):", ", ".join(f"{c} ×{len(o)}" for c, o in cadenas.items()))
+    print(f"días con fecha: {len(dias)} ({', '.join(map(str, sorted(dias)))}) · en la reserva: {sum('dia' not in p for p in buenas)}")
+    return hojas
+
+
+def calendario(ps):
+    """Los días que ya tienen sus veinte: orden, variedad y reparto. Devuelve los días con fecha."""
+    jornada = (AQUI / "jornada.js").read_text(encoding="utf-8")
+    edictos = collections.Counter(int(d) for d in re.findall(r'\{ id: "\w+",\s*dia: (\d+),', jornada))
+    for d, veces in edictos.items():
+        if veces > 1:
+            mal(f"jornada.js: {veces} edictos para el día {d}")
+    dias = collections.defaultdict(list)
+    for p in ps:
+        if ("dia" in p) != ("orden" in p):
+            mal(f"{p['id']}: dia y orden van juntos")
+        elif "dia" in p:
+            dias[p["dia"]].append(p)
+        elif "tanda" in p:
+            mal(f"{p['id']}: tiene tanda y no tiene día")
+    for d, suyas in sorted(dias.items()):
+        suyas.sort(key=lambda p: p["orden"])
+        if not 1 <= d <= 365:
+            mal(f"día {d}: fuera del año")
+        if [p["orden"] for p in suyas] != list(range(1, POR_DIA + 1)):
+            mal(f"día {d}: los puestos no van del 1 al {POR_DIA}: {[p['orden'] for p in suyas]}")
+        if d not in edictos:
+            mal(f"día {d}: no tiene edicto con ese día en jornada.js")
+        vistas = {}
+        for p in suyas:
+            if p.get("_figura") in vistas:
+                mal(f"día {d}: {p['id']} y {vistas[p['_figura']]} son la misma figura ({p['_figura']})")
+            vistas[p.get("_figura")] = p["id"]
+        for raza, veces in collections.Counter(p["raza"] for p in suyas).items():
+            if veces > 3:
+                mal(f"día {d}: {veces} de la raza {raza} (máximo 3)")
+            if raza == "fantasma" and veces > 1:
+                mal(f"día {d}: {veces} fantasmas (máximo 1)")
+        for a, b in zip(suyas, suyas[1:]):
+            if a["mecanismo"] == b["mecanismo"]:
+                mal(f"día {d}: {a['id']} y {b['id']} van seguidas con el mismo mecanismo ({a['mecanismo']})")
+        cuenta = {"cadena": sum("cadena" in p for p in suyas), **{t: sum(p.get("tanda") == t for p in suyas) for t in TANDAS}}
+        if cuenta != REPARTO_DIA:
+            mal(f"día {d}: reparto {cuenta} y debe ser {REPARTO_DIA}")
+        if not any(p["mecanismo"] == "minima" for p in suyas):
+            mal(f"día {d}: le falta una petición mínima")
+    return dias
 
 
 def lista(nombre, frases, minimo, maximo):
@@ -127,10 +290,10 @@ def lista(nombre, frases, minimo, maximo):
     return len(frases)
 
 
-def comentarios():
+def comentarios(hojas):
     c = carga("comentarios.js", "{", "}")
     n = lista("cola.general", c["cola"]["general"], 40, MAX_BOCADILLO)
-    for r in RAZAS:
+    for r in hojas:                                    # los bocadillos de la cola van por hoja de sprites (ver sala.html)
         if r not in c["cola"]["porRaza"]:
             mal(f"cola.porRaza: falta {r}")
             continue
@@ -155,8 +318,7 @@ def comentarios():
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    peticiones()
-    comentarios()
+    comentarios(peticiones())
     if errores:
         print(f"\n{len(errores)} ERRORES")
         for e in errores:

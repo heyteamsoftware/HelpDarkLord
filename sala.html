@@ -152,6 +152,7 @@
 <script src="assets/iso/bocas.js?v=__VERSION__"></script>
 <script src="assets/audio/dichos.js?v=__VERSION__"></script>
 <!-- Contenido escrito (si falta alguno, el juego usa las frases de reserva de más abajo) -->
+<script src="contenido/npcs.js?v=__VERSION__"></script>
 <script src="contenido/peticiones.js?v=__VERSION__"></script>
 <script src="contenido/comentarios.js?v=__VERSION__"></script>
 <script src="contenido/jornada.js?v=__VERSION__"></script>
@@ -262,6 +263,18 @@ const entre = (a, b) => a + Math.random() * (b - a);
 
 // Peticiones: una baraja por raza, que se vuelve a mezclar cuando se acaba. Antes que la baraja van los capítulos
 // pendientes de una cadena (ver JORNADA) y, de vez en cuando, una petición enfrentada (solo si puede venir el rival).
+// Quien pide es una figura (raza + clase + sexo, ver contenido/npcs.js) y sale con la hoja de sprites de su figura si ya
+// está dibujada o, mientras tanto, con la de su doble PROVISIONAL (NPCS.hojas y NPCS.dobles). Sin hoja ni doble todavía
+// no viene a la cola; los fantasmas tampoco, hasta que el juego sepa sacarlos de la hoja del vivo. Aquí dentro `raza`
+// es el nombre de esa hoja (campesino, orco…), que es como se llama cada uno en `fila`.
+const hojasDe = new Map();
+function hojaDe(p) {
+  if (!hojasDe.has(p)) {
+    const N = typeof NPCS !== "undefined" ? NPCS : { hojas: {}, dobles: {} }, f = `${p.raza}/${p.clase}/${p.sexo}`;
+    hojasDe.set(p, p.de ? null : N.hojas[f] || N.dobles[f] || N.dobles[`${p.raza}/${p.clase}`] || N.dobles[p.raza] || null);
+  }
+  return hojasDe.get(p);
+}
 const barajas = {};
 function peticion(raza, conRival) {
   const capitulo = eslabon(raza);
@@ -274,7 +287,7 @@ function peticion(raza, conRival) {
   const libre = p => !p.cadena || (p.cadena.orden === 1 && !partida.cadenas[p.cadena.nombre] && !fila.some(c => c.pide === p));
   for (let intento = 0; intento < 400; intento++) {
     if (!barajas[raza] || !barajas[raza].length) {
-      const base = typeof PETICIONES_BETA !== "undefined" ? PETICIONES_BETA.filter(p => p.raza === raza) : [];
+      const base = typeof PETICIONES_BETA !== "undefined" ? PETICIONES_BETA.filter(p => hojaDe(p) === raza) : [];
       barajas[raza] = (base.length ? base : (PETICIONES_RESERVA[raza] || ["…"]).map(texto => ({ saludo: "", texto }))).sort(() => Math.random() - 0.5);
     }
     const p = barajas[raza].pop();
@@ -888,7 +901,7 @@ function entra(t) {                        // uno más por la puerta, de una raz
   if (pendienteRival && fila[fila.length - 1] === pendienteRival && !pendienteRival.presentado) { rivalDe = pendienteRival; raza = rivalDe.pide.rival.raza; }   // viene a protestar
   else {
     const capitulos = eslabones();         // la mitad de las veces, si una cadena tiene capítulo pendiente, entra quien lo trae
-    if (capitulos.length && Math.random() < 0.5) raza = azar(capitulos).raza;
+    if (capitulos.length && Math.random() < 0.5) raza = hojaDe(azar(capitulos));
     else do raza = azar(nombres); while (nombres.length > 1 && fila.length && raza === fila[fila.length - 1].nombre);
   }
   pendienteRival = null;
@@ -1392,7 +1405,7 @@ function empiezaDia() {
   hoy = nuevoHoy(); racha = { d: null, n: 0 }; cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
   const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
   if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
-  edicto = J.edictos.length ? J.edictos[(partida.dia * 7 + 3) % J.edictos.length] : null;   // cada día uno distinto, sin repetir hasta dar la vuelta
+  edicto = J.edictos.find(e => e.dia === partida.dia) || (J.edictos.length ? J.edictos[(partida.dia * 7 + 3) % J.edictos.length] : null);   // el de ese día si ya está escrito; si no, uno distinto cada día, sin repetir hasta dar la vuelta
   if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
   const v = actor("verdugo");
   if (v && verdugoDeBaja) { verdugoDeBaja = false; v.oculto = false; v.ausente = false; v.ruta = []; [v.x, v.y] = v.casa; }
@@ -1415,7 +1428,7 @@ function eslabones() {
   const listos = [];
   for (const [nombre, est] of Object.entries(partida.cadenas)) {
     if (est.fin) continue;
-    const resto = PETICIONES_BETA.filter(p => p.cadena && p.cadena.nombre === nombre && p.cadena.orden > est.visto && nombres.includes(p.raza) && !partida.muertos.includes(p.quien))
+    const resto = PETICIONES_BETA.filter(p => p.cadena && p.cadena.nombre === nombre && p.cadena.orden > est.visto && nombres.includes(hojaDe(p)) && !partida.muertos.includes(p.quien))
       .sort((a, b) => a.cadena.orden - b.cadena.orden);
     if (!resto.length) { est.fin = true; continue; }
     const sig = resto[0];
@@ -1423,7 +1436,7 @@ function eslabones() {
   }
   return listos;
 }
-const eslabon = raza => eslabones().find(p => p.raza === raza) || null;
+const eslabon = raza => eslabones().find(p => hojaDe(p) === raza) || null;
 
 // --- Al llegar uno al pie del trono: su rival protesta, o un consejero opina
 function presenta(p, t) {

@@ -1,11 +1,14 @@
 // Hey King · reparto de súbditos: quién puede venir a la cola (ver contenido/planificacion.md).
-// Las razas son definitivas; las clases y las figuras de cada raza, propuesta por validar.
+// Razas, clases y figuras de cada raza: validadas por el usuario (01-12-2026).
 // Lo de dentro de las llaves es JSON estricto (lo lee tools/reparto.py).
 // Un súbdito es una FIGURA = raza + clase + sexo, y cada figura es un personaje entero con su hoja de sprites.
 //   razas:   grupo (pueblos · no-muertos), nombre y el problema de fondo del que salen sus peticiones. DEFINITIVAS (usuario, 01-12-2026).
 //            version: true = no tiene figuras propias: es la versión fantasma de las figuras de los pueblos (misma hoja, tratada por código).
 //   clases:  estamento, nombre en masculino y femenino, y el ángulo: de qué se queja esa clase en ventanilla.
 //   figuras: por raza, "clase:sexos" o "clase:sexos:apodo". Sexos: f (ella), m (él), fm (las dos figuras), x (sin sexo).
+//   hojas:   las figuras que ya tienen hoja de sprites: "raza/clase/sexo" → nombre de la hoja (assets/iso).
+//   dobles:  PROVISIONAL, mientras se dibujan las demás: qué hoja hace de doble de quién ("raza", "raza/clase" o
+//            "raza/clase/sexo", gana lo más concreto). Quien no tiene hoja ni doble no viene a la cola todavía.
 const NPCS = {
 "razas": {
   "humano":    {"grupo": "pueblos", "nombre": "Humanos", "fondo": "Estaban en el bando que perdió, o les da igual quién mande: lo sobrenatural les estropea la vida."},
@@ -95,5 +98,7 @@ const NPCS = {
   "troll":     ["peajero:fm", "cantero:m", "cocinero:f", "soldado:f", "pastor:m:de cabras", "nino:m", "anciano:f", "guardia:m", "lenador:f", "minero:m", "pescador:m", "herrero:f", "carcelero:f"],
   "esqueleto": ["soldado:fm", "escribano:m", "guardia:f", "minero:f", "bardo:m", "noble:f", "mensajero:m", "carcelero:f", "veterano:m", "mendigo:m", "pirata:fm", "anciano:f", "mayordomo:m", "censista:f", "campesino:fm", "cocinero:m", "herrero:m", "maestro:f"],
   "zombi":     ["mensajero:m", "campesino:fm", "cocinero:m", "escribano:f", "soldado:f", "enterrador:m", "noble:f", "mayordomo:m", "pastor:f", "minero:m", "guardia:m", "tabernero:f", "pescador:m", "nino:m"]
-}
+},
+"hojas": {"humano/campesino/m": "campesino", "humano/bruja/f": "bruja", "orco/herrero/m": "orco", "esqueleto/soldado/m": "esqueleto"},
+"dobles": {"orco": "orco", "esqueleto": "esqueleto", "humano/campesino": "campesino", "humano/pastor": "campesino", "humano/lenador": "campesino", "humano/molinero": "campesino", "humano/pescador": "campesino", "humano/cazador": "campesino", "humano/anciano": "campesino", "humano/mendigo": "campesino", "humano/viudo": "campesino", "humano/vidente/f": "bruja", "humano/boticario/f": "bruja", "humano/nigromante/f": "bruja", "humano/aprendiz/f": "bruja"}
 };
