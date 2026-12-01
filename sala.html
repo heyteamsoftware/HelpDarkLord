@@ -52,6 +52,7 @@
   .bocadillo::after { content: ""; position: absolute; top: 100%; left: calc(50% + var(--muesca, 0px)); transform: translateX(-50%);
                       width: calc(var(--u) * 6); height: calc(var(--u) * 3.333); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2317131f' d='M0 0h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23f6ecc9' d='M1 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
   .bocadillo.corte { background: #e9d7ff; }
+  .callado { visibility: hidden; }             /* lo que aún no se ha dicho: ocupa su sitio (el bocadillo no baila) pero no se ve */
   .bocadillo.corte::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2317131f' d='M0 0h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23e9d7ff' d='M1 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
   /* Jornada: el rótulo del día, las celdas de la mazmorra y el libro del escriba */
   #dia { position: absolute; left: 0; right: 0; top: calc(var(--u) * .3); text-align: center; font-size: calc(var(--u) * 3.6); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
@@ -122,6 +123,7 @@
 
 <script src="assets/iso/enteros.js"></script>
 <script src="assets/iso/sprites.js"></script>
+<script src="assets/iso/bocas.js"></script>
 <!-- Contenido escrito (si falta alguno, el juego usa las frases de reserva de más abajo) -->
 <script src="contenido/peticiones.js"></script>
 <script src="contenido/comentarios.js"></script>
@@ -626,6 +628,43 @@ function actua(a, t, dt) {
   else if (a.gesto <= 0 && a.gestos) { const gsto = azar(a.gestos); for (let i = 0; i < gsto.length; i += 2) a.cola.push([gsto[i], gsto[i + 1]]); a.gesto = entre(3500, 9000);
     if (Math.random() < 0.18 && !ocupado && !a.ausente) dice(a, fraseCorte(a.voz, "reposo"), t, true); }       // de vez en cuando suelta algo por su cuenta
 }
+// ====================================================================================================
+//  HABLAR
+//  Lo que se dice (bocadillos y petición del pergamino) no aparece de golpe: sale letra a letra, con una pausa en
+//  las comas y otra mayor al acabar la frase. Mientras salen letras, a quien habla se le mueve la boca: dos o tres
+//  píxeles oscuros pintados encima del dibujo (assets/iso/bocas.js, de tools/bocas.py). El Señor Oscuro lleva yelmo:
+//  a él le destellan los ojos. Guardias y verdugo no tienen boca que mover.
+// ====================================================================================================
+const MS_LETRA = 32, MS_PERGAMINO = 22, MS_COMA = 150, MS_PUNTO = 280, MS_BOCA = 95;
+const BOC = typeof BOCAS !== "undefined" ? BOCAS : {};
+const LETRA = /[0-9a-záéíóúüñ]/i;
+function ritmo(txt, ms = MS_LETRA) {       // en qué milisegundo aparece cada letra
+  const cuando = []; let a = 0;
+  for (let i = 0; i < txt.length; i++) {
+    cuando.push(a);
+    const sigue = txt[i + 1] === " " || txt[i + 1] === "\n";
+    a += ms + (!sigue ? 0 : ",;:".includes(txt[i]) ? MS_COMA : ".!?…".includes(txt[i]) ? MS_PUNTO : 0);
+  }
+  return cuando;
+}
+const habla = (txt, t, ms) => ({ txt, cuando: ritmo(txt, ms), ini: t, n: 0 });
+function dichas(h, t) { while (h.n < h.txt.length && h.cuando[h.n] <= t - h.ini) h.n++; return h.n; }   // cuántas letras lleva
+const bocaAbierta = (h, t) => h.n > 0 && h.n < h.txt.length && LETRA.test(h.txt[h.n - 1]) && Math.floor((t - h.ini) / MS_BOCA) % 2 === 0;
+function duraFrase(txt) { const c = ritmo(txt); return (c.length ? c[c.length - 1] : 0) + 1300 + txt.length * 22; }   // decirla y dejar leerla
+function porDecir(donde, txt) {            // deja en `donde` el texto entero sin decir; devuelve con qué irlo destapando
+  const vis = document.createTextNode(""), resto = document.createElement("span");
+  resto.className = "callado"; resto.textContent = txt; donde.append(vis, resto);
+  return { vis, resto, txt };
+}
+const destapa = (tr, n) => { tr.vis.data = tr.txt.slice(0, n); tr.resto.textContent = tr.txt.slice(n); };
+const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
+function boca(hoja, meta, f, x, y, espejo, sube = 0) {
+  const B = BOC[hoja], d = B && B.f[f];    // solo en los fotogramas en que la cara está donde en el de reposo
+  if (!d) return;
+  const X = px(x), Y = px(y) - sube, base = meta.py ?? meta.h - 1;
+  for (const [bx, by, w, h, color] of B.pix) { g.fillStyle = color; g.fillRect(espejo ? X + meta.px - bx - d[0] - w : X - meta.px + bx + d[0], Y - base + by + d[1], w, h); }
+}
+
 // assets/iso/delante.png = los trozos de la sala que van POR DELANTE de quien se sienta (el reposabrazos y la pata
 // cercanos de cada trono; lo genera tools/sala.py). Cada ficha dice qué rectángulos suyos hay que repintar encima.
 function pintaActor(a) {
@@ -635,28 +674,39 @@ function pintaActor(a) {
   const espejo = a.mira ? (a.miraDer ? a.mira < 0 : a.mira > 0) : a.espejo;   // miraDer: la hoja está dibujada mirando a la derecha
   if (a.sombra !== false) sombra(a.x + (a.sombraX || 0), a.y, a.sombra || 9);   // todos los que pisan el suelo; los sentados, no (sombra: false)
   sprite(a.hoja, a.meta, f, a.x, a.y, espejo, a.andando && !a.anda ? Math.floor(a.dist / 3) % 2 : 0);   // sin fotogramas de andar: a saltitos
+  if (hablan.has(a) && !a.andando) boca(a.hoja, a.meta, f, a.x, a.y, espejo);
   if (a.delante && !a.andando && img.delante) for (const [x, y, w, h] of a.delante) g.drawImage(img.delante, x, y, w, h, x, y, w, h);
 }
 
 // ====================================================================================================
 //  PERGAMINO
 // ====================================================================================================
-let escrito = null;
-function escribe(p) {                      // p = { saludo, texto }: el saludo va arriba, en tinta roja, y debajo la petición
+let escrito = null, lectura = null;        // lectura: la petición que se está diciendo ahora, letra a letra, y quién la dice
+function escribe(p, quien = null) {        // p = { saludo, texto }: el saludo va arriba, en tinta roja, y debajo la petición
   if (p === escrito) return;
-  escrito = p; texto.textContent = "";
+  escrito = p; texto.textContent = ""; lectura = null;
   if (p) {
     let t = p.texto;
     if (t.length > MAX_LETRAS) {             // red de seguridad: no debería llegar ninguna petición tan larga
       console.warn(`Petición de ${t.length} letras (máximo ${MAX_LETRAS}): ${t}`);
       t = t.slice(0, t.lastIndexOf(" ", MAX_LETRAS - 1)) + "…";
     }
-    if (p.saludo) { const s = document.createElement("span"); s.className = "saludo"; s.textContent = "«" + p.saludo; texto.append(s); }
-    texto.append((p.saludo ? "" : "«") + t + "»");
+    const trozos = [];
+    if (p.saludo) { const s = document.createElement("span"); s.className = "saludo"; texto.append(s); trozos.push(porDecir(s, "«" + p.saludo)); }
+    trozos.push(porDecir(texto, (p.saludo ? "" : "«") + t + "»"));
+    lectura = { trozos, quien, h: habla(trozos.map(x => x.txt).join(" "), performance.now() + 250, MS_PERGAMINO), n: -1 };
   }
   ajusta();
   if (p) atienden();                       // llega una petición nueva: la corte presta atención
 }
+function lee(t) {                         // destapa lo que ya lleva dicho de la petición
+  if (!lectura) return;
+  let n = dichas(lectura.h, t);
+  if (n === lectura.n) return;
+  lectura.n = n;
+  for (const tr of lectura.trozos) { destapa(tr, Math.min(n, tr.txt.length)); n = Math.max(0, n - tr.txt.length - 1); }
+}
+pergamino.addEventListener("click", () => { if (lectura) lectura.h.ini = -1e9; });   // un toque en el pergamino: entera de una vez
 function ajusta() {                        // crece con el texto hasta el tope; si aun así no cabe, se achica la letra
   let cuerpo = 6.8;
   texto.style.setProperty("--cuerpo", cuerpo);
@@ -721,6 +771,7 @@ function pintaSubdito(c, t) {
     return;
   }
   sprite(c.nombre, E, f, c.x + tiembla, c.y, c.espejo, salto);
+  if (hablan.has(c) && !c.anda) boca(c.nombre, E, f, c.x + tiembla, c.y, c.espejo, salto);
 }
 function vida(c, t, dt, i) {
   if (c.estado === "ausente" || c.estado === "frito") return;
@@ -765,8 +816,8 @@ function parte(frase) {
 }
 function dice(quien, frase, t, deCorte = false) {
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
-  const e = document.createElement("div"); e.className = "bocadillo" + (deCorte ? " corte" : ""); e.textContent = parte(frase); juego.appendChild(e);
-  bocadillos.push({ e, quien, deCorte, hasta: t + 1500 + frase.length * 45 });
+  const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); juego.appendChild(e);
+  bocadillos.push({ e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) });
 }
 function colaReacciona(d, t) {             // los que esperan también opinan de lo que acaban de ver
   const gesto = { conceder: "salto", denegar: "mira", matar: "tiembla", mazmorra: "mira" }[d];
@@ -1085,7 +1136,7 @@ function amanecen() {
     if (!frases.length) continue;
     const frase = azar(frases).replace("{dia}", partida.dia).replace("{faltan}", faltan);
     dicho(actor(id), frase, ms);
-    ms += 1500 + frase.length * 45 + 200;
+    ms += duraFrase(frase) + 200;
   }
   return 350;                              // la puerta se abre con el primer comentario ya en el aire
 }
@@ -1411,10 +1462,10 @@ function bucle(t) {
 
   const p = fila[0];
   if (anuncio) escribe(null);              // el edicto del día está en primer plano: hasta que se quite, nadie pide nada
-  else if (audiencia) escribe(audiencia.pide);
+  else if (audiencia) escribe(audiencia.pide, audiencia.a);
   else if (p && !p.anda && p.espera <= t && !ocupado && !cerrando) {
     if (!p.presentado && !pideLaCorte(t)) presenta(p, t);  // antes de que hable, puede colarse un cortesano
-    if (p.presentado) { escribe(p.pide); sinResponder += dt; }
+    if (p.presentado) { escribe(p.pide, p); sinResponder += dt; }
   }
   if (cerrando && !cerrado && t > cerrando && !desalojando && !ocupado) finJornada(t);
   // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta llenar la sala
@@ -1432,6 +1483,10 @@ function bucle(t) {
 
   g.drawImage(img.sala, 0, 0);
   arde(t); pintaAntorchas(); pintaBichos(t, dt);
+  // quién está hablando ahora mismo (para moverle la boca) y cuánto lleva dicho cada uno
+  hablan.clear(); lee(t);
+  if (lectura && lectura.quien && bocaAbierta(lectura.h, t)) hablan.add(lectura.quien);
+  for (const b of bocadillos) { dichas(b.h, t); if (bocaAbierta(b.h, t)) hablan.add(b.quien); }
   // todo lo que pisa el suelo se pinta de atrás adelante
   const escena = [...fila, ...fuera].map(c => ({ y: c.y, pinta: () => pintaSubdito(c, t) }))
     .concat(corte.map(a => ({ y: a.y, pinta: () => pintaActor(a) })));
@@ -1442,6 +1497,7 @@ function bucle(t) {
   bocadillos = bocadillos.filter(b => {
     const q = b.quien, alto = (q.meta ? (q.boca ? q.boca[1] : q.meta.h / K) : ENT[q.nombre].h / K);
     if (t > b.hasta || q.estado === "ausente" || q.estado === "frito") { b.e.remove(); return false; }
+    if (b.n !== b.h.n) destapa(b.tr, b.n = b.h.n);
     const medio = b.e.offsetWidth / 2 + 2;                 // que no se salga por los lados
     const suyo = (q.x + (q.boca ? q.boca[0] : 0)) * u, x = Math.max(medio, Math.min(juego.clientWidth - medio, suyo));
     const tope = Math.max(0, b.e.offsetWidth / 2 - 4.5 * u);       // la muesca señala a quien habla, sin salirse del bocadillo
