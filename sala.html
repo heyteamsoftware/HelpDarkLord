@@ -121,13 +121,13 @@
   </div>
 </div>
 
-<script src="assets/iso/enteros.js"></script>
-<script src="assets/iso/sprites.js"></script>
-<script src="assets/iso/bocas.js"></script>
+<script src="assets/iso/enteros.js?v=__VERSION__"></script>
+<script src="assets/iso/sprites.js?v=__VERSION__"></script>
+<script src="assets/iso/bocas.js?v=__VERSION__"></script>
 <!-- Contenido escrito (si falta alguno, el juego usa las frases de reserva de más abajo) -->
-<script src="contenido/peticiones.js"></script>
-<script src="contenido/comentarios.js"></script>
-<script src="contenido/jornada.js"></script>
+<script src="contenido/peticiones.js?v=__VERSION__"></script>
+<script src="contenido/comentarios.js?v=__VERSION__"></script>
+<script src="contenido/jornada.js?v=__VERSION__"></script>
 <script>
 // ====================================================================================================
 //  MEDIDAS
@@ -281,7 +281,10 @@ let u = 1;                                 // píxeles de pantalla por unidad na
 new ResizeObserver(() => { u = juego.clientWidth / 134; juego.style.setProperty("--u", u + "px"); ajusta(); }).observe(juego);
 
 const img = {};
-const carga = n => new Promise(ok => { const i = new Image(); i.onload = () => { img[n] = i; ok(); }; i.onerror = () => ok(); i.src = `assets/iso/${n}.png`; });
+// Al desplegar, tools/desplegar.sh cambia __VERSION__ por la hora de la subida, aquí y en los <script>: así el navegador
+// nunca mezcla una hoja de dibujos antigua (guardada en su caché) con el código nuevo.
+const VERSION = "__VERSION__";
+const carga = n => new Promise(ok => { const i = new Image(); i.onload = () => { img[n] = i; ok(); }; i.onerror = () => ok(); i.src = `assets/iso/${n}.png?v=${VERSION}`; });
 const px = v => Math.round(v * K);
 
 // Pinta el fotograma f de una tira con su punto de apoyo (pies o base del mueble) en (x, y) nativos.
@@ -638,7 +641,7 @@ function actua(a, t, dt) {
 //  Lo que se dice (bocadillos y petición del pergamino) no aparece de golpe: sale letra a letra, con una pausa en
 //  las comas y otra mayor al acabar la frase. Mientras salen letras, a quien habla se le mueve la boca: dos o tres
 //  píxeles oscuros pintados encima del dibujo (assets/iso/bocas.js, de tools/bocas.py). El Señor Oscuro lleva yelmo:
-//  a él le destellan los ojos. Guardias y verdugo no tienen boca que mover.
+//  él mueve la cabeza (ver CABECEO) y los ojos no le cambian. Guardias y verdugo no tienen boca que mover.
 // ====================================================================================================
 const MS_LETRA = 32, MS_PERGAMINO = 22, MS_COMA = 150, MS_PUNTO = 280, MS_BOCA = 95;
 const BOC = typeof BOCAS !== "undefined" ? BOCAS : {};
@@ -665,7 +668,7 @@ const destapa = (tr, n) => { tr.vis.data = tr.txt.slice(0, n); tr.resto.textCont
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
 // El Señor Oscuro habla solo de viva voz: mientras suena un clip suyo mueve la cabeza (fotogramas de cabeceo de su
 // hoja, tabla `cabeza` de la ficha: [1 píxel abajo, 2 píxeles abajo]) al compás de CABECEO.
-const MS_CABEZA = 95, CABECEO = [0, 1, 2, 1, 0, 0, 1, 0];
+const MS_CABEZA = 130, CABECEO = [0, 1, 2, 2, 1, 0, 0, 1, 1, 0];   // despacio: más deprisa parecía un temblor
 function conVoz() { return !!sonando && !sonando.paused && !sonando.ended; }
 function boca(hoja, meta, f, x, y, espejo, sube = 0) {
   const B = BOC[hoja], d = B && B.f[f];    // solo en los fotogramas en que la cara está donde en el de reposo
@@ -678,8 +681,9 @@ function boca(hoja, meta, f, x, y, espejo, sube = 0) {
 // cercanos de cada trono; lo genera tools/sala.py). Cada ficha dice qué rectángulos suyos hay que repintar encima.
 function pintaActor(a) {
   if (a.oculto) return;                    // se ha ido de la sala (el verdugo, de tarde libre)
-  let f = Math.min(a.f, a.meta.n - 1);
-  if (a.cabeza && a.cabeza[f] && conVoz()) { const baja = CABECEO[Math.floor(performance.now() / MS_CABEZA) % CABECEO.length]; if (baja) f = a.cabeza[f][baja - 1]; }
+  const hay = Math.floor(img[a.hoja].width / a.meta.w);    // fotogramas que trae de verdad la hoja cargada
+  let f = Math.min(a.f, a.meta.n - 1, hay - 1);
+  if (a.cabeza && a.cabeza[f] && conVoz()) { const baja = CABECEO[Math.floor(performance.now() / MS_CABEZA) % CABECEO.length]; if (baja && a.cabeza[f][baja - 1] < hay) f = a.cabeza[f][baja - 1]; }
   if (a.mueble) { if (img[a.mueble]) sprite(a.mueble, a.meta, 0, a.x, a.y); sprite(a.hoja, a.meta, f, a.x, a.y); return; }
   const espejo = a.mira ? (a.miraDer ? a.mira < 0 : a.mira > 0) : a.espejo;   // miraDer: la hoja está dibujada mirando a la derecha
   if (a.sombra !== false) sombra(a.x + (a.sombraX || 0), a.y, a.sombra || 9);   // todos los que pisan el suelo; los sentados, no (sombra: false)
@@ -1503,7 +1507,6 @@ function bucle(t) {
   hablan.clear(); lee(t);
   if (lectura && lectura.quien && bocaAbierta(lectura.h, t)) hablan.add(lectura.quien);
   for (const b of bocadillos) { dichas(b.h, t); if (bocaAbierta(b.h, t)) hablan.add(b.quien); }
-  if (conVoz() && Math.floor(t / MS_BOCA) % 2 === 0 && actor("senor")) hablan.add(actor("senor"));   // su voz: le destellan los ojos
   if (preguntaMusica && t > preguntaMusica && tocando() && !anuncio && !cerrando && !ocupado && !bocadillos.some(b => b.deCorte)) {
     const m = corte.find(a => a.toca && !a.ausente && !a.oculto), frases = J.musica || [];
     preguntaMusica = 0;

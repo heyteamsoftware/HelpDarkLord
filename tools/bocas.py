@@ -6,7 +6,8 @@ del fotograma en reposo y quita, al compás de las letras del bocadillo. Aquí s
 parpadeando…) y cuánto se ha corrido, para pintar la boca también en esos. En los gestos en que la cara cambia
 (se tapa los ojos, se agacha) no hay boca: ahí no se pinta.
 
-El Señor Oscuro lleva yelmo: en vez de boca, le destellan los ojos. Guardias y verdugo no tienen nada que mover.
+El Señor Oscuro lleva yelmo y sus ojos son siempre rojos: no se le pinta nada (mueve la cabeza, ver tools/senor.py).
+Guardias y verdugo no tienen nada que mover.
 
 Uso:  python -P tools/bocas.py
 Crea  assets/iso/bocas.js (const BOCAS) y assets/iso/_vista_bocas.png (cada cara cerrada y abierta, x10)
@@ -30,7 +31,6 @@ PIXELES = {
     "goblin_politico": [[23, 13, 3, 1, "#1a240c"]],
     "goblin_musico":   [[22, 14, 2, 1, "#22300f"]],
     "goblin_tesorero": [[28, 11, 2, 1, "#22300f"]],
-    "senor":           [[37, 18, 3, 1, "#ffb060"], [45, 17, 2, 1, "#ffb060"]],     # destello de los ojos
 }
 MARGEN = 4           # píxeles de cara alrededor de la boca que se comparan entre fotogramas
 CORRE = 3            # lo más que puede haberse corrido la cara de un fotograma a otro
