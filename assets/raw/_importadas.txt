@@ -32,3 +32,4 @@ secretario_escriba.jpg  <- Gemini (chat de los cuatro secretarios), goblin escri
 secretario_politico.jpg  <- Gemini (mismo chat), goblin político de levita azul con caja y campanilla, 16 fotogramas en 4x4, 2026-12-01
 secretario_musico.jpg  <- Gemini (mismo chat), goblin músico de túnica morada con teclado, 16 fotogramas en 4x4 (los dos primeros sin mesa; salió mirando al otro lado: se voltea), 2026-12-01
 secretario_tesorero.jpg  <- Gemini (mismo chat), goblin tesorero con monedas, 16 fotogramas en 4x4 (la mesa cambia de tamaño entre filas: solo se usan 6 de mesa pequeña), 2026-12-01
+campesina/campesina.jpg  <- Gemini (chat nuevo de /u/1, con el montaje de los 4 NPC como referencia), campesina humana, 12 fotogramas en 4x3 (quieta, respira, ojos, mira · andar x4 · arrodillarse), primera del estilo común de los NPC, 2026-12-01

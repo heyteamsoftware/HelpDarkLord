@@ -3,10 +3,12 @@
 Uso:  python -P contenido/comprobar.py            comprueba todo
       python -P contenido/comprobar.py --dia 1    además enseña ese día entero, en su orden
 Mira  contenido/peticiones.js (const PETICIONES_BETA), contenido/npcs.js (const NPCS: quién puede venir),
-      contenido/comentarios.js (const COMENTARIOS) y contenido/edictos.js (const EDICTOS).
+      contenido/comentarios.js (const COMENTARIOS), contenido/edictos.js (const EDICTOS) y
+      contenido/objetos.js (const OBJETOS: lo que traen en las manos).
 Sale con código 1 si algo no cumple.
 
 Lo que vigila de las peticiones (ver contenido/planificacion.md, punto 4):
+  · solo campos conocidos (los obligatorios y CAMPOS_OPCIONALES)
   · quien viene es una figura del reparto: raza + clase + sexo; un fantasma lo es de una figura de los pueblos (`de`)
   · texto y saludo únicos, dentro de su largo, y siempre se pide algo
   · asunto y mecanismo de sus listas cerradas; una «mínima» no pasa de MAX_MINIMA letras
@@ -19,6 +21,9 @@ Lo que vigila de las peticiones (ver contenido/planificacion.md, punto 4):
 
 Y de los edictos: texto único y dentro de su largo, condiciones que existan (razas, clases, asuntos…) y que ninguna
 regla deje al jugador sin sentencia posible.
+
+Y de los objetos: tipo de su lista, una o dos manos, todas las clases de npcs.js en por_clase, y que todo lo que
+nombran por_clase, absurdos y el «lleva» de las peticiones exista en el catálogo.
 """
 import collections
 import json
@@ -50,6 +55,10 @@ SALUDOS = ("Oh", "Salve", "Ave", "Loado", "Saludos")
 TIPOS_EDICTO = ("raza", "clase", "asunto", "forma", "mixto")
 MIN_TOCADOS = 2            # a cuántos de los veinte tiene que poder tocarle el edicto de su día
 CORTESANOS = ("bufon", "visir", "verdugo", "mago", "noble", "bardo")
+CAMPOS = ("id", "raza", "clase", "sexo", "quien", "saludo", "texto", "asunto", "mecanismo", "gancho", "temas")
+CAMPOS_OPCIONALES = ("dia", "orden", "tanda", "cadena", "de", "lleva")      # lleva: el objeto que trae en las manos
+TIPOS_OBJETO = ("comida", "arma", "escudo", "herramienta", "absurdo")
+OBJETOS_MIN, OBJETOS_MAX = 40, 60
 
 errores = []
 
@@ -115,7 +124,10 @@ def peticiones():
             mal(f"id repetido: {i}")
     vistos, saludos, ganchos, huecos, buenas = {}, {}, {}, {}, []
     for p in ps:
-        falta = [k for k in ("id", "raza", "clase", "sexo", "quien", "saludo", "texto", "asunto", "mecanismo", "gancho", "temas") if k not in p]
+        sobra = [k for k in p if k not in CAMPOS + CAMPOS_OPCIONALES]
+        if sobra:
+            mal(f"{p.get('id')}: campos desconocidos {sobra}")
+        falta = [k for k in CAMPOS if k not in p]
         if falta:
             mal(f"{p.get('id')}: faltan campos {falta}")
             continue
@@ -200,8 +212,8 @@ def peticiones():
     ya = sum(por_hoja[h] for h in hojas)
     if ya < 150:
         mal(f"solo {ya} peticiones pueden salir ya, con hoja o doble (mínimo 150)")
-    for h in hojas:
-        if por_hoja[h] < 30:
+    for h in set(n["dobles"].values()):            # las que hacen de doble de muchas figuras; una hoja de una sola figura
+        if por_hoja[h] < 30:                        # trae las pocas que tenga (sala.html le da papeletas según cuántas)
             mal(f"hoja {h} con pocas peticiones: {por_hoja[h]}")
 
     cadenas = collections.defaultdict(list)
@@ -411,8 +423,7 @@ def comentarios(hojas):
     c = carga("comentarios.js", "{", "}")
     n = lista("cola.general", c["cola"]["general"], 40, MAX_BOCADILLO)
     for r in hojas:                                    # los bocadillos de la cola van por hoja de sprites (ver sala.html)
-        if r not in c["cola"]["porRaza"]:
-            mal(f"cola.porRaza: falta {r}")
+        if r not in c["cola"]["porRaza"]:              # las hojas nuevas de una sola figura usan las generales hasta tener las suyas
             continue
         n += lista(f"cola.porRaza.{r}", c["cola"]["porRaza"][r], 8, MAX_BOCADILLO)
     for d in DECISIONES:
@@ -433,9 +444,57 @@ def comentarios(hojas):
     print(f"comentarios: {n} frases")
 
 
+def objetos():
+    """El catálogo de contenido/objetos.js: tipos, manos, por_clase de todas las clases y los «lleva» de las peticiones."""
+    o = carga("objetos.js", "{", "}")
+    n = carga("npcs.js", "{", "}")
+    ps = carga("peticiones.js", "[", "]")
+    cat = o.get("objetos", {})
+    if not OBJETOS_MIN <= len(cat) <= OBJETOS_MAX:
+        mal(f"objetos: hay {len(cat)} y deben ser de {OBJETOS_MIN} a {OBJETOS_MAX}")
+    for i, x in cat.items():
+        if not re.fullmatch(r"[a-z0-9_]+", i):
+            mal(f"objeto {i}: id en minúscula, sin tildes ni espacios")
+        falta = [k for k in ("nombre", "tipo", "manos", "gemini") if not x.get(k)]
+        if falta:
+            mal(f"objeto {i}: faltan campos {falta}")
+        if x.get("tipo") not in TIPOS_OBJETO:
+            mal(f"objeto {i}: tipo desconocido {x.get('tipo')}")
+        if x.get("manos") not in (1, 2):
+            mal(f"objeto {i}: manos {x.get('manos')} (1 o 2)")
+    for c in n["clases"]:
+        if c not in o.get("por_clase", {}):
+            mal(f"objetos.por_clase: falta la clase {c}")
+    for c, lista_c in o.get("por_clase", {}).items():
+        if c not in n["clases"]:
+            mal(f"objetos.por_clase: clase desconocida {c}")
+        if len(lista_c) > 4:
+            mal(f"objetos.por_clase.{c}: {len(lista_c)} objetos (máximo 4)")
+        for i in lista_c:
+            if i not in cat:
+                mal(f"objetos.por_clase.{c}: objeto desconocido {i}")
+    absurdos = o.get("absurdos", [])
+    if not 12 <= len(absurdos) <= 20:
+        mal(f"objetos.absurdos: {len(absurdos)} (deben ser de 12 a 20)")
+    for i in absurdos:
+        if i not in cat:
+            mal(f"objetos.absurdos: objeto desconocido {i}")
+    prob = o.get("prob", {})
+    if set(prob) != {"clase", "absurdo"} or not all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in prob.values()):
+        mal(f"objetos.prob: lleva clase y absurdo, entre 0 y 1: {prob}")
+    llevan = [p for p in ps if "lleva" in p]
+    for p in llevan:
+        if p["lleva"] not in cat:
+            mal(f"{p.get('id')}: lleva un objeto que no está en objetos.js: {p['lleva']}")
+    por_tipo = collections.Counter(x.get("tipo") for x in cat.values())
+    print(f"objetos: {len(cat)} (" + ", ".join(f"{t} {por_tipo[t]}" for t in TIPOS_OBJETO) + ")"
+          f" · absurdos: {len(absurdos)} · peticiones que llevan algo: {len(llevan)}")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     comentarios(peticiones())
+    objetos()
     if errores:
         print(f"\n{len(errores)} ERRORES")
         for e in errores:

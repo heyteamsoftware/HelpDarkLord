@@ -99,6 +99,6 @@ const NPCS = {
   "esqueleto": ["soldado:fm", "escribano:m", "guardia:f", "minero:f", "bardo:m", "noble:f", "mensajero:m", "carcelero:f", "veterano:m", "mendigo:m", "pirata:fm", "anciano:f", "mayordomo:m", "censista:f", "campesino:fm", "cocinero:m", "herrero:m", "maestro:f"],
   "zombi":     ["mensajero:m", "campesino:fm", "cocinero:m", "escribano:f", "soldado:f", "enterrador:m", "noble:f", "mayordomo:m", "pastor:f", "minero:m", "guardia:m", "tabernero:f", "pescador:m", "nino:m"]
 },
-"hojas": {"humano/campesino/m": "campesino", "humano/bruja/f": "bruja", "orco/herrero/m": "orco", "esqueleto/soldado/m": "esqueleto"},
+"hojas": {"humano/campesino/m": "campesino", "humano/campesino/f": "campesina", "humano/bruja/f": "bruja", "orco/herrero/m": "orco", "esqueleto/soldado/m": "esqueleto"},
 "dobles": {"orco": "orco", "esqueleto": "esqueleto", "humano/campesino": "campesino", "humano/pastor": "campesino", "humano/lenador": "campesino", "humano/molinero": "campesino", "humano/pescador": "campesino", "humano/cazador": "campesino", "humano/anciano": "campesino", "humano/mendigo": "campesino", "humano/viudo": "campesino", "humano/vidente/f": "bruja", "humano/boticario/f": "bruja", "humano/nigromante/f": "bruja", "humano/aprendiz/f": "bruja"}
 };

@@ -20,11 +20,14 @@ DESTINO = RAW.parent / (sys.argv[2] if len(sys.argv) > 2 else "enteros")
 #   deRodillas); levantarse es lo mismo al revés. La fila que no lo lleve no se arrodilla. Cuando Gemini dibuje los
 #   fotogramas se añaden al final de la fila y se apuntan aquí, por ejemplo:
 #   ("campesino", {"base": 0, "respira": 4, "parpadea": 3, "mira": 1, "anda": [5, 9, 8, 7], "arrodilla": [10, 11]}),
+# mano (opcional): [[x, y] de la mano derecha del dibujo, [x, y] de la izquierda] en el fotograma `base`, en píxeles de su
+#   celda: ahí se pinta lo que lleva el súbdito (sala.html, pintaObjeto; si es de dos manos, entre las dos). Al andar o
+#   arrodillarse el objeto sube y baja con la cabeza, que se mide sola en cada fotograma.
 FILAS = [
-    ("campesino", {"base": 0, "respira": 4, "parpadea": 3, "mira": 1, "anda": [5, 9, 8, 7]}),
-    ("orco",      {"base": 0, "respira": 4, "parpadea": 2, "mira": 1, "anda": [7, 6, 8, 9]}),
-    ("esqueleto", {"base": 0, "respira": 1, "parpadea": 4, "mira": 2, "anda": [6, 7, 8, 9]}),
-    ("bruja",     {"base": 0, "respira": 1, "parpadea": 2, "mira": 3, "anda": [6, 7, 8, 9]}),
+    ("campesino", {"base": 0, "respira": 4, "parpadea": 3, "mira": 1, "anda": [5, 9, 8, 7], "mano": [[24, 30], [5, 30]]}),
+    ("orco",      {"base": 0, "respira": 4, "parpadea": 2, "mira": 1, "anda": [7, 6, 8, 9], "mano": [[28, 31], [6, 30]]}),
+    ("esqueleto", {"base": 0, "respira": 1, "parpadea": 4, "mira": 2, "anda": [6, 7, 8, 9], "mano": [[22, 34], [4, 33]]}),
+    ("bruja",     {"base": 0, "respira": 1, "parpadea": 2, "mira": 3, "anda": [6, 7, 8, 9], "mano": [[22, 37], [7, 37]]}),
 ]
 
 
@@ -50,7 +53,13 @@ def main():
         lienzo.paste(hoja, (0, 0), hoja)
         lienzo.resize((hoja.size[0] * 6, hoja.size[1] * 6), Image.NEAREST).save(DESTINO / f"_vista_{nombre}.png")
 
-    (DESTINO / "enteros.js").write_text("const ENT = " + json.dumps(meta, indent=2) + ";\n", encoding="utf-8")
+    # se mezcla con lo que ya hubiera: las hojas de tools/npc.py (un súbdito por hoja) viven en el mismo enteros.js
+    js = DESTINO / "enteros.js"
+    antes = {}
+    if js.exists():
+        t = js.read_text(encoding="utf-8")
+        antes = json.loads(t[t.index("{"):t.rindex("}") + 1])
+    js.write_text("const ENT = " + json.dumps({**antes, **meta}, indent=2) + ";\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

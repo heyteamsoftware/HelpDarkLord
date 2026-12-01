@@ -409,3 +409,24 @@ Elegido, Grumbak, Thorda la sindicalista, el visir… o la vaca Margarita, si se
    Propuesta: el escriba encuentra un defecto de forma en el golpe (así se ganó la guerra) y **se repite el mes
    desde su primer día**, con el reino como estaba entonces; las jornadas perdidas se recuperan seguidas, porque
    los días se acumulan. Alternativas: empezar de cero, o seguir gobernando como títere del que te derrocó.
+
+## 13. Objetos en las manos
+
+Los súbditos pueden traer **un objeto en las manos** mientras caminan hacia el trono y se arrodillan: comida,
+armas, escudos, herramientas y cosas absurdas. No dice nada ni mueve variables: está para que el chiste se vea
+antes de leerlo. El catálogo está en `contenido/objetos.js` (JSON estricto, lo valida `comprobar.py`):
+
+- `objetos`: id → `nombre`, `tipo` (comida · arma · escudo · herramienta · absurdo), `manos` (1: cuelga a un lado;
+  2: lo lleva delante, abrazado) y `gemini`, la descripción en inglés para pedir el dibujo (silueta clara a 10-14 px,
+  sin letras). Los 16 primeros son los que más se ven y forman la primera hoja de prueba.
+- `por_clase`: de una a cuatro cosas de su oficio para cada clase de `npcs.js` (soldado: espada, escudo, lanza).
+- `absurdos`: lo que puede traer cualquiera (una tarta de boda, un pez enorme, un yunque, una silla…).
+- `prob`: `{"clase": 0.45, "absurdo": 0.12}`.
+
+**La regla**, por este orden:
+
+1. Si la petición lleva `"lleva": "<id>"` (en `peticiones.js`), trae **siempre** ese objeto. Se pone solo donde el
+   objeto refuerza el chiste: la oca de los huevos de oro trae la oca; el que se queja de su espada, la espada.
+2. Si no, con probabilidad `prob.clase` trae uno de su clase, al azar.
+3. Si no, con probabilidad `prob.absurdo` trae uno de los absurdos.
+4. Si no, viene con las manos vacías.

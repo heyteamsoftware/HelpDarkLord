@@ -189,6 +189,8 @@
 <script src="contenido/comentarios.js?v=__VERSION__"></script>
 <script src="contenido/jornada.js?v=__VERSION__"></script>
 <script src="contenido/edictos.js?v=__VERSION__"></script>
+<script src="contenido/objetos.js?v=__VERSION__"></script>
+<script src="assets/iso/objetos.js?v=__VERSION__"></script>
 <script>
 // ====================================================================================================
 //  MEDIDAS
@@ -957,7 +959,50 @@ function nuevo(nombre, i, conRival, pide = null) {   // pide: la petición que t
   return { nombre, x, y, tx: x, ty: y, ruta: [], dist: 0, espera: 0, vel: VEL, fase: Math.random() * 9, gesto: null, hasta: 0, pide: pide || peticion(nombre, conRival), presentado: false, rival: null, consejo: null,
            proximo: entre(800, 3800), parpadeo: entre(1000, 4000), anda: false, brinca: false, estado: "cola", vuelve: 0, espejo: false, plaza: null,
            fija: !!pide, rodilla: null, arrodillo: false,    // fija: trae una petición del día · rodilla: arrodillándose, de rodillas o levantándose (ver deRodillas)
-           empuje: 0, tope: entre(6, ARRIMO), arrimo: entre(1500, 4000) };   // cuánto se ha adelantado sobre su sitio en el gentío
+           empuje: 0, tope: entre(6, ARRIMO), arrimo: entre(1500, 4000),   // cuánto se ha adelantado sobre su sitio en el gentío
+           lleva: undefined };                     // lo que trae en las manos (ver llevaDe): se decide al pintarlo la primera vez
+}
+// --- Objetos en las manos (contenido/objetos.js; los dibujos, de Gemini, en assets/iso/objetos.png con OBJ_SPR de
+// tools/objetos.py). La petición que trae "lleva" lo trae siempre (es parte del chiste); si no, con prob.clase uno de
+// los de su oficio y con prob.absurdo uno absurdo. Solo cuentan los objetos que ya tienen dibujo. ?lleva en la
+// dirección hace que todos traigan algo (para probar); ?lleva=pato, que todos traigan ese.
+const LLEVA_PRUEBA = new URLSearchParams(location.search).get("lleva");
+function llevaDe(c) {
+  const O = typeof OBJETOS !== "undefined" ? OBJETOS : null, S = typeof OBJ_SPR !== "undefined" ? OBJ_SPR : {};
+  if (!O || !img.objetos) return null;
+  if (LLEVA_PRUEBA && S[LLEVA_PRUEBA]) return LLEVA_PRUEBA;
+  const p = c.pide || {};
+  if (p.lleva) return S[p.lleva] ? p.lleva : null;
+  const hay = l => (l || []).filter(id => S[id]), deClase = hay(O.por_clase[expediente(c).clase]), absurdos = hay(O.absurdos);
+  const r = LLEVA_PRUEBA !== null ? Math.random() * (O.prob.clase + O.prob.absurdo) : Math.random();
+  if (deClase.length && r < O.prob.clase) return azar(deClase);
+  if (absurdos.length && r < O.prob.clase + O.prob.absurdo) return azar(absurdos);
+  return null;
+}
+// Lo alto de la cabeza en cada fotograma de cada hoja (primera fila con dibujo): al andar y al arrodillarse el objeto
+// sube y baja con ella, sin tener que apuntar la mano fotograma a fotograma.
+const cabezas = {};
+function midaCabezas(nombre) {
+  const E = ENT[nombre], i = img[nombre];
+  if (!E || !i) return;
+  const cv = document.createElement("canvas"); cv.width = i.width; cv.height = i.height;
+  const cx = cv.getContext("2d"); cx.drawImage(i, 0, 0);
+  const d = cx.getImageData(0, 0, i.width, i.height).data;
+  cabezas[nombre] = Array.from({ length: E.n }, (_, f) => {
+    for (let y = 0; y < E.h; y++) for (let x = f * E.w; x < (f + 1) * E.w; x++) if (d[(y * i.width + x) * 4 + 3] > 0) return y;
+    return 0;
+  });
+}
+function pintaObjeto(c, E, f, x, y, sube) {
+  if (c.lleva === undefined) c.lleva = llevaDe(c);
+  const S = c.lleva && OBJ_SPR[c.lleva];
+  if (!S || !E.mano) return;
+  const dos = (OBJETOS.objetos[c.lleva] || {}).manos === 2, [d, i] = E.mano, h = cabezas[c.nombre];
+  const mx = dos ? Math.round((d[0] + i[0]) / 2) : d[0], my = dos ? Math.round((d[1] + i[1]) / 2) : d[1];
+  const dy = h ? h[f] - h[E.base] : 0, base = E.py ?? E.h - 1;
+  g.save(); g.translate(px(x), px(y) - sube); if (c.espejo) g.scale(-1, 1);
+  g.drawImage(img.objetos, S.x, 0, S.w, S.h, mx - E.px - S.ax, my + dy - base - S.ay, S.w, S.h);
+  g.restore();
 }
 let fila = [], fuera = [], bocadillos = [], efectos = [], ocupado = false;
 let sinResponder = 0, llegada = 0;         // lo que lleva la petición sobre la mesa, y cuándo puede entrar el siguiente
@@ -969,6 +1014,16 @@ function sitio(c, i) {
   if (c.plaza === null) { const libre = PLAZAS.findIndex((p, n) => !plazaOcupada[n]); if (libre < 0) return puesto(i); c.plaza = libre; plazaOcupada[libre] = true; }
   return [PLAZAS[c.plaza][0] + DIR[0] * c.empuje, PLAZAS[c.plaza][1] + DIR[1] * c.empuje];
 }
+// Quién viene cuando no hay petición del día: cada hoja, tantas papeletas como peticiones tiene su figura (o figuras, si hace de doble) (una
+// figura con su propia hoja y siete peticiones no puede venir tanto como el campesino, que hace de doble de media
+// humanidad: repetiría las suyas en bucle).
+let papeletas = null;
+function azarHoja() {
+  if (!papeletas) papeletas = nombres.map(h => [h, Math.max(1, PETICIONES_BETA.filter(p => hojaDe(p) === h).length)]);
+  let r = Math.random() * papeletas.reduce((a, [, n]) => a + n, 0);
+  for (const [h, n] of papeletas) if ((r -= n) < 0) return h;
+  return papeletas[0][0];
+}
 function entra(t) {                        // uno más por la puerta, de una raza distinta a la del último
   let raza, rivalDe = null, fija = null;
   if (pendienteRival && fila[fila.length - 1] === pendienteRival && !pendienteRival.presentado) { rivalDe = pendienteRival; raza = rivalDe.pide.rival.raza; }   // viene a protestar
@@ -976,7 +1031,7 @@ function entra(t) {                        // uno más por la puerta, de una raz
   else {
     const capitulos = eslabones();         // la mitad de las veces, si una cadena tiene capítulo pendiente, entra quien lo trae
     if (capitulos.length && Math.random() < 0.5) raza = hojaDe(azar(capitulos));
-    else do raza = azar(nombres); while (nombres.length > 1 && fila.length && raza === fila[fila.length - 1].nombre);
+    else do raza = azarHoja(); while (nombres.length > 1 && fila.length && raza === fila[fila.length - 1].nombre);
   }
   pendienteRival = null;
   const c = nuevo(raza, 0, !rivalDe, fija);
@@ -1032,6 +1087,7 @@ function pintaSubdito(c, t) {
   }
   sprite(c.nombre, E, f, c.x + tiembla, c.y, c.espejo, salto);
   if (hablan.has(c) && !c.anda) boca(c.nombre, E, f, c.x + tiembla, c.y, c.espejo, salto);
+  pintaObjeto(c, E, f, c.x + tiembla, c.y, salto);
 }
 function vida(c, t, dt, i) {
   if (c.estado === "ausente" || c.estado === "frito") return;
@@ -2298,7 +2354,8 @@ function bucle(t) {
 const MANIQUIES = new URLSearchParams(location.search).has("maniquies") ? { senor: "orco", guardia: "esqueleto", reina: "bruja" } : {};
 const nombres = Object.keys(ENT);
 const hojas = [...new Set(CORTE.filter(d => !DE_BAJA.includes(d.id)).flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
-Promise.all([...nombres, "sala", "delante", "antorcha", ...hojas].map(carga)).then(() => {
+Promise.all([...nombres, "sala", "delante", "antorcha", "objetos", ...hojas].map(carga)).then(() => {
+  nombres.forEach(midaCabezas);
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
   despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
   fila = [];                               // la sala amanece vacía: los súbditos entran al quitar el pergamino de la mañana
