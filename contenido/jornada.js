@@ -43,7 +43,7 @@ rachas: {
 
 // MÚSICA: lo que pregunta el músico al Señor Oscuro cada vez que empieza una pieza. Si no le gusta, el jugador toca
 // al músico y el Señor manda callar.
-musica: ["¿Os gusta la música, mi señor?", "¿Os agrada esta pieza, mi señor?", "¿Va bien así la música, mi señor?", "¿Es de vuestro gusto, mi señor? La he compuesto yo"],
+musica: ["Mi señor, ¿os gusta la música?", "Mi malignidad, ¿os agrada esta pieza?", "Vuestra Oscuridad, ¿va bien así la música?", "Mi señor, ¿es de vuestro gusto? La he compuesto yo"],
 
 // AMANECER: al quitar el pergamino de la mañana, mientras entran los primeros súbditos, dos de los goblins
 // secretarios comentan el día, uno detrás de otro. {dia} es el día de mandato y {faltan} los días que quedan para
@@ -58,9 +58,81 @@ amanecer: {
 // CUENTA: lo que dice el escriba cada cuatro sentencias y cuando el Señor Oscuro pregunta «¿Cuántos quedan?». {n} es el número de
 // súbditos que faltan por atender hoy (contando al que está delante). `pocos` es para cuando quedan 2 o 3.
 cuenta: {
-  quedan: ["Quedan {n}, mi señor", "{n}, mi señor. Los he contado dos veces", "Aún quedan {n}, mi señor. Lo siento", "{n} más, mi señor, y a cenar", "Quedan {n}. La cola llega hasta el foso"],
-  pocos:  ["Solo {n}, mi señor. Ya huele a cena", "Quedan {n}, mi señor. Casi estamos"],
-  uno:    ["Queda uno, mi señor", "El último, mi señor. Lo juro por mi pluma"],
+  quedan: ["Mi señor, quedan {n}", "Mi malignidad, {n}. Los he contado dos veces", "Mi señor, aún quedan {n}. Lo siento", "Vuestra Oscuridad, {n} más y a cenar", "Mi señor, quedan {n}. La cola llega hasta el foso"],
+  pocos:  ["Mi señor, solo {n}. Ya huele a cena", "Mi malignidad, quedan {n}. Casi estamos"],
+  uno:    ["Mi señor, queda uno", "Mi malignidad, el último. Lo juro por mi pluma"],
+},
+
+// RESPUESTAS: lo que le contestan al Señor Oscuro cuando suelta una de sus frases de viva voz (lista SUELTAS de
+// sala.html: cada frase lleva la clave de aquí). Al acabar el audio contesta UNO, al azar entre los que estén en la
+// sala: [quién, frase]. Quién: escriba · politico · teclista · tesorero · reina · guardias (uno de los dos del trono).
+// Los goblins empiezan siempre por el tratamiento («Mi señor», «Mi malignidad», «Vuestra Oscuridad»…) y jamás dicen
+// «Majestad». {n} son los súbditos que quedan por atender hoy. Delante de cada clave, lo que dice el Señor Oscuro.
+respuestas: {
+  // «¿Desde cuándo admitimos a sabandijas en el reino?»
+  sabandijas: [["politico", "Mi señor, desde que votan. Fue idea vuestra"], ["escriba", "Mi malignidad, desde el edicto doce. Lo firmasteis"], ["tesorero", "Vuestra Oscuridad, las sabandijas también tributan"]],
+  // «¿Alguien ha limpiado el trono esta mañana?»
+  limpiado_trono: [["escriba", "Mi señor, yo no. Yo soy de letras"], ["tesorero", "Mi malignidad, despedimos al de la limpieza. Ahorro"], ["guardias", "¡MI SEÑOR, LE TOCABA AL OTRO GUARDIA!"], ["reina", "YO NO PIENSO TOCARLO, CARI"]],
+  // «¿Quién ha dejado entrar a tanta gente?»
+  tanta_gente: [["escriba", "Mi señor, vos. Firmasteis «puertas abiertas»"], ["politico", "Mi malignidad, cada uno de esos es un voto"], ["guardias", "¡MI SEÑOR, TRAÍAN TODOS CITA!"]],
+  // «¡Recordadme por qué no los matamos a todos!»
+  matamos_a_todos: [["tesorero", "Mi malignidad, porque los muertos no pagan impuestos"], ["politico", "Mi señor, porque los muertos no votan. Aún"], ["escriba", "Mi tenebroso señor, serían demasiadas actas de defunción"]],
+  // «Este trono no se inventó para estar cómodo.»
+  trono_incomodo: [["tesorero", "Mi señor, un cojín no entra en el presupuesto"], ["escriba", "Mi malignidad, son calaveras. No dan más de sí"], ["reina", "PUES EL MÍO ES COMODÍSIMO, CARI"]],
+  // «¿Falta mucho para la cena?»
+  la_cena: [["escriba", "Mi señor, faltan {n} súbditos. Y luego, la cena"], ["tesorero", "Mi malignidad, hoy hay sopa. Es lo que da el arca"], ["reina", "CENARÁS CUANDO ACABES CON TODOS, AMOR"]],
+  // «En mis tiempos el pueblo temblaba. Ahora rellena formularios.»
+  formularios: [["escriba", "Mi señor, tiemblan igual. Mirad qué letra traen"], ["politico", "Mi malignidad, el formulario asusta más que la maza"], ["tesorero", "Vuestra Oscuridad, cada formulario lleva tasa. Cobramos"]],
+  // «Que alguien abra una ventana, huele a aldeano.»
+  huele_a_aldeano: [["escriba", "Mi señor, las tapiasteis en el último asedio"], ["teclista", "Mi malignidad, yo creía que era el político"], ["guardias", "¡MI SEÑOR, LA TORRE NO TIENE VENTANAS!"]],
+  // «¿Conquisté el reino para esto?»
+  para_esto: [["politico", "Mi señor, conquistar es fácil. Lo difícil es gobernar"], ["escriba", "Mi malignidad, para esto y para {n} más"], ["reina", "TE DIJE QUE CONQUISTARAS UNO MÁS PEQUEÑO"]],
+  // «¿A quién hay que fulminar para que me traigan vino?»
+  vino: [["tesorero", "Mi señor, a mí no. El vino ya viene de camino"], ["teclista", "Mi malignidad, a mí tampoco: yo solo toco"], ["guardias", "¡MI SEÑOR, AL COPERO YA LO FULMINASTEIS AYER!"]],
+  // «El siguiente que me llame Majestad va a la mazmorra.»
+  majestad: [["politico", "Mi señor, ¿y «Alteza»? Pregunto por un amigo"], ["escriba", "Mi malignidad, apuntado: «Majestad», mazmorra"], ["guardias", "¡MI SEÑOR, YA HAY CELDA PREPARADA!"]],
+  // «Yo quería ser un tirano, no un funcionario.»
+  tirano_funcionario: [["politico", "Mi señor, hoy en día viene a ser lo mismo"], ["escriba", "Mi malignidad, el funcionario soy yo. Vos firmáis"], ["tesorero", "Vuestra Oscuridad, el funcionario al menos cobra"]],
+  // «¿Alguien sabe dónde he puesto mi capa buena?»
+  capa_buena: [["escriba", "Mi señor, la lleváis puesta"], ["tesorero", "Mi malignidad, la empeñamos. Era algo temporal"], ["reina", "EN LA TINTORERÍA, CARI. TENÍA SANGRE"]],
+  // «Hoy me he levantado magnánimo. ¡Se me pasará!»
+  magnanimo: [["politico", "Mi señor, aguantad así hasta las elecciones"], ["tesorero", "Mi malignidad, que se os pase pronto: sale caro"], ["escriba", "Vuestra Oscuridad, lo apunto por si no se repite"]],
+  // «Escriba, apunta: mañana no viene nadie.»
+  manana_nadie: [["escriba", "Mi señor, apuntado. Vendrán igual"], ["escriba", "Mi malignidad, eso mismo apunté ayer"], ["escriba", "Vuestra Oscuridad, lo apunto. No servirá de nada"]],
+  // «¿Por qué todos empiezan con "Oh, Señor Oscuro"?»
+  oh_senor_oscuro: [["escriba", "Mi señor, lo pone el formulario. Casilla uno"], ["politico", "Mi malignidad, probaron «Eh, tú» y acabó mal"], ["teclista", "Mi señor, porque «Oh» afina mejor que «Eh»"]],
+  // «Me duele el yelmo.»
+  duele_el_yelmo: [["escriba", "Mi señor, eso es la cabeza. El yelmo no duele"], ["teclista", "Mi malignidad, ¿toco más bajito?"], ["reina", "PUES QUÍTATELO, AMOR. AH, NO, QUE NO SALE"]],
+  // «Que conste que yo avisé de que gobernar era aburrido.»
+  gobernar_aburrido: [["escriba", "Mi señor, consta. Folio tres, con buena letra"], ["politico", "Mi malignidad, por eso lo llaman «legislatura»"], ["teclista", "Mi señor, para eso estoy yo. ¿Otra pieza?"]],
+  // «¿Seguro que no se puede hacer esto por carta?»
+  por_carta: [["escriba", "Mi señor, las cartas tendría que leerlas yo"], ["tesorero", "Mi malignidad, cada carta es un cuervo. Sale caro"], ["politico", "Vuestra Oscuridad, al votante le gusta veros el yelmo"]],
+  // «El mal no descansa. Y por lo visto yo tampoco.»
+  el_mal_no_descansa: [["escriba", "Mi señor, el mal no tiene vacaciones. Lo miré"], ["tesorero", "Mi malignidad, descansar no da monedas. Seguid"], ["reina", "DESCANSARÁS CUANDO SEAS UN ESPECTRO, CARI"]],
+  // «A ver, el siguiente, que se me enfría la sopa.»
+  la_sopa: [["tesorero", "Mi señor, la sopa fría alimenta igual y ahorra leña"], ["escriba", "Mi malignidad, quedan {n} súbditos y una sopa"], ["guardias", "¡MI SEÑOR, YA PASA EL SIGUIENTE!"]],
+  // «No recuerdo haber prometido audiencias diarias.»
+  audiencias_diarias: [["politico", "Mi señor, lo prometí yo en vuestro nombre. Campaña"], ["escriba", "Mi malignidad, lo firmasteis. Sin leerlo, como todo"], ["reina", "LO PROMETISTE EN LA BODA, CARI"]],
+  // «Si vuelvo a oír la palabra "vaca", arraso una aldea.»
+  vaca: [["escriba", "Mi señor, ¿y «res»? Lo pregunto por el registro"], ["tesorero", "Mi malignidad, arrasar aldeas baja la recaudación"], ["politico", "Mi señor, lo llamaremos «incidente bovino»"]],
+  // «¿Desde cuándo los esqueletos tienen quejas?»
+  esqueletos_quejas: [["politico", "Mi señor, desde que tienen gremio. Y abogado"], ["escriba", "Mi malignidad, desde que aprendieron a escribir"], ["tesorero", "Vuestra Oscuridad, al menos no piden de comer"]],
+  // «Reina mía, no me mires así.»
+  reina_mia: [["reina", "TE MIRO COMO ME DA LA GANA, CARI"], ["reina", "NO TE MIRO A TI. MIRO LA COLA QUE QUEDA"], ["reina", "ASÍ MIRABA MI MADRE. Y CONQUISTÓ TRES REINOS"]],
+  // «Tengo un ejército de sombras y me paso el día sellando papeles.»
+  ejercito_de_sombras: [["escriba", "Mi señor, las sombras no saben sellar. Se probó"], ["tesorero", "Mi malignidad, las sombras al menos no cobran"], ["guardias", "¡MI SEÑOR, LAS SOMBRAS ESTÁN DE PERMISO!"]],
+  // «¿Quién ha tocado mi maza?»
+  mi_maza: [["guardias", "¡MI SEÑOR, YO NO! ¡HA SIDO EL OTRO!"], ["teclista", "Mi malignidad, solo la usé de metrónomo"], ["escriba", "Mi señor, la limpié yo. Tenía… restos"]],
+  // «Echo de menos las guerras. Eran más cortas.»
+  las_guerras: [["tesorero", "Mi señor, y más caras. Mucho más caras"], ["politico", "Mi malignidad, una guerra antes de votar siempre ayuda"], ["guardias", "¡MI SEÑOR, CUANDO QUERÁIS INVADIMOS ALGO!"]],
+  // «¡Guardias, más firmes! Que parezca que mando.»
+  guardias_firmes: [["guardias", "¡MÁS FIRMES, MI SEÑOR!"], ["guardias", "¡FIRMÍSIMOS, MI SEÑOR!"], ["guardias", "¡MANDÁIS, MI SEÑOR! ¡SE NOTA!"]],
+  // «Trescientos años de terror para acabar oyendo problemas de lindes.»
+  lindes: [["escriba", "Mi señor, los de lindes son cuatro de cada diez"], ["politico", "Mi malignidad, el linde es el terror del campo"], ["tesorero", "Mi señor, cada linde paga tasa. Dejadlos reñir"]],
+  // «Otro día sin que nadie intente derrocarme. ¡Qué desilusión!»
+  derrocarme: [["politico", "Mi señor, paciencia. Las elecciones ya llegan"], ["escriba", "Mi malignidad, hay lista de espera. Va despacio"], ["guardias", "¡MI SEÑOR, SI QUERÉIS LO INTENTAMOS NOSOTROS!"], ["reina", "NO ME DES IDEAS, AMOR"]],
+  // «¡Que pase el siguiente! Despacio. Sin prisa ninguna.»
+  sin_prisa: [["escriba", "Mi señor, despacio vienen. Quedan {n}"], ["teclista", "Mi malignidad, les pongo una marcha lenta"], ["guardias", "¡MI SEÑOR, YA PASA! ¡DESPACITO!"]],
 },
 
 // TESORO: lo que dice el tesorero cuando una sentencia le cuesta dinero al estado. Conceder algo que se paga

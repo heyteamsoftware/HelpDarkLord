@@ -413,17 +413,16 @@ const CORTE = [
     gestos: [[2, 2600], [3, 1500], [5, 1200], [7, 1700], [6, 1500]], atiende: [[4, 1100]],
     reaccion: { conceder: [[1, 110], [8, 380], [9, 700], [8, 240]], denegar: [[1, 110], [10, 380], [11, 700], [10, 240]],
                 matar: [[1, 110], [12, 420], [13, 900], [12, 280]], mazmorra: [[1, 110], [14, 420], [15, 480], [14, 260], [15, 320]] } },
-  { id: "guardiaIzq", hoja: "guardia", voz: "guardias", vozDe: { mazmorra: "mazmorraIzquierdo" }, x: 70, y: 111, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]],
-    reaccion: { conceder: veces(2, [4, 220], [5, 220]), denegar: veces(2, [6, 260], [7, 260]), matar: veces(3, [8, 200], [9, 200]), mazmorra: [[3, 900]] } },
-  { id: "guardiaDer", hoja: "guardia", voz: "guardias", vozDe: { mazmorra: "mazmorraDerecho" }, x: 125, y: 151, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]], anda: [12, 13, 14, 15],
-    reaccion: { conceder: veces(2, [4, 220], [5, 220]), denegar: veces(2, [6, 260], [7, 260]), matar: veces(3, [8, 200], [9, 200]), mazmorra: [[10, 450], [11, 450]] } },
+  // Los guardias no reaccionan a las sentencias (no llevan `reaccion`): están de guardia, impasibles. Solo se mueven
+  // cuando les toca a ellos: llevarse al preso, cargar contra el gentío, o cuadrarse si el Señor Oscuro les habla.
+  { id: "guardiaIzq", hoja: "guardia", voz: "guardias", x: 70, y: 111, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]] },
+  { id: "guardiaDer", hoja: "guardia", voz: "guardias", x: 125, y: 151, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]], anda: [12, 13, 14, 15] },
   // Refuerzos: dos guardias más que esperan fuera (por donde se llevan a los presos) y solo entran cuando la sala se
   // llena, a plantarse a los lados de la alfombra entre el gentío y el trono. Cuando se vacía, se van.
   ...[["refuerzoA", 150, 151, { refuerzo: true, puesto: CORDON[0] }], ["refuerzoB", 168, 153, { refuerzo: true, puesto: CORDON[1] }],
       // y dos más que solo entran a desalojar la sala cuando se llena del todo
       ["refuerzoC", 160, 152, { desalojo: true }], ["refuerzoD", 178, 154, { desalojo: true }]].map(([id, x, y, mas]) => ({
-    id, hoja: "guardia", voz: "guardias", x, y, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]], anda: [12, 13, 14, 15], ...mas,
-    reaccion: { conceder: veces(2, [4, 220], [5, 220]), denegar: veces(2, [6, 260], [7, 260]), matar: veces(3, [8, 200], [9, 200]), mazmorra: [[3, 900]] } })),
+    id, hoja: "guardia", voz: "guardias", x, y, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]], anda: [12, 13, 14, 15], ...mas })),
   { id: "reina", hoja: "reina", voz: "reina", x: 121, y: 120, espejo: true, sombra: false, parpadea: 1, gestos: [[2, 2200], [3, 1800]], habladora: 0.6,
     reaccion: { conceder: [[4, 500], [5, 700]], denegar: [[6, 500], [7, 700]], matar: veces(3, [8, 220], [9, 220]), mazmorra: [[10, 700], [11, 700]] } },
   // LOS SECRETARIOS: cuatro goblins pequeños, cada uno en su mesa, en dos filas de dos abajo a la derecha y todos
@@ -611,8 +610,9 @@ function atras() {                         // todo el gentío de vuelta a su sit
   });
 }
 function reacciona(d) {                    // toda la corte reacciona a la decisión, cada uno con su retardo
-  // Los que comparten dibujo (los guardias) hacen el mismo gesto: para que no parezcan un espejo, salen escalonados
-  // (uno, y al rato el siguiente, en orden distinto cada vez) y cada uno lo hace a su ritmo, algo más vivo o más lento.
+  // Si varios comparten dibujo hacen el mismo gesto: para que no parezcan un espejo, salen escalonados (uno, y al
+  // rato el siguiente, en orden distinto cada vez) y cada uno a su ritmo, algo más vivo o más lento. (Los guardias,
+  // que eran el caso, ya no reaccionan a las sentencias.)
   const turno = {};
   corte.filter(a => a.reaccion && a.reaccion[d] && !a.ausente).sort(() => Math.random() - 0.5).forEach(a => { (turno[a.hoja] = turno[a.hoja] || []).push(a); });
   corte.forEach(a => {
@@ -909,26 +909,59 @@ const VOCES = {
 };
 // Frases sueltas del Señor Oscuro: cada cierto número de decisiones, entre un súbdito y el siguiente, suelta una al
 // azar, de viva voz (sin bocadillo: el texto se apunta solo para saber qué dice el audio). Para añadir otra basta una
-// línea más: [audio, lo que dice]. A la marcada "cuenta" le responde
-// el escriba con los que quedan por atender hoy: es el contador de la jornada. Esa misma pregunta la hace también al
-// tocarle (zonaSenor). Si tras la sentencia ya va a hablar otro de la corte, la frase suelta espera a la siguiente.
+// línea más: [audio, lo que dice, clave]. La clave dice quién le contesta cuando acaba de hablar: a la marcada
+// "cuenta", el escriba con los que quedan por atender hoy (es el contador de la jornada, y esa misma pregunta la hace
+// también al tocarle, zonaSenor); a las demás, uno de la corte (goblins, guardias o la Reina) con una de las frases
+// de JORNADA.respuestas[clave] (contenido/jornada.js). Salen barajadas: no repite ninguna hasta haberlas dicho todas.
+// Si tras la sentencia ya va a hablar otro de la corte, la frase suelta espera a la siguiente.
 const SUELTAS = [
   ["assets/audio/cuantos_quedan.m4a", "¿Cuántos quedan?", "cuenta"],
-  ["assets/audio/sabandijas.m4a", "¿Desde cuándo admitimos a sabandijas en el reino?"],
-  ["assets/audio/limpiado_trono.m4a", "¿Alguien ha limpiado el trono esta mañana?"],
+  ["assets/audio/sabandijas.m4a", "¿Desde cuándo admitimos a sabandijas en el reino?", "sabandijas"],
+  ["assets/audio/limpiado_trono.m4a", "¿Alguien ha limpiado el trono esta mañana?", "limpiado_trono"],
+  ["assets/audio/suelta_01_tanta_gente.m4a", "¿Quién ha dejado entrar a tanta gente?", "tanta_gente"],
+  ["assets/audio/suelta_02_matamos_a_todos.m4a", "¡Recordadme por qué no los matamos a todos!", "matamos_a_todos"],
+  ["assets/audio/suelta_03_trono_incomodo.m4a", "Este trono no se inventó para estar cómodo.", "trono_incomodo"],
+  ["assets/audio/suelta_04_la_cena.m4a", "¿Falta mucho para la cena?", "la_cena"],
+  ["assets/audio/suelta_05_formularios.m4a", "En mis tiempos el pueblo temblaba. Ahora rellena formularios.", "formularios"],
+  ["assets/audio/suelta_06_huele_a_aldeano.m4a", "Que alguien abra una ventana, huele a aldeano.", "huele_a_aldeano"],
+  ["assets/audio/suelta_07_para_esto.m4a", "¿Conquisté el reino para esto?", "para_esto"],
+  ["assets/audio/suelta_08_vino.m4a", "¿A quién hay que fulminar para que me traigan vino?", "vino"],
+  ["assets/audio/suelta_09_majestad.m4a", "El siguiente que me llame Majestad va a la mazmorra.", "majestad"],
+  ["assets/audio/suelta_10_tirano_funcionario.m4a", "Yo quería ser un tirano, no un funcionario.", "tirano_funcionario"],
+  ["assets/audio/suelta_11_capa_buena.m4a", "¿Alguien sabe dónde he puesto mi capa buena?", "capa_buena"],
+  ["assets/audio/suelta_12_magnanimo.m4a", "Hoy me he levantado magnánimo. ¡Se me pasará!", "magnanimo"],
+  ["assets/audio/suelta_13_manana_nadie.m4a", "Escriba, apunta: mañana no viene nadie.", "manana_nadie"],
+  ["assets/audio/suelta_14_oh_senor_oscuro.m4a", "¿Por qué todos empiezan con «Oh, Señor Oscuro»?", "oh_senor_oscuro"],
+  ["assets/audio/suelta_15_duele_el_yelmo.m4a", "Me duele el yelmo.", "duele_el_yelmo"],
+  ["assets/audio/suelta_16_gobernar_aburrido.m4a", "Que conste que yo avisé de que gobernar era aburrido.", "gobernar_aburrido"],
+  ["assets/audio/suelta_17_por_carta.m4a", "¿Seguro que no se puede hacer esto por carta?", "por_carta"],
+  ["assets/audio/suelta_18_el_mal_no_descansa.m4a", "El mal no descansa. Y por lo visto yo tampoco.", "el_mal_no_descansa"],
+  ["assets/audio/suelta_19_la_sopa.m4a", "A ver, el siguiente, que se me enfría la sopa.", "la_sopa"],
+  ["assets/audio/suelta_20_audiencias_diarias.m4a", "No recuerdo haber prometido audiencias diarias.", "audiencias_diarias"],
+  ["assets/audio/suelta_21_vaca.m4a", "Si vuelvo a oír la palabra «vaca», arraso una aldea.", "vaca"],
+  ["assets/audio/suelta_22_esqueletos_quejas.m4a", "¿Desde cuándo los esqueletos tienen quejas?", "esqueletos_quejas"],
+  ["assets/audio/suelta_23_reina_mia.m4a", "Reina mía, no me mires así.", "reina_mia"],
+  ["assets/audio/suelta_24_ejercito_de_sombras.m4a", "Tengo un ejército de sombras y me paso el día sellando papeles.", "ejercito_de_sombras"],
+  ["assets/audio/suelta_25_mi_maza.m4a", "¿Quién ha tocado mi maza?", "mi_maza"],
+  ["assets/audio/suelta_26_las_guerras.m4a", "Echo de menos las guerras. Eran más cortas.", "las_guerras"],
+  ["assets/audio/suelta_27_guardias_firmes.m4a", "¡Guardias, más firmes! Que parezca que mando.", "guardias_firmes"],
+  ["assets/audio/suelta_28_lindes.m4a", "Trescientos años de terror para acabar oyendo problemas de lindes.", "lindes"],
+  ["assets/audio/suelta_29_derrocarme.m4a", "Otro día sin que nadie intente derrocarme. ¡Qué desilusión!", "derrocarme"],
+  ["assets/audio/suelta_30_sin_prisa.m4a", "¡Que pase el siguiente! Despacio. Sin prisa ninguna.", "sin_prisa"],
 ];
 const CADA_SUELTA = [3, 6];                    // decisiones entre una frase suelta y la siguiente (al azar entre los dos)
 VOCES.suelta = SUELTAS.map(s => s[0]);
 let faltanSuelta = Math.round(entre(2, 4));
 const voces = {}, ultimaVoz = {};
 for (const d in VOCES) voces[d] = VOCES[d].map(u => { const a = new Audio(u); a.preload = "auto"; return a; });
-let sonando = null;
+let sonando = null, turnoVoz = 0;          // turnoVoz: cuántas voces han sonado (para saber si a una la cortó otra)
 function suena(d, i) {                     // i: cuál de la lista (si no se dice, una al azar que no sea la de antes)
   const lista = voces[d];
   if (!lista) return;
   if (i === undefined) do i = Math.floor(Math.random() * lista.length); while (lista.length > 1 && i === ultimaVoz[d]);
   ultimaVoz[d] = i;
   if (sonando) sonando.pause();            // si aún hablaba la anterior, se corta
+  turnoVoz++;
   sonando = lista[i]; sonando.currentTime = 0;
   sonando.play().catch(() => {});          // el navegador solo deja sonar tras una pulsación real
 }
@@ -940,23 +973,59 @@ function sueltaFrase(i) {
   }
   if (ocupado) return;                     // ya está despachando al siguiente: se la calla
   const quedan = POR_DIA - hoy.n;
-  if (i === undefined && quedan <= 0 && ultimaVoz.suelta !== CUENTA) ultimaVoz.suelta = CUENTA;   // despachado el último no pregunta cuántos quedan
+  if (i === undefined) i = sacaSuelta(quedan);
   suena("suelta", i);
-  const s = actor("senor"), cual = ultimaVoz.suelta;
+  const s = actor("senor"), cual = ultimaVoz.suelta, clip = sonando, mio = turnoVoz;
   if (!s) return;
-  if (!s.ocupado) { s.cola = [[0, sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200]]; s.hasta = 0; }   // deja lo que hiciera y habla de frente
+  const dura = isFinite(clip.duration) ? clip.duration * 1000 : 2200;
+  if (!s.ocupado) { s.cola = [[0, dura]]; s.hasta = 0; }   // deja lo que hiciera y habla de frente
   bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });   // cuando habla él, la corte calla
-  if (cual === CUENTA && quedan > 0) {     // el escriba le responde en cuanto acaba la pregunta
-    const dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200;
-    preguntaHasta = performance.now() + dura + 2500;
-    setTimeout(respondeEscriba, dura + 250);
+  if (cual === CUENTA && quedan > 0) preguntaHasta = performance.now() + dura + 2500;
+  // le contestan en cuanto acaba de hablar; si lo corta otra voz (una sentencia), se queda sin respuesta
+  clip.addEventListener("ended", () => { if (mio === turnoVoz) setTimeout(() => { if (mio === turnoVoz) contestan(cual); }, 250); }, { once: true });
+}
+let bolsaSueltas = [];                         // las frases que le quedan por decir de esta vuelta, barajadas
+function sacaSuelta(quedan) {
+  const vale = i => !(i === CUENTA && quedan <= 0) && (i === CUENTA || !SUELTAS[i][2] || !J.respuestas || !J.respuestas[SUELTAS[i][2]] || quienesContestan(SUELTAS[i][2], quedan).length);
+  for (let vuelta = 0; vuelta < 2; vuelta++) {
+    const k = bolsaSueltas.findIndex(vale);                // la primera que venga a cuento (hay quien le conteste)
+    if (k >= 0) return bolsaSueltas.splice(k, 1)[0];
+    bolsaSueltas = SUELTAS.map((_, i) => i).filter(i => i !== ultimaVoz.suelta).sort(() => Math.random() - 0.5);
   }
+  return CUENTA;
+}
+// Quién puede contestar a una frase suelta: de los apuntados en JORNADA.respuestas, los que están en su sitio.
+const GUARDIAS_DEL_TRONO = ["guardiaIzq", "guardiaDer"];
+const enSuSitio = a => !!a && !a.ausente && !a.oculto && !a.ocupado && !a.andando && !(a.ruta && a.ruta.length);
+function quienesContestan(clave, quedan) {
+  return ((J.respuestas || {})[clave] || []).filter(([id, frase]) =>
+    (id === "guardias" ? GUARDIAS_DEL_TRONO.some(g => enSuSitio(actor(g))) : enSuSitio(actor(id))) && !(frase.includes("{n}") && quedan < 2));
+}
+// El gesto con que acompaña cada uno su respuesta (fotogramas de su hoja; ver las fichas de CORTE)
+const GESTO_RESPUESTA = {
+  escriba: [[[5, 900], [6, 450]], [[8, 260], [9, 260], [8, 260], [9, 260]], [[2, 700]]], politico: [[[4, 500], [5, 500], [4, 500]], [[2, 1000]], [[15, 1100]]],
+  teclista: [[[6, 900]], [[7, 700]]], tesorero: [[[2, 1200]], [[3, 1100]], [[1, 320], [0, 320], [1, 320]]],
+  reina: [[[2, 1400]], [[3, 1400]], [[6, 500], [7, 700]]], guardias: [[[3, 1100]]],
+};
+function contestan(cual) {                     // acabó de hablar el Señor Oscuro: le contesta uno (o el escriba le da la cuenta)
+  const quedan = POR_DIA - hoy.n, clave = SUELTAS[cual] && SUELTAS[cual][2];
+  if (cual === CUENTA) { if (quedan > 0) respondeEscriba(); return; }
+  if (!clave || cerrado || cerrando || pausado || anuncio) return;
+  const ops = quienesContestan(clave, quedan);
+  if (!ops.length) return;
+  const [id, frase] = azar(ops), guardias = GUARDIAS_DEL_TRONO.map(actor).filter(enSuSitio);
+  const a = id === "guardias" ? azar(guardias) : actor(id);
+  quitaCorte(); dice(a, frase.replace("{n}", quedan), performance.now(), true);
+  const gesto = azar(GESTO_RESPUESTA[id] || [[]]);
+  (id === "guardias" ? guardias : [a]).forEach((x, k) => {   // los guardias se cuadran los dos, uno un poco después
+    if (gesto.length) { x.cola = [...(k ? [[0, 260]] : []), ...gesto.map(p => [...p])]; x.hasta = 0; }
+  });
 }
 function respondeEscriba() {               // «Quedan 12, mi señor»: frases en contenido/jornada.js (cuenta)
   const e = actor("escriba"), quedan = POR_DIA - hoy.n, C = J.cuenta || {};
   if (!e || e.ausente || cerrado || quedan <= 0) return;
   const lista = quedan === 1 ? C.uno : quedan <= 3 && C.pocos ? C.pocos : C.quedan;
-  const frase = lista && lista.length ? azar(lista).replace("{n}", quedan) : quedan === 1 ? "Queda uno, mi señor" : `Quedan ${quedan}, mi señor`;
+  const frase = lista && lista.length ? azar(lista).replace("{n}", quedan) : quedan === 1 ? "Mi señor, queda uno" : `Mi señor, quedan ${quedan}`;
   quitaCorte(); dice(e, frase, performance.now(), true);
   if (!e.ocupado) { e.cola = [[5, 900], [6, 450]]; e.hasta = 0; }     // levanta la hoja, la mira y la deja en el montón
 }
