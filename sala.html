@@ -124,6 +124,7 @@
 <script src="assets/iso/enteros.js?v=__VERSION__"></script>
 <script src="assets/iso/sprites.js?v=__VERSION__"></script>
 <script src="assets/iso/bocas.js?v=__VERSION__"></script>
+<script src="assets/audio/dichos.js?v=__VERSION__"></script>
 <!-- Contenido escrito (si falta alguno, el juego usa las frases de reserva de más abajo) -->
 <script src="contenido/peticiones.js?v=__VERSION__"></script>
 <script src="contenido/comentarios.js?v=__VERSION__"></script>
@@ -672,6 +673,20 @@ function porDecir(donde, txt) {            // deja en `donde` el texto entero si
 }
 const destapa = (tr, n) => { tr.vis.data = tr.txt.slice(0, n); tr.resto.textContent = tr.txt.slice(n); };
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
+// Frases de la corte con voz grabada (por ahora, los goblins): si lo que va a decir un bocadillo está en DICHOS
+// (assets/audio/dichos.js, que saca tools/dichos.py de la lista contenido/dichos.txt), además de escribirse suena. Y
+// entonces mandan el audio: las letras salen a lo que dura el clip y la boca se abre y se cierra con la voz (`boca`:
+// un 1 o un 0 por cada PASO_BOCA milisegundos del clip). De la corte solo suena uno a la vez, y si habla el Señor
+// Oscuro se callan.
+const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
+const vocesCorte = {};
+for (const f in DICHO) { const a = new Audio(DICHO[f].a); a.preload = "auto"; vocesCorte[f] = a; }
+let vozCorte = null;                       // el clip de la corte que está sonando
+function callaVozCorte() {                 // se acabó: fuera el audio y el bocadillo que lo decía
+  if (!vozCorte) return;
+  vozCorte.pause(); vozCorte = null;
+  bocadillos = bocadillos.filter(b => { if (b.voz) b.e.remove(); return !b.voz; });
+}
 // El Señor Oscuro habla solo de viva voz: mientras suena un clip suyo mueve la cabeza (fotogramas de cabeceo de su
 // hoja, tabla `cabeza` de la ficha: [1 píxel abajo, 2 píxeles abajo]) al compás de CABECEO.
 const MS_CABEZA = 130, CABECEO = [0, 1, 2, 2, 1, 0, 0, 1, 1, 0];   // despacio: más deprisa parecía un temblor
@@ -838,7 +853,16 @@ function dice(quien, frase, t, deCorte = false) {
   if (!quien || quien.id === "senor") return;              // el Señor Oscuro no lleva bocadillos: lo suyo es todo hablado (clips de voz)
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
   const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); juego.appendChild(e);
-  bocadillos.push({ e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) });
+  const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
+  const v = vocesCorte[frase];
+  if (v) {                                 // tiene voz grabada: suena, y el bocadillo va a su compás
+    const d = DICHO[frase], fin = b.h.cuando[b.h.cuando.length - 1] || 1;
+    b.h.cuando = b.h.cuando.map(c => c * d.ms * 0.88 / fin);
+    b.hasta = Math.max(b.hasta, t + d.ms + 900); b.voz = v; b.boca = d.boca;
+    if (vozCorte) vozCorte.pause();
+    vozCorte = v; v.currentTime = 0; v.play().catch(() => {});
+  }
+  bocadillos.push(b);
 }
 function colaReacciona(d, t) {             // los que esperan también opinan de lo que acaban de ver
   const gesto = { conceder: "salto", denegar: "mira", matar: "tiembla", mazmorra: "mira" }[d];
@@ -961,6 +985,7 @@ function suena(d, i) {                     // i: cuál de la lista (si no se dic
   if (i === undefined) do i = Math.floor(Math.random() * lista.length); while (lista.length > 1 && i === ultimaVoz[d]);
   ultimaVoz[d] = i;
   if (sonando) sonando.pause();            // si aún hablaba la anterior, se corta
+  callaVozCorte();                         // y si hablaba un goblin, se calla: habla el Señor Oscuro
   turnoVoz++;
   sonando = lista[i]; sonando.currentTime = 0;
   sonando.play().catch(() => {});          // el navegador solo deja sonar tras una pulsación real
@@ -1581,7 +1606,12 @@ function bucle(t) {
   // quién está hablando ahora mismo (para moverle la boca) y cuánto lleva dicho cada uno
   hablan.clear(); lee(t);
   if (lectura && lectura.quien && bocaAbierta(lectura.h, t)) hablan.add(lectura.quien);
-  for (const b of bocadillos) { dichas(b.h, t); if (bocaAbierta(b.h, t)) hablan.add(b.quien); }
+  for (const b of bocadillos) {
+    const suena = b.voz && !b.voz.paused, ms = suena ? b.voz.currentTime * 1000 : 0;       // con su voz sonando, manda el audio
+    dichas(b.h, suena ? b.h.ini + ms : b.voz && b.voz.ended ? Infinity : t);
+    if (suena ? b.boca[Math.floor(ms / PASO_VOZ)] === "1" : !(b.voz && b.voz.ended) && bocaAbierta(b.h, t)) hablan.add(b.quien);
+  }
+  if (vozCorte && !bocadillos.some(b => b.voz === vozCorte)) { vozCorte.pause(); vozCorte = null; }   // se fue su bocadillo: calla
   if (preguntaMusica && t > preguntaMusica && tocando() && !anuncio && !cerrando && !ocupado && !bocadillos.some(b => b.deCorte)) {
     const m = corte.find(a => a.toca && !a.ausente && !a.oculto), frases = J.musica || [];
     preguntaMusica = 0;

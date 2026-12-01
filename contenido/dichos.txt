@@ -1,0 +1,57 @@
+# Frases de la corte con voz grabada: archivo de assets/audio <TAB> frase tal cual sale en el bocadillo.
+# Tras tocar esta lista: python -P tools/dichos.py
+goblin_01_puertas_abiertas.m4a	Mi señor, vos. Firmasteis «puertas abiertas»
+goblin_02_un_voto.m4a	Mi malignidad, cada uno de esos es un voto
+goblin_03_muertos_impuestos.m4a	Mi malignidad, porque los muertos no pagan impuestos
+goblin_04_muertos_no_votan.m4a	Mi señor, porque los muertos no votan. Aún
+goblin_05_actas_defuncion.m4a	Mi tenebroso señor, serían demasiadas actas de defunción
+goblin_06_cojin.m4a	Mi señor, un cojín no entra en el presupuesto
+goblin_07_calaveras.m4a	Mi malignidad, son calaveras. No dan más de sí
+goblin_08_hoy_hay_sopa.m4a	Mi malignidad, hoy hay sopa. Es lo que da el arca
+goblin_09_tiemblan_igual.m4a	Mi señor, tiemblan igual. Mirad qué letra traen
+goblin_10_formulario_asusta.m4a	Mi malignidad, el formulario asusta más que la maza
+goblin_11_formulario_tasa.m4a	Vuestra Oscuridad, cada formulario lleva tasa. Cobramos
+goblin_12_tapiasteis.m4a	Mi señor, las tapiasteis en el último asedio
+goblin_13_era_el_politico.m4a	Mi malignidad, yo creía que era el político
+goblin_14_conquistar_facil.m4a	Mi señor, conquistar es fácil. Lo difícil es gobernar
+goblin_15_vino_de_camino.m4a	Mi señor, a mí no. El vino ya viene de camino
+goblin_16_yo_solo_toco.m4a	Mi malignidad, a mí tampoco: yo solo toco
+goblin_17_alteza.m4a	Mi señor, ¿y «Alteza»? Pregunto por un amigo
+goblin_18_majestad_mazmorra.m4a	Mi malignidad, apuntado: «Majestad», mazmorra
+goblin_19_lo_mismo.m4a	Mi señor, hoy en día viene a ser lo mismo
+goblin_20_funcionario_soy_yo.m4a	Mi malignidad, el funcionario soy yo. Vos firmáis
+goblin_21_funcionario_cobra.m4a	Vuestra Oscuridad, el funcionario al menos cobra
+goblin_22_la_llevais_puesta.m4a	Mi señor, la lleváis puesta
+goblin_23_la_empenamos.m4a	Mi malignidad, la empeñamos. Era algo temporal
+goblin_24_aguantad.m4a	Mi señor, aguantad así hasta las elecciones
+goblin_25_se_os_pase.m4a	Mi malignidad, que se os pase pronto: sale caro
+goblin_26_por_si_no_se_repite.m4a	Vuestra Oscuridad, lo apunto por si no se repite
+goblin_27_vendran_igual.m4a	Mi señor, apuntado. Vendrán igual
+goblin_28_apunte_ayer.m4a	Mi malignidad, eso mismo apunté ayer
+goblin_29_no_servira.m4a	Vuestra Oscuridad, lo apunto. No servirá de nada
+goblin_30_casilla_uno.m4a	Mi señor, lo pone el formulario. Casilla uno
+goblin_31_eh_tu.m4a	Mi malignidad, probaron «Eh, tú» y acabó mal
+goblin_32_oh_afina.m4a	Mi señor, porque «Oh» afina mejor que «Eh»
+goblin_33_es_la_cabeza.m4a	Mi señor, eso es la cabeza. El yelmo no duele
+goblin_34_mas_bajito.m4a	Mi malignidad, ¿toco más bajito?
+goblin_35_folio_tres.m4a	Mi señor, consta. Folio tres, con buena letra
+goblin_36_legislatura.m4a	Mi malignidad, por eso lo llaman «legislatura»
+goblin_37_otra_pieza.m4a	Mi señor, para eso estoy yo. ¿Otra pieza?
+goblin_38_leer_cartas.m4a	Mi señor, las cartas tendría que leerlas yo
+goblin_39_cuervo.m4a	Mi malignidad, cada carta es un cuervo. Sale caro
+goblin_40_veros_el_yelmo.m4a	Vuestra Oscuridad, al votante le gusta veros el yelmo
+goblin_41_sin_vacaciones.m4a	Mi señor, el mal no tiene vacaciones. Lo miré
+goblin_42_seguid.m4a	Mi malignidad, descansar no da monedas. Seguid
+goblin_43_sopa_fria.m4a	Mi señor, la sopa fría alimenta igual y ahorra leña
+goblin_44_campana.m4a	Mi señor, lo prometí yo en vuestro nombre. Campaña
+goblin_45_sin_leerlo.m4a	Mi malignidad, lo firmasteis. Sin leerlo, como todo
+goblin_46_res.m4a	Mi señor, ¿y «res»? Lo pregunto por el registro
+goblin_47_recaudacion.m4a	Mi malignidad, arrasar aldeas baja la recaudación
+goblin_48_incidente_bovino.m4a	Mi señor, lo llamaremos «incidente bovino»
+goblin_49_gremio_y_abogado.m4a	Mi señor, desde que tienen gremio. Y abogado
+goblin_50_aprendieron_a_escribir.m4a	Mi malignidad, desde que aprendieron a escribir
+goblin_51_no_piden_de_comer.m4a	Vuestra Oscuridad, al menos no piden de comer
+goblin_52_sombras_sellar.m4a	Mi señor, las sombras no saben sellar. Se probó
+goblin_53_sombras_no_cobran.m4a	Mi malignidad, las sombras al menos no cobran
+goblin_54_metronomo.m4a	Mi malignidad, solo la usé de metrónomo
+goblin_55_la_limpie_yo.m4a	Mi señor, la limpié yo. Tenía… restos
