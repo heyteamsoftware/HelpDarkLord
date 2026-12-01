@@ -4,7 +4,9 @@ Parte de la hoja de 16 fotogramas tal como salió de Gemini y de tools/hoja.py (
 assets/raw/senor_hoja_v1.png) y deja en assets/iso/senor.png:
 
   0-15   los mismos gestos, con los ojos SIEMPRE rojos: en «escucha» y «mira a un lado» venían blancos, y al matar
-         el destello traía el centro rosa pálido. Aquí lo claro del yelmo se pasa a rojo (rojo vivo en el destello).
+         el destello traía el centro rosa pálido. Aquí lo claro del yelmo se pasa a rojo, y después cada ojo se
+         sombrea para que brille en vez de ser una mancha plana: borde granate, rojo en medio, centro rojo vivo con
+         un punto de ascua, y un halo granate tenue en el yelmo de alrededor.
   16-31  cabeceo: los fotogramas en que habla (quieto, parpadeo, conceder, denegar, mazmorra) con la cabeza bajada 1 y 2
          píxeles. Alternándolos con el original mientras suena su voz, mueve la cabeza al hablar.
 
@@ -18,6 +20,7 @@ import shutil
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 ISO, ORIGEN = RAIZ / "assets" / "iso", RAIZ / "assets" / "raw" / "senor_hoja_v1.png"
@@ -35,6 +38,44 @@ OJOS = {
 CABECEA = {0: (0, 0), 1: (0, 0), 8: (0, -2), 9: (0, -2), 10: (0, -2), 11: (0, -2), 14: (2, -2), 15: (2, -2)}
 # la cabeza en el fotograma 0: columnas del centro (yelmo y barbilla) y de los lados (cuernos), con su última fila
 CENTRO, LADOS = (33, 47, 26), ((26, 32, 20), (48, 49, 20))
+
+
+# De fuera adentro: borde, medio, centro y ascua (el punto más hondo del ojo). El destello grande lleva su escala.
+BORDE, MEDIO, CENTRO_OJO, ASCUA = (122, 12, 30), (198, 24, 36), (242, 60, 48), (255, 122, 78)
+DESTELLO = [(170, 16, 34), (222, 40, 44), (250, 84, 58), (255, 146, 104)]
+HALO, FUERZA_HALO = (150, 18, 40), 0.3
+SIN_OJOS = (7,)                              # el bostezo: lo rojo es la boca
+ALTURA_OJOS = 30                             # los ojos nunca están por debajo de esta fila
+
+
+def sombrea(cuadro, f):
+    """Da volumen a cada ojo rojo del fotograma."""
+    c = cuadro.astype(int)
+    r, g, b = c[..., 0], c[..., 1], c[..., 2]
+    rojo = (c[..., 3] > 128) & (r > 110) & (r > 2 * g) & (r > 1.5 * b)
+    rojo[ALTURA_OJOS:] = False if f != 13 else rojo[ALTURA_OJOS:]
+    if f in SIN_OJOS or not rojo.any():
+        return 0
+    hondo = ndimage.distance_transform_cdt(rojo, metric="taxicab")      # 1 en el borde, más cuanto más adentro
+    ojos, total = ndimage.label(rojo, structure=np.ones((3, 3)))
+    for i in range(1, total + 1):
+        ojo = ojos == i
+        area, fondo = int(ojo.sum()), int(hondo[ojo].max())
+        if area > 100:                           # el destello de matar
+            for nivel, color in enumerate(DESTELLO, start=1):
+                cuadro[ojo & (hondo >= nivel), :3] = color
+            continue
+        cuadro[ojo, :3] = MEDIO
+        if area >= 12:
+            cuadro[ojo & (hondo == 1), :3] = BORDE
+            cuadro[ojo & (hondo >= 3), :3] = CENTRO_OJO
+        if area >= 3:                            # el punto más hondo (y más centrado): ascua en los grandes, rojo vivo en los pequeños
+            ys, xs = np.nonzero(ojo & (hondo == fondo))
+            k = np.argmin((ys - ys.mean()) ** 2 + (xs - xs.mean()) ** 2)
+            cuadro[ys[k], xs[k], :3] = ASCUA if area >= 12 else CENTRO_OJO
+    halo = ndimage.binary_dilation(rojo) & ~rojo & (cuadro[..., 3] > 128)
+    cuadro[halo, :3] = (cuadro[halo, :3] * (1 - FUERZA_HALO) + np.array(HALO) * FUERZA_HALO).astype(np.uint8)
+    return total
 
 
 def baja(cuadro, dx, dy, k):
@@ -61,6 +102,7 @@ def main():
         claro = (c[..., 3] > 128) & (c[..., :3].min(axis=2) > 140)       # blanco o rosa pálido: nunca es yelmo
         c[claro, :3] = color
         print(f"  fotograma {f}: {int(claro.sum())} píxeles de ojo pasados a rojo")
+    print("  ojos sombreados por fotograma:", [sombrea(c, f) for f, c in enumerate(cuadros)])
 
     tabla = {}
     for f, (dx, dy) in CABECEA.items():
