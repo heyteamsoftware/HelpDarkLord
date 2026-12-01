@@ -51,7 +51,7 @@ amanecer: {
   tesorero: ["El arca amanece llena. A ver cuánto dura", "Hoy no se concede nada caro. Es una sugerencia", "He contado las monedas al alba. Están todas. De momento", "Otro día, otro agujero en las cuentas", "Cada edicto gasta un pergamino. Lo apunto"],
 },
 
-// CUENTA: lo que responde el escriba cuando el Señor Oscuro pregunta «¿Cuántos quedan?». {n} es el número de
+// CUENTA: lo que dice el escriba cada cuatro sentencias y cuando el Señor Oscuro pregunta «¿Cuántos quedan?». {n} es el número de
 // súbditos que faltan por atender hoy (contando al que está delante). `pocos` es para cuando quedan 2 o 3.
 cuenta: {
   quedan: ["Quedan {n}, mi señor", "{n}, mi señor. Los he contado dos veces", "Aún quedan {n}, mi señor. Lo siento", "{n} más, mi señor, y a cenar", "Quedan {n}. La cola llega hasta el foso"],

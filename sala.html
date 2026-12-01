@@ -1181,6 +1181,7 @@ function opinan(c, d) {
 }
 
 // --- Lo que se apunta de cada sentencia: el recuento del día, el edicto, el consejo, la racha, la mazmorra, la cadena y el rival
+const CADA_CUENTA = 4;                     // cada tantas sentencias el escriba dice por su cuenta cuántos quedan
 let hablaLaCorte = false;                  // tras esta sentencia ya va a hablar alguien de la corte: de uno en uno
 function anota(c, d, t) {
   const n = ++hoy.n, A = partida.archivo;
@@ -1196,7 +1197,11 @@ function anota(c, d, t) {
   if (c.consejo) {
     const { quien } = c.consejo, hecho = c.consejo.d === d, l = ((J.consejos || {}).respuesta || {})[quien];
     partida.lealtad[quien] += hecho ? 1 : -1;
-    if (l && cumple !== false && Math.random() < 0.7) { dicho(actor(quien), azar(l[hecho ? "seguido" : "desoido"]), 1500); hablaLaCorte = true; }
+    if (l && cumple !== false && Math.random() < 0.7) { dicho(actor(quien), azar(l[hecho ? "seguido" : "desoido"]), 1500); hablaLaCorte = "consejo"; }
+  }
+  if (n % CADA_CUENTA === 0 && n < POR_DIA) {              // toca recuento: cuando acabe quien ya tenía la palabra
+    setTimeout(respondeEscriba, hablaLaCorte === "consejo" ? 4300 : hablaLaCorte ? 2700 : 700);
+    hablaLaCorte = true;
   }
   racha = racha.d === d ? { d, n: racha.n + 1 } : { d, n: 1 };
   if (racha.n >= 3 && racha.n % 2 === 1 && (J.rachas || {})[d]) { if (!hablaLaCorte) dicho(actor("senor"), azar(J.rachas[d]), 2800); hablaLaCorte = true; }
