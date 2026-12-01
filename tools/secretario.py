@@ -126,7 +126,7 @@ def main():
             fr = rgb
         iguales.append(fr)
     alto_celda = round(alto * (caja[3] - caja[1]) / (ys.max() + 1 - ys.min()))
-    hoja, info = tira(iguales, alto_celda, "caja", colores=colores, borde=False)
+    hoja, info = tira(iguales, alto_celda, "caja", colores=colores, borde=True)      # con el reborde oscuro del resto de figuras
     # punto de apoyo: la esquina izquierda de la mesa en reposo (así los cuatro se colocan igual, tengan el aire
     # que tengan sus celdas para los brazos en alto)
     xs0 = np.nonzero(lienzos[0][..., 3] > 110)[1]

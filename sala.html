@@ -611,10 +611,16 @@ function atras() {                         // todo el gentío de vuelta a su sit
   });
 }
 function reacciona(d) {                    // toda la corte reacciona a la decisión, cada uno con su retardo
+  // Los que comparten dibujo (los guardias) hacen el mismo gesto: para que no parezcan un espejo, salen escalonados
+  // (uno, y al rato el siguiente, en orden distinto cada vez) y cada uno lo hace a su ritmo, algo más vivo o más lento.
+  const turno = {};
+  corte.filter(a => a.reaccion && a.reaccion[d] && !a.ausente).sort(() => Math.random() - 0.5).forEach(a => { (turno[a.hoja] = turno[a.hoja] || []).push(a); });
   corte.forEach(a => {
     const pasos = a.reaccion && a.reaccion[d];
     if (!pasos || !pasos.length || a.ausente) return;
-    a.cola = [[a.f, a.id === "senor" || a.id === "escriba" ? 0 : entre(60, 380)], ...pasos.map(p => [...p])]; a.hasta = 0; a.ocupado = true;
+    const principal = a.id === "senor" || a.id === "escriba", varios = turno[a.hoja].length > 1;
+    const espera = principal ? 0 : varios ? entre(60, 130) + turno[a.hoja].indexOf(a) * entre(240, 340) : entre(60, 380), ritmo = varios ? entre(0.8, 1.3) : 1;
+    a.cola = [[a.f, espera], ...pasos.map(([f, ms]) => [f, ms * ritmo])]; a.hasta = 0; a.ocupado = true;
     if (Math.random() < (a.habladora ?? 0.15)) { const f = fraseCorte(a.voz, (a.vozDe || {})[d] || d); if (f) setTimeout(() => dice(a, f, performance.now(), true), entre(500, 1100)); }
   });
 }
