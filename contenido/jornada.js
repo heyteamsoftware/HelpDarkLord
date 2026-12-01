@@ -330,4 +330,17 @@ enfrentadas: [
     texto: "La bruja de arriba cocina a medianoche y huele a sapo. Solicito que se le prohíba el caldero.",
     rival: { raza: "bruja", frase: "¡PROTESTO! ¡ES ÉL QUIEN RONCA!" } },
 ],
+
+// ASUNTOS: el rótulo de cada asunto (la lista cerrada de 40 de contenido/comprobar.py) en la cabecera del pergamino,
+// «Asunto: subvenciones». Lo que no esté aquí sale tal cual viene en la petición.
+asuntos: {
+  impuestos: "impuestos", subvencion: "subvenciones", pension: "pensiones", paga: "la paga", multa: "multas",
+  licencia: "licencias", censo: "el censo", herencia: "herencias", seguro: "seguros", vivienda: "vivienda",
+  vecindad: "vecinos", lindes: "lindes", trabajo: "trabajo", gremio: "gremios", horario: "horarios",
+  uniforme: "uniformes", comercio: "comercio", precios: "precios", comida: "comida", salud: "salud",
+  escuela: "la escuela", familia: "familia", honor: "honor", justicia: "justicia", mazmorra: "la mazmorra",
+  ejercito: "el ejército", heroes: "héroes", magia: "magia", profecias: "profecías", almas: "almas",
+  muerte: "la muerte", miedo: "el miedo", cultura: "cultura", fiestas: "fiestas", obras: "obras",
+  transporte: "transporte", animales: "animales", perdidos: "objetos perdidos", cola: "la cola", corte: "la corte",
+},
 };

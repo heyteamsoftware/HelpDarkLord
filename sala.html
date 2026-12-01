@@ -31,6 +31,10 @@
   #texto { color: #2a1b12; font-weight: 700; text-transform: uppercase; text-align: center; line-height: 1.12; letter-spacing: .02em;
            font-size: calc(var(--u) * var(--cuerpo, 6.8)); padding: calc(var(--u) * 1) 0; }
   #texto .saludo { display: block; color: #8a1a1a; font-size: .84em; margin-bottom: calc(var(--u) * 1.4); }   /* tratamiento al Señor Oscuro */
+  /* la cabecera, como en ventanilla: quién habla y de qué asunto. Pequeña y en tinta gastada; va en em, así que
+     encoge con el resto cuando ajusta() achica la letra para no pasar de ALTO_MAX */
+  #texto .cabecera { display: block; font-size: .56em; line-height: 1.15; letter-spacing: .05em; color: #7a6846; margin-bottom: calc(var(--u) * 1.1); }
+  #texto .cabecera b { color: #5a2a12; }
   #sello { position: absolute; left: 50%; top: calc(var(--u) * 25); transform: translate(-50%, -50%) rotate(-8deg) scale(1.6); opacity: 0;
            font-size: calc(var(--u) * 10.5); font-weight: 700; padding: 0 calc(var(--u) * 3); border: calc(var(--u) * 1) solid; white-space: nowrap; pointer-events: none; background: rgba(246, 236, 201, .9); }
   #sello.ya { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); transition: transform .12s, opacity .05s; }
@@ -323,7 +327,10 @@ function peticion(raza, conRival) {
   const libre = p => !p.cadena || (p.cadena.orden === 1 && !partida.cadenas[p.cadena.nombre] && !fila.some(c => c.pide === p));
   for (let intento = 0; intento < 400; intento++) {
     if (!barajas[raza] || !barajas[raza].length) {
-      const base = typeof PETICIONES_BETA !== "undefined" ? PETICIONES_BETA.filter(p => hojaDe(p) === raza) : [];
+      // las que tienen fecha (dia/orden) vienen su día (ver fijasDe): a la baraja solo van las sueltas, salvo que esa
+      // hoja no tenga ninguna suelta todavía
+      const todas = typeof PETICIONES_BETA !== "undefined" ? PETICIONES_BETA.filter(p => hojaDe(p) === raza) : [], sueltas = todas.filter(p => !p.dia);
+      const base = sueltas.length ? sueltas : todas;
       barajas[raza] = (base.length ? base : (PETICIONES_RESERVA[raza] || ["…"]).map(texto => ({ saludo: "", texto }))).sort(() => Math.random() - 0.5);
     }
     const p = barajas[raza].pop();
@@ -622,8 +629,11 @@ function barre(cuatro) {
   fila.splice(finDeDia ? 0 : 1).sort((a, b) => b.x - a.x).forEach((c, n) => {
     if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
     Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 2.2, espera: t + n * 45, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
+    levanta(c, t);                         // si estaba de rodillas, se levanta y corre
+    if (c.fija && !finDeDia && hoy.fijas) hoy.fijas.push(c.pide);   // su petición del día no se pierde: volverá a entrar luego
     fuera.push(c);
   });
+  if (hoy.fijas) hoy.fijas.sort((a, b) => (a.orden || 99) - (b.orden || 99));
   let faltan = cuatro.length;
   cuatro.forEach((a, i) => {               // avanzan los cuatro a la vez, con la alabarda por delante
     a.cola = []; a.hasta = 0; a.prisa = 1.3; a.carga = true;
@@ -774,12 +784,12 @@ function sonido() {                        // el contexto de audio (se crea con 
   return ctxSon.state === "running" && !document.hidden ? ctxSon : null;
 }
 const tipoDeHabla = q => q.hoja === "guardia" ? "guardia" : q.meta ? (VOZ_DE[q.id] || q.id) : q.nombre;   // por raza los súbditos, por papel la corte
-function pio(tipo) {
+function pio(tipo, tono = 1) {
   const c = sonido(), ahora = performance.now();
   if (!c || ahora - ultimoPio < MS_ENTRE_PIOS) return;
   ultimoPio = ahora;
   const [onda, hz, baila, vol, dura, resbala] = HABLAS[tipo] || HABLAS._;
-  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, f = hz * (1 + (Math.random() * 2 - 1) * baila / 100);
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, f = hz * tono * (1 + (Math.random() * 2 - 1) * baila / 100);
   o.type = onda; o.frequency.setValueAtTime(f, t);
   if (resbala !== 1) o.frequency.exponentialRampToValueAtTime(f * resbala, t + dura);
   g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
@@ -787,7 +797,7 @@ function pio(tipo) {
 }
 function pia(quien, h, cada, lleva) {      // pita si desde el último pitido han salido `cada` letras más; devuelve por dónde va
   if (h.n >= h.txt.length || h.n < lleva + cada || !LETRA.test(h.txt[h.n - 1])) return lleva;
-  pio(tipoDeHabla(quien));
+  pio(tipoDeHabla(quien), TONO_DE[quien.id] || 1);
   return h.n;
 }
 function tintinea() {                      // chapas de armadura: tres parciales agudos que no casan entre sí y se apagan enseguida
@@ -810,6 +820,10 @@ function tintinea() {                      // chapas de armadura: tres parciales
 // Oscuro se callan.
 const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
 const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", reina: "reina" };   // por id de la ficha
+// Los cuatro goblins comparten voz grabada, pero cada uno la dice en su tono: el clip suena algo más rápido y agudo
+// o más lento y grave (playbackRate sin conservar el tono), y sus pitidos igual. Tachón es la voz tal cual; el
+// tesorero, que sufre, más grave; el político, zalamero, un poco más vivo; el músico, el más agudo.
+const TONO_DE = { escriba: 1, tesorero: 0.92, politico: 1.05, teclista: 1.1 };
 const vocesCorte = {};                     // los audios ya pedidos («voz|frase»): son cientos, se cargan según hacen falta
 function clipDe(quien, frase) {            // el audio de esa frase en la voz de quien la dice, si lo hay
   const voz = VOZ_DE[quien.id], d = voz && DICHO[voz] && DICHO[voz][frase];
@@ -881,10 +895,31 @@ function pintaActor(a) {
 //  PERGAMINO
 // ====================================================================================================
 let escrito = null, lectura = null;        // lectura: la petición que se está diciendo ahora, letra a letra, y quién la dice
+// La cabecera del pergamino: quién habla (su `quien`; si no tiene, su figura dicha en cristiano: «Orco herrero»,
+// «Bruja») y el asunto (lista cerrada de contenido/comprobar.py, con su rótulo en contenido/jornada.js, asuntos).
+// Los humanos no dicen la raza: «Campesina», no «Humana campesina».
+const FEMENINO = { orco: "orca", enano: "enana", elfo: "elfa", mediano: "mediana" };   // las demás razas son iguales en los dos
+function quienEs(p, hoja) {
+  if (p.quien) return p.quien;
+  const N = typeof NPCS !== "undefined" ? NPCS : null, cl = N && p.clase && N.clases[p.clase];
+  let t = hoja || "";                      // reserva y enfrentadas no traen figura: el nombre de su hoja
+  if (cl) { const f = p.sexo === "f", oficio = cl.nombre[f ? 1 : 0]; t = p.raza === "humano" || !p.raza ? oficio : `${(f && FEMENINO[p.raza]) || p.raza} ${oficio}`; }
+  return t ? t[0].toUpperCase() + t.slice(1) : "";
+}
+function cabecera(p, quien) {              // el <span> de la cabecera, o null si no hay nada que poner
+  const nombre = quienEs(p, quien && quien.nombre), asunto = p.asunto ? (J.asuntos || {})[p.asunto] || p.asunto : "";
+  if (!nombre && !asunto) return null;
+  const s = document.createElement("span"); s.className = "cabecera";
+  if (nombre) s.append(Object.assign(document.createElement("b"), { textContent: nombre }));
+  if (asunto) s.append(`${nombre ? " · " : ""}Asunto: ${asunto}`);
+  return s;
+}
 function escribe(p, quien = null) {        // p = { saludo, texto }: el saludo va arriba, en tinta roja, y debajo la petición
   if (p === escrito) return;
   escrito = p; texto.textContent = ""; lectura = null;
   if (p) {
+    const cab = cabecera(p, quien);        // la cabecera no se dice: está escrita desde el principio
+    if (cab) texto.append(cab);
     let t = p.texto;
     if (t.length > MAX_LETRAS) {             // red de seguridad: no debería llegar ninguna petición tan larga
       console.warn(`Petición de ${t.length} letras (máximo ${MAX_LETRAS}): ${t}`);
@@ -916,10 +951,11 @@ function ajusta() {                        // crece con el texto hasta el tope; 
 // ====================================================================================================
 //  SÚBDITOS: la cola, sus manías y cómo se van
 // ====================================================================================================
-function nuevo(nombre, i, conRival) {
+function nuevo(nombre, i, conRival, pide = null) {   // pide: la petición que trae, si ya viene dada (las del día, ver fijasDe)
   const [x, y] = puesto(i);
-  return { nombre, x, y, tx: x, ty: y, ruta: [], dist: 0, espera: 0, vel: VEL, fase: Math.random() * 9, gesto: null, hasta: 0, pide: peticion(nombre, conRival), presentado: false, rival: null, consejo: null,
+  return { nombre, x, y, tx: x, ty: y, ruta: [], dist: 0, espera: 0, vel: VEL, fase: Math.random() * 9, gesto: null, hasta: 0, pide: pide || peticion(nombre, conRival), presentado: false, rival: null, consejo: null,
            proximo: entre(800, 3800), parpadeo: entre(1000, 4000), anda: false, brinca: false, estado: "cola", vuelve: 0, espejo: false, plaza: null,
+           fija: !!pide, rodilla: null, arrodillo: false,    // fija: trae una petición del día · rodilla: arrodillándose, de rodillas o levantándose (ver deRodillas)
            empuje: 0, tope: entre(6, ARRIMO), arrimo: entre(1500, 4000) };   // cuánto se ha adelantado sobre su sitio en el gentío
 }
 let fila = [], fuera = [], bocadillos = [], efectos = [], ocupado = false;
@@ -933,22 +969,46 @@ function sitio(c, i) {
   return [PLAZAS[c.plaza][0] + DIR[0] * c.empuje, PLAZAS[c.plaza][1] + DIR[1] * c.empuje];
 }
 function entra(t) {                        // uno más por la puerta, de una raza distinta a la del último
-  let raza, rivalDe = null;
+  let raza, rivalDe = null, fija = null;
   if (pendienteRival && fila[fila.length - 1] === pendienteRival && !pendienteRival.presentado) { rivalDe = pendienteRival; raza = rivalDe.pide.rival.raza; }   // viene a protestar
+  else if ((fija = siguienteFija())) raza = hojaDe(fija);  // hoy hay peticiones con fecha: entran en su orden, cada una con su figura
   else {
     const capitulos = eslabones();         // la mitad de las veces, si una cadena tiene capítulo pendiente, entra quien lo trae
     if (capitulos.length && Math.random() < 0.5) raza = hojaDe(azar(capitulos));
     else do raza = azar(nombres); while (nombres.length > 1 && fila.length && raza === fila[fila.length - 1].nombre);
   }
   pendienteRival = null;
-  const c = nuevo(raza, 0, !rivalDe);
+  const c = nuevo(raza, 0, !rivalDe, fija);
   if (rivalDe) rivalDe.rival = c; else if (c.pide.rival) pendienteRival = c;
   [c.x, c.y] = ENTRADA; c.espera = t + 200; fila.push(c);
   [c.tx, c.ty] = sitio(c, fila.length - 1);
 }
 
+// ARRODILLARSE ANTE EL TRONO. El que llega al pie del trono (el primero de la fila, ya parado) se arrodilla antes de
+// que salga su pergamino, pide de rodillas y, con la sentencia, se levanta (lo mismo al revés) antes de irse. Si lo
+// fulminan, lo fulminan de rodillas; si se lo lleva el verdugo, se levanta cuando llega a por él; si desalojan, se
+// levanta y corre. Los dibujos los hace Gemini: la ficha de cada hoja (ENT, de tools/enteros.py) puede traer
+// `arrodilla: [fotograma bajando, fotograma de rodillas]`. La hoja que no lo trae no se arrodilla, y todo va como
+// siempre, sin esperas. De rodillas no hay gestos (ni parpadeo, ni saltitos) ni boca (boca() solo pinta en los
+// fotogramas que tienen datos de boca).
+// c.rodilla = { fase: "baja" | "abajo" | "sube", desde }: null de pie.
+const MS_RODILLA = 300;                    // lo que dura arrodillarse, y lo mismo levantarse: que no retrase la audiencia
+function deRodillas(c, t) {                // el que tiene la palabra se arrodilla (una vez); true cuando ya puede pedir
+  if (!(ENT[c.nombre] || {}).arrodilla) return true;
+  if (!c.arrodillo) { c.arrodillo = true; c.rodilla = { fase: "baja", desde: t }; c.gesto = null; }
+  return !c.rodilla || c.rodilla.fase === "abajo";
+}
+function levanta(c, t) {                   // de rodillas, de pie: la misma animación al revés
+  if (c.rodilla && c.rodilla.fase !== "sube") c.rodilla = { fase: "sube", desde: t };
+}
+function rodillas(c, t) {                  // pasa de fase cuando toca
+  const r = c.rodilla;
+  if (!r || t - r.desde < MS_RODILLA) return;
+  if (r.fase === "baja") r.fase = "abajo"; else if (r.fase === "sube") c.rodilla = null;
+}
 function fotograma(c, t) {
   const E = ENT[c.nombre];
+  if (c.rodilla && E.arrodilla) return E.arrodilla[c.rodilla.fase === "abajo" ? 1 : 0];
   if (c.anda) return E.anda[Math.floor(c.dist / PASO) % E.anda.length];
   if (c.gesto === "mira") return E.mira;
   if (c.gesto === "parpadea") return E.parpadea;
@@ -958,7 +1018,7 @@ const blanco = document.createElement("canvas"), gb = blanco.getContext("2d");
 function pintaSubdito(c, t) {
   if (c.estado === "ausente") return;
   const E = ENT[c.nombre], f = fotograma(c, t);
-  const salto = (!c.anda && c.gesto === "salto" && Math.floor((c.hasta - t) / 110) % 2 === 0) || (c.anda && c.brinca && Math.floor(c.dist / 5) % 2) ? 2 : 0;
+  const salto = !c.rodilla && ((!c.anda && c.gesto === "salto" && Math.floor((c.hasta - t) / 110) % 2 === 0) || (c.anda && c.brinca && Math.floor(c.dist / 5) % 2)) ? 2 : 0;   // de rodillas no se brinca
   // temblor de miedo: un solo píxel del lienzo, despacio y cada uno a su compás (todos a la vez mareaba)
   const tiembla = c.gesto === "tiembla" && Math.floor((t + c.fase * 50) / 120) % 2 ? 1 / K : 0;
   sombra(c.x, c.y);
@@ -975,6 +1035,11 @@ function pintaSubdito(c, t) {
 function vida(c, t, dt, i) {
   if (c.estado === "ausente" || c.estado === "frito") return;
   if (c.gesto && t > c.hasta) c.gesto = null;              // los gestos caducan también mientras espera su turno de moverse
+  rodillas(c, t);
+  if (c.rodilla) {                         // de rodillas no se anda ni se hacen gestos; si le toca moverse, antes se levanta
+    if (c.ruta.length || (c.estado === "cola" && (Math.abs(c.tx - c.x) > 0.5 || Math.abs(c.ty - c.y) > 0.5))) levanta(c, t);
+    c.anda = false; return;
+  }
   if (c.espera > t) { c.anda = false; return; }
   if (!c.ruta.length && (Math.abs(c.tx - c.x) > 0.5 || Math.abs(c.ty - c.y) > 0.5) && c.estado === "cola") c.ruta = [[c.tx, c.ty]];
   if (c.ruta.length) {
@@ -1020,11 +1085,11 @@ function dice(quien, frase, t, deCorte = false) {
   const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
   const v = clipDe(quien, frase);
   if (v) {                                 // tiene voz grabada: suena, y el bocadillo va a su compás
-    const d = DICHO[VOZ_DE[quien.id]][frase], fin = b.h.cuando[b.h.cuando.length - 1] || 1;
-    b.h.cuando = b.h.cuando.map(c => c * d.ms * 0.88 / fin);
-    b.hasta = Math.max(b.hasta, t + d.ms + 900); b.voz = v; b.boca = d.boca;
+    const d = DICHO[VOZ_DE[quien.id]][frase], fin = b.h.cuando[b.h.cuando.length - 1] || 1, tono = TONO_DE[quien.id] || 1;
+    b.h.cuando = b.h.cuando.map(c => c * d.ms * 0.88 / fin);   // en tiempo del clip (letras y boca siguen a currentTime)
+    b.hasta = Math.max(b.hasta, t + d.ms / tono + 900); b.voz = v; b.boca = d.boca;
     if (vozCorte) vozCorte.pause();
-    vozCorte = v; v.currentTime = 0; v.play().catch(() => {});
+    vozCorte = v; v.currentTime = 0; v.preservesPitch = false; v.playbackRate = tono; v.play().catch(() => {});
   }
   bocadillos.push(b);
 }
@@ -1224,9 +1289,10 @@ function decide(d) {
   if (anuncio) { quitaEdicto(); return; }                  // estaba leyéndose el edicto: el primer toque solo lo quita
   if (audiencia) { decideCorte(d); return; }               // tiene la palabra un cortesano
   const c = fila[0];
-  if (ocupado || cerrando || !c || !c.presentado || c.anda || c.espera > performance.now()) return;
+  if (ocupado || cerrando || !c || !c.presentado || c.anda || c.espera > performance.now() || (c.rodilla && c.rodilla.fase === "baja")) return;   // aún arrodillándose: sin pergamino
   if (d === "mazmorra" && partida.presos.length >= CELDAS) { dicho(actor("guardiaDer") || actor("escriba"), "¡NO CABE NI UNO MÁS!"); return; }
   ocupado = true;
+  if (d !== "matar") levanta(c, performance.now());        // con la sentencia se levanta, mientras cae el sello (sin hacer esperar a nadie)
   reacciona(d);
   suena(d);
   const [rotulo, color] = SELLOS[d];
@@ -1340,7 +1406,7 @@ function pintaEfectos(t) {
   for (const e of efectos) {
     if (t < e.ini) continue;
     if (e.tipo === "rayos") {
-      const k = Math.min(1, (t - e.ini) / 160), alto = ENT[e.c.nombre].h / K * 0.62;
+      const k = Math.min(1, (t - e.ini) / 160), alto = ENT[e.c.nombre].h / K * (e.c.rodilla ? 0.42 : 0.62);   // de rodillas, el pecho queda más abajo
       for (const [ox, oy] of OJOS) {
         const dx = e.c.x + entre(-1, 1), dy = e.c.y - alto + entre(-1, 1);
         const fx = px(ox + (dx - ox) * k), fy = px(oy + (dy - oy) * k);
@@ -1382,7 +1448,7 @@ function expediente(c) {
   if (!clase && N) { const f = Object.keys(N.hojas).find(k => N.hojas[k] === c.nombre); if (f) [raza, clase, sexo] = f.split("/"); }   // las que no llevan figura (enfrentadas, reserva): la de su hoja
   return { raza: raza || c.nombre, clase, sexo, de, asunto: p.asunto,
     estamento: N && N.clases[clase] ? N.clases[clase].estamento : undefined, grupo: N && N.razas[raza] ? N.razas[raza].grupo : undefined,
-    saludo: (p.saludo || "").split(/[\s,]/)[0], pregunta: t.includes("¿"), verbo: /exij|exig/i.test(t) ? "exigir" : /reclam/i.test(t) ? "reclamar" : /solicit/i.test(t) ? "solicitar" : /pid[oe]|pedimos/i.test(t) ? "pedir" : "otro", frases: (t.match(/[.!?…]+(?=\s|$)/g) || []).length, letras: t.length };
+    saludo: (p.saludo || "").split(/[\s,]/)[0], pregunta: t.includes("¿"), verbo: /exij|exig/i.test(t) ? "exigir" : /reclam/i.test(t) ? "reclamar" : /solicit/i.test(t) ? "solicitar" : /\bpid[oe]|\bpedimos/i.test(t) ? "pedir" : "otro", frases: (t.match(/[.!?…]+(?=\s|$)/g) || []).length, letras: t.length };
 }
 function casa(si, x) {
   for (const [k, v] of Object.entries(si || {})) {
@@ -1404,15 +1470,31 @@ function puedeTocar(e) {
   }));
   return tocan.get(e);
 }
-function edictoDe(dia) {                   // el de ese día si ya está escrito y puede tocarle a alguien; si no, por turno entre los que sí
-  const suyo = J.edictos.find(e => e.dia === dia), validos = J.edictos.filter(puedeTocar);
+// Los edictos salen en otro orden en cada partida (lo pidió el usuario: «barájalos cada nueva partida»). La baraja
+// (partida.baraja) dice, para cada día del mandato, de qué día de contenido/edictos.js es el edicto que se lee:
+// baraja[dia - 1]. Se quedan en su sitio el del día 1 (el del manual del trono, y las peticiones del día 1 cuentan
+// con él) y los de las elecciones, los cinco últimos días; los de en medio se reparten al azar entre ellos.
+function barajaEdictos() {
+  const fijo = d => d === 1 || d > DIAS - 5;
+  const sueltos = Array.from({ length: DIAS }, (_, i) => i + 1).filter(d => !fijo(d));
+  for (let i = sueltos.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sueltos[i], sueltos[j]] = [sueltos[j], sueltos[i]]; }
+  let k = 0;
+  return Array.from({ length: DIAS }, (_, i) => fijo(i + 1) ? i + 1 : sueltos[k++]);
+}
+// El de ese día (según la baraja) si ya está escrito y puede tocarle a alguien; si no, por turno entre los que sí.
+// Pasados los 365 días, o sin baraja, cada día lee el suyo.
+function edictoDe(dia, baraja) {
+  if (baraja === undefined && typeof partida !== "undefined") baraja = partida.baraja;
+  const de = (baraja && baraja[dia - 1]) || dia;
+  const suyo = J.edictos.find(e => e.dia === de), validos = J.edictos.filter(puedeTocar);
   return suyo && puedeTocar(suyo) ? suyo : validos.length ? validos[(dia * 7 + 3) % validos.length] : null;
 }
 const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, registro: [], gastos: [], audiencias: {} });
 // Lo que lleva la semana (para el consejo de ministros): se suma cada día al cerrarse (ver apuntaSemana).
 const semanaNueva = () => ({ dias: 0, n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, desalojos: 0, gastado: 0, gastoPor: { conceder: 0, mazmorra: 0, matar: 0 }, razas: {} });
 const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
-  archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] }, semana: semanaNueva(), consejo: null });
+  archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] }, semana: semanaNueva(), consejo: null,
+  baraja: barajaEdictos() });               // el orden de los edictos de esta partida (ver edictoDe)
 // La partida se guarda sola (día, mazmorra, cadenas, lealtades y archivo). Un día a medias se empieza de nuevo.
 const PRUEBA = new URLSearchParams(location.search).get("prueba");
 const CLAVE_PARTIDA = "heyking.partida" + (PRUEBA === null ? "" : ".prueba" + PRUEBA);   // ?prueba (o ?prueba=2…): partida aparte, para probar sin tocar la buena
@@ -1421,6 +1503,9 @@ try {
   const g = JSON.parse(localStorage.getItem(CLAVE_PARTIDA));
   if (g && g.dia && g.archivo) partida = { ...partida, ...g, lealtad: { ...partida.lealtad, ...g.lealtad }, archivo: { ...partida.archivo, ...g.archivo } };
 } catch (e) { /* sin partida guardada: día 1 */ }
+// Las partidas guardadas de antes de la baraja (o con una que no cuadra) reciben una nueva aquí, sin tocar el día en
+// que van; se queda guardada con el primer guarda() (al empezar el día). Las de ?prueba van con su clave y su baraja.
+if (!Array.isArray(partida.baraja) || partida.baraja.length !== DIAS) partida.baraja = barajaEdictos();
 Object.values(partida.cadenas).forEach(c => { c.turno = -99; });
 const guarda = () => { try { localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida)); } catch (e) { /* no pasa nada: solo no se recuerda */ } };
 
@@ -1480,6 +1565,7 @@ function empiezaDia() {
   if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
   edicto = edictoDe(partida.dia);
   if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
+  hoy.fijas = fijasDe(partida.dia, edicto);                  // las peticiones con fecha de hoy, por orden (ver siguienteFija)
   const v = actor("verdugo");
   if (v && verdugoDeBaja) { verdugoDeBaja = false; v.oculto = false; v.ausente = false; v.ruta = []; [v.x, v.y] = v.casa; }
   pintaDia(); guarda();
@@ -1507,11 +1593,52 @@ function eslabones() {
       .sort((a, b) => a.cadena.orden - b.cadena.orden);
     if (!resto.length) { est.fin = true; continue; }
     const sig = resto[0];
+    if (sig.dia && sig.dia >= partida.dia) continue;       // tiene fecha: viene su día, en su orden (ver fijasDe); si se le pasó, ya puede venir cuando toque
     if (turno - est.turno >= ESPERA_CADENA && !partida.presos.some(x => x.quien === sig.quien) && !fila.some(c => c.pide === sig)) listos.push(sig);
   }
   return listos;
 }
 const eslabon = raza => eslabones().find(p => hojaDe(p) === raza) || null;
+
+// --- Peticiones con fecha: las de contenido/peticiones.js que traen `dia` y `orden` entran ese día por su orden (la
+// que trae cada uno decide qué figura entra). Las que no pueden venir se saltan y entra la siguiente; cuando se acaban,
+// o si el día no tiene ninguna, sigue el sistema de siempre (barajas, cadenas y rivales; ver entra y peticion).
+// Las de tanda «edicto» hablan del edicto de su día, y los edictos van barajados: esas van con su edicto, al día en
+// que se lea (si ese día sale un edicto de sustituto, no vienen). Vale para cualquier número de días con fecha.
+function fijasDe(dia, e) {
+  if (typeof PETICIONES_BETA === "undefined") return [];
+  const delEdicto = e && e.dia && e === J.edictos.find(x => x.dia === ((partida.baraja || [])[dia - 1] || dia)) ? e.dia : null;
+  return PETICIONES_BETA.filter(p => p.dia && (p.tanda === "edicto" ? p.dia === delEdicto : p.dia === dia))
+    .sort((a, b) => (a.orden || 99) - (b.orden || 99));
+}
+// ¿Puede entrar ya? "si" · "luego" (ahora no, pero a lo mejor más tarde hoy) · "no" (hoy ya no: se salta)
+function vieneHoy(p) {
+  const hoja = hojaDe(p);
+  if (!hoja || !nombres.includes(hoja)) return "no";       // su figura no tiene hoja todavía (ni doble), o es un fantasma
+  if (p.quien && partida.muertos.includes(p.quien)) return "no";
+  if (p.quien && partida.presos.some(x => x.quien === p.quien)) return "no";   // en la mazmorra: hasta que lo suelten
+  if (p.rival && !nombres.includes(p.rival.raza)) return "no";                 // su rival no podría venir a protestar
+  if (fila.some(c => c.pide === p)) return "no";
+  if (p.quien && fila.some(c => c.pide.quien === p.quien)) return "luego";      // ya está en la cola con otra cosa
+  if (p.cadena) {                          // de una cadena, solo el capítulo que toca
+    const visto = (partida.cadenas[p.cadena.nombre] || {}).visto || 0;
+    if (p.cadena.orden <= visto) return "no";
+    const antes = q => q.cadena && q.cadena.nombre === p.cadena.nombre && q.cadena.orden < p.cadena.orden;
+    if (fila.some(c => antes(c.pide)) || (hoy.fijas || []).some(antes)) return "luego";   // el de antes aún espera su sentencia, o viene hoy más tarde
+    if (p.cadena.orden !== visto + 1) return "no";        // le falta un capítulo: ya vendrá otro día (ver eslabones)
+  }
+  return "si";
+}
+function siguienteFija() {                 // la próxima petición del día que puede entrar ya, o null
+  const l = hoy.fijas || [];
+  for (let i = 0; i < l.length; i++) {
+    const v = vieneHoy(l[i]);
+    if (v === "luego") continue;
+    const p = l.splice(i--, 1)[0];
+    if (v === "si") return p;
+  }
+  return null;
+}
 
 // --- Al llegar uno al pie del trono: su rival protesta, o un consejero opina
 function presenta(p, t) {
@@ -1641,7 +1768,7 @@ function pideLaCorte(t) {
   if (!def) return false;
   hoy.audiencias[def.id] = true;
   const a = actor(def.actor);
-  audiencia = { def, a, pide: { saludo: def.saludo, texto: def.texto } };
+  audiencia = { def, a, pide: { saludo: def.saludo, texto: def.texto, quien: def.quien, asunto: def.asunto } };   // quien y asunto: para la cabecera del pergamino
   dicho(a, "¡CON LA VENIA!");
   return true;
 }
@@ -1675,6 +1802,7 @@ function finJornada(t) {
     fila.splice(0).forEach((c, n) => {
       if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
       Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 1.2, espera: t + 300 + n * 140, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
+      levanta(c, t);
       fuera.push(c);
     });
     setTimeout(() => abreLibro("hoy", true), 3600);
@@ -2001,7 +2129,7 @@ function bucle(t) {
   else if (audiencia) escribe(audiencia.pide, audiencia.a);
   else if (p && !p.anda && p.espera <= t && !ocupado && !cerrando) {
     if (!p.presentado && !pideLaCorte(t)) presenta(p, t);  // antes de que hable, puede colarse un cortesano
-    if (p.presentado) { escribe(p.pide, p); sinResponder += dt; }
+    if (p.presentado && deRodillas(p, t)) { escribe(p.pide, p); sinResponder += dt; }   // primero se arrodilla (si su hoja sabe)
   }
   if (cerrando && !cerrado && t > cerrando && !desalojando && !ocupado) finJornada(t);
   // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta el tope del día

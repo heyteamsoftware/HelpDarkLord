@@ -16,6 +16,10 @@ ALTO = int(sys.argv[1]) if len(sys.argv) > 1 else 48      # altura final del pri
 DESTINO = RAW.parent / (sys.argv[2] if len(sys.argv) > 2 else "enteros")
 
 # nombre de cada fila y qué fotogramas valen para cada animación (los que no aparecen se descartan)
+# arrodilla (opcional): [fotograma bajando, fotograma de rodillas] para arrodillarse ante el trono (sala.html,
+#   deRodillas); levantarse es lo mismo al revés. La fila que no lo lleve no se arrodilla. Cuando Gemini dibuje los
+#   fotogramas se añaden al final de la fila y se apuntan aquí, por ejemplo:
+#   ("campesino", {"base": 0, "respira": 4, "parpadea": 3, "mira": 1, "anda": [5, 9, 8, 7], "arrodilla": [10, 11]}),
 FILAS = [
     ("campesino", {"base": 0, "respira": 4, "parpadea": 3, "mira": 1, "anda": [5, 9, 8, 7]}),
     ("orco",      {"base": 0, "respira": 4, "parpadea": 2, "mira": 1, "anda": [7, 6, 8, 9]}),
@@ -36,6 +40,9 @@ def main():
     for (nombre, anims), fotogramas in zip(FILAS, filas):
         hoja, info = tira(fotogramas, round(fotogramas[0].size[1] * escala), "arriba", colores=28, borde=len(sys.argv) <= 3 or sys.argv[3] != "0")
         hoja.save(DESTINO / f"{nombre}.png")
+        rodillas = anims.get("arrodilla")
+        if rodillas is not None and (len(rodillas) != 2 or any(not 0 <= f < info["n"] for f in rodillas)):
+            sys.exit(f"{nombre}: «arrodilla» tiene que ser [bajando, de rodillas] con fotogramas de 0 a {info['n'] - 1}")
         info.update(anims)
         meta[nombre] = info
         print(nombre, info)
