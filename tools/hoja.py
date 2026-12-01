@@ -1,11 +1,13 @@
 """Pixela una hoja de sprites de Gemini (fondo magenta) y la añade a assets/iso/sprites.js.
 
-Uso:  python -P tools/hoja.py <archivo en assets/raw> <nombre> <alto> [ancla] [colores] [fotogramas] [borde]
+Uso:  python -P tools/hoja.py <archivo en assets/raw> <nombre> <alto> [ancla] [colores] [fotogramas] [borde] [igualar]
         alto        altura final en píxeles del primer fotograma elegido
         ancla       "abajo" (por defecto: alinea por la base), "arriba" (por cabeza y torso) o "caja" (borde izquierdo)
         colores     tamaño de la paleta (por defecto 24)
         fotogramas  índices a conservar, separados por comas, contando todas las filas seguidas ("todos" por defecto)
         borde       1 añade contorno oscuro de 1 px (por defecto), 0 no lo añade
+        igualar     1 lleva todos los fotogramas al ancho del primero (personaje con mueble: Gemini no dibuja
+                    todas las filas exactamente al mismo tamaño y el mueble bailaría); 0 por defecto
 Crea  assets/iso/<nombre>.png, _vista_<nombre>.png (x4) y actualiza sprites.js (const SPR)
 """
 import json
@@ -32,6 +34,9 @@ def main():
     if len(sys.argv) > 6 and sys.argv[6] != "todos":
         todos = [todos[int(i)] for i in sys.argv[6].split(",")]
     borde = len(sys.argv) <= 7 or sys.argv[7] != "0"
+    if len(sys.argv) > 8 and sys.argv[8] == "1":
+        w0 = todos[0].size[0]
+        todos = [fr if fr.size[0] == w0 else fr.resize((w0, round(fr.size[1] * w0 / fr.size[0])), Image.LANCZOS) for fr in todos]
 
     hoja, info = tira(todos, alto, ancla, colores=colores, borde=borde)
     hoja.save(DESTINO / f"{nombre}.png")
