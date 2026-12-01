@@ -1482,13 +1482,97 @@ function barajaEdictos() {
   let k = 0;
   return Array.from({ length: DIAS }, (_, i) => fijo(i + 1) ? i + 1 : sueltos[k++]);
 }
-// El de ese día (según la baraja) si ya está escrito y puede tocarle a alguien; si no, por turno entre los que sí.
-// Pasados los 365 días, o sin baraja, cada día lee el suyo.
+// El de ese día (según la baraja) si ya está escrito y toca a varios (MIN_REPITE, ver tocariaHoy); si no, por turno
+// entre los que sí tocan a bastantes (MIN_TOCADAS), aunque ya se hayan leído: con las pocas hojas que hay, los edictos
+// que tocan a alguien no llegan para todo el mandato, y afinaBaraja los trae antes (los que no tocan se van quedando
+// al final). Mejor un edicto repetido meses después que uno que no toca a nadie. El día 1 y las elecciones, el suyo
+// si puede tocar a alguien. Pasados los 365 días, o sin baraja, cada día lee el suyo.
+const MIN_REPITE = 2;
 function edictoDe(dia, baraja) {
   if (baraja === undefined && typeof partida !== "undefined") baraja = partida.baraja;
   const de = (baraja && baraja[dia - 1]) || dia;
-  const suyo = J.edictos.find(e => e.dia === de), validos = J.edictos.filter(puedeTocar);
-  return suyo && puedeTocar(suyo) ? suyo : validos.length ? validos[(dia * 7 + 3) % validos.length] : null;
+  const suyo = J.edictos.find(e => e.dia === de);
+  if (suyo && puedeTocar(suyo) && (dia === 1 || (dia > DIAS - 5 && dia <= DIAS) || tocariaHoy(suyo, dia) >= MIN_REPITE)) return suyo;
+  const recientes = new Set(((partida.archivo || {}).edictos || []).slice(-30));   // los 30 últimos estrenados, aún frescos: esos no
+  const buenos = J.edictos.filter(e => !recientes.has(e.id) && tocariaHoy(e, dia, false) >= MIN_TOCADAS), validos = buenos.length ? buenos : J.edictos.filter(puedeTocar);
+  return suyo && puedeTocar(suyo) && !buenos.length ? suyo : validos.length ? validos[(dia * 7 + 3) % validos.length] : null;
+}
+// --- Que el edicto del día toque a alguien. Con la baraja al azar, muchos días el edicto no casaba con ninguna de las
+// 20 peticiones que llegaban, y ese día no pintaba nada (el simulador lo pillaba en el 37 % de los días). Por eso, al
+// empezar el día (afinaBaraja), si al de hoy le tocarían menos de MIN_TOCADAS peticiones, se cambia en la baraja por el
+// de un día futuro que sí toque: el de hoy se va a ese día (allí se volverá a mirar) y el bueno viene hoy, con sus
+// peticiones de tanda «edicto» (viajan con él, ver fijasDe). Queda guardado en partida.baraja y, al ser un cambio, no
+// se repite ninguno (si ya no queda ninguno bueno sin leer, ver edictoDe). El día 1 y las elecciones (los cinco
+// últimos) no se mueven. Es una cuenta a ojo: lo que se espera que toque, no lo que saldrá.
+const MIN_TOCADAS = 3;
+const expedientes = new Map();             // el expediente de cada petición, hecho una vez (casar 300 edictos con todas cuesta)
+function expedienteDe(p) {
+  if (!expedientes.has(p)) expedientes.set(p, expediente({ pide: p, nombre: hojaDe(p) }));
+  return expedientes.get(p);
+}
+// De 0 a 1: lo probable que el edicto e toque a la petición p. Lo que depende del momento se estima: `n` por cuántos
+// puestos del día casan, `anterior` por cuántas de las cuatro sentencias nombra, y la música se da por puesta.
+const aOjo = new Map();                    // por regla: { si sin lo del momento, lo que pesa lo del momento }, hecho una vez
+function probToca(e, p) {
+  let mas = 0;
+  for (const r of e.reglas) {
+    if (!aOjo.has(r)) {
+      const si = r.si || {};
+      let peso = 1;
+      if ("n" in si) peso *= Array.from({ length: POR_DIA }, (_, i) => casa({ n: si.n }, { n: i + 1 })).filter(Boolean).length / POR_DIA;
+      if ("anterior" in si) peso *= Math.min(1, [].concat(si.anterior).length / 4);
+      if ("musica" in si && !si.musica) peso = 0;
+      aOjo.set(r, { si: Object.fromEntries(Object.entries(si).filter(([k]) => !DEL_MOMENTO.includes(k))), peso });
+    }
+    const o = aOjo.get(r);
+    if (o.peso > mas && casa(o.si, expedienteDe(p))) mas = o.peso;
+  }
+  return mas;
+}
+// Lo que toca de media a una petición de las barajas de figuras (ver peticion: cada hoja con su baraja de sueltas, y
+// todas las hojas igual de probables al entrar por la puerta). No cambia en toda la partida: se guarda por edicto.
+const enBarajas = new Map(), basesDe = {};
+function tocaBarajas(e) {
+  if (!enBarajas.has(e)) {
+    const media = nombres.map(h => {
+      if (!basesDe[h]) {
+        const todas = PETICIONES_BETA.filter(p => hojaDe(p) === h && (!p.cadena || p.cadena.orden === 1)), sueltas = todas.filter(p => !p.dia);
+        basesDe[h] = sueltas.length ? sueltas : todas;
+      }
+      const b = basesDe[h];
+      return b.length ? b.reduce((s, p) => s + probToca(e, p), 0) / b.length : 0;
+    });
+    enBarajas.set(e, media.length ? media.reduce((s, x) => s + x, 0) / media.length : 0);
+  }
+  return enBarajas.get(e);
+}
+// Cuántas de las peticiones de ese día tocaría el edicto e si se leyera ese día: las fijadas que pueden salir (con su
+// hoja y vivas, más las de tanda «edicto» de e si vienen con él) y, para completar las POR_DIA, las de las barajas.
+// De sustituto (ver edictoDe) sus peticiones de tanda no vienen: conLosSuyos = false.
+function tocariaHoy(e, dia, conLosSuyos = true) {
+  if (!e || !puedeTocar(e)) return 0;
+  if (typeof PETICIONES_BETA === "undefined") return POR_DIA;
+  const fijas = conFecha(dia, conLosSuyos ? e.dia : null).filter(p => hojaDe(p) && nombres.includes(hojaDe(p)) && !(p.quien && partida.muertos.includes(p.quien))).slice(0, POR_DIA);
+  return fijas.reduce((s, p) => s + probToca(e, p), 0) + (POR_DIA - fijas.length) * tocaBarajas(e);
+}
+function afinaBaraja(dia) {
+  const B = partida.baraja, fijo = d => d === 1 || d > DIAS - 5;
+  if (!Array.isArray(B) || B.length !== DIAS || dia > DIAS || fijo(dia)) return;
+  const porDia = new Map(J.edictos.filter(e => e.dia).map(e => [e.dia, e]));
+  const vale = d => tocariaHoy(porDia.get(B[d - 1]), dia);
+  let max = vale(dia), mejor = null;
+  if (max >= MIN_TOCADAS) return;
+  // los días futuros, en orden al azar (para que la baraja siga siendo una baraja): vale el primero que llegue y, si
+  // ninguno llega, el que más toque de todos
+  const futuros = [];
+  for (let d = dia + 1; d <= DIAS; d++) if (!fijo(d)) futuros.push(d);
+  for (let i = futuros.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [futuros[i], futuros[j]] = [futuros[j], futuros[i]]; }
+  for (const d of futuros) {
+    const v = vale(d);
+    if (v > max) { max = v; mejor = d; }
+    if (v >= MIN_TOCADAS) break;
+  }
+  if (mejor) [B[dia - 1], B[mejor - 1]] = [B[mejor - 1], B[dia - 1]];
 }
 const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, reinaDa: 0, reinaSigue: 0, llena: 0, registro: [], gastos: [], audiencias: {} });
 // Lo que lleva la semana (para el consejo de ministros): se suma cada día al cerrarse (ver apuntaSemana).
@@ -1564,6 +1648,7 @@ function empiezaDia() {
   hoy = nuevoHoy(); racha = { d: null, n: 0 }; cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
   const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
   if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
+  afinaBaraja(partida.dia);                                  // si el de hoy no tocaría a nadie, se cambia por uno que sí (se guarda abajo)
   edicto = edictoDe(partida.dia);
   if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
   hoy.fijas = fijasDe(partida.dia, edicto);                  // las peticiones con fecha de hoy, por orden (ver siguienteFija)
@@ -1609,6 +1694,12 @@ const eslabon = raza => eslabones().find(p => hojaDe(p) === raza) || null;
 function fijasDe(dia, e) {
   if (typeof PETICIONES_BETA === "undefined") return [];
   const delEdicto = e && e.dia && e === J.edictos.find(x => x.dia === ((partida.baraja || [])[dia - 1] || dia)) ? e.dia : null;
+  return conFecha(dia, delEdicto);
+}
+// Las peticiones con fecha de ese día, más las de tanda «edicto» del edicto escrito para el día delEdicto (o ninguna).
+// Aparte para que afinaBaraja pueda mirar cómo quedaría el día con otro edicto.
+function conFecha(dia, delEdicto) {
+  if (typeof PETICIONES_BETA === "undefined") return [];
   return PETICIONES_BETA.filter(p => p.dia && (p.tanda === "edicto" ? p.dia === delEdicto : p.dia === dia))
     .sort((a, b) => (a.orden || 99) - (b.orden || 99));
 }
@@ -2089,27 +2180,36 @@ function abreConsejo() {
   const K = partida.consejo;
   return !!K && abreHojas(K.pasos, () => { K.visto = true; }, "Levantar el consejo");
 }
-// Si hoy ya se está corrigiendo lo que dijo el consejo: mirado con lo que va del día, llevado a la jornada entera
-// (POR_DIA), y solo desde la sentencia 10 (antes, una racha corta engaña: el simulador lo pillaba celebrando en falso).
-const DESDE_CORRIGE = 10, aDia = (h, x) => x / h.n * POR_DIA;
+// Si hoy ya se ha corregido lo que dijo el consejo. CORREGIDO[id](hoy, aviso) es la verdad al acabar el día (así lo
+// mide el simulador). Con `resto` (las sentencias que faltan) el político es prudente: da por hecho que las que quedan
+// van mal, al ritmo con el que el consejo se quejó (ver hazConsejo), y solo lo celebra si aun así saldría bien. Mirarlo
+// con el día a medias y sin esa cuenta le hacía celebrar en falso (el simulador: el 39 % de las veces, casi todas con
+// «miedo», porque con 30 % de rayos un rato sin ninguno es pura suerte).
+const DESDE_CORRIGE = 14;                  // antes de la sentencia 14 una racha corta engaña: no se celebra nada
+const alFin = (h, x, resto, ritmo) => (x + resto * ritmo) / (h.n + resto);   // la parte del día, si lo que falta va a ese ritmo
+const concedido = h => h.gastos.filter(g => g.d === "conceder").reduce((s, g) => s + g.monedas, 0);
 const CORREGIDO = {
-  "escriba.conceder": h => h.conceder / h.n < .45, "escriba.denegar": h => h.denegar / h.n < .45, "escriba.matar": h => h.matar / h.n < .2,
-  "escriba.mazmorra": h => h.llena <= 2, "escriba.edictos": h => !h.rotas,
-  "tesorero.mucho_conceder": h => aDia(h, h.gastos.filter(g => g.d === "conceder").reduce((s, g) => s + g.monedas, 0)) < 40,
-  "tesorero.mucho_matar": h => aDia(h, h.matar) <= 6,
-  "politico.maltratada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),
+  "escriba.conceder": (h, a, r = 0) => alFin(h, h.conceder, r, .6) < .45, "escriba.denegar": (h, a, r = 0) => alFin(h, h.denegar, r, .6) < .45,
+  "escriba.matar": (h, a, r = 0) => alFin(h, h.matar, r, .35) < .2,
+  "escriba.mazmorra": (h, a, r = 0) => h.llena + r * .25 <= 2, "escriba.edictos": (h, a, r = 0) => !h.rotas && !(r && h.tocadas < 3),   // sin edicto que mirar, no hay nada que celebrar
+  "tesorero.mucho_conceder": (h, a, r = 0) => alFin(h, concedido(h), r, 2.5) * POR_DIA < 40,   // 2,5 monedas por sentencia: las 50 al día del consejo
+  "tesorero.mucho_matar": (h, a, r = 0) => alFin(h, h.matar, r, .35) * POR_DIA <= 6,
+  "politico.maltratada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),   // un «sí» a los suyos ya no se deshace
   "politico.ninguneada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),
   "politico.mimada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d !== "conceder"),
-  "musico.desalojos": h => !h.desalojos, "musico.reina_mal": h => h.reinaSigue >= 1, "musico.miedo": h => h.matar / h.n < .15,
+  "musico.desalojos": (h, a, r = 0) => !h.desalojos && !(r && fila.length > MINIMA), "musico.reina_mal": h => h.reinaSigue >= 1,   // con la sala llenándose, aún puede haber desalojo
+  "musico.miedo": (h, a, r = 0) => alFin(h, h.matar, r, .35) < .15,
 };
 // Como mucho dos veces al día (hacia la sentencia 6 y la 14, nunca cuando le toca el recuento al escriba ni al final),
-// y nunca la misma frase dos veces seguidas. Si ve que ya se corrige, lo celebra una vez y de eso ya no vuelve a hablar.
+// y nunca la misma frase dos veces seguidas. La primera vez de cada día siempre recuerda; la segunda, si alguno de los
+// avisos ya se ha corregido seguro (CORREGIDO con resto), lo celebra una vez y de eso ya no vuelve a hablar.
 function recuerdaConsejo(n) {
   const K = partida.consejo, avisos = K && K.visto ? K.avisos.filter(a => !a.celebrado) : [];
   if (!avisos.length || hoy.recuerdos >= 2 || n < 6 + 8 * hoy.recuerdos || n % CADA_CUENTA === 0 || n >= POR_DIA - 1) return false;
   const p = actor("politico");
   if (!p || p.oculto || p.ausente) return false;
-  const a = avisos[hoy.recuerdos % avisos.length], ya = hoy.n >= DESDE_CORRIGE && (CORREGIDO[a.id] || (() => false))(hoy, a);
+  const bien = hoy.recuerdos === 1 && hoy.n >= DESDE_CORRIGE ? avisos.find(x => CORREGIDO[x.id] && CORREGIDO[x.id](hoy, x, POR_DIA - hoy.n)) : null;
+  const a = bien || avisos[hoy.recuerdos % avisos.length], ya = !!bien;
   if (ya) a.celebrado = true;
   const frases = ((ya ? (J.ministros || {}).mejora : a.recuerda) || []).filter(f => f !== K.ultima);
   if (!frases.length) return false;

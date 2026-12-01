@@ -28,7 +28,7 @@ import sys
 import unicodedata
 
 AQUI = pathlib.Path(__file__).resolve().parent
-TOTAL = 316
+TOTAL = 656
 POR_DIA = 20
 MAX_TEXTO = 140           # límite duro del pergamino
 MAX_SALUDO = 60           # el saludo va aparte, en su renglón
@@ -368,8 +368,11 @@ def calendario(ps, n):
             mal(f"día {d}: no tiene edicto con ese día en edictos.js")
         else:
             tocados = sum(any(casa(r.get("si"), expediente(n, p)) for r in del_dia[d]["reglas"]) for p in suyas)
-            if tocados < MIN_TOCADOS:
-                mal(f"día {d}: el edicto «{del_dia[d]['id']}» solo le toca a {tocados} de los que vienen (mínimo {MIN_TOCADOS})")
+            # un edicto que solo puede tocar a fantasmas toca a uno como mucho: no viene más de un fantasma al día
+            solo_fantasmas = all(r.get("si", {}).get("raza") == ["fantasma"] for r in del_dia[d]["reglas"])
+            minimo = 1 if solo_fantasmas else MIN_TOCADOS
+            if tocados < minimo:
+                mal(f"día {d}: el edicto «{del_dia[d]['id']}» solo le toca a {tocados} de los que vienen (mínimo {minimo})")
         vistas = {}
         for p in suyas:
             if p.get("_figura") in vistas:
