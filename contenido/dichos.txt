@@ -278,3 +278,74 @@ goblin_mi_senor_soy_tachon_vuestro_b3ac.m4a	goblin	Mi señor, soy Tachón, vuest
 goblin_mi_malignidad_soy_el_tesorero_24c5.m4a	goblin	Mi malignidad, soy el tesorero. Cuento las monedas y sufro con cada una. Tocadme para ver lo que ha salido hoy del arca.
 goblin_vuestra_oscuridad_soy_el_politico_c244.m4a	goblin	Vuestra Oscuridad, soy el político. Sé quién os quiere y quién os la tiene guardada. Tocadme para ver cómo anda la corte.
 goblin_mi_tenebroso_senor_soy_el_315e.m4a	goblin	Mi tenebroso señor, soy el músico. Toco mientras gobernáis. Si os canso, tocadme y me callo. Si me echáis de menos, otra vez.
+goblin_mi_senor_esta_semana_lo_753f.m4a	goblin	Mi señor, esta semana lo habéis concedido casi todo. La cola ya entra con la bolsa abierta. Probad a decir que no: es gratis y no mancha.
+goblin_mi_senor_casi_todo_ha_5349.m4a	goblin	Mi señor, casi todo ha sido «concedido». He gastado el sello. Literalmente: ya no tiene letras. Un «no» de vez en cuando, por variar.
+goblin_mi_senor_un_no_de_cc91.m4a	goblin	Mi señor, un «no» de vez en cuando. Por variar
+goblin_mi_senor_el_sello_de_bb82.m4a	goblin	Mi señor, el sello de conceder pide vacaciones
+goblin_mi_senor_esta_semana_lo_3d69.m4a	goblin	Mi señor, esta semana lo habéis denegado casi todo. Gasto más tinta en «no» que en el resto junto. Conceded algo de vez en cuando: alegra.
+goblin_mi_senor_casi_todo_ha_c19c.m4a	goblin	Mi señor, casi todo ha sido «denegado». La cola ya viene llorada de casa, para ahorrar tiempo. Algún «sí» suelto no os mataría.
+goblin_mi_senor_un_si_de_92ab.m4a	goblin	Mi señor, un «sí» de vez en cuando. Alegra mucho
+goblin_mi_senor_la_cola_ya_8d30.m4a	goblin	Mi señor, la cola ya ni pide. Solo suspira. Algún «sí»
+goblin_mi_senor_esta_semana_habeis_0bd9.m4a	goblin	Mi señor, esta semana habéis fulminado a muchísimos. La cola viene con las botas ya quitadas, por ahorrar. Probad otro botón: hay cuatro.
+goblin_mi_senor_demasiados_rayos_ya_c66e.m4a	goblin	Mi señor, demasiados rayos. Ya no apunto nombres: apunto «botas, par». Y me quedan pocas hojas. Probad a denegar, que no deja ceniza.
+goblin_mi_senor_hay_cuatro_botones_5532.m4a	goblin	Mi señor, hay cuatro botones. Lo digo por el escriba
+goblin_mi_senor_el_escriba_ya_4f19.m4a	goblin	Mi señor, el escriba ya solo apunta botas
+goblin_mi_senor_esta_semana_todo_b88c.m4a	goblin	Mi señor, esta semana todo ha ido a la mazmorra. Abajo ya hay bingo los jueves. Recordad que hay otros tres botones.
+goblin_mi_senor_la_mazmorra_no_3a85.m4a	goblin	Mi señor, la mazmorra no da abasto: los presos ya se turnan para tumbarse. Mandad abajo solo a los que se lo ganen.
+goblin_mi_senor_la_mazmorra_no_9d64.m4a	goblin	Mi señor, la mazmorra no es el único botón. Ni el más barato
+goblin_mi_senor_esta_semana_habeis_3461.m4a	goblin	Mi señor, esta semana habéis roto más edictos de los que habéis cumplido. Y los firmáis vos. Leed bien el pergamino de la mañana.
+goblin_mi_senor_el_edicto_de_2258.m4a	goblin	Mi señor, el edicto de hoy. Por si acaso
+goblin_mi_senor_el_edicto_lo_d4b3.m4a	goblin	Mi señor, el edicto. Lo firmasteis vos, os recuerdo
+goblin_mi_senor_las_sentencias_van_5bf5.m4a	goblin	Mi señor, las sentencias van bien: de todo un poco, como en botica. Lo he apuntado por triplicado y las tres copias aplauden.
+goblin_mi_senor_buena_semana_sies_c9c0.m4a	goblin	Mi señor, buena semana: síes, noes, algún rayo y su poquito de mazmorra. Gobernáis como quien hace un cocido. Seguid así.
+goblin_mi_malignidad_el_arca_va_d6f7.m4a	goblin	Mi malignidad, el arca va mal: concedéis mucho de lo que cuesta monedas. Ya pago a los guardias en botones. Denegad algún gasto, por piedad.
+goblin_mi_senor_el_arca_va_ff7c.m4a	goblin	Mi señor, el arca va mal: cada «concedido» que cuesta dinero es un agujero. Ya se le ve el fondo, y tiene telarañas. Denegad alguna paga.
+goblin_mi_senor_acordaos_del_tesorero_ab30.m4a	goblin	Mi señor, acordaos del tesorero: menos «sí» a lo que cuesta monedas
+goblin_mi_senor_el_arca_lo_622e.m4a	goblin	Mi señor, el arca. Lo digo y me voy
+goblin_mi_malignidad_el_arca_va_a4a8.m4a	goblin	Mi malignidad, el arca va mal: fulmináis a los que pagan impuestos. La ceniza no tributa, lo he comprobado. Menos rayos, más contribuyentes.
+goblin_mi_senor_el_tesorero_pide_0929.m4a	goblin	Mi señor, el tesorero pide que no fulminéis a los que pagan impuestos
+goblin_mi_malignidad_el_arca_va_ecb1.m4a	goblin	Mi malignidad, el arca va mal: la mazmorra se come la sopa del reino. Los presos ya piden segundo plato. Encerrad un poco menos.
+goblin_mi_senor_la_sopa_de_0551.m4a	goblin	Mi señor, la sopa de la mazmorra. Ya sabéis
+goblin_mi_malignidad_el_arca_va_6178.m4a	goblin	Mi malignidad, el arca va de maravilla: no ha salido ni una moneda. Me he comprado un candado nuevo. Con mis monedas, claro.
+goblin_mi_senor_el_arca_va_4cae.m4a	goblin	Mi señor, el arca va bien. He contado las monedas once veces y salen todas. Seguid así: algún «sí» y algún «no».
+goblin_mi_malignidad_el_arca_va_116d.m4a	goblin	Mi malignidad, el arca va bien. Hasta me sobra para una vela más. No la encenderé, pero me gusta saberlo.
+goblin_mi_senor_los_aldeanos_estan_81ff.m4a	goblin	Mi señor, los aldeanos están que trinan: rayo o mazmorra a casi todos los suyos. Ya ensayan pancartas. Dadles algún «sí».
+goblin_mi_senor_los_orcos_estan_4228.m4a	goblin	Mi señor, los orcos están que trinan: rayo o mazmorra a casi todos los suyos. Ya ensayan pancartas. Dadles algún «sí».
+goblin_mi_senor_los_esqueletos_estan_44bf.m4a	goblin	Mi señor, los esqueletos están que trinan: rayo o mazmorra a casi todos los suyos. Ya ensayan pancartas. Dadles algún «sí».
+goblin_mi_senor_las_brujas_estan_ed86.m4a	goblin	Mi señor, las brujas están que trinan: rayo o mazmorra a casi todos los suyos. Ya ensayan pancartas. Dadles algún «sí».
+goblin_mi_senor_los_aldeanos_siguen_cd85.m4a	goblin	Mi señor, los aldeanos siguen mirándoos mal. Un «sí» les vendría bien
+goblin_mi_senor_los_orcos_siguen_897c.m4a	goblin	Mi señor, los orcos siguen mirándoos mal. Un «sí» les vendría bien
+goblin_mi_senor_los_esqueletos_siguen_3271.m4a	goblin	Mi señor, los esqueletos siguen mirándoos mal. Un «sí» les vendría bien
+goblin_mi_senor_las_brujas_siguen_1331.m4a	goblin	Mi señor, las brujas siguen mirándoos mal. Un «sí» les vendría bien
+goblin_mi_senor_cuidado_con_los_fd7c.m4a	goblin	Mi señor, cuidado con los aldeanos. Ya tienen pancartas
+goblin_mi_senor_cuidado_con_los_8412.m4a	goblin	Mi señor, cuidado con los orcos. Ya tienen pancartas
+goblin_mi_senor_cuidado_con_los_60dc.m4a	goblin	Mi señor, cuidado con los esqueletos. Ya tienen pancartas
+goblin_mi_senor_cuidado_con_las_0b5f.m4a	goblin	Mi señor, cuidado con las brujas. Ya tienen pancartas
+goblin_vuestra_oscuridad_a_los_aldeanos_f62c.m4a	goblin	Vuestra Oscuridad, a los aldeanos les habéis dicho que no a todo. Ya votan en contra por costumbre. Concededles algo pequeño.
+goblin_vuestra_oscuridad_a_los_orcos_f197.m4a	goblin	Vuestra Oscuridad, a los orcos les habéis dicho que no a todo. Ya votan en contra por costumbre. Concededles algo pequeño.
+goblin_vuestra_oscuridad_a_los_esqueletos_9791.m4a	goblin	Vuestra Oscuridad, a los esqueletos les habéis dicho que no a todo. Ya votan en contra por costumbre. Concededles algo pequeño.
+goblin_vuestra_oscuridad_a_las_brujas_fa36.m4a	goblin	Vuestra Oscuridad, a las brujas les habéis dicho que no a todo. Ya votan en contra por costumbre. Concededles algo pequeño.
+goblin_mi_senor_a_los_aldeanos_fc5e.m4a	goblin	Mi señor, a los aldeanos no les vendría mal algún «sí»
+goblin_mi_senor_a_los_orcos_5610.m4a	goblin	Mi señor, a los orcos no les vendría mal algún «sí»
+goblin_mi_senor_a_los_esqueletos_9251.m4a	goblin	Mi señor, a los esqueletos no les vendría mal algún «sí»
+goblin_mi_senor_a_las_brujas_37b3.m4a	goblin	Mi señor, a las brujas no les vendría mal algún «sí»
+goblin_mi_senor_a_los_aldeanos_7f21.m4a	goblin	Mi señor, a los aldeanos se lo concedéis todo y los demás pueblos tienen celos. Hay pucheros en la cola. Repartid el cariño.
+goblin_mi_senor_a_los_orcos_f162.m4a	goblin	Mi señor, a los orcos se lo concedéis todo y los demás pueblos tienen celos. Hay pucheros en la cola. Repartid el cariño.
+goblin_mi_senor_a_los_esqueletos_b967.m4a	goblin	Mi señor, a los esqueletos se lo concedéis todo y los demás pueblos tienen celos. Hay pucheros en la cola. Repartid el cariño.
+goblin_mi_senor_a_las_brujas_8136.m4a	goblin	Mi señor, a las brujas se lo concedéis todo y los demás pueblos tienen celos. Hay pucheros en la cola. Repartid el cariño.
+goblin_mi_senor_los_demas_pueblos_a0f1.m4a	goblin	Mi señor, los demás pueblos siguen celosos de los aldeanos
+goblin_mi_senor_los_demas_pueblos_8c5e.m4a	goblin	Mi señor, los demás pueblos siguen celosos de los orcos
+goblin_mi_senor_los_demas_pueblos_99cf.m4a	goblin	Mi señor, los demás pueblos siguen celosos de los esqueletos
+goblin_mi_senor_los_demas_pueblos_990f.m4a	goblin	Mi señor, los demás pueblos siguen celosos de las brujas
+goblin_vuestra_oscuridad_los_pueblos_van_4f44.m4a	goblin	Vuestra Oscuridad, los pueblos van bien: nadie os quiere del todo y nadie os odia del todo. En política, eso es amor. Seguid así.
+goblin_mi_tenebroso_senor_la_sala_07e0.m4a	goblin	Mi tenebroso señor, la sala se ha llenado tanto que los guardias la han vaciado varias veces. Sentenciad más ligero: yo os pongo ritmo.
+goblin_mi_senor_que_no_se_547e.m4a	goblin	Mi señor, que no se os llene la sala. Ligerito
+goblin_mi_tenebroso_senor_la_reina_9514.m4a	goblin	Mi tenebroso señor, la Reina está de morros: no le hacéis caso cuando opina. Su madre ya ha preguntado por vos. Escuchadla un poco.
+goblin_mi_senor_la_reina_escuchadla_a04a.m4a	goblin	Mi señor, la Reina. Escuchadla un poquito
+goblin_mi_tenebroso_senor_en_la_a528.m4a	goblin	Mi tenebroso señor, en la sala hay mucho miedo: la cola tiembla tanto que me desafina. Menos rayos y os toco algo alegre.
+goblin_mi_senor_el_musico_pide_3a34.m4a	goblin	Mi señor, el músico pide menos rayos. Que desafina
+goblin_mi_tenebroso_senor_la_reina_b8c5.m4a	goblin	Mi tenebroso señor, la Reina tararea mis canciones. Eso no pasaba desde la boda. Lo que sea que hacéis, seguid haciéndolo.
+goblin_mi_tenebroso_senor_el_ambiente_a4d9.m4a	goblin	Mi tenebroso señor, el ambiente va bien: la cola tiembla lo justo y la Reina sonríe a ratos. Hasta su madre ha dicho algo amable. Casi.
+goblin_mi_senor_lo_que_dijo_d52d.m4a	goblin	Mi señor, lo que dijo el consejo ya se nota. Bien hecho
+goblin_mi_senor_el_consejo_estaria_887f.m4a	goblin	Mi señor, el consejo estaría orgulloso. El tesorero no, pero él nunca
+goblin_mi_senor_asi_si_lo_595c.m4a	goblin	Mi señor, así sí. Lo apunto para las elecciones

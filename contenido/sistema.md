@@ -270,7 +270,8 @@ Ganarla da Miedo y Legitimidad; perderla es caer o quedar tributario.
 **Decidido:** nada de barras, números ni flechas: solo palabras. Y hay tres maneras de enterarse, de más clara a
 más goblin:
 
-**1. El consejo de ministros goblins, una vez por semana** (días 7, 14, 21…; 52 en el año). Decidido por el
+**1. El consejo de ministros goblins, una vez por semana** (al amanecer de los días 8, 15, 22…, con lo de los
+siete días anteriores; 52 en el año). Decidido por el
 usuario el 01-12-2026: dan consejos sobre qué va bien y qué va mal en el reino, **con palabras y de forma clara**.
 
 - Los ministros son los goblins de la sala, cada uno con su cartera: el tesorero (el arca, los impuestos y la
@@ -285,12 +286,21 @@ usuario el 01-12-2026: dan consejos sobre qué va bien y qué va mal en el reino
   cuenta lo que ha pasado por ello: «Esta semana lo habéis concedido todo. El arca os lo agradece desde el
   fondo, que es donde está.» «Esta semana habéis fulminado a tantos que la cola viene con las botas ya quitadas,
   por ahorrar.»
-- Cómo se presenta (propuesta): como el pergamino de la mañana, antes de abrir la cola, un papel por ministro.
+- Cómo se presenta (hecho, v1): antes del pergamino de la mañana, en las mismas hojas que el manual del trono:
+  una portada y un papel por ministro, con él iluminado en la sala y diciéndolo de viva voz. El título dice si lo
+  suyo «va bien» o «va mal». Se puede levantar el consejo de un toque. Textos en `contenido/jornada.js`
+  (`ministros`); qué mira cada uno, en `hazConsejo` de `sala.html`. En esta primera versión, con lo que el juego
+  ya apunta: el escriba, si una sentencia pasa de la mitad (o los rayos de un tercio) y si se rompen más edictos
+  de los que se cumplen; el tesorero, si se gastan más de 60 monedas al día y en qué; el político, el pueblo peor
+  (o mejor) tratado; el músico, los desalojos, el humor de la Reina y el miedo. Las variables de verdad llegarán
+  cuando exista el simulador.
 
 **2. El goblin político, en la sala, de vez en cuando.** Entre consejo y consejo recuerda los consejos de esa
 semana: solo el más importante o los dos más importantes, como mucho un par de veces por jornada, nunca pisando a
 otro personaje que esté hablando y nunca dos veces seguidas el mismo. Sin agobiar: si el jugador ya le está
 haciendo caso, se calla o lo celebra.
+*Hecho (v1):* hacia la sentencia 6 y la 14, de las dos cosas que peor iban (sin repetir tema); si ese día ya se
+está corrigiendo, lo celebra una vez y de eso no vuelve a hablar hasta el consejo siguiente.
 
 **3. Los papeles de diario,** que ya existen. Aquí sí caben las cosillas de los goblins: el tesorero no escribe
 «el arca está vacía», escribe «he empezado a contar también los botones». Son el adorno y el chiste del día; lo

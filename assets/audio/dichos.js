@@ -1385,6 +1385,361 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_tenebroso_senor_soy_el_315e.m4a",
    "ms": 9892,
    "boca": "111101111011011110111100000001111011110101100000000000000000000011011110111011110111000000000000000000000000011110011110100000111100111100110000000000000000000000000011110011110111100000001111011000"
+  },
+  "Mi señor, esta semana lo habéis concedido casi todo. La cola ya entra con la bolsa abierta. Probad a decir que no: es gratis y no mancha.": {
+   "a": "assets/audio/goblin_mi_senor_esta_semana_lo_753f.m4a",
+   "ms": 8940,
+   "boca": "11110111101000001111011110111101111011101111001111011100000000000000000000000011110111101111011110111101101110010000000000000000000000111101110111011110000000111101011110111000100"
+  },
+  "Mi señor, casi todo ha sido «concedido». He gastado el sello. Literalmente: ya no tiene letras. Un «no» de vez en cuando, por variar.": {
+   "a": "assets/audio/goblin_mi_senor_casi_todo_ha_5349.m4a",
+   "ms": 10960,
+   "boca": "1111011110100000011110111101111011000000011011110100000000000000000000011110011110111101100000000000000000000001101111011110100000011110111101000000000000000000000000000111100000111100000000111101111011110000011110111000"
+  },
+  "Mi señor, un «no» de vez en cuando. Por variar": {
+   "a": "assets/audio/goblin_mi_senor_un_no_de_cc91.m4a",
+   "ms": 4064,
+   "boca": "1111011110100000111100001111000000000111101101110100000000000000000000011110111100"
+  },
+  "Mi señor, el sello de conceder pide vacaciones": {
+   "a": "assets/audio/goblin_mi_senor_el_sello_de_bb82.m4a",
+   "ms": 2670,
+   "boca": "111101111010000011110111100110111100111101110110000000"
+  },
+  "Mi señor, esta semana lo habéis denegado casi todo. Gasto más tinta en «no» que en el resto junto. Conceded algo de vez en cuando: alegra.": {
+   "a": "assets/audio/goblin_mi_senor_esta_semana_lo_3d69.m4a",
+   "ms": 9776,
+   "boca": "1111011110100000111101111011110111101111011101111011010000000000000000000000011101111010111101000000111100000000111101111011011001000000000000000000000001111011110111101110111011110100001111000100"
+  },
+  "Mi señor, casi todo ha sido «denegado». La cola ya viene llorada de casa, para ahorrar tiempo. Algún «sí» suelto no os mataría.": {
+   "a": "assets/audio/goblin_mi_senor_casi_todo_ha_c19c.m4a",
+   "ms": 9381,
+   "boca": "11110111101000000111100111101111010000001111011000000000000000000000001110111101111011110111100110010000001111011110011000000000000000000000000011110110000001110000001111011110111101111000"
+  },
+  "Mi señor, un «sí» de vez en cuando. Alegra mucho": {
+   "a": "assets/audio/goblin_mi_senor_un_si_de_92ab.m4a",
+   "ms": 4412,
+   "boca": "11110111101000001111000000011110000000011110111101010000000000000000000001111011110010100"
+  },
+  "Mi señor, la cola ya ni pide. Solo suspira. Algún «sí»": {
+   "a": "assets/audio/goblin_mi_senor_la_cola_ya_8d30.m4a",
+   "ms": 5341,
+   "boca": "11110111101000000111101111011011010000000000000000000000111101111011100000000000000000000011110110000001110"
+  },
+  "Mi señor, esta semana habéis fulminado a muchísimos. La cola viene con las botas ya quitadas, por ahorrar. Probad otro botón: hay cuatro.": {
+   "a": "assets/audio/goblin_mi_senor_esta_semana_habeis_0bd9.m4a",
+   "ms": 8940,
+   "boca": "11110111101000001110111101111011101111011110101110000000000000000000000000001111011110110111100110110100011110000000011110111100000000000000000000011110111101111000000111011110100"
+  },
+  "Mi señor, demasiados rayos. Ya no apunto nombres: apunto «botas, par». Y me quedan pocas hojas. Probad a denegar, que no deja ceniza.": {
+   "a": "assets/audio/goblin_mi_senor_demasiados_rayos_ya_c66e.m4a",
+   "ms": 10588,
+   "boca": "11110111101000000011110111101110000000000000000000000000001111001111011110000001101111010000111101000000001110000000000000000000001111011110110111101100000000000000000000000111101111011110000001111011110111000100"
+  },
+  "Mi señor, hay cuatro botones. Lo digo por el escriba": {
+   "a": "assets/audio/goblin_mi_senor_hay_cuatro_botones_5532.m4a",
+   "ms": 3831,
+   "boca": "11110111101000001111011011110110000000000000000000000001111011101111010111100"
+  },
+  "Mi señor, el escriba ya solo apunta botas": {
+   "a": "assets/audio/goblin_mi_senor_el_escriba_ya_4f19.m4a",
+   "ms": 2531,
+   "boca": "111101111010000011110011110111101111011110110110000"
+  },
+  "Mi señor, esta semana todo ha ido a la mazmorra. Abajo ya hay bingo los jueves. Recordad que hay otros tres botones.": {
+   "a": "assets/audio/goblin_mi_senor_esta_semana_todo_b88c.m4a",
+   "ms": 7825,
+   "boca": "1111011110100000111101111011011110111101110011110000000000000000000000111100011110111101111001100000000000000000000000000111011110001111011110111001011000000"
+  },
+  "Mi señor, la mazmorra no da abasto: los presos ya se turnan para tumbarse. Mandad abajo solo a los que se lo ganen.": {
+   "a": "assets/audio/goblin_mi_senor_la_mazmorra_no_3a85.m4a",
+   "ms": 6896,
+   "boca": "111101111010000001111001111011110111001100001111011110011110011110011100101100000000000000000000000000111101111000111101111001011110100000"
+  },
+  "Mi señor, la mazmorra no es el único botón. Ni el más barato": {
+   "a": "assets/audio/goblin_mi_senor_la_mazmorra_no_9d64.m4a",
+   "ms": 4481,
+   "boca": "111101111010000001111001111011110111101101110111000000000000000000000000111101111011110100"
+  },
+  "Mi señor, esta semana habéis roto más edictos de los que habéis cumplido. Y los firmáis vos. Leed bien el pergamino de la mañana.": {
+   "a": "assets/audio/goblin_mi_senor_esta_semana_habeis_3461.m4a",
+   "ms": 8220,
+   "boca": "111101111010000011101111011110111101111011110111011101111011110101100111100000000000000000000011110111101101110000000000000000000000001111001111011110111101111000000"
+  },
+  "Mi señor, el edicto de hoy. Por si acaso": {
+   "a": "assets/audio/goblin_mi_senor_el_edicto_de_2258.m4a",
+   "ms": 3297,
+   "boca": "111101111010000011110100111101000000000000000000000001111001111000"
+  },
+  "Mi señor, el edicto. Lo firmasteis vos, os recuerdo": {
+   "a": "assets/audio/goblin_mi_senor_el_edicto_lo_d4b3.m4a",
+   "ms": 4226,
+   "boca": "1111011110100000111101001100000000000000000000011101111010111001110000001111001110100"
+  },
+  "Mi señor, las sentencias van bien: de todo un poco, como en botica. Lo he apuntado por triplicado y las tres copias aplauden.": {
+   "a": "assets/audio/goblin_mi_senor_las_sentencias_van_5bf5.m4a",
+   "ms": 7709,
+   "boca": "11110111101000000111101111011110111101000000101111010110110000011110111010010000000000000000000000111101101111011011011011011110111001110011110100111010000"
+  },
+  "Mi señor, buena semana: síes, noes, algún rayo y su poquito de mazmorra. Gobernáis como quien hace un cocido. Seguid así.": {
+   "a": "assets/audio/goblin_mi_senor_buena_semana_sies_c9c0.m4a",
+   "ms": 9056,
+   "boca": "11110111101000000011110111101000000011110000000001111000000011110111101111001101011110001111000000000000000000000000111101110111101111011101101101000000000000000000000001111011110100"
+  },
+  "Mi malignidad, el arca va mal: concedéis mucho de lo que cuesta monedas. Ya pago a los guardias en botones. Denegad algún gasto, por piedad.": {
+   "a": "assets/audio/goblin_mi_malignidad_el_arca_va_d6f7.m4a",
+   "ms": 8986,
+   "boca": "111101111011110000011110011110110000000111011110111101111011011011110101000000000000000000000000111101111010111101111001100000000000000000000000000011110111101111000100000111011110"
+  },
+  "Mi señor, el arca va mal: cada «concedido» que cuesta dinero es un agujero. Ya se le ve el fondo, y tiene telarañas. Denegad alguna paga.": {
+   "a": "assets/audio/goblin_mi_senor_el_arca_va_ff7c.m4a",
+   "ms": 9845,
+   "boca": "11110111101000001111001111011100000000111100000011011110110000001101111011110111101111001101000000000000000000000001111011110101111000000111101011110000000000000000000000000000111101111011110110100"
+  },
+  "Mi señor, acordaos del tesorero: menos «sí» a lo que cuesta monedas": {
+   "a": "assets/audio/goblin_mi_senor_acordaos_del_tesorero_ab30.m4a",
+   "ms": 4481,
+   "boca": "111101111010000011011110111101111011110000000111100000000011110000011110110110111101010000"
+  },
+  "Mi señor, el arca. Lo digo y me voy": {
+   "a": "assets/audio/goblin_mi_senor_el_arca_lo_622e.m4a",
+   "ms": 3088,
+   "boca": "11110111101000001111010110000000000000000000011110111101111000"
+  },
+  "Mi malignidad, el arca va mal: fulmináis a los que pagan impuestos. La ceniza no tributa, lo he comprobado. Menos rayos, más contribuyentes.": {
+   "a": "assets/audio/goblin_mi_malignidad_el_arca_va_a4a8.m4a",
+   "ms": 9636,
+   "boca": "1111011110111100000111100111101100000000111101111011010111100001000100000000000000000000000011101110111101111010000011110011110110000000000000000000000001111011110110000000111011110111100000000"
+  },
+  "Mi señor, el tesorero pide que no fulminéis a los que pagan impuestos": {
+   "a": "assets/audio/goblin_mi_senor_el_tesorero_pide_0929.m4a",
+   "ms": 3529,
+   "boca": "11110111101000001110111101110111100111011110111011100111101000110010000"
+  },
+  "Mi malignidad, el arca va mal: la mazmorra se come la sopa del reino. Los presos ya piden segundo plato. Encerrad un poco menos.": {
+   "a": "assets/audio/goblin_mi_malignidad_el_arca_va_ecb1.m4a",
+   "ms": 8661,
+   "boca": "111101111011110000011110011110111000001111001111011110111101111011100100000000000000000000000001111011110011011110111101101110100000000000000000000001111011110101011110000000"
+  },
+  "Mi señor, la sopa de la mazmorra. Ya sabéis": {
+   "a": "assets/audio/goblin_mi_senor_la_sopa_de_0551.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000111101111011100111100000000000000000000000111101110000"
+  },
+  "Mi malignidad, el arca va de maravilla: no ha salido ni una moneda. Me he comprado un candado nuevo. Con mis monedas, claro.": {
+   "a": "assets/audio/goblin_mi_malignidad_el_arca_va_6178.m4a",
+   "ms": 8243,
+   "boca": "111101111011110000011110011110111101111000011110111101111011110000000000000000000000000001111011110111101111011110100000000000000000000000011110111101100000000111100"
+  },
+  "Mi señor, el arca va bien. He contado las monedas once veces y salen todas. Seguid así: algún «sí» y algún «no».": {
+   "a": "assets/audio/goblin_mi_senor_el_arca_va_4cae.m4a",
+   "ms": 8708,
+   "boca": "1111011110100000111101011110110000000000000000000000011110111101111011110111011110111101111000111000000000000000000000000011110111101100000111101100000111100001111011110001100"
+  },
+  "Mi malignidad, el arca va bien. Hasta me sobra para una vela más. No la encenderé, pero me gusta saberlo.": {
+   "a": "assets/audio/goblin_mi_malignidad_el_arca_va_116d.m4a",
+   "ms": 7430,
+   "boca": "11110111101111000001111010111101100000000000000000000001110111101111011110111101111000000000000000000000000011110111101111000000011110111011110100100"
+  },
+  "Mi señor, los aldeanos están que trinan: rayo o mazmorra a casi todos los suyos. Ya ensayan pancartas. Dadles algún «sí».": {
+   "a": "assets/audio/goblin_mi_senor_los_aldeanos_estan_81ff.m4a",
+   "ms": 8800,
+   "boca": "111101111010000001111011110111101110101111000000111101111010111101101111001111011110011000000000000000000000001111011110111101110110000000000000000000000001111011110110000111100"
+  },
+  "Mi señor, los orcos están que trinan: rayo o mazmorra a casi todos los suyos. Ya ensayan pancartas. Dadles algún «sí».": {
+   "a": "assets/audio/goblin_mi_senor_los_orcos_estan_4228.m4a",
+   "ms": 8708,
+   "boca": "1111011110100000011110101111011110101111000000011110111100111101100111101111011110001000000000000000000000000111101111011101110110000000000000000000000001111011110110000011100"
+  },
+  "Mi señor, los esqueletos están que trinan: rayo o mazmorra a casi todos los suyos. Ya ensayan pancartas. Dadles algún «sí».": {
+   "a": "assets/audio/goblin_mi_senor_los_esqueletos_estan_44bf.m4a",
+   "ms": 8870,
+   "boca": "1111011110100000011110101110111101110111101100000011110111101011110110111100111101111001100000000000000000000000111101111011100111011000000000000000000000001111011110110000011110"
+  },
+  "Mi señor, las brujas están que trinan: rayo o mazmorra a casi todos los suyos. Ya ensayan pancartas. Dadles algún «sí».": {
+   "a": "assets/audio/goblin_mi_senor_las_brujas_estan_ed86.m4a",
+   "ms": 8708,
+   "boca": "1111011110100000011110111101101111011110100000011110111101011110101111001111011110111000000000000000000000000111101111011101110010000000000000000000000001111011110110000011100"
+  },
+  "Mi señor, los aldeanos siguen mirándoos mal. Un «sí» les vendría bien": {
+   "a": "assets/audio/goblin_mi_senor_los_aldeanos_siguen_cd85.m4a",
+   "ms": 5294,
+   "boca": "1111011110100000011110111101111011110111101111000000000000000000000001111000000111100000011110111101111000"
+  },
+  "Mi señor, los orcos siguen mirándoos mal. Un «sí» les vendría bien": {
+   "a": "assets/audio/goblin_mi_senor_los_orcos_siguen_897c.m4a",
+   "ms": 5201,
+   "boca": "111101111010000001111010111101111011110111011000000000000000000000001110000001111000000111101111011110000"
+  },
+  "Mi señor, los esqueletos siguen mirándoos mal. Un «sí» les vendría bien": {
+   "a": "assets/audio/goblin_mi_senor_los_esqueletos_siguen_3271.m4a",
+   "ms": 5387,
+   "boca": "111101111010000001111010111011110111101111011011100000000000000000000001111000000111100000111101111011110000"
+  },
+  "Mi señor, las brujas siguen mirándoos mal. Un «sí» les vendría bien": {
+   "a": "assets/audio/goblin_mi_senor_las_brujas_siguen_1331.m4a",
+   "ms": 5178,
+   "boca": "11110111101000000111101111011110111101111011100000000000000000000001111000001111000000111101111011110000"
+  },
+  "Mi señor, cuidado con los aldeanos. Ya tienen pancartas": {
+   "a": "assets/audio/goblin_mi_senor_cuidado_con_los_fd7c.m4a",
+   "ms": 4133,
+   "boca": "11110111101000000111101101111011110000000000000000000000000001111011101101100010000"
+  },
+  "Mi señor, cuidado con los orcos. Ya tienen pancartas": {
+   "a": "assets/audio/goblin_mi_senor_cuidado_con_los_8412.m4a",
+   "ms": 4040,
+   "boca": "111101111010000001111011011110110011000000000000000000000001101111001101100110000"
+  },
+  "Mi señor, cuidado con los esqueletos. Ya tienen pancartas": {
+   "a": "assets/audio/goblin_mi_senor_cuidado_con_los_60dc.m4a",
+   "ms": 4156,
+   "boca": "111101111010000001111011110111101110010000000000000000000000001101111011101100100000"
+  },
+  "Mi señor, cuidado con las brujas. Ya tienen pancartas": {
+   "a": "assets/audio/goblin_mi_senor_cuidado_con_las_0b5f.m4a",
+   "ms": 4064,
+   "boca": "1111011110100000011110110111101110110000000000000000000000001101111011101100100000"
+  },
+  "Vuestra Oscuridad, a los aldeanos les habéis dicho que no a todo. Ya votan en contra por costumbre. Concededles algo pequeño.": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_a_los_aldeanos_f62c.m4a",
+   "ms": 8034,
+   "boca": "01110111100111101100000111101111011110111101110110110111100110000000000000000000000000111101111001111001101001100000000000000000000000001111011110111101110100000"
+  },
+  "Vuestra Oscuridad, a los orcos les habéis dicho que no a todo. Ya votan en contra por costumbre. Concededles algo pequeño.": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_a_los_orcos_f197.m4a",
+   "ms": 7848,
+   "boca": "0111011110011110110000011110111101111011110110110011110110000000000000000000000000011110111101111001101001100000000000000000000000001110111101111011010100000"
+  },
+  "Vuestra Oscuridad, a los esqueletos les habéis dicho que no a todo. Ya votan en contra por costumbre. Concededles algo pequeño.": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_a_los_esqueletos_9791.m4a",
+   "ms": 8057,
+   "boca": "011101111001111011000001111011101110110111101110111100111100110000000000000000000000000111101111011110111011011000000000000000000000000011101111011110110101100000"
+  },
+  "Vuestra Oscuridad, a las brujas les habéis dicho que no a todo. Ya votan en contra por costumbre. Concededles algo pequeño.": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_a_las_brujas_fa36.m4a",
+   "ms": 7848,
+   "boca": "0111011110011110110000011110111101111011110011110011110011010000000000000000000000011110111101111011101101110000000000000000000000001110111101111011010110000"
+  },
+  "Mi señor, a los aldeanos no les vendría mal algún «sí»": {
+   "a": "assets/audio/goblin_mi_senor_a_los_aldeanos_fc5e.m4a",
+   "ms": 3065,
+   "boca": "11110111101000001111011110111101111011110111101100100000000100"
+  },
+  "Mi señor, a los orcos no les vendría mal algún «sí»": {
+   "a": "assets/audio/goblin_mi_senor_a_los_orcos_5610.m4a",
+   "ms": 2972,
+   "boca": "111101111010000011110111011011110011110111101101000000001100"
+  },
+  "Mi señor, a los esqueletos no les vendría mal algún «sí»": {
+   "a": "assets/audio/goblin_mi_senor_a_los_esqueletos_9251.m4a",
+   "ms": 3135,
+   "boca": "111101111010000011110111011101101111011110111101101100000000100"
+  },
+  "Mi señor, a las brujas no les vendría mal algún «sí»": {
+   "a": "assets/audio/goblin_mi_senor_a_las_brujas_37b3.m4a",
+   "ms": 2949,
+   "boca": "11110111101000001111001111011110101111011110110110000000110"
+  },
+  "Mi señor, a los aldeanos se lo concedéis todo y los demás pueblos tienen celos. Hay pucheros en la cola. Repartid el cariño.": {
+   "a": "assets/audio/goblin_mi_senor_a_los_aldeanos_7f21.m4a",
+   "ms": 8197,
+   "boca": "11110111101000001111011110111011110110011110011110111011110011110101111000100000000000000000000000001111010111101111001111000000000000000000000011110101111001110000"
+  },
+  "Mi señor, a los orcos se lo concedéis todo y los demás pueblos tienen celos. Hay pucheros en la cola. Repartid el cariño.": {
+   "a": "assets/audio/goblin_mi_senor_a_los_orcos_f162.m4a",
+   "ms": 8081,
+   "boca": "111101111010000011110111011110110110111100011110110111100111101011110001101000000000000000000000001110111101111011001110000000000000000000000011011011110011100000"
+  },
+  "Mi señor, a los esqueletos se lo concedéis todo y los demás pueblos tienen celos. Hay pucheros en la cola. Repartid el cariño.": {
+   "a": "assets/audio/goblin_mi_senor_a_los_esqueletos_b967.m4a",
+   "ms": 8266,
+   "boca": "1111011110100000111101110111101111010110111100011110111101110011110001111001101000000000000000000000001110111101111011011110000000000000000000000111101011110011100000"
+  },
+  "Mi señor, a las brujas se lo concedéis todo y los demás pueblos tienen celos. Hay pucheros en la cola. Repartid el cariño.": {
+   "a": "assets/audio/goblin_mi_senor_a_las_brujas_8136.m4a",
+   "ms": 8011,
+   "boca": "11110111101000001111001111011110111011110011110111101110011110001111001101000000000000000000000011110111101111011011110000000000000000000000111101011110111100000"
+  },
+  "Mi señor, los demás pueblos siguen celosos de los aldeanos": {
+   "a": "assets/audio/goblin_mi_senor_los_demas_pueblos_a0f1.m4a",
+   "ms": 3158,
+   "boca": "1111011110100000011110111001111011110110111101011110101110000000"
+  },
+  "Mi señor, los demás pueblos siguen celosos de los orcos": {
+   "a": "assets/audio/goblin_mi_senor_los_demas_pueblos_8c5e.m4a",
+   "ms": 3042,
+   "boca": "1111011110100000011110111001111011110100111101011110110010000"
+  },
+  "Mi señor, los demás pueblos siguen celosos de los esqueletos": {
+   "a": "assets/audio/goblin_mi_senor_los_demas_pueblos_99cf.m4a",
+   "ms": 3181,
+   "boca": "1111011110100000011110111001111011110110111101011110101110010000"
+  },
+  "Mi señor, los demás pueblos siguen celosos de las brujas": {
+   "a": "assets/audio/goblin_mi_senor_los_demas_pueblos_990f.m4a",
+   "ms": 3065,
+   "boca": "11110111101000000111101110111101111011110111100111100100110000"
+  },
+  "Vuestra Oscuridad, los pueblos van bien: nadie os quiere del todo y nadie os odia del todo. En política, eso es amor. Seguid así.": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_los_pueblos_van_4f44.m4a",
+   "ms": 8940,
+   "boca": "01110111100111101100000111101111011110111100000011110111100111101101111011110111101111010011000000000000000000000000111101101011100011110111101000000000000000000000000111101111000"
+  },
+  "Mi tenebroso señor, la sala se ha llenado tanto que los guardias la han vaciado varias veces. Sentenciad más ligero: yo os pongo ritmo.": {
+   "a": "assets/audio/goblin_mi_tenebroso_senor_la_sala_07e0.m4a",
+   "ms": 8011,
+   "boca": "11101111011101111011110000001111011110111101110111010011100111100011110111101101111001100000000000000000000000000011110111101111011011110000000111100111101100000"
+  },
+  "Mi señor, que no se os llene la sala. Ligerito": {
+   "a": "assets/audio/goblin_mi_senor_que_no_se_547e.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000111101111011110101111000000000000000000000011101111010"
+  },
+  "Mi tenebroso señor, la Reina está de morros: no le hacéis caso cuando opina. Su madre ya ha preguntado por vos. Escuchadla un poco.": {
+   "a": "assets/audio/goblin_mi_tenebroso_senor_la_reina_9514.m4a",
+   "ms": 8893,
+   "boca": "1111011110111101111011000000111101111011110111100000001111010111101111011110001100000000000000000000000011110111101110111101111011101100000000000000000000000111011110111101100100"
+  },
+  "Mi señor, la Reina. Escuchadla un poquito": {
+   "a": "assets/audio/goblin_mi_senor_la_reina_escuchadla_a04a.m4a",
+   "ms": 3413,
+   "boca": "111101111010000001111011110000000000000000000011101111011110111101100"
+  },
+  "Mi tenebroso señor, en la sala hay mucho miedo: la cola tiembla tanto que me desafina. Menos rayos y os toco algo alegre.": {
+   "a": "assets/audio/goblin_mi_tenebroso_senor_en_la_a528.m4a",
+   "ms": 7245,
+   "boca": "1110111101110111101111000000111101111011110111101100000011101110111101011100010010100100000000000000000000000001111011101110111101101111011110000"
+  },
+  "Mi señor, el músico pide menos rayos. Que desafina": {
+   "a": "assets/audio/goblin_mi_senor_el_musico_pide_3a34.m4a",
+   "ms": 3924,
+   "boca": "1111011110100000111101111010111101111011101000000000000000000000001111010111100"
+  },
+  "Mi tenebroso señor, la Reina tararea mis canciones. Eso no pasaba desde la boda. Lo que sea que hacéis, seguid haciéndolo.": {
+   "a": "assets/audio/goblin_mi_tenebroso_senor_la_reina_b8c5.m4a",
+   "ms": 8313,
+   "boca": "11101111011110111101110000001111011110111101111001100110000000000000000000000000111101101111011110111100110000000000000000000000110111101011001110000011110110111011100"
+  },
+  "Mi tenebroso señor, el ambiente va bien: la cola tiembla lo justo y la Reina sonríe a ratos. Hasta su madre ha dicho algo amable. Casi.": {
+   "a": "assets/audio/goblin_mi_tenebroso_senor_el_ambiente_a4d9.m4a",
+   "ms": 9033,
+   "boca": "1110111101110111101111000000111101110111101100000011101111011110111011101111011110111101111011100100000000000000000000000110111101111011101111011110100000000000000000000000001110100"
+  },
+  "Mi señor, lo que dijo el consejo ya se nota. Bien hecho": {
+   "a": "assets/audio/goblin_mi_senor_lo_que_dijo_d52d.m4a",
+   "ms": 4133,
+   "boca": "11110111101000000111101111010111101011110111100010000000000000000000000001111011100"
+  },
+  "Mi señor, el consejo estaría orgulloso. El tesorero no, pero él nunca": {
+   "a": "assets/audio/goblin_mi_senor_el_consejo_estaria_887f.m4a",
+   "ms": 4946,
+   "boca": "111101111010000011101111010111011110111101110100000000000000000000011110111101111000000111101100100"
+  },
+  "Mi señor, así sí. Lo apunto para las elecciones": {
+   "a": "assets/audio/goblin_mi_senor_asi_si_lo_595c.m4a",
+   "ms": 3692,
+   "boca": "11110111101000001111011110000000000000000000001111011110111101111001100000"
   }
  }
 };

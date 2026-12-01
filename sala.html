@@ -615,7 +615,7 @@ function desaloja(t, fin = false) {
 }
 function barre(cuatro) {
   const t = performance.now();
-  if (!finDeDia) { partida.archivo.desalojos++; guarda(); }
+  if (!finDeDia) { partida.archivo.desalojos++; hoy.desalojos++; guarda(); }
   if (fila[0]) { fila[0].gesto = null; fila[0].hasta = 0; }
   // la gente sale por delante de la línea: primero los que la tienen más cerca, y nadie se queda a esperarla
   // (a media jornada se queda el que tiene la palabra; al cierre, ni ese)
@@ -1408,9 +1408,11 @@ function edictoDe(dia) {                   // el de ese día si ya está escrito
   const suyo = J.edictos.find(e => e.dia === dia), validos = J.edictos.filter(puedeTocar);
   return suyo && puedeTocar(suyo) ? suyo : validos.length ? validos[(dia * 7 + 3) % validos.length] : null;
 }
-const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, enfrentadas: 0, registro: [], gastos: [], audiencias: {} });
+const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, registro: [], gastos: [], audiencias: {} });
+// Lo que lleva la semana (para el consejo de ministros): se suma cada día al cerrarse (ver apuntaSemana).
+const semanaNueva = () => ({ dias: 0, n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, desalojos: 0, gastado: 0, gastoPor: { conceder: 0, mazmorra: 0, matar: 0 }, razas: {} });
 const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
-  archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] } });
+  archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] }, semana: semanaNueva(), consejo: null });
 // La partida se guarda sola (día, mazmorra, cadenas, lealtades y archivo). Un día a medias se empieza de nuevo.
 const PRUEBA = new URLSearchParams(location.search).get("prueba");
 const CLAVE_PARTIDA = "heyking.partida" + (PRUEBA === null ? "" : ".prueba" + PRUEBA);   // ?prueba (o ?prueba=2…): partida aparte, para probar sin tocar la buena
@@ -1490,7 +1492,8 @@ function empiezaDia() {
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
   capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;
   llegada = Infinity;
-  if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) capaEdicto.hidden = true;   // el día 1, antes que el edicto, el manual del trono
+  if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) capaEdicto.hidden = true;
+  else if ((consejoForzado || (partida.consejo && !partida.consejo.visto)) && abreConsejo()) capaEdicto.hidden = true;   // tras cada semana, el consejo de ministros   // el día 1, antes que el edicto, el manual del trono
 }
 
 // --- Cadenas: los capítulos de una misma historia vuelven en orden, unas peticiones después del anterior. Si al
@@ -1598,6 +1601,7 @@ function anota(c, d, t) {
   }
   racha = racha.d === d ? { d, n: racha.n + 1 } : { d, n: 1 };
   // (las frases de racha del Señor Oscuro, JORNADA.rachas, están sin voz grabada: no se dicen hasta que la tengan)
+  if (!hablaLaCorte && !c.consejo && recuerdaConsejo(n)) hablaLaCorte = true;          // lo que dijo el consejo de ministros, de vez en cuando
   if (!hablaLaCorte && !c.consejo && faltanSuelta > 1 && opinan(c, d)) hablaLaCorte = true;   // si no habla ya el escriba, el consejero o el Señor
   if (d === "mazmorra") partida.presos.push({ quien: c.pide.quien || c.nombre, raza: c.nombre, dia: partida.dia });
   if (d === "matar" && c.pide.quien) partida.muertos.push(c.pide.quien);
@@ -1680,7 +1684,12 @@ function finJornada(t) {
 }
 function siguienteDia() {
   acta = false; libro.hidden = true; libro.classList.remove("fuera"); pausado = false;
+  apuntaSemana();
   partida.archivo.dias++; partida.dia++;
+  if ((partida.dia - 1) % SEMANA === 0) {     // amanece tras siete días: el consejo de ministros, con lo de esa semana
+    partida.consejo = partida.semana.n >= 5 ? hazConsejo(partida.semana, (partida.dia - 1) / SEMANA) : null;
+    partida.semana = semanaNueva();
+  }
   partida.archivo.gastado = (partida.archivo.gastado || 0) + gastadoHoy();   // el día se cierra: sus gastos pasan al archivo
   partida.presos.splice(0, SUELTAN);       // amanece: salen los que más tiempo llevan
   empiezaDia();
@@ -1751,6 +1760,10 @@ function pintaLibro() {
     linea("El verdugo", "sub");
     linea(verdugoDeBaja ? "De tarde libre hasta mañana. Con masaje." : hachaSegura ? "La próxima cabeza es suya. Lo tiene por escrito." : hoy.matar ? `Hoy van ${hoy.matar} ${hoy.matar === 1 ? "ejecución" : "ejecuciones"} entre el rayo y él.` : "Afila el hacha y mira el reloj de arena.");
     if (actor("bufon")) { linea("El bufón", "sub"); linea(hoy.audiencias.chiste ? "Ya ha pedido la palabra hoy." : "Ensaya en voz baja."); }
+    if (partida.consejo && partida.consejo.visto) {
+      linea(`El consejo de ministros (semana ${partida.consejo.semana})`, "sub");
+      for (const q of partida.consejo.pasos) if (q.foco) linea(q.titulo);
+    }
   } else if (pestana === "arca") {
     const R = J.arca || {}, precios = Object.values(R.conceder || {}), total = gastadoHoy();
     linea("El arca", "titulo");
@@ -1849,13 +1862,18 @@ function hablaTutorial(p, texto) {
   const b = bocadillos.find(b => b.deCorte && b.quien === a);
   if (b) b.e.classList.add("mudo");
 }
-function abreTutorial() {
-  pasosTutorial = (J.tutorial || []).filter(p => focoDe(p.foco) !== undefined);
+let alAcabarHojas = null;
+function abreHojas(pasos, alAcabar, rotuloSalta) {   // la misma capa sirve para el manual del trono y para el consejo de ministros
+  pasosTutorial = pasos.filter(p => focoDe(p.foco) !== undefined);
   if (!pasosTutorial.length) return false;
-  tutorialForzado = false; pasoTutorial = 0;
+  alAcabarHojas = alAcabar; tutorialSalta.textContent = rotuloSalta; pasoTutorial = 0;
   capaTutorial.classList.remove("fuera"); capaTutorial.hidden = false;
   pintaTutorial();
   return true;
+}
+function abreTutorial() {
+  tutorialForzado = false;
+  return abreHojas(J.tutorial || [], () => { partida.tutorial = true; }, "Saltar tutorial");
 }
 function pintaTutorial() {
   const p = pasosTutorial[pasoTutorial], e = focoDe(p.foco), ultimo = pasoTutorial === pasosTutorial.length - 1;
@@ -1878,8 +1896,89 @@ function pintaTutorial() {
 function sigueTutorial(salta) {
   if (capaTutorial.hidden || capaTutorial.classList.contains("fuera")) return;
   if (!salta && ++pasoTutorial < pasosTutorial.length) { pintaTutorial(); return; }
-  partida.tutorial = true; guarda(); callaTutorial();
+  if (alAcabarHojas) alAcabarHojas(); guarda(); callaTutorial();
   enrolla(capaTutorial, () => { capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false; });   // y ahora sí, el pergamino de la mañana
+}
+// --- El consejo de ministros goblins: tras cada siete días de mandato, al amanecer y antes del edicto, los cuatro
+// goblins dicen cómo ha ido la semana, cada uno en lo suyo y una sola cosa: el escriba, las sentencias (si se abusa
+// de un botón) y los edictos; el tesorero, el arca; el político, los pueblos; el músico, el ambiente de la sala.
+// Claro y sin agobiar: el juego es de reírse, esto solo sirve para que no valga pulsar siempre el mismo botón.
+// Sale en las hojas del manual del trono (cada goblin dice la suya de viva voz) y se queda en partida.consejo:
+// de las dos cosas que peor van, el político se acuerda en la sala durante la semana siguiente (recuerdaConsejo).
+// Textos en contenido/jornada.js (ministros). ?consejo en la dirección lo saca al empezar el día, con lo que haya.
+const SEMANA = 7;
+let consejoForzado = new URLSearchParams(location.search).has("consejo");
+function apuntaSemana() {                   // el día se cierra: lo suyo, a la cuenta de la semana
+  const s = partida.semana || (partida.semana = semanaNueva());
+  s.dias++; s.n += hoy.n; s.desalojos += hoy.desalojos || 0;
+  for (const k of ["conceder", "denegar", "matar", "mazmorra", "cumplidas", "rotas"]) s[k] += hoy[k];
+  for (const g of hoy.gastos) { s.gastado += g.monedas; if (g.d in s.gastoPor) s.gastoPor[g.d] += g.monedas; }
+  for (const r of hoy.registro) if (nombres.includes(r.raza) && ["conceder", "denegar", "matar", "mazmorra"].includes(r.d)) {   // solo súbditos, no la corte
+    const z = s.razas[r.raza] || (s.razas[r.raza] = { n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0 });
+    z.n++; z[r.d]++;
+  }
+}
+function hazConsejo(s, semana) {
+  const M = J.ministros || {}, parte = d => s.n ? s[d] / s.n : 0;
+  const escriba = parte("matar") >= .35 ? "matar" : parte("conceder") >= .6 ? "conceder" : parte("denegar") >= .6 ? "denegar"
+    : parte("mazmorra") >= .15 ? "mazmorra" : s.rotas > s.cumplidas && s.rotas >= 3 ? "edictos" : "bien";
+  const porDia = s.gastado / Math.max(1, s.dias), causa = ["conceder", "matar", "mazmorra"].reduce((a, b) => s.gastoPor[b] > s.gastoPor[a] ? b : a);
+  const tesorero = porDia >= 60 ? "mucho_" + causa : porDia < 12 ? "ahorro" : "bien";
+  const zs = Object.entries(s.razas).filter(([, z]) => z.n >= 3);
+  const mas = f => zs.map(([r, z]) => [r, f(z)]).sort((a, b) => b[1] - a[1])[0] || [null, 0];
+  let [raza, v] = mas(z => (z.matar + z.mazmorra) / z.n), politico = v >= .5 ? "maltratada" : null;
+  if (!politico) { [raza, v] = mas(z => z.denegar / z.n); politico = v >= .8 ? "ninguneada" : null; }
+  if (!politico) { [raza, v] = mas(z => z.conceder / z.n); politico = v >= .8 && zs.length > 1 ? "mimada" : null; }
+  if (!politico) { politico = "bien"; raza = null; }
+  const reina = partida.lealtad.reina;
+  const musico = s.desalojos >= 2 ? "desalojos" : reina <= -3 ? "reina_mal" : escriba !== "matar" && parte("matar") >= .25 ? "miedo" : reina >= 3 ? "reina_bien" : "bien";
+  const pueblo = (M.pueblos || {})[raza] || "los suyos", pon = t => t.replace("{pueblo}", pueblo).replace("{semana}", semana);
+  const elige = l => pon(Array.isArray(l) ? l[semana % l.length] : l || "");
+  const pasos = [{ titulo: (M.portada || {}).titulo || "Consejo de ministros", texto: pon((M.portada || {}).texto || "") }], avisos = [];
+  for (const [quien, que] of [["escriba", escriba], ["tesorero", tesorero], ["politico", politico], ["musico", musico]]) {
+    const h = (M[quien] || {})[que];
+    if (!h) continue;
+    pasos.push({ foco: quien, titulo: h.titulo, texto: elige(h.texto) });
+    const tema = que.replace("mucho_", "");     // el escriba y el tesorero pueden quejarse de lo mismo: se recuerda una vez
+    if (h.recuerda && avisos.length < 2 && !avisos.some(a => a.tema === tema)) avisos.push({ id: quien + "." + que, tema, raza, recuerda: h.recuerda.map(pon) });   // por orden: sentencias, arca, pueblos, ambiente
+  }
+  return { semana, pasos, avisos, reina, visto: false, ultima: null };
+}
+function abreConsejo() {
+  if (consejoForzado) {                     // para verlo sin esperar una semana: con lo que lleve la semana o, si no hay nada, el archivo
+    consejoForzado = false;
+    const A = partida.archivo, s = partida.semana && partida.semana.n >= 5 ? partida.semana
+      : { ...semanaNueva(), dias: A.dias || 1, n: A.conceder + A.denegar + A.matar + A.mazmorra, conceder: A.conceder, denegar: A.denegar, matar: A.matar, mazmorra: A.mazmorra, desalojos: A.desalojos, gastado: A.gastado || 0, gastoPor: { conceder: A.gastado || 0, mazmorra: 0, matar: 0 } };
+    partida.consejo = hazConsejo(s, Math.max(1, Math.floor((partida.dia - 1) / SEMANA)));
+  }
+  const K = partida.consejo;
+  return !!K && abreHojas(K.pasos, () => { K.visto = true; }, "Levantar el consejo");
+}
+// Si hoy ya se está corrigiendo lo que dijo el consejo (mirado con lo que se lleva del día)
+const CORREGIDO = {
+  "escriba.conceder": h => h.conceder / h.n < .5, "escriba.denegar": h => h.denegar / h.n < .5, "escriba.matar": h => h.matar / h.n < .2,
+  "escriba.mazmorra": h => h.mazmorra / h.n < .1, "escriba.edictos": h => !h.rotas,
+  "tesorero.mucho_conceder": h => h.gastos.filter(g => g.d === "conceder").reduce((s, g) => s + g.monedas, 0) < 40,
+  "tesorero.mucho_matar": h => h.matar <= 1, "tesorero.mucho_mazmorra": h => h.mazmorra <= 1,
+  "politico.maltratada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),
+  "politico.ninguneada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),
+  "politico.mimada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d !== "conceder"),
+  "musico.desalojos": h => !h.desalojos, "musico.reina_mal": () => partida.lealtad.reina > partida.consejo.reina, "musico.miedo": h => h.matar / h.n < .15,
+};
+// Como mucho dos veces al día (hacia la sentencia 6 y la 14, nunca cuando le toca el recuento al escriba ni al final),
+// y nunca la misma frase dos veces seguidas. Si ve que ya se corrige, lo celebra una vez y de eso ya no vuelve a hablar.
+function recuerdaConsejo(n) {
+  const K = partida.consejo, avisos = K && K.visto ? K.avisos.filter(a => !a.celebrado) : [];
+  if (!avisos.length || hoy.recuerdos >= 2 || n < 6 + 8 * hoy.recuerdos || n % CADA_CUENTA === 0 || n >= POR_DIA - 1) return false;
+  const p = actor("politico");
+  if (!p || p.oculto || p.ausente) return false;
+  const a = avisos[hoy.recuerdos % avisos.length], ya = (CORREGIDO[a.id] || (() => false))(hoy, a);
+  if (ya) a.celebrado = true;
+  const frases = ((ya ? (J.ministros || {}).mejora : a.recuerda) || []).filter(f => f !== K.ultima);
+  if (!frases.length) return false;
+  hoy.recuerdos++; K.ultima = azar(frases);
+  dicho(p, K.ultima, 900);
+  return true;
 }
 capaTutorial.addEventListener("click", () => sigueTutorial(false));
 tutorialSalta.addEventListener("click", ev => { ev.stopPropagation(); sigueTutorial(true); });

@@ -55,6 +55,10 @@ const hondo = o => Array.isArray(o) ? o.forEach(hondo) : o && typeof o === "obje
 for (const r of Object.values(J.respuestas || {})) for (const [q, f] of r) if (G.includes(q)) todas.push(f);
 hondo(J.cuenta); hondo(J.musica); hondo(J.tesoro); hondo(J.politica);
 for (const p of J.tutorial || []) if (["escriba", "tesorero", "politico", "musico"].includes(p.foco)) todas.push(p.texto);   // el manual del trono: cada goblin dice su hoja
+const M = J.ministros || {}, pueblos = Object.values(M.pueblos || {});   // el consejo de ministros: cada goblin su hoja, y lo que recuerda el político
+const conPueblo = f => f.includes("{pueblo}") ? pueblos.map(x => f.replace("{pueblo}", x)) : [f];
+for (const g of ["escriba", "tesorero", "politico", "musico"]) for (const h of Object.values(M[g] || {})) for (const f of [].concat(h.texto || [], h.recuerda || [])) todas.push(...conPueblo(f));
+todas.push(...(M.mejora || []));
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
 console.log(JSON.stringify([...new Set(todas)]));
 """ % json.dumps(GOBLINS)
