@@ -1,7 +1,8 @@
 """El reparto de súbditos: comprueba contenido/npcs.js, lo cuenta y lo pinta en tablas.
 
 Comprueba que cada figura usa una clase que existe, que no hay figuras repetidas y que toda raza con sexos tiene
-al menos una figura de cada uno. Escribe las tablas (razas, clases y figuras) en contenido/planificacion.md, entre
+al menos una figura de cada uno. Las razas con «version» (los fantasmas) no tienen figuras propias: son la versión
+fantasma de las figuras de los pueblos, sacada por código de la misma hoja. Escribe las tablas (razas, clases y figuras) en contenido/planificacion.md, entre
 las marcas  <!-- reparto:inicio -->  y  <!-- reparto:fin -->, y saca las cuentas por pantalla.
 
 Uso:  python -P tools/reparto.py
@@ -15,7 +16,7 @@ DATOS, PLAN = RAIZ / "contenido" / "npcs.js", RAIZ / "contenido" / "planificacio
 POR_IMAGEN = 4                     # personajes por imagen de Gemini (reposo + andar)
 PETICIONES = 365 * 20
 SIGNO = {"f": "♀", "m": "♂", "x": ""}
-GRUPOS = {"pueblos": "Pueblos del reino", "no-muertos": "No-muertos", "hechos": "Infernales, hechizados y fabricados", "bestias": "Bestias con papeles"}
+GRUPOS = {"pueblos": "Pueblos del reino", "no-muertos": "No-muertos"}
 
 
 def lee():
@@ -44,7 +45,10 @@ def figuras(n):
         vistas.add(f[:3])
     for raza in n["razas"]:
         sexos = {f[2] for f in out if f[0] == raza}
-        if not sexos:
+        if n["razas"][raza].get("version"):
+            if sexos:
+                fallos.append(f"{raza} es una versión: no lleva figuras propias")
+        elif not sexos:
             fallos.append(f"raza sin figuras: {raza}")
         elif "x" not in sexos and sexos != {"f", "m"}:
             fallos.append(f"{raza}: le falta un sexo")
@@ -65,8 +69,9 @@ def tablas(n, figs):
     L = []
     total = len(figs)
     miles = f"{PETICIONES:,}".replace(",", ".")
-    L.append(f"**{len(n['razas'])} razas · {len(n['clases'])} clases · {total} figuras** ({sum(f[2] == 'f' for f in figs)} ♀, {sum(f[2] == 'm' for f in figs)} ♂, "
-             f"{sum(f[2] == 'x' for f in figs)} sin sexo) → {-(-total // POR_IMAGEN)} imágenes de Gemini a {POR_IMAGEN} figuras por imagen. "
+    vivas = sum(n["razas"][f[0]]["grupo"] == "pueblos" for f in figs)
+    L.append(f"**{len(n['razas'])} razas · {len(n['clases'])} clases · {total} figuras** ({sum(f[2] == 'f' for f in figs)} ♀, {sum(f[2] == 'm' for f in figs)} ♂) "
+             f"→ {-(-total // POR_IMAGEN)} imágenes de Gemini a {POR_IMAGEN} figuras por imagen, más {vivas} versiones fantasma que no necesitan imagen. "
              f"Con {miles} peticiones, cada figura viene unas {round(PETICIONES / total)} veces al año: una vez cada {round(total / 20)} días.")
     L.append("")
     L.append("### Razas y sus figuras")
@@ -74,6 +79,9 @@ def tablas(n, figs):
         L += ["", f"**{titulo}**", "", "| Raza | Problema de fondo | Figuras | nº |", "|---|---|---|---|"]
         for raza, r in n["razas"].items():
             if r["grupo"] != g:
+                continue
+            if r.get("version"):
+                L.append(f"| **{r['nombre']}** | {r['fondo']} | La versión fantasma de cualquier figura de los pueblos: la misma hoja, tratada por código | ({vivas}) |")
                 continue
             suyas = [f for f in figs if f[0] == raza]
             L.append(f"| **{r['nombre']}** | {r['fondo']} | {' · '.join(nombre(n, *f[1:]) for f in suyas)} | {len(suyas)} |")
