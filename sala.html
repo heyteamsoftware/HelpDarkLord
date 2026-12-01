@@ -81,7 +81,9 @@
                 border-image: url(assets/iso/pergamino.png) 12 22 15 fill / calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10) stretch; image-rendering: pixelated;
                 color: #2a1b12; font-weight: 700; text-transform: uppercase; text-align: center; animation: desenrolla .28s steps(5); }
   @keyframes desenrolla { from { transform: scaleY(.08); opacity: .4; } }
-  #edictoHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 4); }
+  #edictoHoja .dia { font-size: calc(var(--u) * 8.4); line-height: 1.12; letter-spacing: .03em; padding-top: calc(var(--u) * 4); }
+  #edictoHoja .dia small { display: block; font-size: calc(var(--u) * 4.6); letter-spacing: .08em; color: #7a6846; padding-top: calc(var(--u) * 1); }
+  #edictoHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 5); }
   #edictoHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 4); border-top: calc(var(--u) * .5) solid #8a1a1a; }
   #edictoHoja .texto { font-size: calc(var(--u) * 7.6); line-height: 1.16; letter-spacing: .02em; }
   #edictoHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; }
@@ -103,8 +105,8 @@
   <button id="zonaSenor" aria-label="Preguntar cuántos quedan" hidden></button>
   <div id="dia"></div>
   <span id="celdas"></span>
-  <div id="edicto" hidden role="button" aria-label="Edicto del día: toca para empezar">
-    <div id="edictoHoja"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div>
+  <div id="edicto" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
+    <div id="edictoHoja"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div>
   </div>
   <div id="libro" hidden>
     <div id="libroPestanas"></div>
@@ -1048,7 +1050,27 @@ function pintaDia() {
 const quitaCorte = () => { bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; }); };
 const dicho = (a, frase, ms = 0) => setTimeout(() => { if (a && frase) { quitaCorte(); dice(a, frase, performance.now(), true); } }, ms);
 const capaEdicto = document.getElementById("edicto"), hojaEdicto = document.getElementById("edictoHoja");
-function quitaEdicto() { anuncio = null; capaEdicto.hidden = true; }      // leído: empieza la audiencia
+function quitaEdicto() {                   // leído: se abre la puerta y empieza la audiencia
+  if (!anuncio) return;
+  anuncio = null; capaEdicto.hidden = true;
+  llegada = performance.now() + 900 + amanecen();
+}
+// Mientras entran los primeros, comentan el día dos de los goblins secretarios, uno detrás de otro (nunca a la vez).
+// Frases en contenido/jornada.js (amanecer); {dia} es el día de mandato y {faltan} los que quedan para las elecciones.
+function amanecen() {
+  const A = J.amanecer || {}, faltan = DIAS - partida.dia;
+  const dos = ["escriba", "politico", "teclista", "tesorero"].filter(id => actor(id) && !actor(id).ausente && (A[id] || []).length)
+    .sort(() => Math.random() - 0.5).slice(0, 2);
+  let ms = 350;
+  for (const id of dos) {
+    const frases = A[id].filter(f => faltan > 1 || !f.includes("{faltan}"));
+    if (!frases.length) continue;
+    const frase = azar(frases).replace("{dia}", partida.dia).replace("{faltan}", faltan);
+    dicho(actor(id), frase, ms);
+    ms += 1500 + frase.length * 45 + 200;
+  }
+  return 350;                              // la puerta se abre con el primer comentario ya en el aire
+}
 capaEdicto.addEventListener("click", quitaEdicto);
 function estampa(d) {
   const [rotulo, color] = SELLOS[d];
@@ -1062,14 +1084,15 @@ function empiezaDia() {
   const v = actor("verdugo");
   if (v && verdugoDeBaja) { verdugoDeBaja = false; v.oculto = false; v.ausente = false; v.ruta = []; [v.x, v.y] = v.casa; }
   pintaDia(); guarda();
-  if (edicto) {
-    anuncio = edicto;
-    hojaEdicto.querySelector(".titulo").textContent = `Edicto del día ${partida.dia}`;
-    hojaEdicto.querySelector(".texto").textContent = edicto.texto;
-    capaEdicto.hidden = false;
-    dicho(actor("escriba"), "¡EDICTO DEL DÍA!", 400);
-  }
-  llegada = performance.now() + 400;
+  // El día empieza con la sala vacía y el pergamino de la mañana: «Día 1 de 365 para las elecciones» y el edicto.
+  // Hasta que se quita no entra nadie (ver quitaEdicto y las llegadas del bucle).
+  anuncio = edicto || { texto: "" };
+  const falta = partida.dia <= DIAS;
+  hojaEdicto.querySelector(".dia").replaceChildren(`Día ${partida.dia}${falta ? ` de ${DIAS}` : ""}`, Object.assign(document.createElement("small"), { textContent: falta ? "para las elecciones" : "de mandato" }));
+  for (const [clase, texto] of [["titulo", edicto ? "Edicto del día" : ""], ["texto", edicto ? edicto.texto : ""]]) hojaEdicto.querySelector("." + clase).textContent = texto;
+  hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
+  capaEdicto.hidden = false;
+  llegada = Infinity;
 }
 
 // --- Cadenas: los capítulos de una misma historia vuelven en orden, unas peticiones después del anterior. Si al
@@ -1372,7 +1395,7 @@ function bucle(t) {
   }
   if (cerrando && !cerrado && t > cerrando && !desalojando && !ocupado) finJornada(t);
   // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta llenar la sala
-  if (t > llegada && !desalojando && !cerrando) {
+  if (t > llegada && !desalojando && !cerrando && !anuncio) {
     if (fila.length < MINIMA) { entra(t); llegada = t + 900; }
     else if (sinResponder > PACIENCIA && fila.length < AFORO) { entra(t); llegada = t + entre(...LLEGA); }
   }
@@ -1410,7 +1433,7 @@ const hojas = [...new Set(CORTE.flatMap(d => [d.hoja, d.mueble]).filter(Boolean)
 Promise.all([...nombres, "sala", "delante", "antorcha", ...hojas].map(carga)).then(() => {
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
   despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
-  fila = nombres.map((n, i) => nuevo(n, i));
+  fila = [];                               // la sala amanece vacía: los súbditos entran al quitar el pergamino de la mañana
   window.__estado = () => ({ fila: fila.map(c => [c.nombre, Math.round(c.x), Math.round(c.y), c.estado]), fuera: fuera.map(c => [c.nombre, c.estado, Math.round(c.x), Math.round(c.y)]),
     corte: corte.map(a => [a.id, a.f, Math.round(a.x), Math.round(a.y)]), bichos: bichos.map(b => b.tipo), bocadillos: bocadillos.map(b => b.e.textContent), pergamino: window.__pergamino });
   window.__decide = decide; window.__bicho = tipo => sueltaBicho(performance.now(), tipo);

@@ -41,6 +41,16 @@ rachas: {
   mazmorra: ["A ESTE PASO HABRÁ QUE AMPLIAR EL SÓTANO.", "LA MAZMORRA NO ES UN TRASTERO. BUENO, UN POCO SÍ.", "ABAJO VAN A TENER QUE HACER TURNOS PARA DORMIR."],
 },
 
+// AMANECER: al quitar el pergamino de la mañana, mientras entran los primeros súbditos, dos de los goblins
+// secretarios comentan el día, uno detrás de otro. {dia} es el día de mandato y {faltan} los días que quedan para
+// las elecciones.
+amanecer: {
+  escriba:  ["Pluma mojada y hoja en blanco. Que pasen", "Edicto leído. El que lo incumpla va a mi lista", "Día {dia}. Lo apunto arriba, con buena letra", "Veinte súbditos y un solo tintero. Veremos", "Abrid la puerta: ya se les oye quejarse"],
+  politico: ["Faltan {faltan} días para las elecciones. Sonreíd", "Quedan {faltan} días de campaña. Hoy toca caer bien", "Lo que se sentencie hoy se recordará en las urnas", "Buen edicto. Diré que fue idea de todos", "Hoy conviene no enfadar a nadie que vote"],
+  teclista: ["¿Hoy toco algo alegre o algo de mazmorra?", "Traigo una melodía nueva. Dura veinte súbditos", "Si hoy hay ejecuciones, toco en menor", "Afinado. Más o menos"],
+  tesorero: ["El arca amanece llena. A ver cuánto dura", "Hoy no se concede nada caro. Es una sugerencia", "He contado las monedas al alba. Están todas. De momento", "Otro día, otro agujero en las cuentas", "Cada edicto gasta un pergamino. Lo apunto"],
+},
+
 // CUENTA: lo que responde el escriba cuando el Señor Oscuro pregunta «¿Cuántos quedan?». {n} es el número de
 // súbditos que faltan por atender hoy (contando al que está delante). `pocos` es para cuando quedan 2 o 3.
 cuenta: {
