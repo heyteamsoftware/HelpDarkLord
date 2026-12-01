@@ -33,3 +33,9 @@ secretario_politico.jpg  <- Gemini (mismo chat), goblin político de levita azul
 secretario_musico.jpg  <- Gemini (mismo chat), goblin músico de túnica morada con teclado, 16 fotogramas en 4x4 (los dos primeros sin mesa; salió mirando al otro lado: se voltea), 2026-12-01
 secretario_tesorero.jpg  <- Gemini (mismo chat), goblin tesorero con monedas, 16 fotogramas en 4x4 (la mesa cambia de tamaño entre filas: solo se usan 6 de mesa pequeña), 2026-12-01
 campesina/campesina.jpg  <- Gemini (chat nuevo de /u/1, con el montaje de los 4 NPC como referencia), campesina humana, 12 fotogramas en 4x3 (quieta, respira, ojos, mira · andar x4 · arrodillarse), primera del estilo común de los NPC, 2026-12-01
+enano_minero/enano_minero.jpg  <- Gemini (chat nuevo de /u/1 con el montaje de los 4 NPC), enano minero, 12 fotogramas en 4x3, base de la raza enano, 2026-12-01
+elfo_noble/elfo_noble.jpg  <- Gemini (mismo chat), elfo noble, 12 fotogramas en 4x3, base de la raza elfo, 2026-12-01
+goblin_buhonero/goblin_buhonero.png  <- Gemini (mismo chat), goblin buhonero, 12 fotogramas en 4x3 (la reverencia salió con otra figura: se arrodilla con 8 y 9), 2026-12-01
+mediana_campesina/mediana_campesina.png  <- Gemini (mismo chat), mediana campesina, 12 fotogramas en 4x3 (arrodilla 8 y 9), 2026-12-01
+troll_peajero/troll_peajero.png  <- Gemini (mismo chat), troll peajero, 12 fotogramas en 4x3 (arrodilla 8 y 9), 2026-12-01
+zombi_mensajero/zombi_mensajero.png  <- Gemini (mismo chat), zombi mensajero, 12 fotogramas en 4x3 (arrodilla 8 y 9), 2026-12-01

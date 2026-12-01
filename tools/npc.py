@@ -1,7 +1,8 @@
 """Trocea la hoja de UN súbdito (rejilla de fotogramas sobre magenta, de Gemini) y la mete en assets/iso/enteros.js.
 
-Uso:  python -P tools/npc.py <hoja.jpg> <nombre> [alto] [opciones JSON]
-      alto: altura en píxeles del fotograma 0 (de pie) en el juego; por defecto 47, como el campesino.
+Uso:  python -P tools/npc.py <hoja.jpg> <nombre> [alto|raza] [opciones JSON]
+      alto: altura en píxeles del fotograma 0 (de pie) en el juego, o el nombre de la raza (ALTO_RAZA); por defecto
+      humano. Las demás razas van más altas o más bajas: enanos, goblins y medianos, bastante menos.
       opciones: lo que cambie respecto a la plantilla, p. ej. '{"anda": [4, 6], "mano": [[22, 30], [6, 30]]}'
 Crea  assets/iso/<nombre>.png (tira), assets/iso/_vista_<nombre>.png (ampliada, para revisar) y su ficha en
       assets/iso/enteros.js, sin tocar las de los demás.
@@ -23,11 +24,17 @@ from pixelar import mascara_fondo, recortes, tira  # noqa: E402
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 ISO = RAIZ / "assets" / "iso"
 PLANTILLA = {"base": 0, "respira": 1, "parpadea": 2, "mira": 3, "anda": [4, 5, 6, 7], "arrodilla": [8, 10]}
+# Altura de pie en el juego según la raza (Gemini dibuja a todos llenando la casilla: el enano sale tan alto como el
+# elfo). Referencia: el campesino mide 45 (+2 de margen); los de la corte no cuentan. Usuario (01-12-2026): «los enanos
+# y goblins son más bajos».
+ALTO_RAZA = {"humano": 45, "orco": 46, "elfo": 50, "enano": 35, "goblin": 32, "mediano": 31, "troll": 56,
+             "esqueleto": 46, "zombi": 44}
 
 
 def main():
     archivo, nombre = pathlib.Path(sys.argv[1]), sys.argv[2]
-    alto = int(sys.argv[3]) if len(sys.argv) > 3 else 47
+    alto = sys.argv[3] if len(sys.argv) > 3 else "humano"          # un número, o una raza de ALTO_RAZA
+    alto = ALTO_RAZA[alto] if alto in ALTO_RAZA else int(alto)
     anims = {**PLANTILLA, **(json.loads(sys.argv[4]) if len(sys.argv) > 4 else {})}
 
     im = Image.open(archivo).convert("RGB")
