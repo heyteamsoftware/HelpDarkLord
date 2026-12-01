@@ -454,7 +454,7 @@ const CORTE = [
   //   visir   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5-6 se tapa los ojos · 7 se frota las manos
   //   verdugo 0-2 quieto · 3 brazos cruzados · 4 levanta el hacha
   //   noble   0-1 quieta · 2 ojos cerrados · 3 aplaude · 4-5 bebe de la copa
-  { id: "verdugo", hoja: "verdugo", voz: "verdugo", x: 11, y: 123, miraDer: true, parpadea: 1, gestos: [[2, 900]], habladora: 0.2,
+  { id: "verdugo", hoja: "verdugo", voz: "verdugo", x: 34, y: 112, miraDer: true, parpadea: 1, gestos: [[2, 900]], habladora: 0.2,
     reaccion: { conceder: [[3, 1200]], denegar: [[3, 900]], matar: [[4, 500], [0, 200], [4, 800]], mazmorra: [[4, 900]] } },
   { id: "noble", hoja: "noble", voz: "noble", x: 27, y: 114, parpadea: 2, respira: 1, gestos: [[4, 600, 5, 900]], habladora: 0.2,
     reaccion: { conceder: [[2, 1000]], denegar: veces(2, [3, 280], [0, 140]), matar: [[5, 500], [4, 400], [5, 700]], mazmorra: [[4, 500], [5, 700]] } },
@@ -463,11 +463,14 @@ const CORTE = [
   { id: "bufon", hoja: "bufon", voz: "bufon", x: 57, y: 100, parpadea: 2, respira: 1, gestos: [[3, 300, 1, 200, 3, 300]], habladora: 0.25,
     reaccion: { conceder: veces(3, [3, 240], [0, 140]), denegar: [[4, 1100]], matar: [[5, 1600]], mazmorra: veces(2, [3, 300], [1, 200]) } },
 ];
+// Fuera de la sala por ahora (decisión del 01-12-2026): la noble, el visir y el bufón. Sus fichas, hojas y frases se
+// quedan; para que vuelvan basta quitarlos de esta lista. De ese lado solo queda el verdugo, en el centro del hueco.
+const DE_BAJA = ["noble", "visir", "bufon"];
 let corte = [];
 const actor = id => corte.find(a => a.id === id);
 
 function despierta() {                     // crea los actores cuyas hojas existen
-  corte = CORTE.filter(d => img[d.hoja] && SPR[d.hoja]).map(d => ({ ...d, meta: SPR[d.hoja], f: 0, cola: [], hasta: 0, ocupado: false,
+  corte = CORTE.filter(d => !DE_BAJA.includes(d.id) && img[d.hoja] && SPR[d.hoja]).map(d => ({ ...d, meta: SPR[d.hoja], f: 0, cola: [], hasta: 0, ocupado: false,
     casa: [d.x, d.y], ruta: [], dist: 0, andando: false, parpadeo: entre(800, 3000), gesto: entre(2500, 7000), ausente: !!(d.refuerzo || d.desalojo) }));
 }
 // Refuerzos: entran cuando en la sala hay GENTIO o más esperando y se retiran cuando quedan CALMA o menos.
@@ -1144,7 +1147,7 @@ function presenta(p, t) {
   if (Math.random() < A_CONSEJO) aconseja(p);
 }
 function aconseja(p) {
-  const quien = azar(["reina", "visir"]), a = actor(quien), l = (J.consejos || {})[quien];
+  const quien = azar(["reina", "visir"].filter(actor)), a = actor(quien), l = (J.consejos || {})[quien];   // solo aconseja quien está en la sala
   if (!a || !l) return;
   const ds = Object.keys(l).filter(d => l[d].length && !(d === "mazmorra" && partida.presos.length >= CELDAS));
   if (!ds.length) return;
@@ -1337,7 +1340,7 @@ function pintaLibro() {
   } else if (pestana === "corte") {
     linea("La corte", "titulo");
     linea("La Reina", "sub"); linea(humor(partida.lealtad.reina, HUMOR_REINA));
-    linea("El visir", "sub"); linea(humor(partida.lealtad.visir, HUMOR_VISIR));
+    if (actor("visir")) { linea("El visir", "sub"); linea(humor(partida.lealtad.visir, HUMOR_VISIR)); }
     linea("El verdugo", "sub");
     linea(verdugoDeBaja ? "De tarde libre hasta mañana. Con masaje." : hachaSegura ? "La próxima cabeza es suya. Lo tiene por escrito." : hoy.matar ? `Hoy van ${hoy.matar} ${hoy.matar === 1 ? "ejecución" : "ejecuciones"} entre el rayo y él.` : "Afila el hacha y mira el reloj de arena.");
     linea("El bufón", "sub"); linea(hoy.audiencias.chiste ? "Ya ha pedido la palabra hoy." : "Ensaya en voz baja.");
@@ -1446,7 +1449,7 @@ function bucle(t) {
 // ?maniquies en la dirección: pone súbditos de pega en los sitios de la corte que aún no tienen dibujo (solo para colocar).
 const MANIQUIES = new URLSearchParams(location.search).has("maniquies") ? { senor: "orco", guardia: "esqueleto", reina: "bruja" } : {};
 const nombres = Object.keys(ENT);
-const hojas = [...new Set(CORTE.flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
+const hojas = [...new Set(CORTE.filter(d => !DE_BAJA.includes(d.id)).flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
 Promise.all([...nombres, "sala", "delante", "antorcha", ...hojas].map(carga)).then(() => {
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
   despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
