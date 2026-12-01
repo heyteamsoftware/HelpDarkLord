@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hey King · Bocetos de la sala del trono</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14101c;--panel:#1d1729;--ink:#ece4d4;--mute:#a79dbb;--gold:#d9a441;--red:#b3263a;--green:#4f9d4a;--line:#33294a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+h1{font-family:'Pixelify Sans',monospace;font-size:30px;margin:0 0 4px;color:var(--gold)}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card h2{font-family:'Pixelify Sans',monospace;font-size:20px;margin:0;display:flex;gap:10px;align-items:center}
+.num{background:var(--gold);color:#14101c;width:26px;height:26px;display:grid;place-items:center;border-radius:4px;font-size:16px;flex:none}
+.tag{margin:4px 0 0;color:var(--mute);font-size:13px}
+.notes{font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+.notes p{margin:0}
+.notes b{font-weight:600}
+.pro{color:#8fd08a}.con{color:#ef8a98}.spr{color:var(--gold)}
+
+/* móvil */
+.phone{position:relative;aspect-ratio:9/16;width:100%;max-width:324px;margin:6px auto;container-type:inline-size;background:#000;border-radius:8px;overflow:hidden;box-shadow:0 0 0 6px #07050b,0 12px 30px rgba(0,0,0,.55)}
+.phone canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.ui{position:absolute;font-family:'Pixelify Sans','Courier New',monospace;font-size:3.6cqw;line-height:1.22;color:#f1e9d2}
+.ui p{margin:0}
+.box{background:#1a1424;border:.9cqw solid var(--gold);box-shadow:0 0 0 .9cqw #0b0910;padding:2.2cqw 2.6cqw;display:flex;flex-direction:column;gap:1.4cqw}
+.parch{background:#e9d9a6;color:#2b1d0e;border:.9cqw solid #8a6a3a;box-shadow:0 0 0 .9cqw #0b0910;padding:2.6cqw 3cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.who{font-weight:600;color:var(--gold);font-size:3.3cqw;letter-spacing:.02em}
+.parch .who{color:#7a1626}
+.row{display:flex;gap:2.4cqw;margin-top:auto}
+.col{display:flex;flex-direction:column;gap:2cqw}
+.btn{flex:1;text-align:center;font-weight:600;font-size:4cqw;padding:2cqw 0;color:#fff;border:.9cqw solid #0b0910;box-shadow:inset 0 -1.2cqw 0 rgba(0,0,0,.28)}
+.yes{background:var(--green)}.no{background:var(--red)}
+.chip{background:#0b0910;color:var(--gold);font-size:2.7cqw;padding:.8cqw 1.6cqw;border:.6cqw solid #3a3050}
+.bub{font-size:3.1cqw;background:#f1e9d2;color:#2a0f33;border-color:#7b2d8e}
+.bub b{color:#7b2d8e;font-size:2.7cqw}
+.bub::after{content:"";position:absolute;bottom:-3.4cqw;left:9cqw;width:2.6cqw;height:2.6cqw;background:#f1e9d2;box-shadow:0 0 0 .9cqw #7b2d8e}
+.queen{display:flex;gap:2cqw;align-items:flex-start;font-size:3.1cqw;color:#5d1f6d;border-top:.5cqw dashed #8a6a3a;padding-top:1.6cqw}
+.qi{flex:none;width:6.5cqw;height:6.5cqw;background:#7b2d8e;color:#f3d27a;display:grid;place-items:center;font-size:4.4cqw;border:.6cqw solid #2a0f33}
+.led{background:#0b0910;color:#6cff9a;font-size:2.5cqw;text-align:center;border:.5cqw solid #3a3050}
+.doc{font-size:3.3cqw}
+.doc h3{margin:0;font-size:4cqw;text-align:center;letter-spacing:.08em;border-bottom:.5cqw solid #8a6a3a;padding-bottom:1cqw}
+.sticky{background:#c9a3e6;color:#2a0f33;font-size:3cqw;padding:1.6cqw 2cqw;transform:rotate(4deg);box-shadow:.8cqw .8cqw 0 rgba(0,0,0,.35)}
+.stamp{border-radius:50%/40%;border-style:double;border-width:1.4cqw;font-size:3.6cqw;padding:3cqw 0}
+.stamp small{display:block;font-weight:400;font-size:2.5cqw;opacity:.85}
+
+/* resumen */
+.sum{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sum h2{font-family:'Pixelify Sans',monospace;margin:0 0 10px;font-size:20px;color:var(--gold)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+.sum p{margin:12px 0 0;max-width:80ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hey King · La sala del trono</h1>
+  <p class="lead">Cinco formas de encuadrar la misma escena en vertical. El arte es de relleno (dibujado por código) para juzgar composición, tamaños y dónde va el texto; el arte final vendrá de Gemini. Lo que se mueve aquí (respiración, parpadeo, antorchas) es el tipo de animación que haremos por código.</p>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <section class="card">
+      <div><h2><span class="num">1</span>Frontal teatral</h2><p class="tag">La sala entera, reyes al fondo, súbdito de espaldas.</p></div>
+      <div class="phone">
+        <canvas id="c1"></canvas>
+        <div class="ui chip" style="left:3%;top:1.5%">DÍA 1 · AUDIENCIA 3</div>
+        <div class="ui box bub" style="left:50%;right:3%;top:4.5%"><b>LA REINA</b>«La última vez conquistaron una panadería.»</div>
+        <div class="ui box" style="left:3%;right:3%;top:72.5%;bottom:1.5%">
+          <div class="who">GRUMBO · Sindicato de Esbirros</div>
+          <p>Majestad Tenebrosa, pedimos pasar los martes de saqueo al jueves. Los martes tenemos pilates.</p>
+          <div class="row"><div class="btn yes">CONCEDER</div><div class="btn no">DENEGAR</div></div>
+        </div>
+      </div>
+      <div class="notes">
+        <p><b class="spr">Sprite por súbdito:</b> de espaldas o 3/4, tamaño medio.</p>
+        <p><b class="pro">A favor:</b> el rey y la reina son los protagonistas y sus reacciones se ven siempre. Composición clásica y fácil de leer.</p>
+        <p><b class="con">En contra:</b> al súbdito se le ve la nuca. Con miles de personajes distintos, esconderles la cara es desperdiciar lo mejor del juego.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card">
+      <div><h2><span class="num">2</span>Corte lateral</h2><p class="tag">Escena arriba, pergamino abajo. El súbdito entra por la puerta.</p></div>
+      <div class="phone">
+        <canvas id="c2"></canvas>
+        <div class="ui led" style="left:85.2%;top:16.2%;width:14.8%">Nº 4812</div>
+        <div class="ui parch" style="left:1.5%;right:1.5%;top:55%;bottom:1.5%">
+          <div class="who">HUESOS PÉREZ · Contribuyente difunto</div>
+          <p>Llevo 300 años muerto y sigo pagando el impuesto de respiración. Solicito la devolución. Con intereses.</p>
+          <div class="queen"><span class="qi">♛</span><span>«Si se lo devuelves a uno, mañana tenemos aquí al cementerio entero.»</span></div>
+          <div class="row"><div class="btn yes">CONCEDER</div><div class="btn no">DENEGAR</div></div>
+        </div>
+      </div>
+      <div class="notes">
+        <p><b class="spr">Sprite por súbdito:</b> uno en 3/4 mirando al trono. Entra con un saltito (por código), sin ciclo de andar.</p>
+        <p><b class="pro">A favor:</b> se ven a la vez rey, reina y súbdito con cara. Mucho sitio para texto y botones al alcance del pulgar. La puerta deja asomar al siguiente.</p>
+        <p><b class="con">En contra:</b> la escena ocupa media pantalla; los personajes quedan medianos.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card">
+      <div><h2><span class="num">3</span>Desde el trono</h2><p class="tag">Primera persona: ves lo que ve el rey.</p></div>
+      <div class="phone">
+        <canvas id="c3"></canvas>
+        <div class="ui box" style="left:4%;right:4%;top:2%">
+          <div class="who">BRUNILDA · Bruja y ganadera</div>
+          <p>Maldijeron a mi vaca y ahora da opiniones en vez de leche. Pido una subvención.</p>
+        </div>
+        <div class="ui col" style="left:27%;right:27%;top:80%;bottom:2%">
+          <div class="btn yes">CONCEDER</div><div class="btn no">DENEGAR</div>
+        </div>
+      </div>
+      <div class="notes">
+        <p><b class="spr">Sprite por súbdito:</b> uno solo, de frente y grande. Respiración, parpadeo y boca por código.</p>
+        <p><b class="pro">A favor:</b> el súbdito luce al máximo y es el más barato de producir por miles. Muy inmersivo. La reina se asoma por el lado a opinar.</p>
+        <p><b class="con">En contra:</b> del rey solo se ven las manos (tamborileando de aburrimiento). Casi no hay rey que animar.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card">
+      <div><h2><span class="num">4</span>La cola infinita</h2><p class="tag">Vista elevada: la sala es una cola de aeropuerto.</p></div>
+      <div class="phone">
+        <canvas id="c4"></canvas>
+        <div class="ui chip" style="left:7%;top:37.5%">EN COLA: 4.811</div>
+        <div class="ui box" style="left:3%;right:3%;top:70.5%;bottom:1.5%">
+          <div class="who">SIR ALDRIC · Paladín (derrotado)</div>
+          <p>Solicito permiso para seguir odiándoos, pero solo en horario de oficina.</p>
+          <div class="row"><div class="btn yes">CONCEDER</div><div class="btn no">DENEGAR</div></div>
+        </div>
+      </div>
+      <div class="notes">
+        <p><b class="spr">Sprite por súbdito:</b> pequeño (tipo RPG), de espaldas en la cola y de frente al hablar.</p>
+        <p><b class="pro">A favor:</b> el chiste visual es permanente y ves quién viene después, lo que ayuda a conectar peticiones entre personajes.</p>
+        <p><b class="con">En contra:</b> personajes diminutos: se pierde el detalle del pixel art. Mucho ruido en pantalla.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card">
+      <div><h2><span class="num">5</span>Ventanilla y sello</h2><p class="tag">Arriba la sala, abajo tu escritorio con la instancia.</p></div>
+      <div class="phone">
+        <canvas id="c5"></canvas>
+        <div class="ui parch doc" style="left:21%;right:4%;top:45%;bottom:19.5%">
+          <h3>INSTANCIA 27-B</h3>
+          <p><b>Solicitante:</b> Merlón, mago</p>
+          <p>Pido que mi torre sea declarada oficialmente «un poco siniestra» para poder desgravarla.</p>
+          <p style="margin-top:auto">Firma: ✗ ~~~~</p>
+        </div>
+        <div class="ui sticky" style="right:1.5%;top:68.5%;width:40%">Su torre es rosa.<br>— La Reina</div>
+        <div class="ui row" style="left:4%;right:4%;top:84%;bottom:2%">
+          <div class="btn yes stamp">CONCEDIDO<small>arrastra el sello</small></div>
+          <div class="btn no stamp">DENEGADO<small>arrastra el sello</small></div>
+        </div>
+      </div>
+      <div class="notes">
+        <p><b class="spr">Sprite por súbdito:</b> mediano, de espaldas o 3/4, más el texto de su instancia.</p>
+        <p><b class="pro">A favor:</b> estampar el sello es el gesto táctil más satisfactorio y el más «burocracia». La reina opina con notas pegadas.</p>
+        <p><b class="con">En contra:</b> más interfaz que arte: la sala queda pequeña y el súbdito otra vez medio escondido.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="sum">
+    <h2>Comparativa rápida</h2>
+    <div class="tw">
+    <table>
+      <tr><th>Boceto</th><th>Tamaño del súbdito</th><th>Se le ve la cara</th><th>Rey visible</th><th>Sitio para texto</th></tr>
+      <tr><td>1 · Frontal teatral</td><td>Medio</td><td>No</td><td>Sí</td><td>Justo</td></tr>
+      <tr><td>2 · Corte lateral</td><td>Medio</td><td>Sí</td><td>Sí</td><td>Amplio</td></tr>
+      <tr><td>3 · Desde el trono</td><td>Grande</td><td>Sí</td><td>Solo manos</td><td>Medio</td></tr>
+      <tr><td>4 · La cola infinita</td><td>Pequeño</td><td>A ratos</td><td>Sí</td><td>Justo</td></tr>
+      <tr><td>5 · Ventanilla y sello</td><td>Medio</td><td>No</td><td>Sí</td><td>Amplio</td></tr>
+    </table>
+    </div>
+    <p><b>Idea que vale para cualquiera:</b> los 20 stats son invisibles, pero la sala puede delatarlos sin números. Antorchas que se apagan, grietas en la pared, guardias que dejan de venir, la cola más harapienta. El jugador intuye que algo va mal sin saber qué.</p>
+  </section>
+</div>
+
+<script>
+const W=108,H=192;
+const C={st1:'#2a2438',st2:'#3b3350',st3:'#4d4468',mo:'#1d1828',red:'#8e1f2f',gold:'#d9a441',bone:'#e6dcc3',ink:'#0f0c16'};
+const R=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
+const U=(g,ox,oy,s)=>(x,y,w,h,c)=>R(g,ox+x*s,oy+y*s,w*s,h*s,c);
+
+function bricks(g,x,y,w,h,base,line){R(g,x,y,w,h,base);
+  for(let j=0;j*6<h;j++){R(g,x,y+j*6,w,1,line);
+    for(let bx=x+(j%2?6:0);bx<x+w;bx+=12)R(g,bx,y+j*6,1,Math.min(6,h-j*6),line);}}
+function floor(g,y0,h){R(g,0,y0,W,h,C.st1);
+  for(let j=0;j*12<h;j++){R(g,0,y0+j*12,W,1,C.mo);
+    for(let x=(j%2?9:0);x<W;x+=18)R(g,x,y0+j*12,1,Math.min(12,h-j*12),C.mo);}}
+function torch(g,x,y,t){const f=Math.floor(t*7+x)%3;
+  g.globalAlpha=.13;R(g,x-6,y-8,14,18,'#ffb02e');g.globalAlpha=1;
+  R(g,x,y+4,2,6,'#6b4a2a');R(g,x-1,y+3,4,1,'#8a6a3a');
+  R(g,x-1,y-(f==1?1:0),4,3,'#ff6a1a');R(g,x,y-2-(f==2?1:0),2,4,'#ffb02e');R(g,x,y+1,1,1,'#ffe98a');}
+function win(g,x,y){R(g,x,y,16,24,C.ink);R(g,x+2,y+2,12,22,'#3fd07a');R(g,x+2,y+2,2,2,C.ink);R(g,x+12,y+2,2,2,C.ink);
+  R(g,x+7,y+2,2,22,C.ink);R(g,x+2,y+12,12,2,C.ink);g.globalAlpha=.12;R(g,x-6,y-4,28,36,'#6cff9a');g.globalAlpha=1;}
+function col(g,x,y,w,h){R(g,x,y,w,h,C.st3);R(g,x,y,1,h,'#6b5f8a');R(g,x+w-1,y,1,h,C.st1);R(g,x-1,y+h-4,w+2,4,C.st3);}
+function banner(g,x,y,w,h){R(g,x,y,w,h,'#6a1524');R(g,x,y,w,1,C.gold);const m=x+Math.floor(w/2);
+  R(g,m-2,y+6,4,4,C.bone);R(g,m-1,y+10,2,1,C.bone);R(g,m-2,y+8,1,1,C.ink);R(g,m+1,y+8,1,1,C.ink);R(g,m-1,y+h-3,2,3,C.st2);}
+
+function throne(g,ox,oy,s){const q=U(g,ox,oy,s);
+  q(2,-3,2,3,'#3a3050');q(7,-5,2,5,'#3a3050');q(12,-3,2,3,'#3a3050');
+  q(2,0,12,20,'#241c33');q(3,1,10,1,'#3a3050');q(4,3,8,14,'#5a1830');
+  q(0,12,3,8,'#3a3050');q(13,12,3,8,'#3a3050');q(0,11,3,1,C.bone);q(13,11,3,1,C.bone);
+  q(0,20,16,4,'#1b1626');q(0,20,16,1,'#3a3050');}
+
+function king(g,ox,oy,s,t){const b=Math.floor(t*1.5)%2,r=U(g,ox,oy+b,s),q=U(g,ox,oy,s),bl=(t%3.7)<.18;
+  q(1,9,12,8,'#5a1226');q(3,10,8,7,'#1b1626');q(6,13,2,2,C.bone);q(6,14,1,1,C.ink);
+  q(3,16,3,2,'#2c2440');q(8,16,3,2,'#2c2440');q(2,18,4,1,C.ink);q(8,18,4,1,C.ink);
+  q(1,11,2,4,'#1b1626');q(11,11,2,4,'#1b1626');q(1,15,2,1,'#6b5f8a');q(11,15,2,1,'#6b5f8a');
+  r(1,9,4,2,'#3a3050');r(9,9,4,2,'#3a3050');r(0,8,2,1,'#6b5f8a');r(12,8,2,1,'#6b5f8a');
+  r(4,4,6,5,'#120e1a');r(5,5,4,3,'#2a2238');if(!bl){r(5,6,1,1,'#ff3b3b');r(8,6,1,1,'#ff3b3b');}
+  r(4,3,6,1,C.gold);r(4,2,1,1,C.gold);r(6,2,2,1,C.gold);r(9,2,1,1,C.gold);r(6,1,2,1,'#ff3b3b');
+  r(2,3,2,2,C.bone);r(1,1,1,2,C.bone);r(10,3,2,2,C.bone);r(12,1,1,2,C.bone);}
+
+function queen(g,ox,oy,s,t){const b=Math.floor(t*1.5+.5)%2,r=U(g,ox,oy+b,s),q=U(g,ox,oy,s),bl=((t+1.3)%4.3)<.18;
+  q(1,11,10,5,'#7b2d8e');q(0,15,12,3,'#5d1f6d');q(3,8,6,4,'#a94fc0');
+  q(2,9,1,4,'#cdb8e0');q(9,9,1,4,'#cdb8e0');q(10,11,2,2,'#c2233a');q(10,13,2,1,C.gold);
+  r(2,2,8,7,'#15101f');r(4,3,4,5,'#cdb8e0');r(2,3,1,5,'#e8e0f0');
+  if(!bl){r(4,5,1,1,'#2a0f33');r(7,5,1,1,'#2a0f33');}r(5,7,2,1,'#c2233a');
+  r(1,7,1,3,'#3a2a50');r(10,7,1,3,'#3a2a50');
+  r(4,1,4,1,C.gold);r(4,0,1,1,C.gold);r(7,0,1,1,C.gold);r(5,0,2,1,'#6cff9a');}
+
+const T={
+  gob:{skin:'#6fae4a',cloth:'#8a5a34',hat:'ears'},
+  pea:{skin:'#e0a878',cloth:'#a9763f',hat:'none'},
+  ske:{skin:'#e6dcc3',cloth:'#4a4160',hat:'none'},
+  wiz:{skin:'#e0a878',cloth:'#3b5fb0',hat:'point'},
+  wit:{skin:'#b9d48a',cloth:'#4a2a6b',hat:'point'},
+  kni:{skin:'#e0a878',cloth:'#9aa3b5',hat:'helm'},
+  mon:{skin:'#e0a878',cloth:'#6a1524',hat:'hood'}};
+
+function subj(g,ox,oy,s,t,o){const b=Math.floor(t*2+(o.ph||0))%2,r=U(g,ox,oy+b,s),q=U(g,ox,oy,s);
+  q(3,10,2,3,'#1a1522');q(5,10,2,3,'#1a1522');
+  q(2,4,6,6,o.cloth);q(1,4,1,5,o.cloth);q(8,4,1,5,o.cloth);q(1,9,1,1,o.skin);q(8,9,1,1,o.skin);
+  if(!o.back)q(2,8,6,1,'rgba(0,0,0,.25)');
+  r(3,0,4,4,o.skin);
+  if(o.hat=='ears'){r(1,1,2,1,o.skin);r(7,1,2,1,o.skin);}
+  if(!o.back){r(4,1,1,1,'#111');r(6,1,1,1,'#111');if(s>2)r(4,3,2,1,'rgba(0,0,0,.35)');}
+  else if(o.hat=='none'&&o.skin!='#e6dcc3')r(3,0,4,3,'#3a2a1a');
+  if(o.hat=='point'){r(2,0,6,1,o.cloth);r(3,-2,4,2,o.cloth);r(4,-4,2,2,o.cloth);r(3,-1,4,1,C.gold);}
+  if(o.hat=='hood'){r(2,-1,6,2,o.cloth);r(2,1,1,3,o.cloth);r(7,1,1,3,o.cloth);if(o.back)r(3,1,4,3,o.cloth);}
+  if(o.hat=='helm'){r(3,-1,4,3,'#c5cbd8');r(4,-2,2,1,'#c2233a');if(o.back)r(3,2,4,2,'#c5cbd8');else r(4,1,3,1,'#111');}
+  if(o.item)q(9,5,2,3,'#e9d9a6');}
+
+/* 1 · Frontal teatral */
+function s1(g,t){
+  bricks(g,0,0,W,86,C.st2,C.mo);win(g,46,4);
+  col(g,0,0,9,86);col(g,99,0,9,86);banner(g,12,8,10,24);banner(g,86,8,10,24);
+  torch(g,16,44,t);torch(g,90,44,t);
+  floor(g,86,106);
+  R(g,12,78,84,5,C.st3);R(g,6,83,96,5,'#443b5c');R(g,6,88,96,1,C.mo);
+  R(g,38,78,32,114,C.red);R(g,39,78,1,114,C.gold);R(g,68,78,1,114,C.gold);
+  throne(g,20,30,2);throne(g,56,30,2);king(g,22,40,2,t);queen(g,60,40,2,t);
+  subj(g,39,98,3,t,{...T.gob,back:true,item:true});
+}
+
+/* 2 · Corte lateral */
+function s2(g,t){
+  bricks(g,0,0,W,80,C.st2,C.mo);win(g,68,8);banner(g,42,4,10,24);torch(g,62,40,t);torch(g,86,48,t);
+  R(g,0,80,W,26,C.st1);R(g,0,80,W,1,C.mo);R(g,0,86,W,9,C.red);R(g,0,86,W,1,C.gold);R(g,0,94,W,1,C.gold);
+  R(g,92,38,16,42,C.st3);R(g,94,40,14,40,'#0b0910');g.globalAlpha=.22;R(g,96,44,12,36,'#f4e6b0');g.globalAlpha=1;
+  throne(g,2,32,2);king(g,4,42,2,t);queen(g,36,44,2,t);
+  subj(g,100,54,2,t,{...T.pea,ph:.5});
+  subj(g,66,54+(Math.floor(t*2)%4==0?-1:0),2,t,{...T.ske,item:true});
+  R(g,0,104,W,88,'#14101c');
+}
+
+/* 3 · Desde el trono */
+function s3(g,t){
+  R(g,0,0,W,70,'#15111f');R(g,0,70,W,122,C.st1);
+  for(let i=0,y=72;y<192;i++,y+=3+i*2)R(g,0,y,W,1,C.mo);
+  bricks(g,30,20,48,50,C.st2,C.mo);
+  R(g,45,35,18,35,C.st3);R(g,47,37,14,33,'#f4e6b0');
+  for(let x=0;x<30;x++){const a=Math.round(20*x/30),b=Math.round(110-40*x/30),c=(x%12<3)?C.st3:'#322a45';
+    R(g,x,a,1,b-a,c);R(g,W-1-x,a,1,b-a,c);}
+  torch(g,13,46,t);torch(g,93,46,t);
+  for(let y=70;y<192;y++){const f=(y-70)/122,x0=Math.round(47-30*f),x1=Math.round(61+30*f);
+    R(g,x0,y,x1-x0,1,C.red);R(g,x0,y,1+f*2,1,C.gold);R(g,x1-1-f*2,y,1+f*2,1,C.gold);}
+  subj(g,48,57,1,t,{...T.kni,ph:.3});subj(g,55,58,1,t,{...T.gob,ph:.8});
+  // la vaca con opiniones
+  R(g,8,104,16,9,'#f0ece2');R(g,12,105,4,3,'#222');R(g,19,109,3,3,'#222');R(g,9,113,2,5,'#f0ece2');R(g,20,113,2,5,'#f0ece2');
+  R(g,3,101,7,7,'#f0ece2');R(g,3,105,4,3,'#e8a0a0');R(g,6,103,1,1,'#111');R(g,3,100,1,1,C.bone);R(g,9,100,1,1,C.bone);
+  subj(g,24,62,5,t,{...T.wit,item:true});
+  queen(g,72,92,4,t);
+  const n=Math.floor(t*2)%4;R(g,86,74,16,9,'#f1e9d2');R(g,88,83,3,2,'#f1e9d2');
+  for(let i=0;i<n&&i<3;i++)R(g,89+i*4,77,2,2,'#7b2d8e');
+  // reposabrazos y guanteletes del rey
+  for(const m of [0,1]){const X=x=>m?W-x:x,S=(x,y,w,h,c)=>R(g,m?W-x-w:x,y,w,h,c);
+    S(0,150,26,42,'#241c33');S(0,150,26,2,'#3a3050');S(18,143,9,8,C.bone);S(20,146,2,2,C.ink);S(24,146,2,2,C.ink);
+    S(2,141,14,9,'#3a3050');S(2,141,14,1,'#6b5f8a');
+    for(let i=0;i<4;i++){const up=(Math.floor(t*7)%6==i+m)?2:0;S(4+i*3,150-up,2,4,'#4d4468');}}
+}
+
+/* 4 · La cola infinita */
+function s4(g,t){
+  for(let y=0;y<H;y+=12)for(let x=0;x<W;x+=12)R(g,x,y,12,12,((x+y)/12)%2?'#2f2842':'#372f4d');
+  bricks(g,0,0,W,24,C.st2,C.mo);R(g,0,24,W,2,C.mo);
+  R(g,0,26,5,H,'#221c30');R(g,103,26,5,H,'#221c30');
+  banner(g,7,2,8,18);banner(g,93,2,8,18);
+  R(g,12,48,84,9,C.st3);R(g,8,57,92,3,'#443b5c');R(g,8,60,92,1,C.mo);
+  throne(g,20,4,2);throne(g,56,4,2);king(g,22,14,2,t);queen(g,60,14,2,t);
+  R(g,45,50,18,42,C.red);R(g,45,50,1,42,C.gold);R(g,62,50,1,42,C.gold);
+  subj(g,44,64,2,t,{...T.kni,back:true});
+  const ks=['gob','pea','ske','wiz','mon','wit','pea','gob','kni','ske'];let n=0;
+  for(let r=0;r<7;r++){const y=96+r*14;
+    R(g,8,y-2,92,1,'#b3263a');for(let x=8;x<=98;x+=18){R(g,x,y-5,2,6,C.gold);R(g,x,y-6,2,1,'#fff2c0');}
+    for(let i=0;i<7;i++){n++;subj(g,12+i*13,y,1,t,{...T[ks[(n*3+r)%ks.length]],ph:n*.37,back:true});}}
+}
+
+/* 5 · Ventanilla y sello */
+function s5(g,t){
+  bricks(g,0,0,W,58,C.st2,C.mo);torch(g,7,26,t);torch(g,99,26,t);
+  R(g,0,58,W,22,C.st1);R(g,0,58,W,1,C.mo);R(g,44,58,20,22,C.red);
+  throne(g,14,10,2);throne(g,62,10,2);king(g,16,20,2,t);queen(g,66,20,2,t);
+  subj(g,44,54,2,t,{...T.wiz,back:true,item:true});
+  R(g,0,80,W,112,'#3a2618');R(g,0,80,W,3,'#6b4526');for(let y=92;y<192;y+=9)R(g,0,y,W,1,'#33200f');
+  for(let i=0;i<6;i++)R(g,2+(i%2),108-i*3,16,4,i%2?'#d8c890':'#e9d9a6');R(g,2,112,17,1,'#22140a');
+  R(g,4,122,12,8,C.bone);R(g,6,130,8,3,C.bone);R(g,6,125,3,3,C.ink);R(g,11,125,3,3,C.ink);R(g,8,131,1,2,C.ink);R(g,11,131,1,2,C.ink);
+  const f=Math.floor(t*7)%3;R(g,8,146,4,10,'#e9d9a6');R(g,9,141-(f==1?1:0),2,5,'#ffb02e');R(g,9,144,1,1,'#ffe98a');
+  g.globalAlpha=.1;R(g,2,134,16,22,'#ffb02e');g.globalAlpha=1;
+}
+
+const scenes=[['c1',s1],['c2',s2],['c3',s3],['c4',s4],['c5',s5]].map(([id,f])=>{
+  const c=document.getElementById(id);c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;return[g,f];});
+function frame(){const t=performance.now()/1000;for(const[g,f]of scenes){g.clearRect(0,0,W,H);f(g,t);}}
+frame();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(frame,110);
+</script>
+</body>
+</html>

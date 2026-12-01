@@ -1,0 +1,28 @@
+﻿Gemini_Generated_Image_180mdy180mdy180m.jpg
+Gemini_Generated_Image_8ijksf8ijksf8ijk.jpg
+Gemini_Generated_Image_8bwxd98bwxd98bwx.jpg
+Gemini_Generated_Image_34qhd234qhd234qh.jpg
+Gemini_Generated_Image_3efcd03efcd03efc.jpg
+Gemini_Generated_Image_qv6346qv6346qv63.jpg
+Gemini_Generated_Image_k5d19zk5d19zk5d1.jpg
+Gemini_Generated_Image_ij87afij87afij87.jpg
+Gemini_Generated_Image_u6gy6wu6gy6wu6gy.jpg
+Gemini_Generated_Image_23r6sc23r6sc23r6.jpg
+Gemini_Generated_Image_wx1fytwx1fytwx1f.jpg
+Gemini_Generated_Image_6m8m8o6m8m8o6m8m.jpg
+Gemini_Generated_Image_shv9rgshv9rgshv9.jpg
+Gemini_Generated_Image_jew79wjew79wjew7.jpg
+Gemini_Generated_Image_cs0imacs0imacs0i.jpg
+esc.jpg
+res.jpg
+cb694557-7710-4bba-95a8-7254a107d6bb.tmp (senor)
+cc04e58b-b3cd-457d-95bd-7e17c15dab71.tmp (guardia)
+8399c615-e59f-494f-b155-7c6b52a53f15.tmp (reina)
+febc2fd5-564c-4cae-8d75-b9cb0e26a44b.tmp (cortesanos)
+senor2.jpg  <- Gemini, hoja del Señor Oscuro de cuerpo entero (con piernas), 2026-12-01
+reina2.jpg  <- Gemini, hoja de la Reina de cuerpo entero (con falda y zapatos), 2026-12-01
+escriba3.jpg  <- Gemini, escriba goblin con la mesa entera en cada fotograma, 2026-12-01
+musicos.jpg  <- Gemini, pianista con piano (fila 1) y trovador con bandurria (fila 2), 6 fotogramas cada uno, 2026-12-01
+escriba4.jpg  <- Gemini, escriba goblin con mesa pequeña entera (corrige brazos metálicos y mesa cortada), 2026-12-01
+musicos2.jpg  <- Gemini, los dos músicos como goblins (pianista con piano y goblin tuno con bandurria), 2026-12-01
+teclista.jpg  <- Gemini, goblin encapuchado de dungeon synth con teclado sobre soporte en X, 6 fotogramas (trae rayas de rejilla: se trocea con tools/rejilla.py), 2026-12-01

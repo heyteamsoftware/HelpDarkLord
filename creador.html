@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hey King · creador de súbditos (prueba)</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #17131f; color: #efe6d0; font-family: "Pixelify Sans", monospace; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 600px; padding: 12px; }
+  h1 { font-size: 20px; margin: 4px 0 10px; font-weight: 600; }
+  #marco { position: relative; width: 576px; max-width: 100%; margin: 0 auto; border: 3px solid #0d0a12; }
+  canvas { display: block; width: 100%; image-rendering: pixelated; }
+  .bocadillo { position: absolute; transform: translate(-50%, -100%); background: #f6ecc9; color: #17131f; border: 3px solid #17131f; padding: 1px 7px; font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+  .fila { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .fila span.t { width: 76px; color: #b9ad94; }
+  .fila span.v { flex: 1; text-align: center; background: #241d30; border: 2px solid #0d0a12; padding: 5px 4px; }
+  button { font: inherit; font-weight: 600; color: #efe6d0; background: #3b3050; border: 2px solid #0d0a12; padding: 5px 12px; cursor: pointer; }
+  button:active { transform: translateY(1px); }
+  .acciones { display: flex; gap: 8px; margin-top: 12px; }
+  .acciones button { flex: 1; padding: 9px; }
+  #pasa { background: #2e7d3c; }
+  p { color: #b9ad94; font-size: 14px; line-height: 1.35; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Creador de súbditos · prueba con 1 cuerpo</h1>
+  <div id="marco"><canvas id="c"></canvas></div>
+
+  <div class="fila"><span class="t">Cabeza</span><button data-k="cabeza" data-d="-1">◀</button><span class="v" id="v-cabeza"></span><button data-k="cabeza" data-d="1">▶</button></div>
+  <div class="fila"><span class="t">Ropa</span><button data-k="ropa" data-d="-1">◀</button><span class="v" id="v-ropa"></span><button data-k="ropa" data-d="1">▶</button></div>
+  <div class="fila"><span class="t">Objeto</span><button data-k="objeto" data-d="-1">◀</button><span class="v" id="v-objeto"></span><button data-k="objeto" data-d="1">▶</button></div>
+
+  <div class="acciones">
+    <button id="azar">Aleatorio</button>
+    <button id="pasa">Que pase el siguiente ▶</button>
+  </div>
+  <p id="cuenta"></p>
+  <p>Los botones cambian al primero de la fila (el de la flecha). El fondo es neutro: aquí solo se prueba cómo encajan y se mueven las piezas.</p>
+</main>
+
+<script src="assets/piezas/piezas.js"></script>
+<script>
+const W = 192, H = 96, SUELO = 84, PASO = 5, VEL = 30;
+const PUESTOS = [142, 115, 88, 61, 34];
+const PIEL_BASE = [165, 76, 45];           // tono más claro de la piel dibujada en el cuerpo
+
+// sol = cuánto baja la cabeza sobre el cuello · dx = ajuste lateral · piel = color que toman cuello y brazos
+const CABEZAS = [
+  { n: "Campesino",        sol: 3, dx: 1, piel: [240, 150, 96] },
+  { n: "Orco de campo",    sol: 3, dx: 1, piel: [108, 176, 54] },
+  { n: "Orco",             sol: 3, dx: 1, piel: [108, 176, 54] },
+  { n: "Esqueleto",        sol: 2, dx: 1, piel: [236, 226, 198] },
+  { n: "Chaval",           sol: 3, dx: 1, piel: [240, 150, 96] },
+  { n: "Mago",             sol: 6, dx: 1, piel: [240, 150, 96] },
+];
+const ROPAS = [
+  { n: "Azul" }, { n: "Rojo", h: 2, s: 0.72 }, { n: "Verde", h: 128, s: 0.55 },
+  { n: "Morado", h: 278, s: 0.5 }, { n: "Ocre", h: 40, s: 0.75 }, { n: "Gris", h: 250, s: 0.1 },
+];
+const OBJETOS = ["Nada", "Gallina", "Pergamino", "Saco de monedas", "Pan"];
+const FRASES = ["…", "¿FALTA MUCHO?", "¡EH!", "EJEM", "¡NO SE CUELE!", "UF"];
+
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+cv.width = W; cv.height = H; g.imageSmoothingEnabled = false;
+const marco = document.getElementById("marco");
+
+const img = {};
+function carga(nombre) {
+  return new Promise(ok => { const i = new Image(); i.onload = () => { img[nombre] = i; ok(); }; i.src = `assets/piezas/${nombre}.png`; });
+}
+function datos(im) {
+  const c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
+  const x = c.getContext("2d"); x.drawImage(im, 0, 0);
+  return [c, x, x.getImageData(0, 0, c.width, c.height)];
+}
+
+// ---------- recoloreado ----------
+function aHSL(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+function aRGB(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
+}
+const luz = (r, g, b) => 0.3 * r + 0.59 * g + 0.11 * b;
+
+let cuerpoBase, mapa, MANO = [];
+const variantes = {};
+function cuerpo(ropa, cabeza) {
+  const clave = ropa + "-" + cabeza;
+  if (variantes[clave]) return variantes[clave];
+  const [c, x] = datos(img.cuerpo), d = x.getImageData(0, 0, c.width, c.height), p = d.data, m = mapa.data;
+  const R = ROPAS[ropa], piel = CABEZAS[cabeza].piel, lb = luz(...PIEL_BASE);
+  for (let i = 0; i < p.length; i += 4) {
+    if (!m[i + 3]) continue;
+    if (m[i] > 128 && R.h !== undefined) {                 // camisa: cambia el tono, conserva la luz
+      const [, s, l] = aHSL(p[i], p[i + 1], p[i + 2]);
+      const n = aRGB(R.h, Math.min(1, s * R.s / 0.75), l);
+      p[i] = n[0]; p[i + 1] = n[1]; p[i + 2] = n[2];
+    } else if (m[i + 1] > 128) {                           // piel: la del dueño de la cabeza
+      const f = Math.min(1.05, luz(p[i], p[i + 1], p[i + 2]) / lb);
+      p[i] = piel[0] * f; p[i + 1] = piel[1] * f; p[i + 2] = piel[2] * f * (0.85 + 0.15 * f) + 12 * (1 - f);
+    }
+  }
+  x.putImageData(d, 0, 0);
+  return variantes[clave] = c;
+}
+
+function buscaManos() {                                     // mano delantera = piel más baja a la derecha del cuerpo
+  const { w, h, n, px } = PZ.cuerpo;
+  for (let f = 0; f < n; f++) {
+    const pts = [];
+    for (let y = 0; y < h; y++) for (let x = px + 4; x < w; x++)
+      if (mapa.data[(y * mapa.width + f * w + x) * 4 + 1] > 128) pts.push([x, y]);
+    const my = Math.max(...pts.map(q => q[1])), bajos = pts.filter(q => q[1] >= my - 2);
+    MANO.push(bajos.length ? [Math.round(bajos.reduce((a, q) => a + q[0], 0) / bajos.length), my - 1] : [24, 18]);
+  }
+  // en algún fotograma el brazo queda en sombra y la mano no se detecta bien: no dejar que el objeto se aleje del reposo
+  const [mx, my] = MANO[0], entre = (v, a, b) => Math.max(a, Math.min(b, v));
+  MANO = MANO.map(([x, y]) => [entre(x, mx - 2, mx + 2), entre(y, my - 3, my)]);
+}
+
+// ---------- personajes ----------
+const azar = n => Math.floor(Math.random() * n);
+function nuevo(x) {
+  return { x, dest: x, dist: 0, espera: 0, cabeza: azar(CABEZAS.length), ropa: azar(ROPAS.length), objeto: azar(OBJETOS.length),
+           fase: Math.random() * 9, gesto: null, hasta: 0, proximo: 1500 + Math.random() * 4000, anda: false };
+}
+let fila = [], fuera = [], bocadillos = [];
+
+function pinta(c, t) {
+  const C = PZ.cuerpo, K = PZ.cabezas, O = PZ.objetos, cab = CABEZAS[c.cabeza];
+  const f = c.anda ? 1 + Math.floor(c.dist / PASO) % 4 : 0;
+  const quieto = !c.anda;
+  const salto = quieto && c.gesto === "salto" && Math.floor((c.hasta - t) / 110) % 2 === 0 ? 1 : 0;
+  const respira = quieto && Math.sin(t / 520 + c.fase) > 0.35 ? 1 : 0;
+  const mira = quieto && c.gesto === "mira" ? -1 : quieto && c.gesto === "asoma" ? 1 : 0;
+  const x = Math.round(c.x), bx = x - C.px, by = SUELO - C.h + 1 - salto;
+
+  g.fillStyle = "rgba(10,6,16,.35)"; g.fillRect(x - 8, SUELO, 17, 2); g.fillRect(x - 6, SUELO + 2, 13, 1);
+  g.drawImage(cuerpo(c.ropa, c.cabeza), f * C.w, 0, C.w, C.h, bx, by, C.w, C.h);
+  if (c.objeto) {
+    const o = c.objeto - 1, medio = Math.round((O.tops[o] + O.h - 1) / 2);
+    const agita = quieto && c.gesto === "agita" && Math.floor(t / 90) % 2 ? 1 : 0;
+    g.drawImage(img.objetos, o * O.w, 0, O.w, O.h, bx + MANO[f][0] - O.px + 1, by + MANO[f][1] - medio - agita, O.w, O.h);
+  }
+  g.drawImage(img.cabezas, c.cabeza * K.w, 0, K.w, K.h, x - K.px + cab.dx + mira, by + C.tops[f] + cab.sol + respira - (K.h - 1), K.w, K.h);
+}
+
+function vida(c, t, dt, i) {
+  if (c.espera > t) { c.anda = false; return; }
+  const falta = c.dest - c.x;
+  if (Math.abs(falta) > 0.5) {
+    const paso = Math.min(Math.abs(falta), VEL * dt / 1000);
+    c.x += Math.sign(falta) * paso; c.dist += paso; c.anda = true; c.gesto = null;
+    return;
+  }
+  c.x = c.dest; c.anda = false;
+  if (c.gesto && t > c.hasta) c.gesto = null;
+  c.proximo -= dt;
+  if (c.proximo <= 0 && !c.gesto) {                         // vida en reposo: cada uno a su ritmo
+    c.proximo = 1800 + Math.random() * 4200;
+    const r = Math.random();
+    c.gesto = r < 0.35 ? "mira" : r < 0.6 ? "asoma" : r < 0.8 ? "salto" : c.objeto ? "agita" : "salto";
+    c.hasta = t + (c.gesto === "salto" ? 440 : 500 + Math.random() * 900);
+    if (i > 0 && Math.random() < 0.3) dice(c, FRASES[azar(FRASES.length)], t);
+  }
+}
+
+function dice(c, texto, t) {
+  if (bocadillos.length) return;
+  const e = document.createElement("div"); e.className = "bocadillo"; e.textContent = texto; marco.appendChild(e);
+  bocadillos.push({ e, c, hasta: t + 1500 });
+}
+
+function fondo() {
+  g.fillStyle = "#4a4460"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#3d3852";
+  for (let y = 0; y < 56; y += 14) for (let x = (y / 14 % 2) * 12 - 12; x < W; x += 24) { g.fillRect(x, y + 13, 24, 1); g.fillRect(x, y, 1, 14); }
+  g.fillStyle = "#2a2538"; g.fillRect(0, 56, W, 2);
+  g.fillStyle = "#6c6680"; g.fillRect(0, 58, W, H - 58);
+  g.fillStyle = "#e0a12a"; g.fillRect(0, 74, W, 1); g.fillRect(0, 91, W, 1);
+  g.fillStyle = "#b3242f"; g.fillRect(0, 75, W, 16);
+  g.fillStyle = "#971b2b"; g.fillRect(0, 86, W, 5);
+}
+
+let antes = 0;
+function bucle(t) {
+  const dt = Math.min(60, t - antes); antes = t;
+  fila.forEach((c, i) => vida(c, t, dt, i));
+  fuera.forEach(c => vida(c, t, dt, 9));
+  fuera = fuera.filter(c => c.x < W + 24);
+
+  fondo();
+  [...fila].reverse().forEach(c => pinta(c, t));
+  fuera.forEach(c => pinta(c, t));
+  const p = fila[0];
+  if (p && !p.anda) { const y = SUELO - 54 + (Math.floor(t / 300) % 2); g.fillStyle = "#fff3c4"; g.fillRect(p.x - 2, y, 5, 1); g.fillRect(p.x - 1, y + 1, 3, 1); g.fillRect(p.x, y + 2, 1, 1); }
+
+  const esc = cv.clientWidth / W;
+  bocadillos = bocadillos.filter(b => {
+    if (t > b.hasta || b.c.anda) { b.e.remove(); return false; }
+    b.e.style.left = b.c.x * esc + "px"; b.e.style.top = (SUELO - 52) * esc + "px"; return true;
+  });
+  requestAnimationFrame(bucle);
+}
+
+// ---------- controles ----------
+const LISTAS = { cabeza: CABEZAS.map(c => c.n), ropa: ROPAS.map(r => r.n), objeto: OBJETOS };
+function rotulos() {
+  const p = fila[0];
+  for (const k in LISTAS) document.getElementById("v-" + k).textContent = LISTAS[k][p[k]];
+}
+document.querySelectorAll("button[data-k]").forEach(b => b.onclick = () => {
+  const k = b.dataset.k, n = LISTAS[k].length;
+  fila[0][k] = (fila[0][k] + +b.dataset.d + n) % n; rotulos();
+});
+document.getElementById("azar").onclick = () => { Object.assign(fila[0], { cabeza: azar(CABEZAS.length), ropa: azar(ROPAS.length), objeto: azar(OBJETOS.length) }); rotulos(); };
+document.getElementById("pasa").onclick = () => {
+  const t = performance.now(), sale = fila.shift();
+  sale.dest = W + 30; fuera.push(sale);
+  fila.forEach((c, i) => { c.dest = PUESTOS[i]; c.espera = t + 250 + i * 220; });
+  const n = nuevo(-18); n.dest = PUESTOS[fila.length]; n.espera = t + 250 + fila.length * 220; fila.push(n);
+  rotulos();
+};
+
+Promise.all(["cuerpo", "cuerpo_mapa", "cabezas", "objetos"].map(carga)).then(() => {
+  mapa = datos(img.cuerpo_mapa)[2];
+  buscaManos();
+  fila = PUESTOS.map((x, i) => Object.assign(nuevo(x), { cabeza: i % CABEZAS.length, ropa: i % ROPAS.length, objeto: (i + 1) % OBJETOS.length }));
+  rotulos();
+  const total = CABEZAS.length * ROPAS.length * OBJETOS.length;
+  document.getElementById("cuenta").textContent = `Con esta única hoja: 1 cuerpo × ${CABEZAS.length} cabezas × ${ROPAS.length} colores de ropa × ${OBJETOS.length} objetos (contando "nada") = ${total} súbditos distintos.`;
+  window.__estado = () => ({ MANO, fila: fila.map(c => [c.x, c.cabeza, c.ropa, c.objeto]) });
+  requestAnimationFrame(bucle);
+});
+</script>
+</body>
+</html>

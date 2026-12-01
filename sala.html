@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Hey King · sala isométrica (prueba)</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #0d0a12; }
+  body { display: flex; justify-content: center; align-items: flex-start; font-family: "Pixelify Sans", monospace; }
+  /* --u = una unidad nativa (la sala mide 134x240 unidades). Todo lo que va en HTML se mide en --u. */
+  #juego { position: relative; width: min(100vw, calc(100vh * 134 / 240)); aspect-ratio: 134 / 240; overflow: hidden; --u: 1px; }   /* nunca se deforma: en pantallas estrechas manda el ancho */
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  #juego.tiembla canvas { animation: tiembla .28s steps(4); }
+  @keyframes tiembla { 25% { transform: translate(calc(var(--u) * 1), 0); } 50% { transform: translate(calc(var(--u) * -1), calc(var(--u) * 1)); } 75% { transform: translate(0, calc(var(--u) * -1)); } }
+
+  /* Pergamino: pieza aparte. Los bordes son fijos y el centro se estira, así que crece con el texto. */
+  #pergamino {
+    position: absolute; left: 0; top: 0; width: 100%;
+    min-height: calc(var(--u) * 50);
+    border-style: solid;
+    border-width: calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10);
+    border-image: url(assets/iso/pergamino.png) 12 22 15 fill / calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10) stretch;
+    image-rendering: pixelated;
+    display: flex; align-items: center; justify-content: center;
+    transition: min-height .15s;
+  }
+  #texto { color: #2a1b12; font-weight: 700; text-transform: uppercase; text-align: center; line-height: 1.12; letter-spacing: .02em;
+           font-size: calc(var(--u) * var(--cuerpo, 6.8)); padding: calc(var(--u) * 1) 0; }
+  #texto .saludo { display: block; color: #8a1a1a; font-size: .84em; margin-bottom: calc(var(--u) * 1.4); }   /* tratamiento al Señor Oscuro */
+  #sello { position: absolute; left: 50%; top: calc(var(--u) * 25); transform: translate(-50%, -50%) rotate(-8deg) scale(1.6); opacity: 0;
+           font-size: calc(var(--u) * 10.5); font-weight: 700; padding: 0 calc(var(--u) * 3); border: calc(var(--u) * 1) solid; white-space: nowrap; pointer-events: none; background: rgba(246, 236, 201, .9); }
+  #sello.ya { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); transition: transform .12s, opacity .05s; }
+
+  .boton { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  .boton:active { background: rgba(255, 255, 255, .22); }
+  .boton:disabled { cursor: default; }
+  /* Botón de música: pieza aparte (assets/iso/musica.png, dos fotogramas: encendida y apagada), abajo en el centro */
+  #musica { position: absolute; left: 45.27%; top: 94.44%; width: 9.45%; height: 5.28%; padding: 0; border: 0; cursor: pointer; z-index: 2;
+            background: url(assets/iso/musica.png) 0 0 / 200% 100% no-repeat; image-rendering: pixelated; }
+  #musica.off { background-position: 100% 0; }
+  #musica:active { filter: brightness(1.35); }
+  #musicos { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }   /* zona pulsable sobre los músicos */
+  .bocadillo { position: absolute; transform: translate(-50%, -100%); background: #f6ecc9; color: #17131f; font-weight: 700; pointer-events: none; text-transform: uppercase;
+               width: max-content; max-width: calc(var(--u) * 92); text-align: center;   /* las frases largas parten en dos líneas */
+               border: calc(var(--u) * .67) solid #17131f; padding: 0 calc(var(--u) * 2); font-size: calc(var(--u) * 4.6); line-height: 1.15; z-index: 3; }
+  .bocadillo.corte { background: #e9d7ff; }
+</style>
+</head>
+<body>
+<div id="juego">
+  <canvas id="c" width="201" height="360"></canvas>
+  <div id="pergamino"><div id="texto"></div></div>
+  <div id="sello"></div>
+  <button class="boton" data-d="denegar"  style="left:4.7%;top:83.4%;width:44.1%;height:6.4%" aria-label="Denegar"></button>
+  <button class="boton" data-d="conceder" style="left:52.7%;top:83.4%;width:43.4%;height:6.4%" aria-label="Conceder"></button>
+  <button class="boton" data-d="matar"    style="left:4.7%;top:90.8%;width:44.1%;height:7.5%" aria-label="Matar"></button>
+  <button class="boton" data-d="mazmorra" style="left:52.7%;top:90.8%;width:43.4%;height:7.5%" aria-label="Mazmorra"></button>
+  <button id="musica" aria-label="Quitar la música"></button>
+  <button id="musicos" aria-label="Músicos" hidden></button>
+</div>
+
+<script src="assets/iso/enteros.js"></script>
+<script src="assets/iso/sprites.js"></script>
+<!-- Contenido escrito (si falta alguno, el juego usa las frases de reserva de más abajo) -->
+<script src="contenido/peticiones.js"></script>
+<script src="contenido/comentarios.js"></script>
+<script>
+// ====================================================================================================
+//  MEDIDAS
+//  La sala de Gemini mide 134x240 "píxeles gordos" (unidades nativas). El lienzo la pinta ampliada K
+//  veces para ganar definición. TODA la lógica (posiciones, velocidades) va en unidades nativas;
+//  solo al pintar se multiplica por K.  Las imágenes de assets/iso ya vienen a escala K.
+// ====================================================================================================
+const K = 1.5, W = 201, H = 360;
+const PASO = 3.7, VEL = 18;                // largo de un paso y velocidad de andar (unidades nativas)
+const CABEZA = [72, 132];                  // donde se planta el que habla, al pie de los escalones
+const DIR = [0.900, -0.436];               // dirección de la alfombra (hacia el trono)
+const SEP = 16;                            // separación entre los de la fila, medida sobre la alfombra
+const HUECO = 8;                           // aire de más entre el que pide y el segundo: se ve quién tiene la palabra
+// Con los refuerzos en la sala la fila espera detrás del cordón, más atrás y más apretada; y más aún cuando los
+// guardias se adelantan a empujar. [hueco, separación] según el caso: 0 sin guardias · 1 cordón · 2 cordón adelantado
+const FILA_CORDON = [[HUECO, SEP], [44, 11], [49, 10]];
+let hueco = HUECO, sep = SEP;
+const puesto = i => { const d = i ? hueco + sep * i : 0; return [CABEZA[0] - DIR[0] * d, CABEZA[1] - DIR[1] * d]; };
+const LINEA = 5;                           // los que caben en fila sobre la alfombra; los demás se amontonan detrás
+const ENTRADA = puesto(6);
+// Si el Señor Oscuro tarda en responder sigue entrando gente. Cuando ya no caben en la alfombra se amontonan a
+// los lados del final de la cola y van llenando la sala desde el fondo hacia delante.
+const MINIMA = 4;                          // siempre hay al menos estos esperando
+const PACIENCIA = 7000;                    // ms con una petición sin responder antes de que empiece a llegar más gente
+const ARRIMO = 10;                         // lo más que se adelanta uno del gentío sobre su sitio (unidades nativas)
+const LLEGA = [1500, 3200];                // cada cuánto entra uno mientras nadie responde (ms, al azar entre los dos)
+const LADO = [0.900, 0.436];               // el otro eje del suelo: cruza la alfombra
+// Nadie se acerca a un guardia salvo el que tiene la palabra: ni las plazas del gentío ni lo que se arriman.
+// Donde se plantan los dos refuerzos: simétricos, uno a cada lado de la alfombra y a la misma altura (18 por detrás
+// del que tiene la palabra, que es lo que deja libres los dos caminos de salida). El del lado de la pared va un
+// pelín más pegado a la alfombra porque ahí están los cortesanos.
+const enSuelo = (a, b) => [Math.round(CABEZA[0] + DIR[0] * a + LADO[0] * b), Math.round(CABEZA[1] + DIR[1] * a + LADO[1] * b)];   // a: hacia el trono · b: cruzando la alfombra
+const CORDON = [enSuelo(-18, 27), enSuelo(-18, -23)];
+const AVANCE = 2 * PASO;                   // al empujar al gentío los refuerzos dan dos pasos hacia él y ahí se quedan
+const ADELANTE = CORDON.map(([x, y]) => [x - DIR[0] * AVANCE, y - DIR[1] * AVANCE]);
+const GUARDIAS = [[70, 111], [125, 151], ...CORDON, ...ADELANTE];
+const cercaDeGuardia = (x, y) => GUARDIAS.some(([gx, gy]) => ((x - gx) / 24) ** 2 + ((y - gy) / 26) ** 2 < 1);
+const PLAZAS = (() => {                    // sitios del gentío [x, y, lo más que puede arrimarse], ordenados del fondo hacia el trono
+  const out = [];
+  const azarFijo = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+  for (let i = 1; i <= 12; i++) for (let j = -3; j <= 9; j++) {   // rejilla apretada: el cordón los tiene arrinconados
+    if (!j) continue;                                      // la alfombra es de la fila
+    const [bx, by] = puesto((i + (j & 1 ? 0.5 : 0)) * 0.85);   // al tresbolillo, que no parezca un desfile
+    const x = bx + LADO[0] * 12 * j + (azarFijo(i * 17 + j) - 0.5) * 4, y = by + LADO[1] * 12 * j + (azarFijo(i * 31 + j * 7) - 0.5) * 3;
+    if (x < 5 || x > 86 || y > 195) continue;              // fuera de la sala o encima de los botones
+    if (y < 143 - 0.5 * x) continue;                       // pegados a la pared están los cortesanos
+    if (x > 58) continue;                                  // libre: el que tiene la palabra y el paso hacia la mesa del escriba
+    if (x > 48 && y > 178) continue;                       // el músico, a la izquierda de la mesa
+    if (cercaDeGuardia(x, y)) continue;
+    let e = 0;                                             // cuánto puede adelantarse sin meterse en esas zonas
+    while (e < ARRIMO && x + DIR[0] * (e + 1) <= 60 && !cercaDeGuardia(x + DIR[0] * (e + 1), y + DIR[1] * (e + 1))) e++;
+    out.push([x, y, e]);
+  }
+  const [fx, fy] = puesto(LINEA);
+  return out.sort((a, b) => Math.hypot(a[0] - fx, a[1] - fy) - Math.hypot(b[0] - fx, b[1] - fy));
+})();
+const AFORO = LINEA + PLAZAS.length;
+// Por dónde se va cada uno, siempre hacia la derecha. Los despachados (concedido o denegado) se van por su pie en
+// línea recta, en diagonal: pasan POR DELANTE del guardia de la derecha y por encima de la mesa del escriba. A los
+// detenidos se los lleva el guardia por detrás de su puesto. (Por la izquierda se entra... y se sale corriendo
+// cuando desalojan la sala.)
+const RUTA = {
+  salida:   [[150, 176]],
+  mazmorra: [[98, 147], [152, 151]],
+};
+const ALTO_MAX = 63;                       // el pergamino nunca baja de aquí: justo por encima del trono
+const MAX_LETRAS = 140;                    // norma para escribir peticiones; lo que pase de ahí se corta
+const OJOS = [[94.8, 80.7], [87.1, 80.6]];    // ojos del Señor Oscuro: de aquí salen los rayos de MATAR
+
+// ====================================================================================================
+//  TEXTOS DE RESERVA (los buenos llegan de contenido/peticiones.js y contenido/comentarios.js)
+// ====================================================================================================
+const PETICIONES_RESERVA = {
+  campesino: [
+    "¡Mi señor! Mi vaca ha sido maldecida y ahora da opiniones en vez de leche. ¿Me concedéis una subvención?",
+    "¿Puedo ir al baño?",
+  ],
+  orco: [
+    "Soy herrero, mi señor. Desde que ganasteis la guerra nadie compra espadas. Solicito que declaréis otra, aunque sea pequeña.",
+    "El gremio de herreros pide que la armadura negra con pinchos no sea obligatoria en verano. Da calor y nos quedamos enganchados unos a otros.",
+  ],
+  esqueleto: [
+    "Majestad tenebrosa, llevo 300 años muerto y sigo pagando el impuesto de respiración. Exijo la devolución.",
+  ],
+  bruja: [
+    "Oh, oscuro señor: mi escoba ha suspendido la inspección técnica por «exceso de barrer». Solicito un indulto.",
+  ],
+};
+const FRASES_RESERVA = {
+  cola:     ["…", "¿FALTA MUCHO?", "¡EH!", "EJEM", "¡NO SE CUELE!", "UF", "YO ESTABA ANTES", "¿ES ESTA LA COLA?"],
+  conceder: ["¡TOMA YA!", "¡QUÉ SUERTE!", "A MÍ NUNCA…", "¡ENCHUFADO!"],
+  denegar:  ["YA DECÍA YO", "UY", "MAL DÍA TIENE", "PUES VAYA"],
+  matar:    ["¡AY MADRE!", "YO NO HE VISTO NADA", "…GLUPS", "¿HUELE A QUEMADO?", "MEJOR VUELVO MAÑANA"],
+  mazmorra: ["A LA SOMBRA", "OTRO MÁS", "QUE LE DEN PAN", "POBRE"],
+  reina:    { conceder: ["QUÉ BLANDO ESTÁS", "¿OTRA VEZ?"], denegar: ["BIEN HECHO, CARI"], matar: ["¡OTRA, OTRA!", "ME MANCHA LA ALFOMBRA"], mazmorra: ["QUÉ PEREZA"] },
+  escriba:  { conceder: ["ANOTADO…"], denegar: ["DENEGADO, JE"], matar: ["¡IIIH!"], mazmorra: ["CELDA 14"] },
+  guardias: { conceder: [], denegar: [], matar: ["…"], mazmorraDerecho: ["¡ANDANDO!", "CIRCULE"], mazmorraIzquierdo: ["TODO TUYO"] },
+  senor:    { conceder: ["SEA"], denegar: ["NO"], matar: ["ZAS"], mazmorra: ["GUARDIA"] },
+};
+const SELLOS = { conceder: ["CONCEDIDO", "#1f7a33"], denegar: ["DENEGADO", "#b3242f"], matar: ["EJECUTADO", "#6b1220"], mazmorra: ["A LA MAZMORRA", "#3d566b"] };
+
+const azar = l => l[Math.floor(Math.random() * l.length)];
+const entre = (a, b) => a + Math.random() * (b - a);
+
+// Peticiones: una baraja por raza, que se vuelve a mezclar cuando se acaba.
+const barajas = {};
+function peticion(raza) {
+  if (!barajas[raza] || !barajas[raza].length) {
+    const base = typeof PETICIONES_BETA !== "undefined" ? PETICIONES_BETA.filter(p => p.raza === raza) : [];
+    barajas[raza] = (base.length ? base : (PETICIONES_RESERVA[raza] || ["…"]).map(texto => ({ saludo: "", texto }))).sort(() => Math.random() - 0.5);
+  }
+  return barajas[raza].pop();
+}
+// Comentarios: busca en contenido/comentarios.js por varias rutas posibles y, si no hay, tira de la reserva.
+function frases(...rutas) {
+  if (typeof COMENTARIOS !== "undefined") {
+    for (const ruta of rutas) {
+      let o = COMENTARIOS;
+      for (const paso of ruta.split(".")) o = o && o[paso];
+      if (Array.isArray(o) && o.length) return o;
+    }
+  }
+  return null;
+}
+const fraseCola = (raza, d) => azar(d ? (frases(`cola.reacciones.${d}`, `cola.${d}`, `reacciones.${d}`, `cola.decision.${d}`) || FRASES_RESERVA[d])
+                                      : (Math.random() < 0.35 && frases(`cola.porRaza.${raza}`)) || frases("cola.general") || FRASES_RESERVA.cola);
+// La corte: COMENTARIOS.reina.matar, COMENTARIOS.corte.bufon.matar… `d` también puede ser "reposo" (frases sueltas mientras espera).
+const fraseCorte = (voz, d) => { const l = frases(`${voz}.${d}`, `corte.${voz}.${d}`) || (FRASES_RESERVA[voz] || {})[d] || []; return l.length ? azar(l) : null; };
+
+// ====================================================================================================
+//  LIENZO Y CARGA
+// ====================================================================================================
+const juego = document.getElementById("juego"), cv = document.getElementById("c"), g = cv.getContext("2d");
+const pergamino = document.getElementById("pergamino"), texto = document.getElementById("texto"), sello = document.getElementById("sello");
+g.imageSmoothingEnabled = false;
+let u = 1;                                 // píxeles de pantalla por unidad nativa
+new ResizeObserver(() => { u = juego.clientWidth / 134; juego.style.setProperty("--u", u + "px"); ajusta(); }).observe(juego);
+
+const img = {};
+const carga = n => new Promise(ok => { const i = new Image(); i.onload = () => { img[n] = i; ok(); }; i.onerror = () => ok(); i.src = `assets/iso/${n}.png`; });
+const px = v => Math.round(v * K);
+
+// Pinta el fotograma f de una tira con su punto de apoyo (pies o base del mueble) en (x, y) nativos.
+function sprite(nombre, meta, f, x, y, espejo, sube = 0) {
+  const X = px(x), Y = px(y) - sube, base = meta.py ?? meta.h - 1;
+  if (espejo) { g.save(); g.translate(X, Y); g.scale(-1, 1); g.drawImage(img[nombre], f * meta.w, 0, meta.w, meta.h, -meta.px, -base, meta.w, meta.h); g.restore(); }
+  else g.drawImage(img[nombre], f * meta.w, 0, meta.w, meta.h, X - meta.px, Y - base, meta.w, meta.h);
+}
+function sombra(x, y, ancho = 9) {
+  const X = px(x), Y = px(y);
+  g.fillStyle = "rgba(10,6,16,.35)"; g.fillRect(X - ancho, Y - 2, ancho * 2 + 1, 3); g.fillRect(X - ancho + 3, Y + 1, ancho * 2 - 5, 1); g.fillRect(X - ancho + 3, Y - 3, ancho * 2 - 5, 1);
+}
+
+// ====================================================================================================
+//  ANTORCHAS Y LUZ
+//  La sala no lleva antorchas dibujadas: son sprites animados y cada una ilumina su trozo de pared.
+// ====================================================================================================
+const ANTORCHAS = [ { x: 53, y: 79, espejo: false }, { x: 126, y: 77, espejo: true } ];
+const SALA = [50, 197];                    // franja vertical de la pantalla que ocupa la sala
+const PENUMBRA = "rgba(14, 8, 34, .14)";   // penumbra muy ligera: la sala debe verse casi igual que sin luces
+const RADIO = 28;
+const capa = document.createElement("canvas"); capa.width = W; capa.height = H;
+const gs = capa.getContext("2d");
+ANTORCHAS.forEach((a, i) => Object.assign(a, { fase: i * 2.3, f: i, cambia: 0, radio: RADIO }));
+let chispas = [];
+
+function disco(c, cx, cy, r) {             // círculo de píxel duro, sin suavizado (todo en píxeles del lienzo)
+  for (let dy = -Math.floor(r); dy <= r; dy++) { const w = Math.floor(Math.sqrt(r * r - dy * dy) * 1.12); c.fillRect(cx - w, cy + dy, 2 * w + 1, 1); }
+}
+function arde(t) {                         // parpadeo: cambia de fotograma y de alcance de la luz a saltos irregulares
+  for (const a of ANTORCHAS) {
+    if (t < a.cambia) continue;
+    a.cambia = t + 80 + Math.random() * 70;
+    a.f = (a.f + 1 + (Math.random() < 0.25 ? 1 : 0)) % SPR.antorcha.n;
+    a.radio = RADIO + entre(-1.5, 1.5) + 1.5 * Math.sin(t / 240 + a.fase);
+    if (Math.random() < 0.07) chispas.push({ x: a.x + entre(-1.5, 1.5), y: a.y - 11, vx: entre(-2, 2), vy: -entre(5, 10), fin: t + entre(500, 1100) });
+  }
+}
+function pintaAntorchas() { for (const a of ANTORCHAS) sprite("antorcha", SPR.antorcha, a.f, a.x, a.y, a.espejo); }
+function pintaChispas(t, dt) {
+  chispas = chispas.filter(c => t < c.fin);
+  for (const c of chispas) { c.x += c.vx * dt / 1000; c.y += c.vy * dt / 1000; g.fillStyle = c.fin - t > 350 ? "#ffd866" : "#e0642c"; g.fillRect(px(c.x), px(c.y), 1, 1); }
+}
+function ilumina() {
+  const llama = SPR.antorcha.h / K - 4;    // la luz nace en la llama, no en el soporte
+  gs.globalCompositeOperation = "source-over"; gs.clearRect(0, 0, W, H);
+  gs.fillStyle = PENUMBRA; gs.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0]));
+  gs.globalCompositeOperation = "destination-out";
+  for (const a of ANTORCHAS) for (const [k, alfa] of [[1, .3], [.74, .4], [.5, .5], [.28, .6]]) { gs.fillStyle = `rgba(0,0,0,${alfa})`; disco(gs, px(a.x), px(a.y - llama), a.radio * k * K); }
+  g.drawImage(capa, 0, 0);
+  g.globalCompositeOperation = "lighter";  // encima, un resplandor cálido por anillos
+  for (const a of ANTORCHAS) for (const [k, color] of [[.78, "rgba(255,110,30,.09)"], [.52, "rgba(255,150,50,.11)"], [.3, "rgba(255,200,90,.13)"], [.14, "rgba(255,235,150,.16)"]]) { g.fillStyle = color; disco(g, px(a.x), px(a.y - llama), a.radio * k * K); }
+  g.globalCompositeOperation = "source-over";
+}
+
+// ====================================================================================================
+//  BICHOS DE PARED
+//  De vez en cuando una cucaracha cruza un muro o una araña baja de su hilo. Son de 3 píxeles: no llevan dibujo.
+// ====================================================================================================
+// Paños de muro (unidades nativas): x0, x1, techo, y la línea del suelo (suelo en x0 y pendiente).
+const MUROS = [
+  { x0: 3,   x1: 56,  techo: 53, suelo: 111, pend: -0.47 },   // muro izquierdo
+  { x0: 61,  x1: 88,  techo: 53, suelo: 84,  pend: 0.45 },    // muro del fondo, hasta el trono
+  { x0: 119, x1: 131, techo: 53, suelo: 96,  pend: 0.45 },    // detrás del trono pequeño
+];
+let bichos = [], proximoBicho = 2500;
+function sueltaBicho(t, tipo) {
+  const m = azar(MUROS), x = entre(m.x0 + 2, m.x1 - 2), suelo = m.suelo + m.pend * (x - m.x0) - 5;
+  if (tipo ? tipo === "arana" : Math.random() < 0.4) bichos.push({ tipo: "arana", x, y: m.techo, techo: m.techo, baja: entre(8, Math.min(26, suelo - m.techo)), fase: 0, espera: 0 });
+  else {
+    const haciaDer = Math.random() < 0.5;
+    bichos.push({ tipo: "cucaracha", m, x: haciaDer ? m.x0 : m.x1, alto: entre(6, suelo - m.techo - 4), dir: haciaDer ? 1 : -1, vel: entre(5, 9), pausa: t + entre(400, 1500), anda: 0 });
+  }
+}
+function pintaBichos(t, dt) {
+  proximoBicho -= dt;
+  if (proximoBicho <= 0) { proximoBicho = entre(4000, 11000); if (bichos.length < 3) sueltaBicho(t); }
+  bichos = bichos.filter(b => {
+    if (b.tipo === "arana") {              // baja por el hilo, se queda un rato colgando y vuelve a subir
+      if (b.fase === 0) { b.y += 7 * dt / 1000; if (b.y >= b.techo + b.baja) { b.fase = 1; b.espera = t + entre(1500, 4000); } }
+      else if (b.fase === 1) { if (t > b.espera) b.fase = 2; }
+      else { b.y -= 10 * dt / 1000; if (b.y <= b.techo) return false; }
+      const X = px(b.x), Y = px(b.y) + (b.fase === 1 ? Math.round(Math.sin(t / 300)) : 0);
+      g.fillStyle = "rgba(220,220,235,.45)"; g.fillRect(X, px(b.techo), 1, Y - px(b.techo));
+      g.fillStyle = "#17131f"; g.fillRect(X - 1, Y, 3, 2);
+      const pata = Math.floor(t / 160) % 2; g.fillRect(X - 2, Y + pata, 1, 1); g.fillRect(X + 2, Y + 1 - pata, 1, 1);
+      return true;
+    }
+    // cucaracha: corretea pegada al muro siguiendo su perspectiva, con parones
+    if (t > b.pausa) { b.x += b.dir * b.vel * dt / 1000; b.anda += dt; if (Math.random() < 0.006) b.pausa = t + entre(300, 1400); if (Math.random() < 0.002) b.dir *= -1; }
+    if (b.x < b.m.x0 - 1 || b.x > b.m.x1 + 1) return false;
+    const y = b.m.suelo + b.m.pend * (b.x - b.m.x0) - b.alto, X = px(b.x), Y = px(y);
+    g.fillStyle = "#1c1420"; g.fillRect(X - 1, Y, 3, 2);
+    g.fillStyle = "#3a2a22"; g.fillRect(X + b.dir, Y, 1, 1);
+    const pata = Math.floor(b.anda / 70) % 2; g.fillStyle = "#1c1420"; g.fillRect(X - 1 + pata, Y - 1, 1, 1); g.fillRect(X + 1 - pata, Y + 2, 1, 1);
+    return true;
+  });
+}
+
+// ====================================================================================================
+//  LA CORTE
+//  Cada miembro es una ficha: qué hoja de sprites usa, dónde está y qué fotogramas hace en reposo y
+//  ante cada decisión.  Si la hoja todavía no existe en assets/iso, ese personaje simplemente no sale.
+//  Para añadir un cortesano nuevo basta con otra ficha: el motor es el mismo para todos.
+//
+//  Orden de fotogramas pactado para las hojas (así se le piden a Gemini):
+//    senor    0 quieto · 1 parpadeo · 2 aburrido · 3 tamborilea · 4 escucha · 5 mira a un lado · 6 se tapa la cara · 7 bosteza
+//             8-9 concede · 10-11 deniega · 12-13 mata (ojos encendidos) · 14-15 manda a la mazmorra
+//    guardia  0 firme · 1 parpadeo · 2 cambia el peso · 3 mira de reojo · 4-5 conceder · 6-7 denegar · 8-9 matar · 10-11 mazmorra · 12-15 anda
+//    reina    0 sentada · 1 parpadeo · 2 se abanica · 3 se mira las uñas · 4-5 conceder · 6-7 denegar · 8-9 matar · 10-11 mazmorra · 12-15 anda
+//    escriba  0 atento · 1 parpadeo · 2 moja la pluma · 3-4 escribe · 5 levanta la hoja · 6 la deja en el montón
+//             7-8 conceder (celebra) · 9-10 denegar (niega con el dedo) · 11-12 matar (se esconde) · 13-14 mazmorra (enseña las llaves)
+// ====================================================================================================
+const veces = (n, ...pasos) => Array.from({ length: n }, () => pasos).flat();
+const ESCRIBIR = [[3, 130], [4, 130], [3, 110], [4, 110], [3, 130], [4, 300], [5, 380], [6, 360]];
+const CORTE = [
+  { id: "senor", hoja: "senor", voz: "senor", x: 98, y: 111, espejo: true, sombra: false, delante: [[145, 143, 22, 30]], parpadea: 1,
+    gestos: [[2, 2600], [3, 1500], [5, 1200], [7, 1700], [6, 1500]], atiende: [[4, 1100]],
+    reaccion: { conceder: [[8, 350], [9, 700]], denegar: [[10, 350], [11, 700]], matar: [[12, 420], [13, 1100]], mazmorra: [[14, 800], [15, 450]] } },
+  { id: "guardiaIzq", hoja: "guardia", voz: "guardias", vozDe: { mazmorra: "mazmorraIzquierdo" }, x: 70, y: 111, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]],
+    reaccion: { conceder: veces(2, [4, 220], [5, 220]), denegar: veces(2, [6, 260], [7, 260]), matar: veces(3, [8, 200], [9, 200]), mazmorra: [[3, 900]] } },
+  { id: "guardiaDer", hoja: "guardia", voz: "guardias", vozDe: { mazmorra: "mazmorraDerecho" }, x: 125, y: 151, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]], anda: [12, 13, 14, 15],
+    reaccion: { conceder: veces(2, [4, 220], [5, 220]), denegar: veces(2, [6, 260], [7, 260]), matar: veces(3, [8, 200], [9, 200]), mazmorra: [[10, 450], [11, 450]] } },
+  // Refuerzos: dos guardias más que esperan fuera (por donde se llevan a los presos) y solo entran cuando la sala se
+  // llena, a plantarse a los lados de la alfombra entre el gentío y el trono. Cuando se vacía, se van.
+  ...[["refuerzoA", 150, 151, { refuerzo: true, puesto: CORDON[0] }], ["refuerzoB", 168, 153, { refuerzo: true, puesto: CORDON[1] }],
+      // y dos más que solo entran a desalojar la sala cuando se llena del todo
+      ["refuerzoC", 160, 152, { desalojo: true }], ["refuerzoD", 178, 154, { desalojo: true }]].map(([id, x, y, mas]) => ({
+    id, hoja: "guardia", voz: "guardias", x, y, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]], anda: [12, 13, 14, 15], ...mas,
+    reaccion: { conceder: veces(2, [4, 220], [5, 220]), denegar: veces(2, [6, 260], [7, 260]), matar: veces(3, [8, 200], [9, 200]), mazmorra: [[3, 900]] } })),
+  { id: "reina", hoja: "reina", voz: "reina", x: 121, y: 120, espejo: true, sombra: false, parpadea: 1, gestos: [[2, 2200], [3, 1800]], habladora: 0.6,
+    reaccion: { conceder: [[4, 500], [5, 700]], denegar: [[6, 500], [7, 700]], matar: veces(3, [8, 220], [9, 220]), mazmorra: [[10, 700], [11, 700]] } },
+  // el escriba: la mesa es un mueble fijo y encima va solo el goblin
+  { id: "escriba", hoja: "escriba", mueble: "escriba_mesa", voz: "escriba", x: 86, y: 194, parpadea: 1, gestos: [[2, 700]], atiende: [[1, 90], [0, 60], [1, 90]], habladora: 0.25,
+    reaccion: { conceder: [...veces(3, [7, 170], [8, 170]), ...ESCRIBIR], denegar: [...veces(2, [9, 240], [10, 240]), ...ESCRIBIR],
+                matar: [...veces(7, [11, 120], [12, 120]), ...ESCRIBIR], mazmorra: [...veces(3, [13, 210], [14, 210]), ...ESCRIBIR] } },
+  // El músico: un goblin encapuchado con su sintetizador, junto a la mesa del escriba. La música es dungeon synth,
+  // así que toca tranquilo, sin aspavientos. Se le toca con el dedo: arranca (y suena la música) o para y se queda
+  // de brazos cruzados. `toca` es la secuencia que repite mientras suena.
+  //   teclista   0 quieto, brazos cruzados · 1 parpadeo · 2-5 toca
+  { id: "teclista", hoja: "teclista", x: 66, y: 197, parpadea: 1, sombra: 13, sombraX: -1, toca: [[2, 620], [3, 620], [4, 800], [5, 620]] },
+  // Cortesanos. Gemini no dibujó todas las reacciones de cada uno, así que cada ficha dice qué fotogramas tiene:
+  //   bufon   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5 se tapa los ojos
+  //   visir   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5-6 se tapa los ojos · 7 se frota las manos
+  //   verdugo 0-2 quieto · 3 brazos cruzados · 4 levanta el hacha
+  //   noble   0-1 quieta · 2 ojos cerrados · 3 aplaude · 4-5 bebe de la copa
+  { id: "verdugo", hoja: "verdugo", voz: "verdugo", x: 11, y: 123, miraDer: true, parpadea: 1, gestos: [[2, 900]], habladora: 0.2,
+    reaccion: { conceder: [[3, 1200]], denegar: [[3, 900]], matar: [[4, 500], [0, 200], [4, 800]], mazmorra: [[4, 900]] } },
+  { id: "noble", hoja: "noble", voz: "noble", x: 27, y: 114, parpadea: 2, respira: 1, gestos: [[4, 600, 5, 900]], habladora: 0.2,
+    reaccion: { conceder: [[2, 1000]], denegar: veces(2, [3, 280], [0, 140]), matar: [[5, 500], [4, 400], [5, 700]], mazmorra: [[4, 500], [5, 700]] } },
+  { id: "visir", hoja: "visir", voz: "visir", x: 43, y: 106, parpadea: 2, gestos: [[7, 1400], [1, 600]], habladora: 0.2,
+    reaccion: { conceder: [[4, 1100]], denegar: veces(2, [3, 280], [0, 140]), matar: [[5, 260], [6, 260], [7, 1100]], mazmorra: [[7, 1200]] } },
+  { id: "bufon", hoja: "bufon", voz: "bufon", x: 57, y: 100, parpadea: 2, respira: 1, gestos: [[3, 300, 1, 200, 3, 300]], habladora: 0.25,
+    reaccion: { conceder: veces(3, [3, 240], [0, 140]), denegar: [[4, 1100]], matar: [[5, 1600]], mazmorra: veces(2, [3, 300], [1, 200]) } },
+];
+let corte = [];
+const actor = id => corte.find(a => a.id === id);
+
+function despierta() {                     // crea los actores cuyas hojas existen
+  corte = CORTE.filter(d => img[d.hoja] && SPR[d.hoja]).map(d => ({ ...d, meta: SPR[d.hoja], f: 0, cola: [], hasta: 0, ocupado: false,
+    casa: [d.x, d.y], ruta: [], dist: 0, andando: false, parpadeo: entre(800, 3000), gesto: entre(2500, 7000), ausente: !!(d.refuerzo || d.desalojo) }));
+}
+// Refuerzos: entran cuando en la sala hay GENTIO o más esperando y se retiran cuando quedan CALMA o menos.
+const GENTIO = 12, CALMA = 7;
+const VOCES_REFUERZO = ["¡Atrás, chusma!", "¡Nadie pasa de aquí!", "¡Orden en la sala!", "¡Guardad la fila!"];
+const AMENAZA = [[4, 260], [5, 260]];      // la alabarda baja, contra la gente
+let reforzado = false;
+function cordon(si) {                      // la fila deja sitio a los guardias (o lo recupera): atrás van de espaldas
+  [hueco, sep] = FILA_CORDON[+si];
+  avanza(0);
+  if (si) fila.forEach(c => { if (c.plaza === null && !c.anda && c.tx < c.x - 0.5) c.recula = true; });
+}
+function refuerza(entran) {
+  reforzado = entran;
+  const esquina = RUTA.mazmorra[0];        // doblan por donde sale el guardia con los presos
+  corte.filter(a => a.refuerzo).forEach((a, i) => {
+    a.cola = []; a.hasta = 0; a.ocupado = false; a.prisa = 1; a.adelantado = false;
+    if (entran) { a.ausente = false; a.ruta = [[esquina[0] + 6 + i * 8, esquina[1] + 1], [...a.puesto, i ? null : () => dice(a, azar(VOCES_REFUERZO), performance.now(), true)]]; }
+    else a.ruta = [[esquina[0] + 6 + i * 8, esquina[1] + 1], [...a.casa, () => { a.ausente = !reforzado; }]];
+  });
+  if (entran) cordon(true);
+  else { atras(); setTimeout(() => { if (!reforzado) cordon(false); }, 1500); }
+}
+// Desalojo: si aun con los refuerzos la sala se llena del todo, entran dos guardias más. Los cuatro forman en fila
+// de lado a lado de la sala, delante del gentío, y nadie se mueve hasta que están formados. Entonces bajan las
+// alabardas y avanzan en línea: la gente sale por delante de ellos, por donde entró, y solo se queda el que tiene
+// la palabra. Luego se retiran los cuatro y la fila se vuelve a formar con los que van llegando.
+const AGUANTE = 6000;                      // ms con la sala a tope antes de que la desalojen
+const VOCES_DESALOJO = ["¡Desalojad la sala!", "¡Todo el mundo fuera!", "¡Se acabó, fuera todos!", "¡Despejad, por orden del Señor Oscuro!"];
+const EN_LINEA = [36, 18, 0, -18];         // los cuatro de lado a lado, de abajo arriba (cuánto se apartan de la alfombra)
+const FORMACION = EN_LINEA.map(b => enSuelo(-27, b));      // donde forman, justo por detrás del que tiene la palabra
+const BARRIDO = EN_LINEA.map(b => enSuelo(-56, b));        // hasta donde avanzan echando a la gente
+let desalojando = false, llenoDesde = 0;
+function desaloja(t) {
+  const cuatro = ["refuerzoA", "refuerzoC", "refuerzoD", "refuerzoB"].map(actor);
+  if (cuatro.some(a => !a) || cuatro.some(a => a.refuerzo && (a.ausente || a.ruta.length))) return;   // los del cordón aún no están en su sitio
+  desalojando = true;
+  const esquina = RUTA.mazmorra[0];
+  bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
+  dice(cuatro[0], azar(VOCES_DESALOJO), t, true);
+  fila.forEach((c, i) => { if (i) { c.gesto = "tiembla"; c.hasta = t + 12000; } });   // se lo ven venir, pero nadie se va todavía
+  let faltan = cuatro.length;
+  const formado = () => {                  // ya están los cuatro en fila: alabardas abajo todos a una... y adelante
+    if (--faltan) return;
+    cuatro.forEach(a => { a.cola = veces(2, ...AMENAZA).map(q => [...q]); a.hasta = 0; a.ocupado = true; });
+    setTimeout(() => barre(cuatro), 900);
+  };
+  cuatro.forEach((a, i) => {
+    a.prisa = 1.7; a.carga = false; a.cola = []; a.hasta = 0; a.ausente = false;
+    a.ruta = a.refuerzo ? [[...FORMACION[i], formado]] : [[esquina[0] + 2 + i * 7, esquina[1] + i * 2], [...FORMACION[i], formado]];
+  });
+}
+function barre(cuatro) {
+  const t = performance.now();
+  if (fila[0]) { fila[0].gesto = null; fila[0].hasta = 0; }
+  // la gente sale por delante de la línea: primero los que la tienen más cerca, y nadie se queda a esperarla
+  fila.splice(1).sort((a, b) => b.x - a.x).forEach((c, n) => {
+    if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
+    Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 2.2, espera: t + n * 45, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
+    fuera.push(c);
+  });
+  let faltan = cuatro.length;
+  cuatro.forEach((a, i) => {               // avanzan los cuatro a la vez, con la alabarda por delante
+    a.cola = []; a.hasta = 0; a.prisa = 1.3; a.carga = true;
+    a.ruta = [[...BARRIDO[i], () => { a.carga = false; a.cola = veces(2, ...AMENAZA).map(q => [...q]); a.hasta = 0; if (!--faltan) setTimeout(() => retira(cuatro), 1100); }]];
+  });
+}
+function retira(cuatro) {                  // sala despejada: los cuatro se van por donde vinieron
+  const esquina = RUTA.mazmorra[0];
+  let faltan = cuatro.length;
+  reforzado = false; cordon(false);
+  cuatro.forEach((a, i) => {
+    a.cola = []; a.hasta = 0; a.prisa = 1.3; a.adelantado = false; a.carga = false;
+    a.ruta = [[esquina[0] + 2 + i * 7, esquina[1] + i * 2, () => { if (--faltan) return; desalojando = false; llenoDesde = 0; sinResponder = 0; llegada = performance.now() + 300; }],
+              [...a.casa, () => { a.ausente = true; a.prisa = 1; }]];
+  });
+}
+// Con los refuerzos en la sala el gentío no se está quieto: se va arrimando al trono a pasitos, hasta que los
+// guardias lo echan atrás con un gesto. Retroceden... y al rato vuelta a empezar.
+const EMPUJON = [5000, 8000];              // cada cuánto los guardias echan atrás a la gente (ms, al azar entre los dos)
+let empujon = 0;
+function gentio(t, dt) {
+  const guardias = corte.filter(a => a.refuerzo && !a.ausente && !a.ruta.length);
+  if (guardias.length < 2) { empujon = t + EMPUJON[0]; return; }            // aún están llegando
+  fila.forEach((c, i) => {
+    if (c.plaza === null || c.anda || c.espera > t) return;
+    c.arrimo -= dt;
+    const tope = Math.min(c.tope, PLAZAS[c.plaza][2]);     // nunca hasta ponerse al lado de un guardia
+    if (c.arrimo > 0 || c.empuje >= tope) return;
+    c.empuje = Math.min(tope, c.empuje + entre(2, 3.5)); c.vel = VEL * 0.6; c.arrimo = entre(1200, 3200);
+    [c.tx, c.ty] = sitio(c, i);
+  });
+  if (t < empujon) return;
+  empujon = t + entre(...EMPUJON);
+  if (!fila.some(c => c.plaza !== null && c.empuje > 3)) return;            // nadie se ha pasado de la raya
+  // El gesto: bajan la alabarda contra la gente, dos embestidas, y rematan señalando hacia atrás. La primera vez,
+  // además, dan dos pasos hacia el gentío con la alabarda por delante y ya se quedan ahí plantados.
+  const gesto = a => { a.carga = false; a.cola = [...veces(2, ...AMENAZA), [4, 220], [11, 650]].map(p => [...p]); a.hasta = 0; a.ocupado = true; };
+  guardias.forEach((a, i) => {
+    if (a.adelantado) { gesto(a); return; }
+    a.adelantado = true; a.carga = true; a.cola = []; a.hasta = 0;
+    a.ruta = [[...ADELANTE[CORDON.indexOf(a.puesto)], () => gesto(a)]];
+  });
+  if (hueco !== FILA_CORDON[2][0]) cordon(2);              // y la fila, otro poco más atrás
+  bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
+  dice(azar(guardias), azar(VOCES_REFUERZO), t, true);
+  setTimeout(atras, 300);                  // la gente recula en cuanto ve bajar las alabardas
+}
+function atras() {                         // todo el gentío de vuelta a su sitio, deprisa
+  const t = performance.now();
+  fila.forEach((c, i) => {
+    if (c.plaza === null || !c.empuje) return;
+    c.empuje = 0; c.vel = VEL * 1.4; c.espera = t + entre(0, 260); c.arrimo = entre(2500, 5000);
+    c.recula = true;                       // de espaldas, sin perder de vista a los guardias
+    [c.tx, c.ty] = sitio(c, i);
+  });
+}
+function reacciona(d) {                    // toda la corte reacciona a la decisión, cada uno con su retardo
+  corte.forEach(a => {
+    const pasos = a.reaccion && a.reaccion[d];
+    if (!pasos || !pasos.length || a.ausente) return;
+    a.cola = [[a.f, a.id === "senor" || a.id === "escriba" ? 0 : entre(60, 380)], ...pasos.map(p => [...p])]; a.hasta = 0; a.ocupado = true;
+    if (Math.random() < (a.habladora ?? 0.15)) { const f = fraseCorte(a.voz, (a.vozDe || {})[d] || d); if (f) setTimeout(() => dice(a, f, performance.now(), true), entre(500, 1100)); }
+  });
+}
+function atienden() { corte.forEach(a => { if (!a.ocupado && a.atiende) { a.cola = a.atiende.map(p => [...p]); a.hasta = 0; } }); }
+function actua(a, t, dt) {
+  if (a.ruta.length) {                     // de camino a algún sitio (el guardia que va a por el detenido)
+    const [tx, ty, alLlegar] = a.ruta[0], dx = tx - a.x, dy = ty - a.y, falta = Math.hypot(dx, dy);
+    if (falta > 0.5) { const paso = Math.min(falta, VEL * 1.15 * (a.prisa || 1) * dt / 1000); a.x += dx / falta * paso; a.y += dy / falta * paso; a.dist += paso; a.andando = true; a.mira = dx < 0 ? -1 : 1; }
+    else { a.x = tx; a.y = ty; a.ruta.shift(); if (alLlegar) alLlegar(); if (!a.ruta.length) { a.andando = false; a.mira = 0; } }
+    if (a.andando && a.anda) { const pasos = a.carga ? [4, 5] : a.anda; a.f = pasos[Math.floor(a.dist / PASO) % pasos.length]; return; }   // carga: avanza con la alabarda baja
+  }
+  if (t < a.hasta) return;
+  if (a.cola.length) { const [f, ms] = a.cola.shift(); a.f = f; a.hasta = t + ms; return; }
+  a.ocupado = false;
+  if (a.toca && tocando()) { a.cola = a.toca.map(p => [...p]); return; }   // músico con la música sonando: otra vuelta
+  a.f = a.respira !== undefined && Math.sin(t / 600 + a.x) > 0.3 ? a.respira : 0;
+  a.parpadeo -= dt; a.gesto -= dt;
+  if (a.parpadeo <= 0) { a.cola.push([a.parpadea, 140]); a.parpadeo = entre(1800, 5000); }
+  else if (a.gesto <= 0 && a.gestos) { const gsto = azar(a.gestos); for (let i = 0; i < gsto.length; i += 2) a.cola.push([gsto[i], gsto[i + 1]]); a.gesto = entre(3500, 9000);
+    if (Math.random() < 0.18 && !ocupado && !a.ausente) dice(a, fraseCorte(a.voz, "reposo"), t, true); }       // de vez en cuando suelta algo por su cuenta
+}
+// assets/iso/delante.png = los trozos de la sala que van POR DELANTE de quien se sienta (el reposabrazos y la pata
+// cercanos de cada trono; lo genera tools/sala.py). Cada ficha dice qué rectángulos suyos hay que repintar encima.
+function pintaActor(a) {
+  const f = Math.min(a.f, a.meta.n - 1);
+  if (a.mueble) { if (img[a.mueble]) sprite(a.mueble, a.meta, 0, a.x, a.y); sprite(a.hoja, a.meta, f, a.x, a.y); return; }
+  const espejo = a.mira ? (a.miraDer ? a.mira < 0 : a.mira > 0) : a.espejo;   // miraDer: la hoja está dibujada mirando a la derecha
+  if (a.sombra !== false) sombra(a.x + (a.sombraX || 0), a.y, a.sombra || 9);   // todos los que pisan el suelo; los sentados, no (sombra: false)
+  sprite(a.hoja, a.meta, f, a.x, a.y, espejo, a.andando && !a.anda ? Math.floor(a.dist / 3) % 2 : 0);   // sin fotogramas de andar: a saltitos
+  if (a.delante && !a.andando && img.delante) for (const [x, y, w, h] of a.delante) g.drawImage(img.delante, x, y, w, h, x, y, w, h);
+}
+
+// ====================================================================================================
+//  PERGAMINO
+// ====================================================================================================
+let escrito = null;
+function escribe(p) {                      // p = { saludo, texto }: el saludo va arriba, en tinta roja, y debajo la petición
+  if (p === escrito) return;
+  escrito = p; texto.textContent = "";
+  if (p) {
+    let t = p.texto;
+    if (t.length > MAX_LETRAS) {             // red de seguridad: no debería llegar ninguna petición tan larga
+      console.warn(`Petición de ${t.length} letras (máximo ${MAX_LETRAS}): ${t}`);
+      t = t.slice(0, t.lastIndexOf(" ", MAX_LETRAS - 1)) + "…";
+    }
+    if (p.saludo) { const s = document.createElement("span"); s.className = "saludo"; s.textContent = "«" + p.saludo; texto.append(s); }
+    texto.append((p.saludo ? "" : "«") + t + "»");
+  }
+  ajusta();
+  if (p) atienden();                       // llega una petición nueva: la corte presta atención
+}
+function ajusta() {                        // crece con el texto hasta el tope; si aun así no cabe, se achica la letra
+  let cuerpo = 6.8;
+  texto.style.setProperty("--cuerpo", cuerpo);
+  while (pergamino.offsetHeight > ALTO_MAX * u + 1 && cuerpo > 3.7) { cuerpo -= 0.25; texto.style.setProperty("--cuerpo", cuerpo); }
+  window.__pergamino = { alto: Math.round(pergamino.offsetHeight / u), cuerpo, letras: escrito ? (escrito.saludo + escrito.texto).length : 0 };
+}
+
+// ====================================================================================================
+//  SÚBDITOS: la cola, sus manías y cómo se van
+// ====================================================================================================
+function nuevo(nombre, i) {
+  const [x, y] = puesto(i);
+  return { nombre, x, y, tx: x, ty: y, ruta: [], dist: 0, espera: 0, vel: VEL, fase: Math.random() * 9, gesto: null, hasta: 0, pide: peticion(nombre),
+           proximo: entre(800, 3800), parpadeo: entre(1000, 4000), anda: false, brinca: false, estado: "cola", vuelve: 0, espejo: false, plaza: null,
+           empuje: 0, tope: entre(6, ARRIMO), arrimo: entre(1500, 4000) };   // cuánto se ha adelantado sobre su sitio en el gentío
+}
+let fila = [], fuera = [], bocadillos = [], efectos = [], ocupado = false;
+let sinResponder = 0, llegada = 0;         // lo que lleva la petición sobre la mesa, y cuándo puede entrar el siguiente
+const plazaOcupada = [];
+// Dónde le toca a cada uno: los LINEA primeros, en fila sobre la alfombra; el resto conserva su sitio en el gentío
+// hasta que le llega el turno de ponerse a la cola.
+function sitio(c, i) {
+  if (i < LINEA) { if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; c.empuje = 0; c.vel = VEL; c.recula = false; } return puesto(i); }
+  if (c.plaza === null) { const libre = PLAZAS.findIndex((p, n) => !plazaOcupada[n]); if (libre < 0) return puesto(i); c.plaza = libre; plazaOcupada[libre] = true; }
+  return [PLAZAS[c.plaza][0] + DIR[0] * c.empuje, PLAZAS[c.plaza][1] + DIR[1] * c.empuje];
+}
+function entra(t) {                        // uno más por la puerta, de una raza distinta a la del último
+  let raza; do raza = azar(nombres); while (nombres.length > 1 && fila.length && raza === fila[fila.length - 1].nombre);
+  const c = nuevo(raza, 0);
+  [c.x, c.y] = ENTRADA; c.espera = t + 200; fila.push(c);
+  [c.tx, c.ty] = sitio(c, fila.length - 1);
+}
+
+function fotograma(c, t) {
+  const E = ENT[c.nombre];
+  if (c.anda) return E.anda[Math.floor(c.dist / PASO) % E.anda.length];
+  if (c.gesto === "mira") return E.mira;
+  if (c.gesto === "parpadea") return E.parpadea;
+  return Math.sin(t / 560 + c.fase) > 0.3 ? E.respira : E.base;
+}
+const blanco = document.createElement("canvas"), gb = blanco.getContext("2d");
+function pintaSubdito(c, t) {
+  if (c.estado === "ausente") return;
+  const E = ENT[c.nombre], f = fotograma(c, t);
+  const salto = (!c.anda && c.gesto === "salto" && Math.floor((c.hasta - t) / 110) % 2 === 0) || (c.anda && c.brinca && Math.floor(c.dist / 5) % 2) ? 2 : 0;
+  const tiembla = c.gesto === "tiembla" ? (Math.floor(t / 60) % 2 ? 0.5 : -0.5) : 0;
+  sombra(c.x, c.y);
+  if (c.estado === "frito" && Math.floor(t / 70) % 2) {    // alcanzado por los rayos: silueta blanca que parpadea
+    blanco.width = E.w; blanco.height = E.h; gb.imageSmoothingEnabled = false;
+    gb.drawImage(img[c.nombre], f * E.w, 0, E.w, E.h, 0, 0, E.w, E.h);
+    gb.globalCompositeOperation = "source-in"; gb.fillStyle = "#fff"; gb.fillRect(0, 0, E.w, E.h);
+    g.drawImage(blanco, px(c.x) - E.px, px(c.y) - E.h + 1);
+    return;
+  }
+  sprite(c.nombre, E, f, c.x + tiembla, c.y, c.espejo, salto);
+}
+function vida(c, t, dt, i) {
+  if (c.estado === "ausente" || c.estado === "frito") return;
+  if (c.espera > t) { c.anda = false; return; }
+  if (!c.ruta.length && (Math.abs(c.tx - c.x) > 0.5 || Math.abs(c.ty - c.y) > 0.5) && c.estado === "cola") c.ruta = [[c.tx, c.ty]];
+  if (c.ruta.length) {
+    const [tx, ty] = c.ruta[0], dx = tx - c.x, dy = ty - c.y, falta = Math.hypot(dx, dy);
+    if (falta > 0.5) {
+      const paso = Math.min(falta, c.vel * dt / 1000);
+      c.x += dx / falta * paso; c.y += dy / falta * paso; c.dist += paso; c.anda = true;
+      c.espejo = !c.recula && dx < -0.2;                   // las hojas miran a la derecha: al volverse, en espejo (quien recula no se vuelve)
+      if (c.gesto !== "tiembla") c.gesto = null;
+      return;
+    }
+    c.x = tx; c.y = ty; c.ruta.shift();
+    if (c.ruta.length) return;
+    c.recula = false;
+  }
+  c.anda = false; if (c.estado === "cola") c.espejo = false;
+  if (c.gesto && t > c.hasta) c.gesto = null;
+  if (c.estado !== "cola") return;
+  c.parpadeo -= dt; c.proximo -= dt;
+  if (!c.gesto && c.parpadeo <= 0) { c.gesto = "parpadea"; c.hasta = t + 140; c.parpadeo = entre(1800, 5300); }
+  if (!c.gesto && c.proximo <= 0) {
+    c.proximo = entre(2200, 6700);
+    c.gesto = Math.random() < 0.65 ? "mira" : "salto";
+    c.hasta = t + (c.gesto === "salto" ? 440 : entre(600, 1700));
+    if (i > 0 && Math.random() < 0.35) dice(c, fraseCola(c.nombre), t);
+  }
+}
+// Bocadillos: uno de la cola y uno de la corte como mucho a la vez.
+function dice(quien, frase, t, deCorte = false) {
+  if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
+  const e = document.createElement("div"); e.className = "bocadillo" + (deCorte ? " corte" : ""); e.textContent = frase; juego.appendChild(e);
+  bocadillos.push({ e, quien, deCorte, hasta: t + 1500 + frase.length * 45 });
+}
+function colaReacciona(d, t) {             // los que esperan también opinan de lo que acaban de ver
+  const gesto = { conceder: "salto", denegar: "mira", matar: "tiembla", mazmorra: "mira" }[d];
+  const dura = { conceder: 440, denegar: 900, matar: 1500, mazmorra: 1100 }[d];
+  fila.forEach((c, i) => { if (d === "matar" || Math.random() < 0.6) { c.gesto = gesto; c.hasta = t + dura + i * 60; c.proximo = Math.max(c.proximo, dura + 800); } });
+  if (fila.length) setTimeout(() => { const c = azar(fila); if (c) dice(c, fraseCola(c.nombre, d), performance.now()); }, d === "matar" ? 1300 : 500);
+}
+
+// ====================================================================================================
+//  DECISIONES
+// ====================================================================================================
+// Música de fondo: en bucle y bajita, por debajo de las voces. El navegador no deja sonar nada hasta la primera
+// pulsación, así que arranca con el primer toque; se calla si la pestaña pasa a segundo plano.
+const VOLUMEN_BSO = 0.14;
+const bso = new Audio("assets/audio/bso1.mp3"); bso.loop = true; bso.volume = VOLUMEN_BSO; bso.preload = "auto";
+let conMusica = true;
+try { conMusica = localStorage.getItem("heyking.musica") !== "0"; } catch (e) { /* sin almacenamiento: empieza encendida */ }
+const tocando = () => conMusica && !bso.paused;
+// Murmullo de la gente: otro bucle de fondo, por debajo de todo. Cuando el Señor Oscuro pide silencio se calla de
+// golpe junto con la música, pero la gente no aguanta: al poco vuelve a subir, despacio. Con la sala llena suena más.
+const VOLUMEN_MURMULLO = 0.55;             // a sala llena; con poca gente, algo más de la mitad
+const SILENCIO_DURA = 3500, MURMULLO_VUELVE = 12000;   // ms de silencio total, y lo que tarda luego en volver del todo
+const murmullo = new Audio("assets/audio/murmullo.mp3"); murmullo.loop = true; murmullo.volume = 0; murmullo.preload = "auto";
+// El fuego de las antorchas arde siempre. Con el bullicio apenas se nota; cuando el Señor Oscuro manda callar es lo
+// único que queda sonando, hasta que la gente vuelve a las andadas.
+const VOLUMEN_FUEGO = 0.6;                 // en pleno silencio; bajo el murmullo, la mitad
+const fuego = new Audio("assets/audio/fuego.mp3"); fuego.loop = true; fuego.volume = VOLUMEN_FUEGO; fuego.preload = "auto";
+let rumor = 0, calladoHasta = 0;           // rumor: 0 callados, 1 a pleno volumen
+function murmura(t, dt) {
+  if (t < calladoHasta) rumor = Math.max(0, rumor - dt / 250);
+  else rumor = Math.min(1, rumor + dt / MURMULLO_VUELVE);
+  murmullo.volume = VOLUMEN_MURMULLO * rumor * (0.55 + 0.45 * Math.min(1, fila.length / AFORO));
+  fuego.volume = VOLUMEN_FUEGO * (1 - 0.5 * rumor);
+}
+const arrancaBso = e => {
+  if (e.target !== zonaMusicos && conMusica) bso.play().catch(() => {});
+  fuego.play().catch(() => {});
+  murmullo.play().then(() => { removeEventListener("pointerdown", arrancaBso); removeEventListener("keydown", arrancaBso); }).catch(() => {});
+};
+addEventListener("pointerdown", arrancaBso); addEventListener("keydown", arrancaBso);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { bso.pause(); murmullo.pause(); fuego.pause(); return; }
+  if (murmullo.currentTime > 0) { murmullo.play().catch(() => {}); fuego.play().catch(() => {}); }
+  if (conMusica && bso.currentTime > 0) bso.play().catch(() => {});
+});
+// Voces de los botones: al pulsar suena una al azar, sin repetir la anterior. Los botones sin audios callan.
+const VOCES = {
+  conceder: [1, 2, 3, 4, 5].map(n => `assets/audio/concedido_${n}.m4a`),
+  denegar: [1, 2, 3, 4, 5].map(n => `assets/audio/denegado_${n}.m4a`),
+  mazmorra: [1, 2, 3, 4, 5].map(n => `assets/audio/mazmorra_${n}.m4a`),
+  silencio: ["assets/audio/silencio.m4a"],     // lo dice el Señor Oscuro al apagar la música
+  musica: ["assets/audio/musica.m4a"],         // y esto al volver a ponerla
+};
+// Frases sueltas del Señor Oscuro: cada cierto número de decisiones, entre un súbdito y el siguiente, suelta una al
+// azar (voz y bocadillo). Para añadir otra basta una línea más: [audio, lo que dice].
+const SUELTAS = [
+  ["assets/audio/cuantos_quedan.m4a", "¿Cuántos quedan?"],
+  ["assets/audio/sabandijas.m4a", "¿Desde cuándo admitimos a sabandijas en el reino?"],
+  ["assets/audio/limpiado_trono.m4a", "¿Alguien ha limpiado el trono esta mañana?"],
+];
+const CADA_SUELTA = [3, 6];                    // decisiones entre una frase suelta y la siguiente (al azar entre los dos)
+VOCES.suelta = SUELTAS.map(s => s[0]);
+let faltanSuelta = Math.round(entre(2, 4));
+const voces = {}, ultimaVoz = {};
+for (const d in VOCES) voces[d] = VOCES[d].map(u => { const a = new Audio(u); a.preload = "auto"; return a; });
+let sonando = null;
+function suena(d) {
+  const lista = voces[d];
+  if (!lista) return;
+  let i;
+  do i = Math.floor(Math.random() * lista.length); while (lista.length > 1 && i === ultimaVoz[d]);
+  ultimaVoz[d] = i;
+  if (sonando) sonando.pause();            // si aún hablaba la anterior, se corta
+  sonando = lista[i]; sonando.currentTime = 0;
+  sonando.play().catch(() => {});          // el navegador solo deja sonar tras una pulsación real
+}
+function sueltaFrase() {
+  if (sonando && !sonando.ended && !sonando.paused) {      // aún está diciendo «¡Concedido!»: espera a que acabe
+    sonando.addEventListener("ended", () => setTimeout(sueltaFrase, 250), { once: true }); return;
+  }
+  if (ocupado) return;                     // ya está despachando al siguiente: se la calla
+  suena("suelta");
+  const s = actor("senor");
+  if (!s) return;
+  bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });   // cuando habla él, la corte calla
+  dice(s, SUELTAS[ultimaVoz.suelta][1], performance.now(), true);
+}
+function decide(d) {
+  const c = fila[0];
+  if (ocupado || !c || c.anda || c.espera > performance.now()) return;
+  ocupado = true;
+  reacciona(d);
+  suena(d);
+  const [rotulo, color] = SELLOS[d];
+  sello.textContent = rotulo; sello.style.color = color; sello.style.borderColor = color; sello.classList.add("ya");
+  setTimeout(() => {
+    const t = performance.now();
+    sello.classList.remove("ya"); escribe(null);
+    fila.shift(); fuera.push(c);
+    sinResponder = 0; llegada = Math.max(llegada, t + 1500);   // respondido: deja de llegar gente (salvo que queden pocos)
+    colaReacciona(d, t);
+    const conVerdugo = d === "matar" && verdugoLibre() && (window.__hacha ?? Math.random() < A_HACHA);
+    if (conVerdugo) ajusticia(c, t);
+    else if (d === "matar") ejecuta(c, t);
+    else if (d === "mazmorra") detiene(c, t);
+    else {
+      c.estado = "sale"; c.ruta = RUTA.salida.map(p => [...p]);
+      c.vel = d === "conceder" ? VEL * 1.25 : VEL * 0.7;   // contento sale ligero y a saltitos; triste, despacio
+      c.brinca = d === "conceder";
+    }
+    if (conVerdugo || (d === "mazmorra" && actor("guardiaDer"))) fila.forEach(o => { o.espera = Infinity; });   // nadie se mueve hasta que se lo llevan
+    else avanza(d === "matar" ? 1500 : 300);               // tras una ejecución la cola tarda en atreverse a avanzar
+    setTimeout(() => { ocupado = false; }, d === "matar" && !conVerdugo ? 1300 : 0);
+    if (--faltanSuelta <= 0) { faltanSuelta = Math.round(entre(...CADA_SUELTA)); setTimeout(sueltaFrase, d === "matar" ? 1900 : 600); }
+  }, 750);
+}
+// Música: se pone y se quita tocando al músico (#musicos es la zona pulsable que cubre a toda ficha con `toca`). El
+// Señor Oscuro lo anuncia de viva voz y con un gesto. Si falta la hoja del músico, queda el botón pequeño de reserva
+// (#musica). Al quitarla calla también el murmullo, pero ese vuelve solo; la música, solo si se vuelve a tocar al músico.
+const botonMusica = document.getElementById("musica"), zonaMusicos = document.getElementById("musicos");
+function pintaMusica() {
+  botonMusica.classList.toggle("off", !conMusica);
+  for (const b of [botonMusica, zonaMusicos]) b.setAttribute("aria-label", conMusica ? "Parar la música" : "Que toque el músico");
+}
+function cambiaMusica() {
+  conMusica = !tocando();                  // lo que cuenta es si está sonando de verdad
+  try { localStorage.setItem("heyking.musica", conMusica ? "1" : "0"); } catch (e) { /* no pasa nada: solo no se recuerda */ }
+  pintaMusica();
+  if (conMusica) bso.play().catch(() => {});
+  else { bso.pause(); calladoHasta = performance.now() + SILENCIO_DURA; }     // «¡Silencio!»: también se calla la gente... un rato
+  suena(conMusica ? "musica" : "silencio");
+  corte.forEach(a => { if (a.toca) { a.cola = []; a.hasta = 0; } });       // los músicos obedecen al instante
+  const s = actor("senor");                // gesto de mano abierta al ponerla y de rechazo al quitarla
+  if (s && !s.ocupado) { s.cola = (conMusica ? [[8, 350], [9, 900]] : [[10, 350], [11, 900]]).map(p => [...p]); s.hasta = 0; }
+}
+botonMusica.onclick = zonaMusicos.onclick = cambiaMusica;
+pintaMusica();
+function colocaMusicos() {                 // ajusta la zona pulsable a lo que ocupan los músicos en la sala
+  const ms = corte.filter(a => a.toca);
+  if (!ms.length) return;
+  const x0 = Math.min(...ms.map(a => a.x - a.meta.px / K)), x1 = Math.max(...ms.map(a => a.x + (a.meta.w - a.meta.px) / K));
+  const y0 = Math.min(...ms.map(a => a.y - a.meta.h / K)), y1 = Math.max(...ms.map(a => a.y));
+  Object.assign(zonaMusicos.style, { left: x0 / 134 * 100 + "%", top: y0 / 240 * 100 + "%", width: (x1 - x0) / 134 * 100 + "%", height: (y1 - y0) / 240 * 100 + "%" });
+  zonaMusicos.hidden = false; botonMusica.hidden = true;
+}
+function avanza(retraso) {                 // cada uno a su sitio nuevo, de delante atrás; el gentío que no cambia de sitio ni se inmuta
+  const t = performance.now(); let n = 0;
+  fila.forEach((o, i) => {
+    const [x, y] = sitio(o, i);
+    if (x !== o.tx || y !== o.ty) { o.tx = x; o.ty = y; o.espera = t + retraso + n++ * 240; }
+    else if (o.espera === Infinity) o.espera = 0;
+  });
+}
+// MATAR: el Señor Oscuro lo fulmina con los ojos. Rayos, fogonazo, y queda un montoncito de ceniza.
+const laser = new Audio("assets/audio/laser.m4a"); laser.preload = "auto";   // recortado a lo que dura el rayo
+function ejecuta(c, t) {
+  c.estado = "frito";
+  laser.currentTime = 0; laser.play().catch(() => {});   // arranca un pelín antes que el rayo: lo que tarda el audio en salir
+  efectos.push({ tipo: "rayos", c, ini: t + 60, fin: t + 620 });
+  setTimeout(() => {
+    c.estado = "ausente"; c.vuelve = performance.now() + 9000;
+    juego.classList.remove("tiembla"); void juego.offsetWidth; juego.classList.add("tiembla");
+    const ahora = performance.now();
+    efectos.push({ tipo: "ceniza", x: c.x, y: c.y, ini: ahora, fin: ahora + 6000, humo: Array.from({ length: 7 }, () => ({ x: entre(-3, 3), y: -entre(2, 10), v: entre(4, 9), d: entre(0, 500) })) });
+  }, 640);
+}
+// MAZMORRA: el guardia de la derecha va a por él y se lo lleva. Si aún no hay guardia, se va él solo cabizbajo.
+function detiene(c, t) {
+  const gd = actor("guardiaDer");
+  c.estado = "preso"; c.vel = VEL * 0.8;
+  const marcha = () => { c.ruta = RUTA.mazmorra.map(p => [...p]); };
+  if (!gd) { c.espera = t + 350; marcha(); return; }
+  c.espera = Infinity;
+  gd.ruta = [[c.x + 9, c.y - 2, () => { c.espera = 0; marcha(); avanza(700); const f = fraseCorte("guardias", "mazmorraDerecho"); if (f) dice(gd, f, performance.now(), true); }],
+             [RUTA.mazmorra[0][0] + 9, RUTA.mazmorra[0][1] - 2], [RUTA.mazmorra[1][0] + 9, RUTA.mazmorra[1][1] - 2],
+             [gd.casa[0] + 14, gd.casa[1] + 6], [gd.casa[0], gd.casa[1]]];
+}
+// MATAR, algunas veces: en vez del rayo, el verdugo deja su sitio en la pared, va a por él y se lo lleva por donde
+// salen los presos. El reo no vuelve; el verdugo, al rato, sí.
+const A_HACHA = 0.35;                      // de cada cuántas ejecuciones se encarga el verdugo (window.__hacha = true/false lo fuerza al probar)
+const VOCES_VERDUGO = ["Este es mío.", "Ven conmigo, valiente.", "Será rápido. Casi siempre.", "El hacha está recién afilada."];
+function verdugoLibre() { const v = actor("verdugo"); return !!v && !v.ruta.length; }
+function ajusticia(c, t) {
+  const v = actor("verdugo"), [esquina, puerta] = RUTA.mazmorra;
+  c.estado = "preso"; c.vel = VEL * 0.8; c.espera = Infinity; c.gesto = "tiembla"; c.hasta = Infinity;
+  v.cola = []; v.hasta = 0;
+  v.ruta = [[c.x - 16, c.y - 9],                           // rodea la cola por detrás
+            [c.x + 9, c.y - 2, () => { c.espera = 0; c.ruta = RUTA.mazmorra.map(q => [...q]); avanza(700); dice(v, azar(VOCES_VERDUGO), performance.now(), true); }],
+            [esquina[0] + 9, esquina[1] - 2], [puerta[0] + 9, puerta[1] - 2], [puerta[0] + 50, puerta[1]],   // se pierde de vista un rato
+            [puerta[0] + 9, puerta[1] - 2], [esquina[0], esquina[1] - 4], [CABEZA[0] - 16, CABEZA[1] - 9],
+            [v.casa[0], v.casa[1], () => { v.cola = [[4, 600], [0, 200]]; v.hasta = 0; }]];   // de vuelta, levanta el hacha: hecho
+}
+function linea(x0, y0, x1, y1, color, grosor) {            // línea de píxel duro (Bresenham), en píxeles del lienzo
+  let dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, e = dx + dy;
+  g.fillStyle = color;
+  for (;;) { g.fillRect(x0, y0, grosor, grosor); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
+}
+function pintaEfectos(t) {
+  efectos = efectos.filter(e => t < e.fin);
+  for (const e of efectos) {
+    if (t < e.ini) continue;
+    if (e.tipo === "rayos") {
+      const k = Math.min(1, (t - e.ini) / 160), alto = ENT[e.c.nombre].h / K * 0.62;
+      for (const [ox, oy] of OJOS) {
+        const dx = e.c.x + entre(-1, 1), dy = e.c.y - alto + entre(-1, 1);
+        const fx = px(ox + (dx - ox) * k), fy = px(oy + (dy - oy) * k);
+        linea(px(ox), px(oy), fx, fy, "#c8102e", 3); linea(px(ox), px(oy), fx, fy, "#ffd0d0", 1);
+        if (k === 1) { g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(255,90,60,.35)"; disco(g, fx, fy, 7 + Math.random() * 4); g.fillStyle = "rgba(255,240,200,.5)"; disco(g, fx, fy, 3); g.globalCompositeOperation = "source-over"; }
+      }
+      g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(255,60,40,.18)"; disco(g, px(90.9), px(80.7), 7); g.globalCompositeOperation = "source-over";
+    } else if (e.tipo === "ceniza") {
+      const X = px(e.x), Y = px(e.y), queda = (e.fin - t) / (e.fin - e.ini);
+      g.globalAlpha = Math.min(1, queda * 3);
+      g.fillStyle = "#2b2530"; g.fillRect(X - 5, Y - 1, 11, 2); g.fillRect(X - 3, Y - 3, 7, 2);
+      g.fillStyle = "#5a5260"; g.fillRect(X - 2, Y - 4, 4, 1); g.fillRect(X - 4, Y - 2, 3, 1); g.fillStyle = "#8d8494"; g.fillRect(X, Y - 4, 1, 1); g.fillRect(X + 2, Y - 2, 1, 1);
+      g.fillStyle = "rgba(190,180,200,.55)";
+      for (const h of e.humo) { const s = (t - e.ini - h.d) / 1000; if (s < 0 || s > 1.8) continue; g.fillRect(px(e.x + h.x + Math.sin(s * 5 + h.x) * 1.2), px(e.y + h.y - h.v * s), 2, 2); }
+      g.globalAlpha = 1;
+    }
+  }
+}
+
+document.querySelectorAll(".boton").forEach(b => b.onclick = () => decide(b.dataset.d));
+
+// ====================================================================================================
+//  BUCLE
+// ====================================================================================================
+let antes = 0;
+function bucle(t) {
+  const dt = Math.min(60, t - antes); antes = t;
+  fila.forEach((c, i) => vida(c, t, dt, i));
+  fuera.forEach(c => vida(c, t, dt, 9));
+  // el que ya ha salido de la sala (o es ceniza barrida) desaparece; por la puerta entran otros
+  fuera = fuera.filter(c => c.estado === "ausente" ? t <= c.vuelve : !(!c.ruta.length && !c.anda && c.espera <= t && (c.estado === "sale" || c.estado === "preso")));
+  corte.forEach(a => actua(a, t, dt));
+
+  const p = fila[0];
+  if (p && !p.anda && p.espera <= t && !ocupado) { escribe(p.pide); sinResponder += dt; }
+  // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta llenar la sala
+  if (t > llegada && !desalojando) {
+    if (fila.length < MINIMA) { entra(t); llegada = t + 900; }
+    else if (sinResponder > PACIENCIA && fila.length < AFORO) { entra(t); llegada = t + entre(...LLEGA); }
+  }
+  if (!desalojando) {
+    if (!reforzado && fila.length >= GENTIO) refuerza(true); else if (reforzado && fila.length <= CALMA) refuerza(false);
+    if (reforzado) gentio(t, dt);
+    if (fila.length < AFORO) llenoDesde = 0; else if (!llenoDesde) llenoDesde = t;
+    else if (t - llenoDesde > AGUANTE && !ocupado) desaloja(t);
+  }
+  murmura(t, dt);
+
+  g.drawImage(img.sala, 0, 0);
+  arde(t); pintaAntorchas(); pintaBichos(t, dt);
+  // todo lo que pisa el suelo se pinta de atrás adelante
+  const escena = [...fila, ...fuera].map(c => ({ y: c.y, pinta: () => pintaSubdito(c, t) }))
+    .concat(corte.map(a => ({ y: a.y, pinta: () => pintaActor(a) })));
+  escena.sort((a, b) => a.y - b.y).forEach(o => o.pinta());
+  pintaEfectos(t); pintaChispas(t, dt);
+  ilumina();
+
+  bocadillos = bocadillos.filter(b => {
+    const q = b.quien, alto = (q.meta ? (q.mueble ? 34 : q.meta.h / K) : ENT[q.nombre].h / K);
+    if (t > b.hasta || q.estado === "ausente" || q.estado === "frito") { b.e.remove(); return false; }
+    const medio = b.e.offsetWidth / 2 + 2;                 // que no se salga por los lados
+    const x = Math.max(medio, Math.min(juego.clientWidth - medio, (q.x + (q.mueble ? 30 : 0)) * u));
+    b.e.style.left = x + "px"; b.e.style.top = (q.y - alto - 2) * u + "px"; return true;
+  });
+  requestAnimationFrame(bucle);
+}
+
+// ?maniquies en la dirección: pone súbditos de pega en los sitios de la corte que aún no tienen dibujo (solo para colocar).
+const MANIQUIES = new URLSearchParams(location.search).has("maniquies") ? { senor: "orco", guardia: "esqueleto", reina: "bruja" } : {};
+const nombres = Object.keys(ENT);
+const hojas = [...new Set(CORTE.flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
+Promise.all([...nombres, "sala", "delante", "antorcha", ...hojas].map(carga)).then(() => {
+  for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
+  despierta(); colocaMusicos();
+  fila = nombres.map((n, i) => nuevo(n, i));
+  window.__estado = () => ({ fila: fila.map(c => [c.nombre, Math.round(c.x), Math.round(c.y), c.estado]), fuera: fuera.map(c => [c.nombre, c.estado, Math.round(c.x), Math.round(c.y)]),
+    corte: corte.map(a => [a.id, a.f, Math.round(a.x), Math.round(a.y)]), bichos: bichos.map(b => b.tipo), bocadillos: bocadillos.map(b => b.e.textContent), pergamino: window.__pergamino });
+  window.__decide = decide; window.__bicho = tipo => sueltaBicho(performance.now(), tipo);
+  window.__llena = (n = AFORO) => { while (fila.length < Math.min(n, AFORO)) entra(performance.now()); };   // para probar el gentío sin esperar
+  requestAnimationFrame(bucle);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hey King · fila con personajes enteros (prueba)</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #17131f; color: #efe6d0; font-family: "Pixelify Sans", monospace; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 600px; padding: 12px; }
+  h1 { font-size: 20px; margin: 4px 0 10px; font-weight: 600; }
+  #marco { position: relative; width: 576px; max-width: 100%; margin: 0 auto; border: 3px solid #0d0a12; }
+  canvas { display: block; width: 100%; image-rendering: pixelated; }
+  .bocadillo { position: absolute; transform: translate(-50%, -100%); background: #f6ecc9; color: #17131f; border: 3px solid #17131f; padding: 1px 7px; font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+  button { font: inherit; font-weight: 600; color: #efe6d0; background: #2e7d3c; border: 2px solid #0d0a12; padding: 9px 12px; cursor: pointer; width: 100%; margin-top: 12px; }
+  button:active { transform: translateY(1px); }
+  p { color: #b9ad94; font-size: 14px; line-height: 1.35; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fila con personajes enteros · prueba</h1>
+  <div id="marco"><canvas id="c"></canvas></div>
+  <button id="pasa">Que pase el siguiente ▶</button>
+  <p>Cuatro personajes de una sola imagen de Gemini. Cada uno usa sus propios fotogramas: de pie, respirando, parpadeo, mirar a otro lado y cuatro de andar. El fondo es neutro. El que sale vuelve al final de la fila.</p>
+</main>
+
+<script src="assets/enteros/enteros.js"></script>
+<script>
+const W = 192, H = 96, SUELO = 84, PASO = 6, VEL = 30;
+const PUESTOS = [146, 110, 76, 42];
+const FRASES = ["…", "¿FALTA MUCHO?", "¡EH!", "EJEM", "¡NO SE CUELE!", "UF"];
+
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+cv.width = W; cv.height = H; g.imageSmoothingEnabled = false;
+const marco = document.getElementById("marco");
+const img = {};
+const carga = n => new Promise(ok => { const i = new Image(); i.onload = () => { img[n] = i; ok(); }; i.src = `assets/enteros/${n}.png`; });
+
+function nuevo(nombre, x) {
+  return { nombre, x, dest: x, dist: 0, espera: 0, fase: Math.random() * 9, gesto: null, hasta: 0,
+           proximo: 800 + Math.random() * 3000, parpadeo: 1000 + Math.random() * 3000, anda: false };
+}
+let fila = [], fuera = [], bocadillos = [];
+
+function fotograma(c, t) {
+  const E = ENT[c.nombre];
+  if (c.anda) return E.anda[Math.floor(c.dist / PASO) % E.anda.length];
+  if (c.gesto === "mira") return E.mira;
+  if (c.gesto === "parpadea") return E.parpadea;
+  return Math.sin(t / 560 + c.fase) > 0.3 ? E.respira : E.base;
+}
+
+function pinta(c, t) {
+  const E = ENT[c.nombre], f = fotograma(c, t), x = Math.round(c.x);
+  const salto = !c.anda && c.gesto === "salto" && Math.floor((c.hasta - t) / 110) % 2 === 0 ? 1 : 0;
+  g.fillStyle = "rgba(10,6,16,.35)"; g.fillRect(x - 9, SUELO, 19, 2); g.fillRect(x - 7, SUELO + 2, 15, 1);
+  g.drawImage(img[c.nombre], f * E.w, 0, E.w, E.h, x - E.px, SUELO - E.h + 1 - salto, E.w, E.h);
+}
+
+function vida(c, t, dt, i) {
+  if (c.espera > t) { c.anda = false; return; }
+  const falta = c.dest - c.x;
+  if (Math.abs(falta) > 0.5) {
+    const paso = Math.min(Math.abs(falta), VEL * dt / 1000);
+    c.x += Math.sign(falta) * paso; c.dist += paso; c.anda = true; c.gesto = null;
+    return;
+  }
+  c.x = c.dest; c.anda = false;
+  if (c.gesto && t > c.hasta) c.gesto = null;
+  c.parpadeo -= dt; c.proximo -= dt;
+  if (!c.gesto && c.parpadeo <= 0) { c.gesto = "parpadea"; c.hasta = t + 140; c.parpadeo = 1800 + Math.random() * 3500; }
+  if (!c.gesto && c.proximo <= 0) {
+    c.proximo = 2200 + Math.random() * 4500;
+    c.gesto = Math.random() < 0.65 ? "mira" : "salto";
+    c.hasta = t + (c.gesto === "salto" ? 440 : 600 + Math.random() * 1100);
+    if (i > 0 && Math.random() < 0.3) dice(c, FRASES[Math.floor(Math.random() * FRASES.length)], t);
+  }
+}
+
+function dice(c, texto, t) {
+  if (bocadillos.length) return;
+  const e = document.createElement("div"); e.className = "bocadillo"; e.textContent = texto; marco.appendChild(e);
+  bocadillos.push({ e, c, hasta: t + 1500 });
+}
+
+function fondo() {
+  g.fillStyle = "#4a4460"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#3d3852";
+  for (let y = 0; y < 56; y += 14) for (let x = (y / 14 % 2) * 12 - 12; x < W; x += 24) { g.fillRect(x, y + 13, 24, 1); g.fillRect(x, y, 1, 14); }
+  g.fillStyle = "#2a2538"; g.fillRect(0, 56, W, 2);
+  g.fillStyle = "#6c6680"; g.fillRect(0, 58, W, H - 58);
+  g.fillStyle = "#e0a12a"; g.fillRect(0, 74, W, 1); g.fillRect(0, 91, W, 1);
+  g.fillStyle = "#b3242f"; g.fillRect(0, 75, W, 16);
+  g.fillStyle = "#971b2b"; g.fillRect(0, 86, W, 5);
+}
+
+let antes = 0;
+function bucle(t) {
+  const dt = Math.min(60, t - antes); antes = t;
+  fila.forEach((c, i) => vida(c, t, dt, i));
+  fuera.forEach(c => vida(c, t, dt, 9));
+  fuera = fuera.filter(c => {                       // al salir por la derecha, vuelve a la cola por la izquierda
+    if (c.x < W + 24) return true;
+    c.x = -22; c.dest = PUESTOS[fila.length]; c.espera = t + 300; fila.push(c); return false;
+  });
+  fondo();
+  [...fila].reverse().forEach(c => pinta(c, t));
+  fuera.forEach(c => pinta(c, t));
+  const esc = cv.clientWidth / W;
+  bocadillos = bocadillos.filter(b => {
+    if (t > b.hasta || b.c.anda) { b.e.remove(); return false; }
+    b.e.style.left = b.c.x * esc + "px"; b.e.style.top = (SUELO - 58) * esc + "px"; return true;
+  });
+  requestAnimationFrame(bucle);
+}
+
+document.getElementById("pasa").onclick = () => {
+  if (fuera.length || !fila.length) return;
+  const t = performance.now(), sale = fila.shift();
+  sale.dest = W + 30; fuera.push(sale);
+  fila.forEach((c, i) => { c.dest = PUESTOS[i]; c.espera = t + 250 + i * 220; });
+};
+
+const nombres = Object.keys(ENT);
+Promise.all(nombres.map(carga)).then(() => {
+  fila = nombres.map((n, i) => nuevo(n, PUESTOS[i]));
+  window.__estado = () => ({ fila: fila.map(c => [c.nombre, Math.round(c.x), c.anda, c.gesto]), fuera: fuera.length });
+  requestAnimationFrame(bucle);
+});
+</script>
+</body>
+</html>

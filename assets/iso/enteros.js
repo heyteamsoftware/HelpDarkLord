@@ -1,0 +1,66 @@
+const ENT = {
+  "campesino": {
+    "w": 31,
+    "h": 47,
+    "n": 10,
+    "px": 16,
+    "base": 0,
+    "respira": 4,
+    "parpadea": 3,
+    "mira": 1,
+    "anda": [
+      5,
+      9,
+      8,
+      7
+    ]
+  },
+  "orco": {
+    "w": 34,
+    "h": 45,
+    "n": 10,
+    "px": 18,
+    "base": 0,
+    "respira": 4,
+    "parpadea": 2,
+    "mira": 1,
+    "anda": [
+      7,
+      6,
+      8,
+      9
+    ]
+  },
+  "esqueleto": {
+    "w": 26,
+    "h": 50,
+    "n": 10,
+    "px": 14,
+    "base": 0,
+    "respira": 1,
+    "parpadea": 4,
+    "mira": 2,
+    "anda": [
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "bruja": {
+    "w": 28,
+    "h": 50,
+    "n": 10,
+    "px": 13,
+    "base": 0,
+    "respira": 1,
+    "parpadea": 2,
+    "mira": 3,
+    "anda": [
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+};

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Hey King · Prueba pixel art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+html,body{height:100%;margin:0;background:#0d0b12;overflow:hidden;touch-action:manipulation}
+body{display:grid;place-items:center}
+#juego{position:relative;width:min(100vw,calc(100dvh*256/459));aspect-ratio:256/459;container-type:inline-size;
+  user-select:none;-webkit-user-select:none;font-family:'Pixelify Sans','Courier New',monospace}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+#perg{position:absolute;left:7.5%;top:4.2%;width:85%;height:20.2%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;gap:1.4cqw;color:#1c140c;cursor:pointer}
+#quien{font-size:3.1cqw;font-weight:700;color:#7a2a1c;letter-spacing:.06em;text-transform:uppercase}
+#texto{font-size:4.5cqw;font-weight:700;line-height:1.12;text-transform:uppercase;text-wrap:balance}
+#texto.sello{font-size:8cqw;letter-spacing:.06em;line-height:1;transform:rotate(-4deg);border:.9cqw solid currentColor;
+  border-radius:1.2cqw;padding:1cqw 3.5cqw 1.4cqw;animation:sello .22s cubic-bezier(.2,1.6,.4,1)}
+#texto.conceder{color:#2f7d3a}#texto.denegar{color:#b3263a}#texto.matar{color:#6a1020}#texto.mazmorra{color:#3f4f63}
+@keyframes sello{from{transform:rotate(-4deg) scale(2.2);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.btn{position:absolute;width:42.2%;height:10.2%;border:0;padding:0;background:transparent;border-radius:2cqw;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .15s}
+.btn:active{background:rgba(0,0,0,.32)}
+#juego.bloqueado .btn{pointer-events:none;background:rgba(10,8,16,.5)}
+#b-denegar{left:5.3%;top:71.2%}#b-conceder{left:52.5%;top:71.2%}#b-matar{left:5.3%;top:83.6%}#b-mazmorra{left:52.5%;top:83.6%}
+#juego.golpe{animation:golpe .3s}
+@keyframes golpe{0%,100%{transform:none}20%{transform:translate(-1.2%,.5%)}40%{transform:translate(1.2%,-.5%)}60%{transform:translate(-.8%,.3%)}80%{transform:translate(.6%,0)}}
+</style>
+</head>
+<body>
+<div id="juego" class="bloqueado">
+  <canvas id="lienzo" width="256" height="459"></canvas>
+  <div id="perg"><div id="quien"></div><div id="texto"></div></div>
+  <button class="btn" id="b-denegar" data-tipo="denegar" aria-label="Denegar"></button>
+  <button class="btn" id="b-conceder" data-tipo="conceder" aria-label="Conceder"></button>
+  <button class="btn" id="b-matar" data-tipo="matar" aria-label="Matar"></button>
+  <button class="btn" id="b-mazmorra" data-tipo="mazmorra" aria-label="Mazmorra"></button>
+</div>
+
+<script src="assets/px/sprites.js"></script>
+<script>
+/* Prueba de estilo: un solo súbdito (el campesino) en pixel art real con ciclo de caminar.
+   Todo se dibuja a 256×459 y se amplía sin suavizar. */
+const W = 256, H = 459;
+const ESCENA = [133, 310];     // franja vertical de la sala
+const SUELO = 279;             // y de los pies
+const PUESTO = 115;            // x donde se para a hablar
+const PASO = 6;                // píxeles recorridos por fotograma del ciclo de caminar
+const SELLO = { conceder: 'Concedido', denegar: 'Denegado', matar: 'Ejecutado', mazmorra: 'A la mazmorra' };
+const PETICION = { nombre: 'Anselmo, campesino',
+  texto: '¡Mi señor! Mi vaca ha sido maldecida y ahora da opiniones en vez de leche. ¿Me concedéis una subvención?' };
+
+const $ = id => document.getElementById(id);
+const juego = $('juego'), quien = $('quien'), texto = $('texto');
+const ctx = $('lienzo').getContext('2d'); ctx.imageSmoothingEnabled = false;
+
+const IMG = {};
+const carga = (n, src) => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(); i.src = src; IMG[n] = i; });
+
+const anims = new Set();
+const anim = (ms, fn) => new Promise(res => anims.add({ t0: performance.now(), ms: Math.max(1, ms), fn, res }));
+const espera = ms => anim(ms, () => {});
+const lerp = (a, b, p) => a + (b - a) * p;
+const suave = p => p * p * (3 - 2 * p);
+
+let actores = [], particulas = [], actual = null, destello = 0, saltarTecleo = null, tecleo = null;
+
+function actor(sprite, x) {
+  const a = { sprite, x, y: SUELO, frame: 0, salto: 0, rot: 0, flip: false, sy: 1, alpha: 1, filtro: '', quieto: true,
+              fase: Math.random() * 1000 };
+  actores.push(a); return a;
+}
+const quita = a => { actores = actores.filter(o => o !== a); };
+
+/* Camina hasta tx: el fotograma sale de la distancia recorrida, así los pies no patinan. */
+function andar(a, tx, vel, extra) {
+  const x0 = a.x, d = Math.abs(tx - x0); a.quieto = false;
+  return anim(d / vel * 1000, p => {
+    a.x = lerp(x0, tx, p); a.frame = 1 + Math.floor(d * p / PASO) % 4;
+    if (extra) extra(p);
+    if (p >= 1) { a.frame = 0; a.quieto = true; }
+  });
+}
+
+function suelta(x, y, color, n, dir) {
+  for (let i = 0; i < n; i++) particulas.push({ x: x + (Math.random() - .5) * 14, y: y + (Math.random() - .5) * 8,
+    vx: (Math.random() - .5) * 20, vy: dir < 0 ? -20 - Math.random() * 26 : 6, g: dir < 0 ? 20 : 140,
+    vida: 0, max: .7 + Math.random() * .4, color, t: dir < 0 ? 2 : 1 });
+}
+
+function escribe(nombre, frase) {
+  clearInterval(tecleo); texto.className = ''; quien.textContent = nombre;
+  let n = 0;
+  const pon = () => {
+    const v = document.createElement('span'), o = document.createElement('span');
+    v.textContent = frase.slice(0, n); o.textContent = frase.slice(n); o.style.color = 'transparent';
+    texto.replaceChildren(v, o);
+  };
+  saltarTecleo = () => { n = frase.length; pon(); clearInterval(tecleo); };
+  pon();
+  tecleo = setInterval(() => { n += 2; pon(); if (n >= frase.length) clearInterval(tecleo); }, 30);
+}
+function sella(tipo) {
+  clearInterval(tecleo); saltarTecleo = null; quien.textContent = 'El escriba anota:';
+  texto.className = ''; void texto.offsetWidth; texto.textContent = SELLO[tipo]; texto.className = 'sello ' + tipo;
+}
+const bloquea = si => juego.classList.toggle('bloqueado', si);
+
+const SALIDA = {
+  async conceder(a) {            // se va andando deprisa y dando saltitos
+    await anim(260, p => { a.salto = Math.sin(p * Math.PI) * 14; });
+    let ult = 0;
+    await andar(a, W + 30, 95, p => {
+      a.salto = Math.abs(Math.sin(p * 5 * Math.PI)) * 9;
+      if (p - ult > .06) { ult = p; suelta(a.x, a.y - 40, '#ffd84a', 2, -1); }
+    });
+  },
+  async denegar(a) {             // se va despacio, encorvado y llorando
+    a.filtro = 'brightness(.8) saturate(.65)'; a.quieto = false;
+    await anim(350, p => { a.rot = lerp(0, .14, suave(p)); });
+    let ult = 0;
+    await andar(a, W + 30, 42, p => { if (p - ult > .05) { ult = p; suelta(a.x + 7, a.y - 43, '#7fd0ff', 1, 1); } });
+  },
+  async matar(a) {
+    juego.classList.remove('golpe'); void juego.offsetWidth; juego.classList.add('golpe');
+    const bx = a.x; a.filtro = 'brightness(2.6)'; a.quieto = false;
+    await anim(300, p => { a.x = bx + Math.round(Math.sin(p * 40)); destello = 1 - p; });
+    a.x = bx; destello = 0;
+    const f = { ...a, filtro: 'grayscale(1) brightness(3.2)', alpha: .75 }; actores.push(f);
+    a.filtro = 'brightness(.35)'; suelta(a.x, a.y - 10, '#e6dcc3', 12, -1);
+    await Promise.all([
+      anim(340, p => { a.sy = lerp(1, .08, suave(p)); a.alpha = 1 - p * p; }),
+      anim(1300, p => { f.salto = p * 75; f.alpha = .75 * (1 - p); f.x = bx + Math.sin(p * 9) * 4; }),
+    ]);
+    quita(f);
+  },
+  async mazmorra(a) {            // todavía sin guardia: sale arrastrado
+    a.quieto = false; const bx = a.x;
+    await anim(280, p => { a.rot = lerp(0, .4, suave(p)); a.x = bx + Math.round(Math.sin(p * 30)); });
+    const x0 = a.x;
+    await anim((W + 40 - x0) / 85 * 1000, p => { a.x = lerp(x0, W + 40, p) + Math.round(Math.sin(p * 60)); });
+  },
+};
+
+async function ronda() {
+  bloquea(true); texto.className = ''; texto.textContent = ''; quien.textContent = '';
+  actual = actor('campesino', -20);
+  await andar(actual, PUESTO, 55);
+  actual.habla = true;
+  escribe(PETICION.nombre, PETICION.texto);
+  bloquea(false);
+}
+
+async function decide(tipo) {
+  if (juego.classList.contains('bloqueado') || !actual) return;
+  bloquea(true);
+  const a = actual; actual = null; a.habla = false;
+  sella(tipo);
+  await SALIDA[tipo](a);
+  quita(a);
+  await espera(500);
+  ronda();
+}
+
+function dibuja(a, now) {
+  const s = SPR[a.sprite], im = IMG[a.sprite]; if (!im.naturalWidth) return;
+  const sx = a.frame * s.w;
+  ctx.globalAlpha = a.alpha * .3; ctx.fillStyle = '#000';
+  ctx.fillRect(Math.round(a.x) - 9, a.y, 18, 2); ctx.fillRect(Math.round(a.x) - 7, a.y - 1, 14, 4);
+  ctx.globalAlpha = a.alpha; ctx.filter = a.filtro || 'none';
+  let salto = a.salto;
+  if (a.habla) salto += Math.floor((now + a.fase) / 220) % 4 === 0 ? 1 : 0;      // gesticula
+  const x = Math.round(a.x) - s.px, y = Math.round(a.y - salto) - s.h + 1;
+  if (a.rot || a.flip || a.sy !== 1) {
+    ctx.save(); ctx.translate(Math.round(a.x), Math.round(a.y - salto)); ctx.rotate(a.rot); ctx.scale(a.flip ? -1 : 1, a.sy);
+    ctx.drawImage(im, sx, 0, s.w, s.h, -s.px, -s.h + 1, s.w, s.h); ctx.restore();
+  } else if (a.quieto && Math.floor((now + a.fase) / 620) % 2) {
+    // respiración de pixel art: la mitad de arriba baja 1 px
+    const corte = Math.round(s.h * .55);
+    ctx.drawImage(im, sx, corte, s.w, s.h - corte, x, y + corte, s.w, s.h - corte);
+    ctx.drawImage(im, sx, 0, s.w, corte, x, y + 1, s.w, corte);
+  } else ctx.drawImage(im, sx, 0, s.w, s.h, x, y, s.w, s.h);
+  ctx.globalAlpha = 1; ctx.filter = 'none';
+}
+
+let antes = performance.now();
+function bucle(now) {
+  const dt = Math.min(.05, (now - antes) / 1000); antes = now;
+  for (const a of [...anims]) {
+    const p = Math.min(1, (now - a.t0) / a.ms); a.fn(p);
+    if (p >= 1) { anims.delete(a); a.res(); }
+  }
+  for (const q of particulas) { q.vida += dt; q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
+  particulas = particulas.filter(q => q.vida < q.max);
+
+  ctx.clearRect(0, 0, W, H);
+  if (IMG.sala.naturalWidth) ctx.drawImage(IMG.sala, 0, 0);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, ESCENA[0], W, ESCENA[1] - ESCENA[0]); ctx.clip();
+  for (const a of actores) dibuja(a, now);
+  for (const q of particulas) { ctx.globalAlpha = 1 - q.vida / q.max; ctx.fillStyle = q.color; ctx.fillRect(Math.round(q.x), Math.round(q.y), q.t, q.t); }
+  ctx.globalAlpha = 1;
+  if (destello > 0) { ctx.fillStyle = `rgba(190,20,35,${destello * .5})`; ctx.fillRect(0, ESCENA[0], W, ESCENA[1] - ESCENA[0]); }
+  ctx.restore();
+  requestAnimationFrame(bucle);
+}
+
+document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => decide(b.dataset.tipo)));
+$('perg').addEventListener('click', () => { if (saltarTecleo) saltarTecleo(); });
+addEventListener('keydown', e => {
+  const t = { ArrowLeft: 'denegar', ArrowRight: 'conceder', k: 'matar', m: 'mazmorra' }[e.key];
+  if (t) decide(t);
+});
+
+Promise.all([carga('sala', 'assets/px/sala.png'), carga('campesino', 'assets/px/campesino.png')])
+  .then(() => { requestAnimationFrame(bucle); ronda(); });
+</script>
+</body>
+</html>
