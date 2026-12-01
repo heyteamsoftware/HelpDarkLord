@@ -3,7 +3,7 @@
 Uso:  python -P contenido/comprobar.py            comprueba todo
       python -P contenido/comprobar.py --dia 1    además enseña ese día entero, en su orden
 Mira  contenido/peticiones.js (const PETICIONES_BETA), contenido/npcs.js (const NPCS: quién puede venir),
-      contenido/comentarios.js (const COMENTARIOS) y los edictos con día de contenido/jornada.js.
+      contenido/comentarios.js (const COMENTARIOS) y contenido/edictos.js (const EDICTOS).
 Sale con código 1 si algo no cumple.
 
 Lo que vigila de las peticiones (ver contenido/planificacion.md, punto 4):
@@ -15,7 +15,10 @@ Lo que vigila de las peticiones (ver contenido/planificacion.md, punto 4):
   · figura + asunto + mecanismo no se repite
   · cada día con fecha: 20 peticiones en orden, ninguna figura dos veces, tres de una raza como mucho, un fantasma
     como mucho, nunca el mismo mecanismo dos veces seguidas, y su reparto (3 de cadena, 2 del mes, 2 del edicto,
-    alguna mínima) con su edicto del día
+    alguna mínima) con su edicto del día, que tiene que tocarle al menos a dos de los que vienen
+
+Y de los edictos: texto único y dentro de su largo, condiciones que existan (razas, clases, asuntos…) y que ninguna
+regla deje al jugador sin sentencia posible.
 """
 import collections
 import json
@@ -42,6 +45,8 @@ MECANISMOS = "papeleo desproporcion literal remate logica oficina cuento confesi
 TANDAS = ("mes", "edicto")
 REPARTO_DIA = {"cadena": 3, "mes": 2, "edicto": 2}          # lo demás, sueltas; y al menos una mínima
 DECISIONES = ("conceder", "denegar", "matar", "mazmorra")
+TIPOS_EDICTO = ("raza", "clase", "asunto", "forma", "mixto")
+MIN_TOCADOS = 2            # a cuántos de los veinte tiene que poder tocarle el edicto de su día
 CORTESANOS = ("bufon", "visir", "verdugo", "mago", "noble", "bardo")
 
 errores = []
@@ -209,7 +214,7 @@ def peticiones():
     if len(cadenas) < 8:
         mal(f"solo hay {len(cadenas)} cadenas (mínimo 8)")
 
-    dias = calendario(buenas)
+    dias = calendario(buenas, n)
     if "--dia" in sys.argv:                            # enseña un día entero, en su orden
         for p in dias.get(int(sys.argv[sys.argv.index("--dia") + 1]), []):
             print(f"{p['orden']:>2}. {p['quien']} ({p['_figura']}) · {p['asunto']}, {p['mecanismo']}"
@@ -233,13 +238,114 @@ def peticiones():
     return hojas
 
 
-def calendario(ps):
+def expediente(n, p):
+    """Lo que un edicto puede mirar de quien pide (lo mismo que `expediente` en sala.html, sin lo del momento)."""
+    t, clase = p["texto"], p["clase"]
+    return {"raza": p["raza"], "clase": clase, "sexo": p["sexo"], "de": p.get("de"), "asunto": p["asunto"],
+            "estamento": n["clases"][clase]["estamento"] if clase in n["clases"] else None,
+            "grupo": n["razas"][p["raza"]]["grupo"] if p["raza"] in n["razas"] else None,
+            "saludo": re.split(r"[\s,]", p["saludo"])[0], "pregunta": "¿" in t,
+            "frases": len(re.findall(r"[.!?…]+(?=\s|$)", t)), "letras": len(t)}
+
+
+def casa(si, x):
+    """¿Le toca la regla a este expediente? Lo del momento (el puesto, la música) no se mira: puede darse."""
+    for k, v in (si or {}).items():
+        if k in ("n", "musica"):
+            continue
+        y = x[k]
+        if isinstance(v, bool):
+            if bool(y) != v:
+                return False
+        elif isinstance(v, list):
+            if y not in v:
+                return False
+        elif not v.get("min", 0) <= y <= v.get("max", 10 ** 9):
+            return False
+    return True
+
+
+def edictos(n):
+    """Los edictos de contenido/edictos.js: que estén bien escritos y que sus condiciones existan."""
+    es = carga("edictos.js", "[", "]")
+    listas = {"raza": list(n["razas"]), "de": list(n["razas"]), "clase": list(n["clases"]), "sexo": ["f", "m"],
+              "estamento": sorted({c["estamento"] for c in n["clases"].values()}), "grupo": ["pueblos", "no-muertos"], "asunto": ASUNTOS}
+    ids, dias, textos, nombrado = set(), {}, {}, collections.defaultdict(set)
+    for e in es:
+        i = e.get("id")
+        falta = [k for k in ("id", "tipo", "texto", "reglas") if k not in e]
+        if falta:
+            mal(f"edicto {i}: faltan campos {falta}")
+            continue
+        if i in ids:
+            mal(f"edicto repetido: {i}")
+        ids.add(i)
+        if e["tipo"] not in TIPOS_EDICTO:
+            mal(f"edicto {i}: tipo desconocido {e['tipo']}")
+        if len(e["texto"]) > MAX_TEXTO:
+            mal(f"edicto {i}: {len(e['texto'])} caracteres (máximo {MAX_TEXTO})")
+        clave = " ".join(llano(e["texto"]))
+        if clave in textos:
+            mal(f"edicto {i}: mismo texto que {textos[clave]}")
+        textos[clave] = i
+        if "dia" in e:
+            if not 1 <= e["dia"] <= 365:
+                mal(f"edicto {i}: día {e['dia']} fuera del año")
+            if e["dia"] in dias:
+                mal(f"edictos {dias[e['dia']]} y {i}: los dos son del día {e['dia']}")
+            dias[e["dia"]] = i
+        if not e["reglas"]:
+            mal(f"edicto {i}: sin reglas")
+        for r in e["reglas"]:
+            if ("solo" in r) == ("prohibe" in r):
+                mal(f"edicto {i}: cada regla lleva «solo» o «prohibe», una de las dos")
+                continue
+            for s in r.get("solo", []) + r.get("prohibe", []):
+                if s not in DECISIONES and not (s == "anterior" and "prohibe" in r):
+                    mal(f"edicto {i}: sentencia desconocida {s}")
+            if "solo" in r and (not r["solo"] or r["solo"] == ["mazmorra"]):
+                mal(f"edicto {i}: «solo» vacío o solo mazmorra (tiene aforo: sería imposible de cumplir)")
+            if "prohibe" in r and all(d in r["prohibe"] for d in DECISIONES):
+                mal(f"edicto {i}: lo prohíbe todo")
+            for k, v in r.get("si", {}).items():
+                if k in listas:
+                    for x in v if isinstance(v, list) else [None]:
+                        if x not in listas[k]:
+                            mal(f"edicto {i}: {k} desconocido {x}")
+                        nombrado[k].add(x)
+                elif k == "n":
+                    if not (v in ("par", "impar") or (isinstance(v, list) and all(1 <= x <= POR_DIA for x in v))
+                            or (isinstance(v, dict) and set(v) <= {"de", "a"} and all(1 <= x <= POR_DIA for x in v.values()))):
+                        mal(f"edicto {i}: puesto mal escrito {v}")
+                elif k in ("musica", "pregunta"):
+                    if not isinstance(v, bool):
+                        mal(f"edicto {i}: {k} es true o false")
+                elif k in ("frases", "letras"):
+                    if not (isinstance(v, dict) and v and set(v) <= {"min", "max"}):
+                        mal(f"edicto {i}: {k} lleva min o max")
+                elif k != "saludo":
+                    mal(f"edicto {i}: condición desconocida {k}")
+        for a, b in ((a, b) for a in e["reglas"] for b in e["reglas"] if a is not b and a.get("si") == b.get("si")):
+            mal(f"edicto {i}: dos reglas con la misma condición")
+            break
+    firmas = {}                                        # ninguna regla dos veces: misma condición y misma consecuencia
+    for e in es:
+        for r in e.get("reglas", []):
+            permitidas = r["solo"] if "solo" in r else [d for d in DECISIONES + ("anterior",) if d not in r.get("prohibe", [])]
+            firma = json.dumps([r.get("si", {}), sorted(permitidas)], sort_keys=True, ensure_ascii=False)
+            if firma in firmas and firmas[firma] != e.get("id"):
+                mal(f"edicto {e.get('id')}: misma regla que {firmas[firma]}")
+            firmas[firma] = e.get("id")
+    por_tipo = collections.Counter(e.get("tipo") for e in es)
+    print(f"edictos: {len(es)} · con día: {len(dias)} de 365 · " + ", ".join(f"{t} {por_tipo[t]}" for t in TIPOS_EDICTO))
+    print(f"  nombran {len(nombrado['raza'])} de {len(n['razas'])} razas, {len(nombrado['clase'])} de {len(n['clases'])} clases, "
+          f"{len(nombrado['estamento'])} de {len(listas['estamento'])} estamentos y {len(nombrado['asunto'])} de {len(ASUNTOS)} asuntos")
+    return {e["dia"]: e for e in es if "dia" in e and "reglas" in e}
+
+
+def calendario(ps, n):
     """Los días que ya tienen sus veinte: orden, variedad y reparto. Devuelve los días con fecha."""
-    jornada = (AQUI / "jornada.js").read_text(encoding="utf-8")
-    edictos = collections.Counter(int(d) for d in re.findall(r'\{ id: "\w+",\s*dia: (\d+),', jornada))
-    for d, veces in edictos.items():
-        if veces > 1:
-            mal(f"jornada.js: {veces} edictos para el día {d}")
+    del_dia = edictos(n)
     dias = collections.defaultdict(list)
     for p in ps:
         if ("dia" in p) != ("orden" in p):
@@ -254,8 +360,12 @@ def calendario(ps):
             mal(f"día {d}: fuera del año")
         if [p["orden"] for p in suyas] != list(range(1, POR_DIA + 1)):
             mal(f"día {d}: los puestos no van del 1 al {POR_DIA}: {[p['orden'] for p in suyas]}")
-        if d not in edictos:
-            mal(f"día {d}: no tiene edicto con ese día en jornada.js")
+        if d not in del_dia:
+            mal(f"día {d}: no tiene edicto con ese día en edictos.js")
+        else:
+            tocados = sum(any(casa(r.get("si"), expediente(n, p)) for r in del_dia[d]["reglas"]) for p in suyas)
+            if tocados < MIN_TOCADOS:
+                mal(f"día {d}: el edicto «{del_dia[d]['id']}» solo le toca a {tocados} de los que vienen (mínimo {MIN_TOCADOS})")
         vistas = {}
         for p in suyas:
             if p.get("_figura") in vistas:

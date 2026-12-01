@@ -33,7 +33,8 @@ derrocan antes. El buen gobernante es el que aguanta en medio.
    de varios días que se puede salvar decidiendo bien.
 6. **Las consecuencias llegan por lo que ya existe:** el pergamino de la mañana, peticiones que solo vienen si pasa
    algo, cortesanos que piden la palabra y los papeles de los secretarios. No hay eventos de sala nuevos.
-7. **No hay barras en pantalla.** El estado del reino se lee en los papeles y se oye en los comentarios (punto 7).
+7. **No hay barras ni números en pantalla.** El estado del reino se da a entender en los papeles y en los
+   comentarios, nunca se dice directamente (punto 7).
 
 ## 3. Las 50 variables
 
@@ -87,8 +88,8 @@ Cada petición mueve a la vez su raza y su estamento: una elfa noble cuenta para
 | 24 | Úrsulo, el verdugo (35) | Trabajo: cada rayo le quita el oficio | Descuida la mazmorra: fugas |
 | 25 | Los guardias (60) | Cobrar y que no le toque siempre a Derecho | Miran para otro lado el día del golpe |
 
-**La lealtad de un secretario es la calidad de su papel.** Con el tesorero contento, su papel dice las monedas
-exactas; con el tesorero enfadado dice «vamos tirando». Lo mismo el político con los pueblos, el escriba con el
+**La lealtad de un secretario es la calidad de su papel.** Ninguno dice las cosas claras, pero con el tesorero
+contento sus insinuaciones apuntan a la verdad; con el tesorero enfadado dice «vamos tirando» pase lo que pase. Lo mismo el político con los pueblos, el escriba con el
 archivo y el verdugo con la mazmorra. Los cuatro son goblins y primos: la relación con los goblins (3) tira de
 los cuatro.
 
@@ -243,8 +244,10 @@ Ganarla da Miedo y Legitimidad; perderla es caer o quedar tributario.
 
 ## 7. Qué ve el jugador
 
-Nada de barras ni números en la sala. El estado del reino está en los papeles, **en palabras y con tendencia**:
-cinco escalones (para una raza: hostiles · resentidos · tibios · conformes · devotos) y una flecha de sube o baja.
+**Decidido:** nada de barras, números ni flechas. Los papeles **dan a entender** cómo va el reino, solo con
+palabras y sin decirlo nunca directamente, porque los goblins tienen sus cosillas: el tesorero no escribe «el arca
+está vacía», escribe «he empezado a contar también los botones». Cada variable tiene cinco escalones y cada
+escalón varias frases de insinuación, en la voz y con el interés de quien firma el papel.
 
 | Quién | Su papel | Qué cuenta |
 |---|---|---|
@@ -324,16 +327,23 @@ Elegido, Grumbak, Thorda la sindicalista, el visir… o la vaca Margarita, si se
 | 5 | Crisis como cadenas; después la guerra | Poder caer |
 | 6 | Elecciones y finales | Poder ganar |
 
-## 12. Decisiones abiertas
+## 12. Decisiones
+
+**Cerradas (usuario, 01-12-2026):**
+
+- **Los informes insinúan, no dicen.** Los papeles dan a entender cómo va el reino, pero nunca lo dicen
+  directamente, «porque los goblins tienen sus cosillas»: cada secretario cuenta lo suyo a su manera y según le
+  conviene.
+- **Solo palabras.** Ni números ni flechas (las monedas del arca, que ya se ven, aparte).
+- **El reino vecino** es lo que queda del bando de la Luz al otro lado del río, que nunca firmó la rendición
+  porque nadie llevó el formulario.
+- **Ganar por miedo es ganar,** pero con un final de segunda. El final bueno pide mayoría de verdad.
+
+**Abiertas:**
 
 1. **Qué pasa al caer antes del día 365.** Con una jornada por día real, volver al día 1 es perder meses.
    Propuesta: el escriba encuentra un defecto de forma en el golpe (así se ganó la guerra) y **se repite el mes
    desde su primer día**, con el reino como estaba entonces; las jornadas perdidas se recuperan seguidas, porque
    los días se acumulan. Alternativas: empezar de cero, o seguir gobernando como títere del que te derrocó.
-2. **Palabras o números.** Propuesta: palabras y flecha en los papeles; ningún número salvo las monedas.
-3. **La lista de 50.** Qué sobra y qué falta. Fuera se han quedado, por ejemplo, las maldiciones sueltas y el
-   dragón Escaldo como variable propia.
-4. **El reino vecino.** No existe en el lore: hay que decidir quién es. Propuesta: lo que queda del bando de la
-   Luz al otro lado del río, que nunca firmó la rendición porque nadie llevó el formulario.
-5. **Ganar por miedo, ¿es ganar?** Propuesta: sí, pero es un final de segunda. El final bueno pide mayoría de
-   verdad, que es lo que quería el Señor Oscuro.
+2. **La lista de 50** (punto 3): qué sobra y qué falta. Fuera se han quedado, por ejemplo, las maldiciones sueltas
+   y el dragón Escaldo como variable propia.

@@ -156,6 +156,7 @@
 <script src="contenido/peticiones.js?v=__VERSION__"></script>
 <script src="contenido/comentarios.js?v=__VERSION__"></script>
 <script src="contenido/jornada.js?v=__VERSION__"></script>
+<script src="contenido/edictos.js?v=__VERSION__"></script>
 <script>
 // ====================================================================================================
 //  MEDIDAS
@@ -1337,6 +1338,41 @@ const A_ENFRENTADA = 0.12;                 // probabilidad de que una petición 
 const ESPERA_CADENA = 3;                   // peticiones que pasan antes de que vuelva el siguiente capítulo de una cadena
 const SILENCIO_GUARDIAS = 14000;           // ms que los guardias se quedan en la sala cuando el Señor pide silencio
 const J = typeof JORNADA !== "undefined" ? JORNADA : { edictos: [], rachas: {}, consejos: {}, corte: [], enfrentadas: [] };
+J.edictos = typeof EDICTOS !== "undefined" ? EDICTOS : J.edictos || [];
+// --- El edicto del día (contenido/edictos.js): cada regla dice a quién toca (`si`) y qué sentencias le prohíbe o le deja.
+// El expediente es lo que el edicto puede mirar de quien pide: su figura de verdad (no la hoja con la que sale) y su petición.
+function expediente(c) {
+  const p = c.pide || {}, N = typeof NPCS !== "undefined" ? NPCS : null, t = p.texto || "";
+  let { raza, clase, sexo, de } = p;
+  if (!clase && N) { const f = Object.keys(N.hojas).find(k => N.hojas[k] === c.nombre); if (f) [raza, clase, sexo] = f.split("/"); }   // las que no llevan figura (enfrentadas, reserva): la de su hoja
+  return { raza: raza || c.nombre, clase, sexo, de, asunto: p.asunto,
+    estamento: N && N.clases[clase] ? N.clases[clase].estamento : undefined, grupo: N && N.razas[raza] ? N.razas[raza].grupo : undefined,
+    saludo: (p.saludo || "").split(/[\s,]/)[0], pregunta: t.includes("¿"), frases: (t.match(/[.!?…]+(?=\s|$)/g) || []).length, letras: t.length };
+}
+function casa(si, x) {
+  for (const [k, v] of Object.entries(si || {})) {
+    const y = x[k];
+    if (k === "n") { if (!(v === "par" ? y % 2 === 0 : v === "impar" ? y % 2 === 1 : Array.isArray(v) ? v.includes(y) : y >= (v.de ?? 1) && y <= (v.a ?? 99))) return false; }
+    else if (typeof v === "boolean") { if (!!y !== v) return false; }
+    else if (Array.isArray(v)) { if (!v.includes(y)) return false; }
+    else if (!(y >= (v.min ?? 0) && y <= (v.max ?? Infinity))) return false;
+  }
+  return true;
+}
+const cumpleEdicto = (e, x) => e.reglas.every(r => !casa(r.si, x) || (r.solo ? r.solo.includes(x.d) : !r.prohibe.some(s => s === x.d || (s === "anterior" && x.d === x.anterior))));
+// Un edicto sobre trolls no pinta nada mientras no puedan venir trolls: ¿hay hoy alguien en la cola a quien le pueda tocar?
+const DEL_MOMENTO = ["n", "musica"], tocan = new Map();
+function puedeTocar(e) {
+  if (!tocan.has(e)) tocan.set(e, typeof PETICIONES_BETA === "undefined" || e.reglas.some(r => {
+    const si = Object.fromEntries(Object.entries(r.si || {}).filter(([k]) => !DEL_MOMENTO.includes(k)));
+    return !Object.keys(si).length || PETICIONES_BETA.some(p => hojaDe(p) && casa(si, expediente({ pide: p, nombre: hojaDe(p) })));
+  }));
+  return tocan.get(e);
+}
+function edictoDe(dia) {                   // el de ese día si ya está escrito y puede tocarle a alguien; si no, por turno entre los que sí
+  const suyo = J.edictos.find(e => e.dia === dia), validos = J.edictos.filter(puedeTocar);
+  return suyo && puedeTocar(suyo) ? suyo : validos.length ? validos[(dia * 7 + 3) % validos.length] : null;
+}
 const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, enfrentadas: 0, registro: [], gastos: [], audiencias: {} });
 const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
   archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] } });
@@ -1405,7 +1441,7 @@ function empiezaDia() {
   hoy = nuevoHoy(); racha = { d: null, n: 0 }; cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
   const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
   if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
-  edicto = J.edictos.find(e => e.dia === partida.dia) || (J.edictos.length ? J.edictos[(partida.dia * 7 + 3) % J.edictos.length] : null);   // el de ese día si ya está escrito; si no, uno distinto cada día, sin repetir hasta dar la vuelta
+  edicto = edictoDe(partida.dia);
   if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
   const v = actor("verdugo");
   if (v && verdugoDeBaja) { verdugoDeBaja = false; v.oculto = false; v.ausente = false; v.ruta = []; [v.x, v.y] = v.casa; }
@@ -1508,7 +1544,7 @@ function anota(c, d, t) {
   hoy[d]++; turno++; A[d]++; A.razas[c.nombre] = (A.razas[c.nombre] || 0) + 1;
   let cumple = null;
   if (edicto) {
-    cumple = !!edicto.regla({ raza: c.nombre, d, n, anterior: racha.d, musica: tocando() });
+    cumple = cumpleEdicto(edicto, { ...expediente(c), d, n, anterior: racha.d, musica: tocando() });
     hoy[cumple ? "cumplidas" : "rotas"]++;
     if (!cumple) { dicho(actor("escriba"), "¡CONTRA EL EDICTO!", 250); hablaLaCorte = true; }
   }

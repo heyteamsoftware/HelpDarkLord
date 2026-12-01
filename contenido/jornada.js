@@ -1,39 +1,8 @@
-// Hey King · lo que da forma al día de audiencias: edictos, consejos, rachas, cortesanos que piden la palabra y
-// peticiones enfrentadas. No es JSON estricto (los edictos llevan su regla como función).
+// Hey King · lo que da forma al día de audiencias: consejos, rachas, cortesanos que piden la palabra y
+// peticiones enfrentadas. No es JSON estricto.
 //
-// EDICTOS: uno al día, lo lee el escriba al empezar. Tienen que ser totalmente surrealistas... y comprobables.
-//   regla(c) devuelve true si la decisión CUMPLE el edicto.  c = { raza, d, n, anterior, musica }
-//     raza      campesino · orco · esqueleto · bruja  (el nombre de la hoja de sprites con la que sale, ver npcs.js)
-//     d         conceder · denegar · matar · mazmorra
-//     n         número de la petición en el día (1 a 20)
-//     anterior  la decisión de la petición de antes (null en la primera)
-//     musica    true si el músico está tocando
-// Texto: 140 caracteres como mucho (va en el pergamino).
-//   dia: el día del mandato que le toca (1 a 365). Los que aún no lo tienen salen por turno los días sin edicto propio.
+// Los EDICTOS del día están en contenido/edictos.js (son datos: a quién tocan y qué sentencias prohíben).
 const JORNADA = {
-edictos: [
-  { id: "gallinas", dia: 1, texto: "Hasta medianoche los orcos son legalmente gallinas. A una gallina no se la encierra: se la despluma o se la deja.",
-    regla: c => !(c.raza === "orco" && c.d === "mazmorra") },
-  { id: "muertos",   texto: "Los muertos no pueden morir en horario de oficina. Hoy no se ejecuta a ningún esqueleto, por redundante.",
-    regla: c => !(c.raza === "esqueleto" && c.d === "matar") },
-  { id: "desafina",  texto: "La generosidad desafina. Queda prohibido conceder nada mientras suene la música.",
-    regla: c => !(c.d === "conceder" && c.musica) },
-  { id: "eco",       texto: "La justicia no tiene eco. Ninguna sentencia puede repetir la anterior, ni aunque le haga ilusión.",
-    regla: c => c.d !== c.anterior },
-  { id: "pares",     texto: "Las peticiones pares pertenecen a ayer, y lo de ayer no se concede. Las impares son de quien las encuentre.",
-    regla: c => !(c.n % 2 === 0 && c.d === "conceder") },
-  { id: "martes",    texto: "Se declara martes eterno. Los martes no se madruga: nada de ejecuciones antes de la décima petición.",
-    regla: c => !(c.d === "matar" && c.n < 10) },
-  { id: "luna",      texto: "Las brujas son hoy testigos de la luna, y la luna no declara. Toda bruja queda denegada por incomparecencia lunar.",
-    regla: c => c.raza !== "bruja" || c.d === "denegar" },
-  { id: "paja",      texto: "El oro es alérgico a la paja. Hoy no se concede nada a los campesinos, pero se les sonríe.",
-    regla: c => !(c.raza === "campesino" && c.d === "conceder") },
-  { id: "sueno",     texto: "Las mazmorras tienen el sueño ligero. Solo se encierra a alguien con la sala en silencio.",
-    regla: c => !(c.d === "mazmorra" && c.musica) },
-  { id: "primero",   texto: "El primero del día siempre tiene razón. El décimo, nunca. Los demás, según sople el sótano.",
-    regla: c => c.n === 1 ? c.d === "conceder" : c.n === 10 ? c.d !== "conceder" : true },
-],
-
 // RACHAS: lo que suelta el Señor Oscuro cuando lleva tres (o más) sentencias iguales seguidas.
 rachas: {
   conceder: ["¿OTRA VEZ CONCEDIENDO? ME ESTOY ABLANDANDO.", "TRES FAVORES SEGUIDOS. ¿SIGO SIENDO MALVADO?", "A ESTE PASO ME PONEN UNA ESTATUA. QUÉ ASCO."],

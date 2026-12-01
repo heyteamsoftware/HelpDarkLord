@@ -263,10 +263,48 @@ mes», buena parte de sus edictos y dos o tres cadenas largas. Los nombres son p
 | 331–360 | La campaña electoral | Candidatos, promesas y encuestas a garrotazos |
 | 361–365 | Las elecciones | Reflexión, votación, recuento, impugnaciones y resultado |
 
-- **Edictos:** uno por día, 365, todos surrealistas (regla ya decidida). Unos 12 de cada mes van con su tema.
+- **Edictos:** uno por día, 365, todos surrealistas. Ver «Los 365 edictos», aquí abajo.
 - **Elecciones:** el resultado del día 365 depende de cómo se ha gobernado. El sistema (50 variables, crisis,
   maneras de caer y los cinco días de elecciones) está en `sistema.md`. Cada mes del calendario despierta un
   bloque de variables.
+
+### Los 365 edictos
+
+Están en `contenido/edictos.js` y son **datos**: cada uno dice a quién toca (raza, clase, estamento, asunto, puesto
+en la cola, música, cómo viene escrita la petición) y qué sentencias prohíbe o deja. El juego los aplica solo y
+`comprobar.py` los vigila. Escritos: los 30 del mes 1 y 6 de reserva.
+
+**Receta de un edicto:** una premisa absurda dicha como ley («hoy los orcos son legalmente gallinas») y una
+consecuencia que se pueda comprobar («a una gallina no se la encierra»). El texto tiene que dejar claro a quién
+toca y qué queda prohibido.
+
+**Reparto de cada mes (30):**
+
+| Tipo | Al mes | Al año | De qué va | Cobertura |
+|---|---|---|---|---|
+| De raza | 10 | 120 | Uno por raza | Cada raza es protagonista una vez al mes |
+| De clase | 8 | 96 | Un oficio o un estamento entero | Las 64 clases salen al menos una vez en el año |
+| De asunto | 5 | 60 | Un asunto de ventanilla | Los 40 asuntos salen al menos una vez |
+| De forma | 5 | 60 | El puesto en la cola, la sentencia anterior, la música, el saludo, si pregunta, lo larga que es | — |
+| Mixto | 2 | 24 | Dos condiciones a la vez | — |
+
+Más los cinco de las elecciones (días 361 a 365). Unos 12 de cada mes van con el tema del mes.
+
+**Reglas:**
+
+1. Ningún edicto repite la regla de otro (misma condición y misma consecuencia), aunque cambie el chiste.
+2. Nunca «solo mazmorra»: tiene aforo y sería imposible de cumplir.
+3. Siempre queda al menos una sentencia permitida para cada petición.
+4. El edicto de un día tiene que tocarle al menos a dos de los veinte que vienen ese día (lo mira `comprobar.py`),
+   y dos peticiones de ese día llegan sabiéndolo (las «del edicto»).
+5. **Dureza creciente:** los meses 1 a 3 prohíben una sentencia a un grupo; después llegan los que obligan a una,
+   los de dos reglas y los que dependen de la sentencia anterior.
+6. Mientras una raza no tenga quien venga a la cola, su edicto no sale: el juego pone otro que sí pueda tocarle a
+   alguien.
+
+**Pendiente de decidir:** para que los edictos de oficio y de asunto sean justos, el pergamino debería decir quién
+habla y de qué va (un encabezado de expediente: «Pastora de jabalíes · orca · asunto: animales»). Hoy solo enseña
+el saludo y el texto.
 
 ## 6. Orden de trabajo
 

@@ -33,6 +33,7 @@ La Guerra de la Luz y la Sombra duró cuarenta años y terminó un martes, **hac
 | **Cementerio Municipal** | Sobreocupado, con goteras | Esqueletos, fantasmas |
 | **Pantano de la Desgana** | Nadie ha conseguido terminar de explorarlo | Trolls, cosas |
 | **El Puente de Gorgo** | Único paso del río… hasta que hicieron otro al lado | Gorgo |
+| **El reino vecino** | Al otro lado del río. Lo que queda del bando de la Luz: nunca firmó la rendición porque nadie llevó el formulario | Los que no se quedaron |
 | **El Sótano** | Consulado del Infierno, bajo el Ministerio | Se habla de él, pero de allí no viene nadie a la cola |
 
 ## 4. La corte fija
