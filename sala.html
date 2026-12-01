@@ -7,10 +7,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; background: #0d0a12; }
+  html, body { height: 100%; margin: 0; background: #0d0a12; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }   /* la página nunca se desplaza: el juego cabe entero */
   body { display: flex; justify-content: center; align-items: flex-start; font-family: "Pixelify Sans", monospace; }
   /* --u = una unidad nativa (la sala mide 134x240 unidades). Todo lo que va en HTML se mide en --u. */
-  #juego { position: relative; width: min(100vw, calc(100vh * 134 / 240)); aspect-ratio: 134 / 240; overflow: hidden; --u: 1px; }   /* nunca se deforma: en pantallas estrechas manda el ancho */
+  /* Nunca se deforma: manda el lado que antes se acabe. En el móvil 100vh cuenta también lo que tapa la barra del
+     navegador y obligaba a bajar; 100dvh es el alto que se ve de verdad (el vh queda de reserva para navegadores viejos). */
+  #juego { position: relative; width: min(100vw, calc(100vh * 134 / 240)); width: min(100vw, calc(100dvh * 134 / 240)); aspect-ratio: 134 / 240; overflow: hidden; --u: 1px; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
   #juego.tiembla canvas { animation: tiembla .28s steps(4); }
   @keyframes tiembla { 25% { transform: translate(calc(var(--u) * 1), 0); } 50% { transform: translate(calc(var(--u) * -1), calc(var(--u) * 1)); } 75% { transform: translate(0, calc(var(--u) * -1)); } }
