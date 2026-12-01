@@ -6,6 +6,10 @@ con que empiezan sus frases al Señor Oscuro («Mi señor,», «Mi malignidad,»
 agudo, se deja una pausa y el resto de la frase va seco y algo más grave. Las frases que no empiezan por un
 tratamiento se dicen enteras con la voz seca.
 
+SOLO TIENEN VOZ LAS FRASES DIRIGIDAS AL SEÑOR OSCURO (usuario, 01-12-2026): las que llevan su tratamiento (AL_SENOR).
+Cuando los goblins hablan de sus cosas (comentan una sentencia, cuentan monedas, refunfuñan) es solo texto: el
+bocadillo, con su soniquete. Las que tuvieran audio de antes y ya no les toque, aquí se retiran (línea y archivo).
+
 Recorre lo que dicen los goblins (respuestas al Señor Oscuro, la cuenta del escriba, la pregunta del músico, el
 amanecer, el tesorero, el político, sus comentarios, su hoja del manual del trono y las frases sueltas del escriba que
 están en sala.html) y genera
@@ -37,6 +41,8 @@ POR_DIA = 20                       # súbditos de una jornada (para las frases c
 RECORTE = "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse"
 CHILLON = "asetrate=48000*1.33,aresample=44100,atempo=0.86,highpass=f=220,equalizer=f=1800:t=q:w=1.2:g=6,equalizer=f=4500:t=q:w=1:g=3"
 EMPIEZA = re.compile(r"^((?:Mi señor|Mi malignidad|Vuestra Oscuridad|Mi tenebroso señor)[,.:]?)\s+(.+)$")
+# se dirige al Señor Oscuro quien le da tratamiento, al principio o en medio de la frase
+AL_SENOR = re.compile(r"\b(mi señor|mi malignidad|vuestra oscuridad|mi tenebroso señor|su tenebrosidad|majestad tenebrosa|oscuro señor|señor oscuro)\b", re.I)
 GOBLINS = ["escriba", "politico", "teclista", "tesorero"]
 SUELTAS = ["¡CONTRA EL EDICTO!", "¡SE LEVANTA LA SESIÓN!", "A la corte no se la toca, mi señor. Aún."]    # las dice el escriba (sala.html)
 
@@ -118,8 +124,23 @@ async def genera(sem, candados, frase, tmp):
 
 async def main():
     plantillas = json.loads(subprocess.run(["node", "-e", SACA], capture_output=True, text=True, encoding="utf-8", cwd=RAIZ, check=True).stdout)
-    frases = list(dict.fromkeys(f for p in plantillas + SUELTAS for f in con_numero(p)))
+    todas = list(dict.fromkeys(f for p in plantillas + SUELTAS for f in con_numero(p)))
+    frases = [f for f in todas if AL_SENOR.search(f)]
+    print(f"De {len(todas)} frases de goblin, {len(frases)} van dirigidas al Señor Oscuro: solo esas llevan voz")
+    if len(frases) < len(todas) // 4:          # el filtro no casa con casi nada: algo va mal, mejor no retirar ninguna voz
+        raise SystemExit("Demasiado pocas frases al Señor Oscuro: no se toca nada. Revisar AL_SENOR.")
     lista = LISTA.read_text(encoding="utf-8")
+    quedan, fuera = [], 0                      # las de goblin que tenían voz y no van al Señor Oscuro: fuera línea y archivo
+    for l in lista.splitlines():
+        c = l.split(chr(9), 2)
+        if l.strip() and not l.startswith("#") and len(c) == 3 and c[1] == "goblin" and not AL_SENOR.search(c[2]):
+            (AUDIO / c[0]).unlink(missing_ok=True); fuera += 1
+        else:
+            quedan.append(l)
+    if fuera:
+        lista = chr(10).join(quedan) + chr(10)
+        LISTA.write_text(lista, encoding="utf-8", newline=chr(10))
+        print(f"Retiradas {fuera} voces de frases que no van al Señor Oscuro")
     hechas = {l.split(chr(9), 2)[2].strip() for l in lista.splitlines() if l.strip() and not l.startswith("#") and l.split(chr(9))[1] == "goblin"}
     faltan = [f for f in frases if f not in hechas]
     print(f"Los goblins dicen {len(frases)} frases (contando cada número); con voz {len(frases) - len(faltan)}; por generar {len(faltan)}")
