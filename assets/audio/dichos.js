@@ -2300,6 +2300,26 @@ const DICHOS = {
    "a": "assets/audio/goblin_a_la_corte_no_se_1c81.m4a",
    "ms": 3019,
    "boca": "1110111101111011110010000111101110000000000000000000000111100"
+  },
+  "Mi señor, soy Tachón, vuestro escriba. Lo apunto todo por triplicado. Tocadme y os enseño lo que lleváis sentenciado hoy, y el archivo entero.": {
+   "a": "assets/audio/goblin_mi_senor_soy_tachon_vuestro_b3ac.m4a",
+   "ms": 9334,
+   "boca": "1111011110100000011110111101000001111011011110000000000000000000000111101101111011110111010111100000000000000000000001111011110111101111011011110111101110111101110000001111010111100011000"
+  },
+  "Mi malignidad, soy el tesorero. Cuento las monedas y sufro con cada una. Tocadme para ver lo que ha salido hoy del arca.": {
+   "a": "assets/audio/goblin_mi_malignidad_soy_el_tesorero_24c5.m4a",
+   "ms": 7779,
+   "boca": "111101111011110000001111011110111100000000000000000000000111101111011110111101011011011110010000000000000000000000011110110111011110011101111011110011000100"
+  },
+  "Vuestra Oscuridad, soy el político. Sé quién os quiere y quién os la tiene guardada. Tocadme para ver cómo anda la corte.": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_soy_el_politico_c244.m4a",
+   "ms": 7663,
+   "boca": "0111011110011110110000001111010111010010000000000000000000000011001111001111001111011001111010110100000000000000000000001111011011110100111101111011000000"
+  },
+  "Mi tenebroso señor, soy el músico. Toco mientras gobernáis. Si os canso, tocadme y me callo. Si me echáis de menos, otra vez.": {
+   "a": "assets/audio/goblin_mi_tenebroso_senor_soy_el_315e.m4a",
+   "ms": 9892,
+   "boca": "111101111011011110111100000001111011110101100000000000000000000011011110111011110111000000000000000000000000011110011110100000111100111100110000000000000000000000000011110011110111100000001111011000"
   }
  }
 };

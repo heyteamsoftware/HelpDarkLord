@@ -7,7 +7,8 @@ agudo, se deja una pausa y el resto de la frase va seco y algo más grave. Las f
 tratamiento se dicen enteras con la voz seca.
 
 Recorre lo que dicen los goblins (respuestas al Señor Oscuro, la cuenta del escriba, la pregunta del músico, el
-amanecer, el tesorero, el político, sus comentarios y las frases sueltas del escriba que están en sala.html) y genera
+amanecer, el tesorero, el político, sus comentarios, su hoja del manual del trono y las frases sueltas del escriba que
+están en sala.html) y genera
 las que aún no tengan audio: assets/audio/goblin_<frase>.m4a, apuntadas en contenido/dichos.txt. Las frases con {n}
 (súbditos que quedan) se generan una vez por cada número posible; las que llevan {dia} o {faltan} no tienen voz.
 Al final pasa tools/dichos.py. Para rehacer una frase: borrar su .m4a y su línea de dichos.txt.
@@ -47,6 +48,7 @@ const G = %s, todas = [];
 const hondo = o => Array.isArray(o) ? o.forEach(hondo) : o && typeof o === "object" ? Object.values(o).forEach(hondo) : typeof o === "string" && todas.push(o);
 for (const r of Object.values(J.respuestas || {})) for (const [q, f] of r) if (G.includes(q)) todas.push(f);
 hondo(J.cuenta); hondo(J.musica); hondo(J.tesoro); hondo(J.politica);
+for (const p of J.tutorial || []) if (["escriba", "tesorero", "politico", "musico"].includes(p.foco)) todas.push(p.texto);   // el manual del trono: cada goblin dice su hoja
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
 console.log(JSON.stringify([...new Set(todas)]));
 """ % json.dumps(GOBLINS)

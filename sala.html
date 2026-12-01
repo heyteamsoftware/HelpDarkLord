@@ -52,6 +52,7 @@
   .bocadillo::after { content: ""; position: absolute; top: 100%; left: calc(50% + var(--muesca, 0px)); transform: translateX(-50%);
                       width: calc(var(--u) * 6); height: calc(var(--u) * 3.333); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2317131f' d='M0 0h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23f6ecc9' d='M1 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
   .bocadillo.corte { background: #e9d7ff; }
+  .bocadillo.mudo { visibility: hidden; }      /* en el manual del trono lo dicho está en la hoja: del bocadillo solo quedan la voz y la boca */
   .callado { visibility: hidden; }             /* lo que aún no se ha dicho: ocupa su sitio (el bocadillo no baila) pero no se ve */
   .bocadillo.corte::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2317131f' d='M0 0h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23e9d7ff' d='M1 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
   /* Jornada: el rótulo del día, las celdas de la mazmorra y el libro del escriba */
@@ -832,7 +833,7 @@ function corteLibre(t) {
 // aguanta: cuánto puede esperar su turno · vale(): sigue viniendo a cuento · luego(): al decirlo (su gesto)
 // antes: pasa delante de los que esperan · unico: solo si no hay nadie hablando ni esperando (comentarios de relleno)
 function pide(a, frase, o = {}) {
-  if (!a || !frase) return;
+  if (!a || !frase || !capaTutorial.hidden) return;        // durante el manual del trono nadie pide la palabra
   if (o.unico && (colaCorte.length || !corteLibre(performance.now()))) return;
   const p = { a, frase, n: hoy.n, caduca: performance.now() + (o.aguanta ?? 6000), vale: o.vale, luego: o.luego };
   clipDe(a, frase);                        // si tiene voz, que se vaya cargando mientras espera turno
@@ -1832,6 +1833,22 @@ function focoDe(clave) {                    // lo que se ilumina: null, nada (la
   const e = { escriba: zonaEscriba, tesorero: zonaTesorero, politico: zonaPolitico, musico: zonaMusicos.hidden ? botonMusica : zonaMusicos }[clave] || document.querySelector(`.boton[data-d="${clave}"]`);
   return e && !e.hidden ? e : undefined;
 }
+const GOBLIN_DE = { escriba: "escriba", tesorero: "tesorero", politico: "politico", musico: "teclista" };   // quién dice cada hoja
+function callaTutorial() {                 // nadie hablando ni esperando turno
+  colaCorte = [];
+  if (vozCorte) { vozCorte.pause(); vozCorte = null; }
+  quitaCorte();
+}
+// En el manual los goblins callan, salvo el de la hoja que se está leyendo: esa la dice él (su voz si la tiene grabada,
+// su boca y su soniquete), sin bocadillo a la vista porque el texto ya está en el pergamino. Al pasar de hoja, se calla.
+function hablaTutorial(p, texto) {
+  callaTutorial();
+  const a = actor(GOBLIN_DE[p.foco]);
+  if (!a || a.ausente || a.oculto) return;
+  dice(a, texto, performance.now() + 250, true);
+  const b = bocadillos.find(b => b.deCorte && b.quien === a);
+  if (b) b.e.classList.add("mudo");
+}
 function abreTutorial() {
   pasosTutorial = (J.tutorial || []).filter(p => focoDe(p.foco) !== undefined);
   if (!pasosTutorial.length) return false;
@@ -1843,7 +1860,9 @@ function abreTutorial() {
 function pintaTutorial() {
   const p = pasosTutorial[pasoTutorial], e = focoDe(p.foco), ultimo = pasoTutorial === pasosTutorial.length - 1;
   hojaTutorial.querySelector(".titulo").textContent = p.titulo;
-  hojaTutorial.querySelector(".texto").textContent = p.texto.replace("{celdas}", CELDAS).replace("{sueltan}", SUELTAN);
+  const texto = p.texto.replace("{celdas}", CELDAS).replace("{sueltan}", SUELTAN);
+  hojaTutorial.querySelector(".texto").textContent = texto;
+  hablaTutorial(p, texto);
   hojaTutorial.querySelector(".cuenta").textContent = `${ultimo ? "Toca para empezar" : "Toca para seguir"} · ${pasoTutorial + 1} de ${pasosTutorial.length}`;
   tutorialSalta.hidden = ultimo;
   focoTutorial.classList.toggle("nada", !e);
@@ -1859,7 +1878,7 @@ function pintaTutorial() {
 function sigueTutorial(salta) {
   if (capaTutorial.hidden || capaTutorial.classList.contains("fuera")) return;
   if (!salta && ++pasoTutorial < pasosTutorial.length) { pintaTutorial(); return; }
-  partida.tutorial = true; guarda();
+  partida.tutorial = true; guarda(); callaTutorial();
   enrolla(capaTutorial, () => { capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false; });   // y ahora sí, el pergamino de la mañana
 }
 capaTutorial.addEventListener("click", () => sigueTutorial(false));

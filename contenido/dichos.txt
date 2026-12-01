@@ -461,3 +461,7 @@ goblin_no_es_avaricia_es_orden_721c.m4a	goblin	NO ES AVARICIA, ES ORDEN
 goblin_contra_el_edicto_7be9.m4a	goblin	¡CONTRA EL EDICTO!
 goblin_se_levanta_la_sesion_5877.m4a	goblin	¡SE LEVANTA LA SESIÓN!
 goblin_a_la_corte_no_se_1c81.m4a	goblin	A la corte no se la toca, mi señor. Aún.
+goblin_mi_senor_soy_tachon_vuestro_b3ac.m4a	goblin	Mi señor, soy Tachón, vuestro escriba. Lo apunto todo por triplicado. Tocadme y os enseño lo que lleváis sentenciado hoy, y el archivo entero.
+goblin_mi_malignidad_soy_el_tesorero_24c5.m4a	goblin	Mi malignidad, soy el tesorero. Cuento las monedas y sufro con cada una. Tocadme para ver lo que ha salido hoy del arca.
+goblin_vuestra_oscuridad_soy_el_politico_c244.m4a	goblin	Vuestra Oscuridad, soy el político. Sé quién os quiere y quién os la tiene guardada. Tocadme para ver cómo anda la corte.
+goblin_mi_tenebroso_senor_soy_el_315e.m4a	goblin	Mi tenebroso señor, soy el músico. Toco mientras gobernáis. Si os canso, tocadme y me callo. Si me echáis de menos, otra vez.
