@@ -135,6 +135,19 @@ respuestas: {
   sin_prisa: [["escriba", "Mi señor, despacio vienen. Quedan {n}"], ["teclista", "Mi malignidad, les pongo una marcha lenta"], ["guardias", "¡MI SEÑOR, YA PASA! ¡DESPACITO!"]],
 },
 
+// ARCA: lo que le cuesta a la corte cada sentencia, en monedas. Lo apunta el tesorero y se ve tocándole.
+//   conceder: solo cuesta conceder lo que se paga con dinero; el precio va por el asunto de la petición (`otro` si
+//             habla de dinero sin ser de ninguno de esos asuntos). `concepto` es cómo lo apunta en su cuenta.
+//   mazmorra: la sopa y la paja de un preso, cada día que pasa abajo (el día que entra y cada amanecer que sigue).
+//   matar:    los impuestos que ese súbdito ya no va a pagar.
+arca: {
+  conceder: { subvención: 40, pensiones: 30, impuestos: 25, paga: 20, tesoro: 50, multas: 15, seguros: 30, herencia: 35, otro: 20 },
+  concepto: { subvención: "Subvención concedida", pensiones: "Pensión concedida", impuestos: "Impuestos perdonados", paga: "Paga concedida",
+              tesoro: "Pago a cuenta del tesoro", multas: "Multa perdonada", seguros: "Seguro pagado", herencia: "Herencia pagada", otro: "Gasto concedido" },
+  mazmorra: 4,
+  matar: 10,
+},
+
 // TESORO: lo que dice el tesorero cuando una sentencia le cuesta dinero al estado. Conceder algo que se paga
 // (por tema de la petición, o `conceder` si no hay frases de ese tema), mantener a un preso más (`mazmorra`),
 // perder a un contribuyente (`matar`) y, de vez en cuando, el alivio de denegar un gasto (`ahorro`).

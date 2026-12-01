@@ -59,18 +59,32 @@
          color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; pointer-events: none; z-index: 2; }
   #celdas { position: absolute; left: 83%; top: 90.6%; font-size: calc(var(--u) * 3.4); font-weight: 700; color: #f6ecc9; background: #17131f; padding: 0 calc(var(--u) * 1); pointer-events: none; z-index: 2; }
   .boton.llena { background: rgba(13, 10, 18, .6); }
-  #zonaEscriba, #zonaSenor { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
-  #libro { position: absolute; left: 4%; right: 4%; top: 2.5%; bottom: 2.5%; z-index: 6; display: flex; flex-direction: column; background: #f1e3b8; color: #2a1b12;
-           border: calc(var(--u) * 1.2) solid #3b2616; box-shadow: 0 0 0 calc(var(--u) * .7) #17131f, 0 0 calc(var(--u) * 14) #000; font-size: calc(var(--u) * 4.3); line-height: 1.2; }
+  #zonaEscriba, #zonaSenor, #zonaVerdugo, #zonaPolitico, #zonaTesorero { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
+  /* EL ROLLO: los pergaminos que se abren en primer plano (el de la mañana y los papeles de la corte) son un rollo
+     con un cilindro arriba y otro abajo (assets/iso/rollo.png, de tools/rollo.py: 18 px de rollo, 13 de lado). Se
+     desenrolla: el de arriba se queda en su sitio y la caja crece hacia abajo a saltos, con el de abajo colgando;
+     al cerrarlo se enrolla igual, hacia arriba. */
+  .rollo { border-style: solid; border-width: calc(var(--u) * 12) calc(var(--u) * 8.67);
+           border-image: url(assets/iso/rollo.png) 18 13 18 13 fill / calc(var(--u) * 12) calc(var(--u) * 8.67) stretch round; image-rendering: pixelated; color: #2a1b12; }
+  #libro { position: absolute; inset: 0; z-index: 6; background: rgba(13, 10, 18, .72); font-size: calc(var(--u) * 4.3); line-height: 1.2; }
   #libro[hidden] { display: none; }
+  #libro.fuera { background: transparent; transition: background .2s; pointer-events: none; }
+  /* El de los papeles mide lo que su texto (con un mínimo, y como mucho la pantalla: entonces la hoja tiene barra). */
+  #libroRollo { position: absolute; left: 1.5%; right: 1.5%; top: 2%; min-height: 40%; max-height: 96%; box-sizing: border-box;
+                display: grid; grid-template-rows: 1fr; animation: desenrollaLibro .42s steps(10); }
+  #libroRollo .dentro { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  #libro.fuera #libroRollo { animation: enrollaLibro .22s steps(6) forwards; }
+  @keyframes desenrollaLibro { from { grid-template-rows: 0fr; min-height: 0; } }
+  @keyframes enrollaLibro { to { grid-template-rows: 0fr; min-height: 0; } }
   #libro button { font: inherit; font-weight: 700; text-transform: uppercase; cursor: pointer; }
-  #libroPestanas { display: flex; border-bottom: calc(var(--u) * .7) solid #3b2616; }
-  #libroPestanas button { flex: 1; font-size: calc(var(--u) * 3.5); padding: calc(var(--u) * 2.2) 0; border: 0; border-right: calc(var(--u) * .5) solid #3b2616; background: #cdb67c; color: #5a4326; }
-  #libroPestanas button:last-child { border-right: 0; }
-  #libroPestanas button.activa { background: #f1e3b8; color: #2a1b12; }
-  #libroHoja { flex: 1; overflow-y: auto; padding: calc(var(--u) * 3) calc(var(--u) * 4); }
+  #libroPestanas[hidden] { display: none; }
+  #libroPestanas { display: flex; justify-content: center; gap: calc(var(--u) * 5); padding-bottom: calc(var(--u) * 1.4); border-bottom: calc(var(--u) * .5) solid #b79c63; }
+  #libroPestanas button { font-size: calc(var(--u) * 3.9); padding: calc(var(--u) * 1) calc(var(--u) * 2.4); border: 0; border-bottom: calc(var(--u) * .9) solid transparent; background: transparent; color: #8a7448; letter-spacing: .05em; }
+  #libroPestanas button.activa { color: #8a1a1a; border-bottom-color: #8a1a1a; }
+  #libroHoja { flex: 1; min-height: 0; overflow-y: auto; padding: calc(var(--u) * 2.4) calc(var(--u) * 1.5); }
   #libroHoja p { margin: 0 0 calc(var(--u) * 1.6); }
-  #libroHoja .titulo { font-size: calc(var(--u) * 6); font-weight: 700; text-transform: uppercase; color: #8a1a1a; text-align: center; }
+  #libroHoja .titulo { font-size: calc(var(--u) * 6.4); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #8a1a1a; text-align: center; }
+  #libroHoja .titulo::after { content: ""; display: block; width: 46%; margin: calc(var(--u) * 1.4) auto 0; border-top: calc(var(--u) * .5) solid #8a1a1a; }   /* la raya de tinta bajo el título */
   #libroHoja .centro { text-align: center; }
   #libroHoja .sub { font-weight: 700; text-transform: uppercase; margin-top: calc(var(--u) * 3.4); border-bottom: calc(var(--u) * .4) solid #b79c63; }
   #libroHoja .cita { color: #5a2a12; }
@@ -83,17 +97,23 @@
   #edicto { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(13, 10, 18, .74); cursor: pointer;
             -webkit-tap-highlight-color: transparent; }
   #edicto[hidden] { display: none; }
-  #edictoHoja { width: 94%; border-style: solid; border-width: calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10);
-                border-image: url(assets/iso/pergamino.png) 12 22 15 fill / calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10) stretch; image-rendering: pixelated;
-                color: #2a1b12; font-weight: 700; text-transform: uppercase; text-align: center; animation: desenrolla .28s steps(5); }
-  @keyframes desenrolla { from { transform: scaleY(.08); opacity: .4; } }
-  #edictoHoja .dia { font-size: calc(var(--u) * 8.4); line-height: 1.12; letter-spacing: .03em; padding-top: calc(var(--u) * 4); }
+  #edicto { align-items: flex-start; padding-top: 16%; }
+  #edicto.fuera { background: transparent; transition: background .2s; pointer-events: none; }
+  #edictoHoja { width: 97%; font-weight: 700; text-transform: uppercase; text-align: center;
+                display: grid; grid-template-rows: 1fr; animation: desenrolla .42s steps(10); }     /* el alto de la fila va de 0 a lo que ocupe el texto */
+  #edictoHoja .dentro { min-height: 0; overflow: hidden; }
+  #edicto.fuera #edictoHoja { animation: enrolla .22s steps(6) forwards; }
+  @keyframes desenrolla { from { grid-template-rows: 0fr; } }
+  @keyframes enrolla { to { grid-template-rows: 0fr; } }
+  #edictoHoja .dia { font-size: calc(var(--u) * 8.4); line-height: 1.12; letter-spacing: .03em; padding-top: calc(var(--u) * 3); }
   #edictoHoja .dia small { display: block; font-size: calc(var(--u) * 4.6); letter-spacing: .08em; color: #7a6846; padding-top: calc(var(--u) * 1); }
   #edictoHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 5); }
   #edictoHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 4); border-top: calc(var(--u) * .5) solid #8a1a1a; }
   #edictoHoja .texto { font-size: calc(var(--u) * 7.6); line-height: 1.16; letter-spacing: .02em; }
   #edictoHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; }
-  #libroCierra { border: 0; border-top: calc(var(--u) * .7) solid #3b2616; background: #3b2616; color: #f6ecc9; padding: calc(var(--u) * 2.8) 0; font-size: calc(var(--u) * 4.6); }
+  #libroCierra { align-self: center; margin: calc(var(--u) * 1.6) 0 calc(var(--u) * .6); border: calc(var(--u) * .7) solid #5a1010; background: #8a1a1a; color: #f6ecc9; padding: calc(var(--u) * 1.6) calc(var(--u) * 7);
+                 font-size: calc(var(--u) * 4.4); letter-spacing: .06em; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; }      /* el lacre */
+  #libroCierra:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
 </style>
 </head>
 <body>
@@ -107,17 +127,22 @@
   <button class="boton" data-d="mazmorra" style="left:52.7%;top:90.8%;width:43.4%;height:7.5%" aria-label="Mazmorra"></button>
   <button id="musica" aria-label="Quitar la música"></button>
   <button id="musicos" aria-label="Músicos" hidden></button>
+  <button id="zonaVerdugo" aria-label="Ver la mazmorra" hidden></button>
   <button id="zonaEscriba" aria-label="Abrir el libro del escriba" hidden></button>
+  <button id="zonaTesorero" aria-label="Ver las cuentas del arca" hidden></button>
+  <button id="zonaPolitico" aria-label="Ver cómo está la corte" hidden></button>
   <button id="zonaSenor" aria-label="Preguntar cuántos quedan" hidden></button>
   <div id="dia"></div>
   <span id="celdas"></span>
   <div id="edicto" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
-    <div id="edictoHoja"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div>
+    <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
   </div>
   <div id="libro" hidden>
-    <div id="libroPestanas"></div>
-    <div id="libroHoja"></div>
-    <button id="libroCierra">Cerrar el libro</button>
+    <div id="libroRollo" class="rollo"><div class="dentro">
+      <div id="libroPestanas"></div>
+      <div id="libroHoja"></div>
+      <button id="libroCierra">Cerrar el libro</button>
+    </div></div>
   </div>
 </div>
 
@@ -629,6 +654,7 @@ function actua(a, t, dt) {
     const [tx, ty, alLlegar] = a.ruta[0], dx = tx - a.x, dy = ty - a.y, falta = Math.hypot(dx, dy);
     if (falta > 0.5) { const paso = Math.min(falta, VEL * 1.15 * (a.prisa || 1) * dt / 1000); a.x += dx / falta * paso; a.y += dy / falta * paso; a.dist += paso; a.andando = true; a.mira = dx < 0 ? -1 : 1; }
     else { a.x = tx; a.y = ty; a.ruta.shift(); if (alLlegar) alLlegar(); if (!a.ruta.length) { a.andando = false; a.mira = 0; } }
+    if (a.andando && a.hoja === "guardia") { const k = Math.floor(a.dist / PASO / 2); if (k !== a.clin) { a.clin = k; tintinea(); } }   // la armadura suena al andar
     if (a.andando && a.anda) { const pasos = a.carga ? [4, 5] : a.anda; a.f = pasos[Math.floor(a.dist / PASO) % pasos.length]; return; }   // carga: avanza con la alabarda baja
   }
   if (t < a.hasta) return;
@@ -671,6 +697,61 @@ function porDecir(donde, txt) {            // deja en `donde` el texto entero si
 }
 const destapa = (tr, n) => { tr.vis.data = tr.txt.slice(0, n); tr.resto.textContent = tr.txt.slice(n); };
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
+// SONIDOS HECHOS A MANO (WebAudio, sin archivos). Dos cosas:
+//  · El soniquete de quien habla: mientras salen sus letras (bocadillo o petición del pergamino) suena un pitido
+//    corto cada pocas letras, bajito y apagado, distinto para cada tipo de personaje: [onda, tono en Hz, cuánto baila
+//    el tono (%), volumen, cuánto dura (s), a dónde resbala el tono (1 = no resbala)]. Si el personaje tiene voz
+//    grabada sonando, o habla el Señor Oscuro, no pita.
+//  · El tintineo de la armadura: cada dos pasos que da un guardia cuando va a algún sitio.
+const HABLAS = {
+  campesino: ["triangle", 235, 9, 0.055, 0.07, 1], humano: ["triangle", 265, 8, 0.05, 0.07, 1], orco: ["sawtooth", 96, 10, 0.05, 0.09, 0.85],
+  esqueleto: ["square", 520, 22, 0.022, 0.035, 1], bruja: ["sawtooth", 410, 14, 0.028, 0.07, 1.12], goblin: ["square", 610, 10, 0.02, 0.05, 1.06],
+  enano: ["triangle", 150, 7, 0.07, 0.08, 1], mago: ["sine", 330, 6, 0.055, 0.09, 1.2], vampiro: ["sine", 185, 5, 0.06, 0.11, 0.8],
+  troll: ["sawtooth", 68, 8, 0.055, 0.12, 0.9], fantasma: ["sine", 540, 18, 0.035, 0.16, 0.92], elfo: ["sine", 700, 7, 0.04, 0.08, 1.05],
+  demonio: ["sawtooth", 122, 16, 0.045, 0.09, 0.7], reina: ["sine", 470, 10, 0.045, 0.08, 1.1], guardia: ["square", 170, 6, 0.022, 0.06, 1],
+  verdugo: ["triangle", 98, 6, 0.075, 0.11, 0.9], _: ["triangle", 250, 8, 0.05, 0.07, 1],
+};
+const CADA_PIO = 3, CADA_PIO_PERGAMINO = 4, MS_ENTRE_PIOS = 70;    // letras entre pitido y pitido · y lo mínimo entre dos, hable quien hable
+let ctxSon = null, apagaSon = null, ultimoPio = 0, ultimoClin = 0;
+function sonido() {                        // el contexto de audio (se crea con la primera pulsación); null si no hay
+  if (!ctxSon) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    try { ctxSon = new C(); } catch (e) { return null; }
+    apagaSon = ctxSon.createBiquadFilter(); apagaSon.type = "lowpass"; apagaSon.frequency.value = 1700; apagaSon.connect(ctxSon.destination);   // quita el filo a los pitidos
+  }
+  if (ctxSon.state === "suspended") ctxSon.resume().catch(() => {});
+  return ctxSon.state === "running" && !document.hidden ? ctxSon : null;
+}
+const tipoDeHabla = q => q.hoja === "guardia" ? "guardia" : q.meta ? (VOZ_DE[q.id] || q.id) : q.nombre;   // por raza los súbditos, por papel la corte
+function pio(tipo) {
+  const c = sonido(), ahora = performance.now();
+  if (!c || ahora - ultimoPio < MS_ENTRE_PIOS) return;
+  ultimoPio = ahora;
+  const [onda, hz, baila, vol, dura, resbala] = HABLAS[tipo] || HABLAS._;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, f = hz * (1 + (Math.random() * 2 - 1) * baila / 100);
+  o.type = onda; o.frequency.setValueAtTime(f, t);
+  if (resbala !== 1) o.frequency.exponentialRampToValueAtTime(f * resbala, t + dura);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
+  o.connect(g); g.connect(apagaSon); o.start(t); o.stop(t + dura + 0.02);
+}
+function pia(quien, h, cada, lleva) {      // pita si desde el último pitido han salido `cada` letras más; devuelve por dónde va
+  if (h.n >= h.txt.length || h.n < lleva + cada || !LETRA.test(h.txt[h.n - 1])) return lleva;
+  pio(tipoDeHabla(quien));
+  return h.n;
+}
+function tintinea() {                      // chapas de armadura: tres parciales agudos que no casan entre sí y se apagan enseguida
+  const c = sonido(), ahora = performance.now();
+  if (!c || ahora - ultimoClin < 95) return;
+  ultimoClin = ahora;
+  const t = c.currentTime, g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.028, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
+  g.connect(c.destination);
+  for (const hz of [2250, 3180, 4720]) {
+    const o = c.createOscillator();
+    o.type = "triangle"; o.frequency.value = hz * (0.9 + Math.random() * 0.22); o.connect(g); o.start(t); o.stop(t + 0.19);
+  }
+}
 // Frases de la corte con voz grabada: si lo que va a decir un bocadillo está en DICHOS con la voz de quien habla
 // (assets/audio/dichos.js, que saca tools/dichos.py de la lista contenido/dichos.txt), además de escribirse suena. Los
 // cuatro goblins comparten voz; la de la Reina es Ximena (tools/voz_reina.py). Y
@@ -679,8 +760,14 @@ const hablan = new Set();                  // a quién hay que pintarle la boca 
 // Oscuro se callan.
 const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
 const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", reina: "reina" };   // por id de la ficha
-const vocesCorte = {};                     // voz → frase → su audio
-for (const v in DICHO) { vocesCorte[v] = {}; for (const f in DICHO[v]) { const a = new Audio(DICHO[v][f].a); a.preload = "auto"; vocesCorte[v][f] = a; } }
+const vocesCorte = {};                     // los audios ya pedidos («voz|frase»): son cientos, se cargan según hacen falta
+function clipDe(quien, frase) {            // el audio de esa frase en la voz de quien la dice, si lo hay
+  const voz = VOZ_DE[quien.id], d = voz && DICHO[voz] && DICHO[voz][frase];
+  if (!d) return null;
+  const k = voz + "|" + frase;
+  if (!vocesCorte[k]) { vocesCorte[k] = new Audio(d.a + "?v=" + VERSION); vocesCorte[k].preload = "auto"; }
+  return vocesCorte[k];
+}
 let vozCorte = null;                       // el clip de la corte que está sonando
 // TURNO DE PALABRA. En la corte habla uno cada vez y nadie interrumpe a nadie: quien quiere decir algo pide la
 // palabra (pide) y se pone a la cola; lo dice cuando ha acabado el que hablaba (y el Señor Oscuro, si sonaba su voz)
@@ -699,6 +786,7 @@ function pide(a, frase, o = {}) {
   if (!a || !frase) return;
   if (o.unico && (colaCorte.length || !corteLibre(performance.now()))) return;
   const p = { a, frase, n: hoy.n, caduca: performance.now() + (o.aguanta ?? 6000), vale: o.vale, luego: o.luego };
+  clipDe(a, frase);                        // si tiene voz, que se vaya cargando mientras espera turno
   if (o.antes) colaCorte.unshift(p); else colaCorte.push(p);
 }
 function daLaPalabra(t) {                  // cada fotograma: si está libre el turno, habla el siguiente de la cola
@@ -880,9 +968,9 @@ function dice(quien, frase, t, deCorte = false) {
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
   const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); juego.appendChild(e);
   const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
-  const voz = VOZ_DE[quien.id], v = voz && vocesCorte[voz] && vocesCorte[voz][frase];
+  const v = clipDe(quien, frase);
   if (v) {                                 // tiene voz grabada: suena, y el bocadillo va a su compás
-    const d = DICHO[voz][frase], fin = b.h.cuando[b.h.cuando.length - 1] || 1;
+    const d = DICHO[VOZ_DE[quien.id]][frase], fin = b.h.cuando[b.h.cuando.length - 1] || 1;
     b.h.cuando = b.h.cuando.map(c => c * d.ms * 0.88 / fin);
     b.hasta = Math.max(b.hasta, t + d.ms + 900); b.voz = v; b.boca = d.boca;
     if (vozCorte) vozCorte.pause();
@@ -940,7 +1028,7 @@ function murmura(t, dt) {
 }
 const arrancaBso = e => {
   if (e.target !== zonaMusicos && conMusica) bso.play().catch(() => {});
-  fuego.play().catch(() => {});
+  fuego.play().catch(() => {}); sonido();
   murmullo.play().then(() => { removeEventListener("pointerdown", arrancaBso); removeEventListener("keydown", arrancaBso); }).catch(() => {});
 };
 addEventListener("pointerdown", arrancaBso); addEventListener("keydown", arrancaBso);
@@ -1235,9 +1323,9 @@ const A_ENFRENTADA = 0.12;                 // probabilidad de que una petición 
 const ESPERA_CADENA = 3;                   // peticiones que pasan antes de que vuelva el siguiente capítulo de una cadena
 const SILENCIO_GUARDIAS = 14000;           // ms que los guardias se quedan en la sala cuando el Señor pide silencio
 const J = typeof JORNADA !== "undefined" ? JORNADA : { edictos: [], rachas: {}, consejos: {}, corte: [], enfrentadas: [] };
-const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, enfrentadas: 0, registro: [], audiencias: {} });
+const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, enfrentadas: 0, registro: [], gastos: [], audiencias: {} });
 const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
-  archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, razas: {}, edictos: [] } });
+  archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] } });
 // La partida se guarda sola (día, mazmorra, cadenas, lealtades y archivo). Un día a medias se empieza de nuevo.
 const PRUEBA = new URLSearchParams(location.search).get("prueba");
 const CLAVE_PARTIDA = "heyking.partida" + (PRUEBA === null ? "" : ".prueba" + PRUEBA);   // ?prueba (o ?prueba=2…): partida aparte, para probar sin tocar la buena
@@ -1266,9 +1354,15 @@ function pintaDia() {
 const quitaCorte = () => { bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; }); };
 const dicho = (a, frase, ms = 0, o) => { const n = hoy.n; setTimeout(() => { if (hoy.n === n) pide(a, frase, o); }, ms); };   // pide la palabra al cabo de ms
 const capaEdicto = document.getElementById("edicto"), hojaEdicto = document.getElementById("edictoHoja");
+const MS_ENROLLA = 230;                    // lo que tarda un pergamino en enrollarse al cerrarlo
+function enrolla(capa, luego) {            // se enrolla hacia arriba y desaparece; `luego`, cuando ya no está
+  if (capa.hidden || capa.classList.contains("fuera")) { if (luego) luego(); return; }
+  capa.classList.add("fuera");
+  setTimeout(() => { capa.hidden = true; capa.classList.remove("fuera"); if (luego) luego(); }, MS_ENROLLA);
+}
 function quitaEdicto() {                   // leído: se abre la puerta y empieza la audiencia
   if (!anuncio) return;
-  anuncio = null; capaEdicto.hidden = true;
+  anuncio = null; enrolla(capaEdicto);
   llegada = performance.now() + 900 + amanecen();
 }
 // Mientras entran los primeros, comentan el día dos de los goblins secretarios, uno detrás de otro (nunca a la vez).
@@ -1295,6 +1389,8 @@ function estampa(d) {
 
 function empiezaDia() {
   hoy = nuevoHoy(); racha = { d: null, n: 0 }; cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
+  const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
+  if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
   edicto = J.edictos.length ? J.edictos[(partida.dia * 7 + 3) % J.edictos.length] : null;   // cada día uno distinto, sin repetir hasta dar la vuelta
   if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
   const v = actor("verdugo");
@@ -1307,7 +1403,7 @@ function empiezaDia() {
   hojaEdicto.querySelector(".dia").replaceChildren(`Día ${partida.dia}${falta ? ` de ${DIAS}` : ""}`, Object.assign(document.createElement("small"), { textContent: falta ? "para las elecciones" : "de mandato" }));
   for (const [clase, texto] of [["titulo", edicto ? "Edicto del día" : ""], ["texto", edicto ? edicto.texto : ""]]) hojaEdicto.querySelector("." + clase).textContent = texto;
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
-  capaEdicto.hidden = false;
+  capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;
   llegada = Infinity;
 }
 
@@ -1361,9 +1457,22 @@ function aconseja(p) {
 // otro de esa raza, avisa de adónde lleva insistir. Como mucho habla uno de los dos, y solo si no habla otro. Frases en contenido/jornada.js.
 const TEMAS_DINERO = ["subvención", "pensiones", "impuestos", "paga", "tesoro", "multas", "seguros", "herencia"];
 const SUENA_A_DINERO = /subvenci|pensi[oó]n|indemniz|reembols|sueldo|salario|jornal|presupuesto|financ|monedas?|impuesto|tribut|exenci|\bbeca|compensaci|costee|\barca\b|tesoro|préstamo|deuda|multa/i;
+const esDeDinero = c => (c.pide.temas || []).some(x => TEMAS_DINERO.includes(x)) || SUENA_A_DINERO.test(c.pide.texto);
+// Lo que le cuesta al arca una sentencia (precios en JORNADA.arca): { concepto, monedas }, o null si no cuesta nada.
+// Denegar no cuesta. Se apunta en hoy.gastos y se ve tocando al tesorero.
+function cuesta(c, d) {
+  const A = J.arca || {}, precios = A.conceder || {};
+  if (d === "conceder" && esDeDinero(c)) {
+    const tema = (c.pide.temas || []).find(x => precios[x]) || "otro";
+    return precios[tema] ? { concepto: (A.concepto || {})[tema] || "Gasto concedido", monedas: precios[tema] } : null;
+  }
+  if (d === "mazmorra" && A.mazmorra) return { concepto: "Sopa y paja del preso, por hoy", monedas: A.mazmorra };
+  if (d === "matar" && A.matar) return { concepto: "Impuestos que ya no pagará", monedas: A.matar };
+  return null;
+}
 function opinan(c, d) {
   const T = J.tesoro || {}, P = J.politica || {}, temas = c.pide.temas || [];
-  const deDinero = temas.some(x => TEMAS_DINERO.includes(x)) || SUENA_A_DINERO.test(c.pide.texto);
+  const deDinero = esDeDinero(c);
   const gasto = d === "conceder" ? (deDinero ? [T[temas.find(x => T[x])] || T.conceder, 0.9] : null)
               : d === "mazmorra" ? [T.mazmorra, 0.4] : d === "matar" ? [T.matar, 0.3] : deDinero ? [T.ahorro, 0.3] : null;
   const lleva = hoy.registro.filter(r => r.raza === c.nombre && r.d === d).length;      // contando esta
@@ -1390,6 +1499,8 @@ function anota(c, d, t) {
     if (!cumple) { dicho(actor("escriba"), "¡CONTRA EL EDICTO!", 250); hablaLaCorte = true; }
   }
   hoy.registro.push({ n, d, raza: c.nombre, quien: c.pide.quien || "", texto: c.pide.texto, cumple });
+  const gasto = cuesta(c, d);
+  if (gasto) hoy.gastos.push({ d, quien: c.pide.quien || c.nombre, ...gasto });
   if (c.consejo) {
     const { quien } = c.consejo, hecho = c.consejo.d === d, l = ((J.consejos || {}).respuesta || {})[quien];
     partida.lealtad[quien] += hecho ? 1 : -1;
@@ -1482,36 +1593,44 @@ function finJornada(t) {
   dicho(actor("escriba"), "¡SE LEVANTA LA SESIÓN!");
 }
 function siguienteDia() {
-  acta = false; libro.hidden = true; pausado = false;
+  acta = false; libro.hidden = true; libro.classList.remove("fuera"); pausado = false;
   partida.archivo.dias++; partida.dia++;
+  partida.archivo.gastado = (partida.archivo.gastado || 0) + gastadoHoy();   // el día se cierra: sus gastos pasan al archivo
   partida.presos.splice(0, SUELTAN);       // amanece: salen los que más tiempo llevan
   empiezaDia();
 }
 
-// --- El libro del escriba: se abre tocando al escriba. Registro del día, mazmorra, corte y archivo del reino.
+// --- Los papeles de la corte: cada uno enseña los suyos cuando se le toca. El escriba, su libro (lo de hoy y el
+// archivo del reino); el verdugo, la mazmorra; el político, cómo está la corte; el tesorero, las cuentas del arca
+// (lo que ha costado dinero hoy). Todo sale en el mismo pergamino (#libro): `cuaderno` dice de quién es el que está
+// abierto y LIBROS qué hojas tiene. El acta del final del día es el libro del escriba.
 const libro = document.getElementById("libro"), libroPestanas = document.getElementById("libroPestanas"), libroHoja = document.getElementById("libroHoja");
 const libroCierra = document.getElementById("libroCierra"), zonaEscriba = document.getElementById("zonaEscriba");
-const PESTANAS = [["hoy", "Hoy"], ["mazmorra", "Mazmorra"], ["corte", "Corte"], ["archivo", "Archivo"]];
+const PESTANAS = [["hoy", "Hoy"], ["mazmorra", "Mazmorra"], ["corte", "Corte"], ["arca", "Arca"], ["archivo", "Archivo"]];
+const LIBROS = { escriba: ["hoy", "archivo"], verdugo: ["mazmorra"], politico: ["corte"], tesorero: ["arca"] };
+const gastadoHoy = () => hoy.gastos.reduce((s, g) => s + g.monedas, 0);
 const HUMOR_REINA = ["La Reina ya no os mira ni para discutir.", "La Reina frunce el ceño cada vez que habláis.", "La Reina os observa y calla.", "La Reina os sonríe de medio lado.", "La Reina presume de marido ante las visitas."];
 const HUMOR_VISIR = ["El visir ha dejado de dar consejos. Mala señal.", "El visir toma notas que no enseña.", "El visir espera su momento.", "El visir asiente antes de que acabéis las frases.", "El visir os es leal. Hoy."];
-let pestana = "hoy", acta = false, borrar = false;
+let pestana = "hoy", cuaderno = "escriba", acta = false, borrar = false;
 const el = (tag, clase, txt) => { const e = document.createElement(tag); if (clase) e.className = clase; if (txt !== undefined) e.textContent = txt; return e; };
-function abreLibro(cual, esActa) {
+function abreLibro(cual, esActa, de = "escriba") {
   if (!libro.hidden && !esActa) return;
-  quitaEdicto(); pestana = cual || "hoy"; acta = !!esActa; borrar = false; pausado = true; libro.hidden = false;
+  libro.classList.remove("fuera"); quitaEdicto(); pestana = cual || "hoy"; cuaderno = de; acta = !!esActa; borrar = false; pausado = true; libro.hidden = false;
   pintaLibro();
 }
-function cierraLibro() {
-  if (acta) { siguienteDia(); return; }
-  libro.hidden = true; pausado = false;
+function cierraLibro() {                   // se enrolla y, si era el acta del día, amanece el siguiente
+  if (libro.classList.contains("fuera")) return;
+  enrolla(libro, () => { if (acta) siguienteDia(); else pausado = false; });
 }
 function pintaLibro() {
-  libroPestanas.replaceChildren(...PESTANAS.map(([id, nombre]) => {
+  const hojas = PESTANAS.filter(([id]) => LIBROS[cuaderno].includes(id));
+  libroPestanas.hidden = hojas.length < 2;                 // con una sola hoja no hacen falta pestañas
+  libroPestanas.replaceChildren(...hojas.map(([id, nombre]) => {
     const b = el("button", id === pestana ? "activa" : "", nombre);
     b.onclick = () => { pestana = id; borrar = false; pintaLibro(); };
     return b;
   }));
-  libroCierra.textContent = acta ? "Día siguiente" : "Cerrar el libro";
+  libroCierra.textContent = acta ? "Día siguiente" : cuaderno === "escriba" ? "Cerrar el libro" : "Cerrar";
   const h = [], linea = (txt, clase) => h.push(el("p", clase, txt));
   const humor = (v, l) => l[v <= -3 ? 0 : v < 0 ? 1 : v === 0 ? 2 : v < 3 ? 3 : 4];
   if (pestana === "hoy") {
@@ -1530,6 +1649,7 @@ function pintaLibro() {
       h.push(p);
     }
     if (!hoy.registro.length) linea("Aún no hay nada que anotar.", "gris");
+    if (acta && hoy.gastos.length) { linea("El arca", "sub"); linea(`Hoy han salido ${gastadoHoy()} monedas. El tesorero tiene la cuenta.`); }
   } else if (pestana === "mazmorra") {
     linea("Mazmorra", "titulo");
     linea(`${partida.presos.length} de ${CELDAS} celdas ocupadas`, "centro");
@@ -1544,7 +1664,25 @@ function pintaLibro() {
     if (actor("visir")) { linea("El visir", "sub"); linea(humor(partida.lealtad.visir, HUMOR_VISIR)); }
     linea("El verdugo", "sub");
     linea(verdugoDeBaja ? "De tarde libre hasta mañana. Con masaje." : hachaSegura ? "La próxima cabeza es suya. Lo tiene por escrito." : hoy.matar ? `Hoy van ${hoy.matar} ${hoy.matar === 1 ? "ejecución" : "ejecuciones"} entre el rayo y él.` : "Afila el hacha y mira el reloj de arena.");
-    linea("El bufón", "sub"); linea(hoy.audiencias.chiste ? "Ya ha pedido la palabra hoy." : "Ensaya en voz baja.");
+    if (actor("bufon")) { linea("El bufón", "sub"); linea(hoy.audiencias.chiste ? "Ya ha pedido la palabra hoy." : "Ensaya en voz baja."); }
+  } else if (pestana === "arca") {
+    const R = J.arca || {}, precios = Object.values(R.conceder || {}), total = gastadoHoy();
+    linea("El arca", "titulo");
+    linea(`Gastado hoy: ${total} ${total === 1 ? "moneda" : "monedas"}`, "centro");
+    linea("Lo que ha costado dinero hoy", "sub");
+    for (const g of [...hoy.gastos].reverse()) {
+      const p = el("p", "asiento");
+      p.append(el("b", "s-" + g.d, SELLOS[g.d][0]), `${g.quien}. ${g.concepto}: `, el("i", "", `${g.monedas} monedas`));
+      h.push(p);
+    }
+    if (!hoy.gastos.length) linea("Hoy no ha salido ni una moneda. De momento.", "gris");
+    linea("Lo que cuesta cada cosa", "sub");
+    if (precios.length) linea(`Conceder algo que se paga con dinero: de ${Math.min(...precios)} a ${Math.max(...precios)} monedas, según el asunto.`);
+    if (R.mazmorra) linea(`Cada preso: ${R.mazmorra} monedas de sopa y paja por cada día que pasa en la mazmorra.`);
+    if (R.matar) linea(`Cada ejecutado: ${R.matar} monedas de impuestos que ya no entran.`);
+    linea("Denegar no cuesta nada. Por eso me gusta.", "gris");
+    linea("Desde que empezó el mandato", "sub");
+    linea(`${(partida.archivo.gastado || 0) + total} monedas gastadas en ${partida.dia} ${partida.dia === 1 ? "día" : "días"}.`);
   } else {
     const A = partida.archivo, razas = Object.entries(A.razas).sort((a, b) => b[1] - a[1]);
     linea("Archivo del reino", "titulo");
@@ -1573,6 +1711,10 @@ function pintaLibro() {
 }
 libroCierra.onclick = cierraLibro;
 zonaEscriba.onclick = () => abreLibro("hoy");
+const zonaVerdugo = document.getElementById("zonaVerdugo"), zonaPolitico = document.getElementById("zonaPolitico"), zonaTesorero = document.getElementById("zonaTesorero");
+zonaVerdugo.onclick = () => { const v = actor("verdugo"); if (v && !v.oculto && !v.ruta.length) abreLibro("mazmorra", false, "verdugo"); };   // si ha salido, no hay a quién tocar
+zonaPolitico.onclick = () => abreLibro("corte", false, "politico");
+zonaTesorero.onclick = () => abreLibro("arca", false, "tesorero");
 const zonaSenor = document.getElementById("zonaSenor");
 zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta cuántos quedan (y el escriba se lo dice)
   if (pausado || anuncio || audiencia || ocupado || cerrando || cerrado || hoy.n >= POR_DIA || performance.now() < preguntaHasta) return;
@@ -1585,12 +1727,13 @@ function colocaSenor() {
   Object.assign(zonaSenor.style, { left: (a.x - a.meta.px / K) / 134 * 100 + "%", top: (a.y - a.meta.h / K) / 240 * 100 + "%", width: a.meta.w / K / 134 * 100 + "%", height: a.meta.h / K / 240 * 100 + "%" });
   zonaSenor.hidden = false;
 }
-function colocaEscriba() {                 // la zona pulsable, encima del escriba y su mesa
-  const a = actor("escriba");
+function colocaZona(zona, id) {             // la zona pulsable, encima del personaje (y de su mesa, si tiene)
+  const a = actor(id);
   if (!a) return;
-  Object.assign(zonaEscriba.style, { left: (a.x - a.meta.px / K) / 134 * 100 + "%", top: (a.y - a.meta.h / K) / 240 * 100 + "%", width: (a.meta.reposo ?? a.meta.w) / K / 134 * 100 + "%", height: a.meta.h / K / 240 * 100 + "%" });
-  zonaEscriba.hidden = false;
+  Object.assign(zona.style, { left: (a.x - a.meta.px / K) / 134 * 100 + "%", top: (a.y - a.meta.h / K) / 240 * 100 + "%", width: (a.meta.reposo ?? a.meta.w) / K / 134 * 100 + "%", height: a.meta.h / K / 240 * 100 + "%" });
+  zona.hidden = false;
 }
+function colocaEscriba() { colocaZona(zonaEscriba, "escriba"); colocaZona(zonaVerdugo, "verdugo"); colocaZona(zonaPolitico, "politico"); colocaZona(zonaTesorero, "tesorero"); }
 
 // ====================================================================================================
 //  BUCLE
@@ -1637,6 +1780,8 @@ function bucle(t) {
     if (suena ? b.boca[Math.floor(ms / PASO_VOZ)] === "1" : !(b.voz && b.voz.ended) && bocaAbierta(b.h, t)) hablan.add(b.quien);
   }
   if (vozCorte && !bocadillos.some(b => b.voz === vozCorte)) { vozCorte.pause(); vozCorte = null; }   // se fue su bocadillo: calla
+  if (lectura && lectura.quien && !conVoz()) lectura.pio = pia(lectura.quien, lectura.h, CADA_PIO_PERGAMINO, lectura.pio ?? 0);   // el soniquete de quien habla
+  for (const b of bocadillos) if (!(b.voz && !b.voz.paused)) b.pio = pia(b.quien, b.h, CADA_PIO, b.pio ?? 0);
   daLaPalabra(t);
   if (preguntaMusica && t > preguntaMusica && tocando() && !anuncio && !cerrando && !ocupado && !bocadillos.some(b => b.deCorte) && !colaCorte.length && !conVoz()) {
     const m = corte.find(a => a.toca && !a.ausente && !a.oculto), frases = J.musica || [];

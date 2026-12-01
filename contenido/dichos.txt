@@ -1,122 +1,463 @@
 # Frases de la corte con voz grabada: archivo de assets/audio <TAB> de quién es la voz <TAB> frase tal cual sale en el bocadillo.
-# La voz: goblin (escriba, político, músico y tesorero comparten voz) o reina. Tras tocar esta lista: python -P tools/dichos.py
-# Las de la Reina las genera y apunta tools/voz_reina.py.
-reina_yo_no_pienso_tocarlo_cari_72c1.m4a	reina	YO NO PIENSO TOCARLO, CARI
-reina_pues_el_mio_es_comodisimo_8c35.m4a	reina	PUES EL MÍO ES COMODÍSIMO, CARI
-reina_cenaras_cuando_acabes_con_todos_fa80.m4a	reina	CENARÁS CUANDO ACABES CON TODOS, AMOR
-reina_te_dije_que_conquistaras_uno_93ff.m4a	reina	TE DIJE QUE CONQUISTARAS UNO MÁS PEQUEÑO
-reina_en_la_tintoreria_cari_tenia_1210.m4a	reina	EN LA TINTORERÍA, CARI. TENÍA SANGRE
-reina_pues_quitatelo_amor_ah_no_e8a9.m4a	reina	PUES QUÍTATELO, AMOR. AH, NO, QUE NO SALE
-reina_descansaras_cuando_seas_un_espectro_9a28.m4a	reina	DESCANSARÁS CUANDO SEAS UN ESPECTRO, CARI
-reina_lo_prometiste_en_la_boda_3245.m4a	reina	LO PROMETISTE EN LA BODA, CARI
-reina_te_miro_como_me_da_788b.m4a	reina	TE MIRO COMO ME DA LA GANA, CARI
-reina_no_te_miro_a_ti_4467.m4a	reina	NO TE MIRO A TI. MIRO LA COLA QUE QUEDA
-reina_asi_miraba_mi_madre_y_df8a.m4a	reina	ASÍ MIRABA MI MADRE. Y CONQUISTÓ TRES REINOS
-reina_no_me_des_ideas_amor_d960.m4a	reina	NO ME DES IDEAS, AMOR
-reina_daselo_que_me_da_pena_719d.m4a	reina	DÁSELO, QUE ME DA PENA
-reina_yo_se_lo_daria_cari_e447.m4a	reina	YO SE LO DARÍA, CARI
-reina_ni_se_te_ocurra_amor_e9d8.m4a	reina	NI SE TE OCURRA, AMOR
-reina_dile_que_no_y_ya_1397.m4a	reina	DILE QUE NO Y YA ESTÁ
-reina_me_cae_mal_fulminalo_4c6f.m4a	reina	ME CAE MAL. FULMÍNALO
-reina_a_este_rayo_cari_4dc2.m4a	reina	A ESTE, RAYO, CARI
-reina_al_sotano_y_que_piense_72c2.m4a	reina	AL SÓTANO, Y QUE PIENSE
-reina_encierralo_un_ratito_04ed.m4a	reina	ENCIÉRRALO UN RATITO
-reina_asi_me_gusta_de6d.m4a	reina	ASÍ ME GUSTA
-reina_que_bien_me_escuchas_2078.m4a	reina	QUÉ BIEN ME ESCUCHAS
-reina_ya_no_me_escuchas_6282.m4a	reina	YA NO ME ESCUCHAS
-reina_luego_hablamos_cari_d569.m4a	reina	LUEGO HABLAMOS, CARI
-reina_con_la_venia_7e84.m4a	reina	¡CON LA VENIA!
-reina_lo_quiero_verde_9b4e.m4a	reina	LO QUIERO VERDE
-reina_duermes_en_la_torre_9c81.m4a	reina	DUERMES EN LA TORRE
-reina_falta_mucho_para_la_cena_449c.m4a	reina	¿FALTA MUCHO PARA LA CENA?
-reina_este_trono_es_mas_bajo_5be9.m4a	reina	ESTE TRONO ES MÁS BAJO QUE EL TUYO.
-reina_me_aburro_fulmina_a_alguien_e614.m4a	reina	ME ABURRO. FULMINA A ALGUIEN.
-reina_esa_antorcha_esta_torcida_3926.m4a	reina	ESA ANTORCHA ESTÁ TORCIDA.
-reina_tu_escriba_me_mira_raro_c7e0.m4a	reina	TU ESCRIBA ME MIRA RARO.
-reina_cuanta_gente_y_que_poca_ce95.m4a	reina	CUÁNTA GENTE Y QUÉ POCA ROPA BUENA.
-reina_me_voy_bueno_me_quedo_f941.m4a	reina	ME VOY. BUENO, ME QUEDO UN RATO.
-reina_has_visto_al_visir_yo_f1c8.m4a	reina	¿HAS VISTO AL VISIR? YO TAMPOCO. MALO.
-reina_sientate_recto_que_te_miran_e64a.m4a	reina	SIÉNTATE RECTO, QUE TE MIRAN.
-reina_hoy_vienen_muchos_esqueletos_no_3fa3.m4a	reina	HOY VIENEN MUCHOS ESQUELETOS, ¿NO?
-reina_mi_madre_viene_el_jueves_f49a.m4a	reina	MI MADRE VIENE EL JUEVES. AVISADO ESTÁS.
-reina_ese_bicho_de_la_pared_b4bb.m4a	reina	ESE BICHO DE LA PARED ME CAE BIEN.
-reina_querido_te_estas_ablandando_d4f6.m4a	reina	QUERIDO, TE ESTÁS ABLANDANDO.
-reina_otra_vez_si_luego_se_2b0c.m4a	reina	¿OTRA VEZ SÍ? LUEGO SE ACOSTUMBRAN.
-reina_mi_madre_ya_me_lo_7257.m4a	reina	MI MADRE YA ME LO ADVIRTIÓ: ES BUENO.
-reina_que_generoso_que_asco_f202.m4a	reina	QUÉ GENEROSO. QUÉ ASCO.
-reina_a_mi_nunca_me_concedes_4047.m4a	reina	A MÍ NUNCA ME CONCEDES NADA.
-reina_eso_lo_pagamos_nosotros_lo_38d0.m4a	reina	ESO LO PAGAMOS NOSOTROS, ¿LO SABES?
-reina_anota_escriba_hoy_ha_sonreido_b480.m4a	reina	ANOTA, ESCRIBA: HOY HA SONREÍDO.
-reina_por_menos_fulminaste_a_mi_9504.m4a	reina	POR MENOS FULMINASTE A MI PRIMO.
-reina_el_mal_ya_no_es_16b3.m4a	reina	EL MAL YA NO ES LO QUE ERA.
-reina_muy_bien_y_lo_mio_69be.m4a	reina	MUY BIEN. ¿Y LO MÍO PARA CUÁNDO?
-reina_que_no_se_entere_el_1983.m4a	reina	QUE NO SE ENTERE EL OTRO REINO.
-reina_me_gusta_no_se_por_1c66.m4a	reina	ME GUSTA. NO SÉ POR QUÉ, PERO ME GUSTA.
-reina_un_dia_te_van_a_289a.m4a	reina	UN DÍA TE VAN A PEDIR EL TRONO.
-reina_vaya_hoy_has_desayunado_bien_5d76.m4a	reina	VAYA, HOY HAS DESAYUNADO BIEN.
-reina_concedido_concedido_que_ordinariez_7812.m4a	reina	CONCEDIDO, CONCEDIDO… ¡QUÉ ORDINARIEZ!
-reina_si_yo_fuera_senor_oscuro_11a3.m4a	reina	SI YO FUERA SEÑOR OSCURO… EN FIN.
-reina_te_van_a_perder_el_cd17.m4a	reina	TE VAN A PERDER EL MIEDO, CARIÑO.
-reina_ese_me_caia_bien_raro_5586.m4a	reina	ESE ME CAÍA BIEN. RARO EN MÍ.
-reina_aplaudo_porque_toca_no_por_c99d.m4a	reina	APLAUDO PORQUE TOCA, NO POR GANAS.
-reina_ves_cuando_quieres_eres_un_91b1.m4a	reina	¿VES? CUANDO QUIERES, ERES UN ENCANTO.
-reina_bien_dicho_que_trabaje_757e.m4a	reina	BIEN DICHO. QUE TRABAJE.
-reina_yo_le_habria_dicho_que_a08d.m4a	reina	YO LE HABRÍA DICHO QUE NO MÁS ALTO.
-reina_pobre_en_fin_que_hay_645d.m4a	reina	POBRE. EN FIN, ¿QUÉ HAY DE CENAR?
-reina_no_pues_a_mi_me_bce0.m4a	reina	¿NO? PUES A MÍ ME PARECÍA RAZONABLE.
-reina_asi_me_gusta_firme_y_6d0e.m4a	reina	ASÍ ME GUSTA: FIRME Y ANTIPÁTICO.
-reina_se_ha_ido_sin_hacer_8ef1.m4a	reina	SE HA IDO SIN HACER REVERENCIA.
-reina_ni_que_fueramos_una_beneficencia_62cb.m4a	reina	NI QUE FUÉRAMOS UNA BENEFICENCIA.
-reina_lo_mismo_me_dijiste_de_5463.m4a	reina	LO MISMO ME DIJISTE DE LA BODA.
-reina_ese_vuelve_manana_ya_veras_3e6a.m4a	reina	ESE VUELVE MAÑANA, YA VERÁS.
-reina_tanto_no_cansa_querido_d28b.m4a	reina	TANTO NO CANSA, QUERIDO.
-reina_un_no_elegante_casi_me_a38f.m4a	reina	UN NO ELEGANTE. CASI ME EMOCIONO.
-reina_a_veces_un_no_es_a4de.m4a	reina	A VECES UN NO ES UN REGALO. HOY NO.
-reina_mira_que_carita_ha_puesto_397c.m4a	reina	MIRA QUÉ CARITA HA PUESTO. DELICIOSO.
-reina_eso_que_se_busque_otro_093c.m4a	reina	ESO, QUE SE BUSQUE OTRO SEÑOR OSCURO.
-reina_denegar_es_gratis_me_encanta_9c69.m4a	reina	DENEGAR ES GRATIS. ME ENCANTA.
-reina_que_peticion_mas_vulgar_por_8c12.m4a	reina	QUÉ PETICIÓN MÁS VULGAR, POR FAVOR.
-reina_yo_no_digo_nada_pero_c5f3.m4a	reina	YO NO DIGO NADA, PERO LO HABRÍA DADO.
-reina_otro_disgustado_ya_van_cuarenta_fa62.m4a	reina	OTRO DISGUSTADO. YA VAN CUARENTA.
-reina_has_estado_seco_como_tu_dd73.m4a	reina	HAS ESTADO SECO. COMO TU MADRE.
-reina_no_es_no_lo_aprendio_9fd3.m4a	reina	NO ES NO. LO APRENDIÓ DE MÍ.
-reina_la_alfombra_querido_la_alfombra_34da.m4a	reina	¡LA ALFOMBRA, QUERIDO, LA ALFOMBRA!
-reina_otra_vez_ceniza_en_mi_f089.m4a	reina	OTRA VEZ CENIZA EN MI VESTIDO.
-reina_avisa_antes_que_me_despeinas_e3e7.m4a	reina	AVISA ANTES, QUE ME DESPEINAS.
-reina_ese_no_habia_hecho_nada_63f7.m4a	reina	ESE NO HABÍA HECHO NADA. EN FIN.
-reina_que_mirada_asi_me_enamoraste_593f.m4a	reina	QUÉ MIRADA. ASÍ ME ENAMORASTE.
-reina_era_necesario_si_claro_que_7752.m4a	reina	¿ERA NECESARIO? SÍ, CLARO QUE SÍ.
-reina_luego_no_hay_quien_pague_0d93.m4a	reina	LUEGO NO HAY QUIEN PAGUE IMPUESTOS.
-reina_huele_a_pollo_que_hambre_d542.m4a	reina	HUELE A POLLO. QUÉ HAMBRE ME ENTRA.
-reina_el_tercero_de_hoy_te_98b6.m4a	reina	EL TERCERO DE HOY. TE NOTO TENSO.
-reina_a_ese_le_debia_dinero_5cba.m4a	reina	A ESE LE DEBÍA DINERO. GRACIAS.
-reina_barred_eso_antes_de_la_984e.m4a	reina	BARRED ESO ANTES DE LA CENA.
-reina_con_lo_que_cuesta_criar_9250.m4a	reina	CON LO QUE CUESTA CRIAR UN SÚBDITO.
-reina_menos_rayos_y_mas_dialogo_9724.m4a	reina	MENOS RAYOS Y MÁS DIÁLOGO. ES BROMA.
-reina_me_has_dejado_sorda_del_ffa5.m4a	reina	ME HAS DEJADO SORDA DEL OJO.
-reina_un_dia_te_vas_a_d448.m4a	reina	UN DÍA TE VAS A QUEDAR BIZCO.
-reina_las_botas_estan_bien_me_4548.m4a	reina	LAS BOTAS ESTÁN BIEN. ME LAS QUEDO.
-reina_no_mires_asi_a_mi_bd52.m4a	reina	NO MIRES ASÍ A MI MADRE EL JUEVES.
-reina_te_has_quedado_a_gusto_f47f.m4a	reina	¿TE HAS QUEDADO A GUSTO? PUES YA ESTÁ.
-reina_que_pena_tenia_buena_letra_42b3.m4a	reina	QUÉ PENA. TENÍA BUENA LETRA.
-reina_asi_no_llegamos_al_censo_ff06.m4a	reina	ASÍ NO LLEGAMOS AL CENSO, CARIÑO.
-reina_la_mazmorra_esta_llena_te_c4b8.m4a	reina	LA MAZMORRA ESTÁ LLENA, TE LO DIJE.
-reina_a_ese_ponedle_celda_interior_dfba.m4a	reina	A ESE PONEDLE CELDA INTERIOR.
-reina_otro_inquilino_que_no_paga_a5cc.m4a	reina	OTRO INQUILINO QUE NO PAGA.
-reina_que_le_den_sopa_la_9e5c.m4a	reina	QUE LE DEN SOPA. LA DE AYER.
-reina_llevadlo_despacio_que_lo_vea_6eb9.m4a	reina	LLEVADLO DESPACIO, QUE LO VEA BIEN.
-reina_alli_abajo_hay_mas_gente_f0b4.m4a	reina	ALLÍ ABAJO HAY MÁS GENTE QUE ARRIBA.
-reina_mi_madre_visita_el_jueves_baf2.m4a	reina	MI MADRE VISITA EL JUEVES. JUNTADLOS.
-reina_ni_matas_ni_perdonas_que_1433.m4a	reina	NI MATAS NI PERDONAS. QUÉ TIBIEZA.
-reina_guardia_espalda_recta_al_arrastrar_a6c4.m4a	reina	GUARDIA, ESPALDA RECTA AL ARRASTRAR.
-reina_a_la_sombra_que_aqui_dc1d.m4a	reina	A LA SOMBRA, QUE AQUÍ SOBRA.
-reina_ya_veremos_que_hacemos_con_da45.m4a	reina	YA VEREMOS QUÉ HACEMOS CON ÉL. O NO.
-reina_ese_canta_ponedlo_lejos_de_ace8.m4a	reina	ESE CANTA. PONEDLO LEJOS DE MI TORRE.
-reina_la_llave_no_la_pierdas_4af7.m4a	reina	LA LLAVE NO LA PIERDAS OTRA VEZ.
-reina_un_anito_alli_y_sale_22ec.m4a	reina	UN AÑITO ALLÍ Y SALE HECHO UN SOL.
-reina_que_manera_de_llenar_el_5515.m4a	reina	QUÉ MANERA DE LLENAR EL SÓTANO.
-reina_se_lo_ha_tomado_bien_b4a5.m4a	reina	SE LO HA TOMADO BIEN. SOSPECHOSO.
-reina_habra_que_ampliar_otra_derrama_18bb.m4a	reina	HABRÁ QUE AMPLIAR. OTRA DERRAMA.
-reina_a_pan_y_agua_bueno_d0e5.m4a	reina	A PAN Y AGUA. BUENO, A AGUA.
-reina_no_lo_junteis_con_el_ad19.m4a	reina	NO LO JUNTÉIS CON EL BARDO. ES CRUEL.
-reina_me_da_pena_ya_se_1105.m4a	reina	ME DA PENA. YA SE ME HA PASADO.
+# La voz: goblin (escriba, político, músico y tesorero comparten voz). Tras tocar esta lista: python -P tools/dichos.py
+# Las de los goblins las genera y apunta tools/voz_goblin.py.
+goblin_mi_senor_desde_que_votan_9695.m4a	goblin	Mi señor, desde que votan. Fue idea vuestra
+goblin_mi_malignidad_desde_el_edicto_65d2.m4a	goblin	Mi malignidad, desde el edicto doce. Lo firmasteis
+goblin_vuestra_oscuridad_las_sabandijas_tambien_a1e1.m4a	goblin	Vuestra Oscuridad, las sabandijas también tributan
+goblin_mi_senor_yo_no_yo_f664.m4a	goblin	Mi señor, yo no. Yo soy de letras
+goblin_mi_malignidad_despedimos_al_de_5f5c.m4a	goblin	Mi malignidad, despedimos al de la limpieza. Ahorro
+goblin_mi_senor_vos_firmasteis_puertas_d553.m4a	goblin	Mi señor, vos. Firmasteis «puertas abiertas»
+goblin_mi_malignidad_cada_uno_de_78fc.m4a	goblin	Mi malignidad, cada uno de esos es un voto
+goblin_mi_malignidad_porque_los_muertos_29ba.m4a	goblin	Mi malignidad, porque los muertos no pagan impuestos
+goblin_mi_senor_porque_los_muertos_787e.m4a	goblin	Mi señor, porque los muertos no votan. Aún
+goblin_mi_tenebroso_senor_serian_demasiadas_09b1.m4a	goblin	Mi tenebroso señor, serían demasiadas actas de defunción
+goblin_mi_senor_un_cojin_no_e57b.m4a	goblin	Mi señor, un cojín no entra en el presupuesto
+goblin_mi_malignidad_son_calaveras_no_579f.m4a	goblin	Mi malignidad, son calaveras. No dan más de sí
+goblin_mi_senor_faltan_2_subditos_cfba.m4a	goblin	Mi señor, faltan 2 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_3_subditos_1946.m4a	goblin	Mi señor, faltan 3 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_4_subditos_0a48.m4a	goblin	Mi señor, faltan 4 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_5_subditos_b87f.m4a	goblin	Mi señor, faltan 5 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_6_subditos_60c7.m4a	goblin	Mi señor, faltan 6 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_7_subditos_c449.m4a	goblin	Mi señor, faltan 7 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_8_subditos_2dc0.m4a	goblin	Mi señor, faltan 8 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_9_subditos_e9e3.m4a	goblin	Mi señor, faltan 9 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_10_subditos_51b4.m4a	goblin	Mi señor, faltan 10 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_11_subditos_0818.m4a	goblin	Mi señor, faltan 11 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_12_subditos_978b.m4a	goblin	Mi señor, faltan 12 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_13_subditos_d559.m4a	goblin	Mi señor, faltan 13 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_14_subditos_0a36.m4a	goblin	Mi señor, faltan 14 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_15_subditos_2a1b.m4a	goblin	Mi señor, faltan 15 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_16_subditos_5bca.m4a	goblin	Mi señor, faltan 16 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_17_subditos_9f9f.m4a	goblin	Mi señor, faltan 17 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_18_subditos_f5a8.m4a	goblin	Mi señor, faltan 18 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_19_subditos_7def.m4a	goblin	Mi señor, faltan 19 súbditos. Y luego, la cena
+goblin_mi_malignidad_hoy_hay_sopa_75e6.m4a	goblin	Mi malignidad, hoy hay sopa. Es lo que da el arca
+goblin_mi_senor_tiemblan_igual_mirad_48bb.m4a	goblin	Mi señor, tiemblan igual. Mirad qué letra traen
+goblin_mi_malignidad_el_formulario_asusta_f4f3.m4a	goblin	Mi malignidad, el formulario asusta más que la maza
+goblin_vuestra_oscuridad_cada_formulario_lleva_f453.m4a	goblin	Vuestra Oscuridad, cada formulario lleva tasa. Cobramos
+goblin_mi_senor_las_tapiasteis_en_ff13.m4a	goblin	Mi señor, las tapiasteis en el último asedio
+goblin_mi_malignidad_yo_creia_que_7881.m4a	goblin	Mi malignidad, yo creía que era el político
+goblin_mi_senor_conquistar_es_facil_1044.m4a	goblin	Mi señor, conquistar es fácil. Lo difícil es gobernar
+goblin_mi_malignidad_para_esto_y_967b.m4a	goblin	Mi malignidad, para esto y para 2 más
+goblin_mi_malignidad_para_esto_y_8ab9.m4a	goblin	Mi malignidad, para esto y para 3 más
+goblin_mi_malignidad_para_esto_y_d130.m4a	goblin	Mi malignidad, para esto y para 4 más
+goblin_mi_malignidad_para_esto_y_b2c4.m4a	goblin	Mi malignidad, para esto y para 5 más
+goblin_mi_malignidad_para_esto_y_d6aa.m4a	goblin	Mi malignidad, para esto y para 6 más
+goblin_mi_malignidad_para_esto_y_4d2a.m4a	goblin	Mi malignidad, para esto y para 7 más
+goblin_mi_malignidad_para_esto_y_803e.m4a	goblin	Mi malignidad, para esto y para 8 más
+goblin_mi_malignidad_para_esto_y_e596.m4a	goblin	Mi malignidad, para esto y para 9 más
+goblin_mi_malignidad_para_esto_y_2eee.m4a	goblin	Mi malignidad, para esto y para 10 más
+goblin_mi_malignidad_para_esto_y_0ad6.m4a	goblin	Mi malignidad, para esto y para 11 más
+goblin_mi_malignidad_para_esto_y_ac05.m4a	goblin	Mi malignidad, para esto y para 12 más
+goblin_mi_malignidad_para_esto_y_739f.m4a	goblin	Mi malignidad, para esto y para 13 más
+goblin_mi_malignidad_para_esto_y_15c1.m4a	goblin	Mi malignidad, para esto y para 14 más
+goblin_mi_malignidad_para_esto_y_6f10.m4a	goblin	Mi malignidad, para esto y para 15 más
+goblin_mi_malignidad_para_esto_y_5f02.m4a	goblin	Mi malignidad, para esto y para 16 más
+goblin_mi_malignidad_para_esto_y_9874.m4a	goblin	Mi malignidad, para esto y para 17 más
+goblin_mi_malignidad_para_esto_y_1902.m4a	goblin	Mi malignidad, para esto y para 18 más
+goblin_mi_malignidad_para_esto_y_dc68.m4a	goblin	Mi malignidad, para esto y para 19 más
+goblin_mi_senor_a_mi_no_86cc.m4a	goblin	Mi señor, a mí no. El vino ya viene de camino
+goblin_mi_malignidad_a_mi_tampoco_411d.m4a	goblin	Mi malignidad, a mí tampoco: yo solo toco
+goblin_mi_senor_y_alteza_pregunto_9c4b.m4a	goblin	Mi señor, ¿y «Alteza»? Pregunto por un amigo
+goblin_mi_malignidad_apuntado_majestad_mazmorra_16ae.m4a	goblin	Mi malignidad, apuntado: «Majestad», mazmorra
+goblin_mi_senor_hoy_en_dia_7be1.m4a	goblin	Mi señor, hoy en día viene a ser lo mismo
+goblin_mi_malignidad_el_funcionario_soy_1dd0.m4a	goblin	Mi malignidad, el funcionario soy yo. Vos firmáis
+goblin_vuestra_oscuridad_el_funcionario_al_0fdc.m4a	goblin	Vuestra Oscuridad, el funcionario al menos cobra
+goblin_mi_senor_la_llevais_puesta_034f.m4a	goblin	Mi señor, la lleváis puesta
+goblin_mi_malignidad_la_empenamos_era_91e0.m4a	goblin	Mi malignidad, la empeñamos. Era algo temporal
+goblin_mi_senor_aguantad_asi_hasta_4caa.m4a	goblin	Mi señor, aguantad así hasta las elecciones
+goblin_mi_malignidad_que_se_os_5ec2.m4a	goblin	Mi malignidad, que se os pase pronto: sale caro
+goblin_vuestra_oscuridad_lo_apunto_por_edc4.m4a	goblin	Vuestra Oscuridad, lo apunto por si no se repite
+goblin_mi_senor_apuntado_vendran_igual_2c1e.m4a	goblin	Mi señor, apuntado. Vendrán igual
+goblin_mi_malignidad_eso_mismo_apunte_54ea.m4a	goblin	Mi malignidad, eso mismo apunté ayer
+goblin_vuestra_oscuridad_lo_apunto_no_559e.m4a	goblin	Vuestra Oscuridad, lo apunto. No servirá de nada
+goblin_mi_senor_lo_pone_el_a746.m4a	goblin	Mi señor, lo pone el formulario. Casilla uno
+goblin_mi_malignidad_probaron_eh_tu_81b7.m4a	goblin	Mi malignidad, probaron «Eh, tú» y acabó mal
+goblin_mi_senor_porque_oh_afina_4b51.m4a	goblin	Mi señor, porque «Oh» afina mejor que «Eh»
+goblin_mi_senor_eso_es_la_be41.m4a	goblin	Mi señor, eso es la cabeza. El yelmo no duele
+goblin_mi_malignidad_toco_mas_bajito_486b.m4a	goblin	Mi malignidad, ¿toco más bajito?
+goblin_mi_senor_consta_folio_tres_39fc.m4a	goblin	Mi señor, consta. Folio tres, con buena letra
+goblin_mi_malignidad_por_eso_lo_76df.m4a	goblin	Mi malignidad, por eso lo llaman «legislatura»
+goblin_mi_senor_para_eso_estoy_434f.m4a	goblin	Mi señor, para eso estoy yo. ¿Otra pieza?
+goblin_mi_senor_las_cartas_tendria_c520.m4a	goblin	Mi señor, las cartas tendría que leerlas yo
+goblin_mi_malignidad_cada_carta_es_a219.m4a	goblin	Mi malignidad, cada carta es un cuervo. Sale caro
+goblin_vuestra_oscuridad_al_votante_le_2dee.m4a	goblin	Vuestra Oscuridad, al votante le gusta veros el yelmo
+goblin_mi_senor_el_mal_no_e314.m4a	goblin	Mi señor, el mal no tiene vacaciones. Lo miré
+goblin_mi_malignidad_descansar_no_da_689a.m4a	goblin	Mi malignidad, descansar no da monedas. Seguid
+goblin_mi_senor_la_sopa_fria_4ac5.m4a	goblin	Mi señor, la sopa fría alimenta igual y ahorra leña
+goblin_mi_malignidad_quedan_2_subditos_d209.m4a	goblin	Mi malignidad, quedan 2 súbditos y una sopa
+goblin_mi_malignidad_quedan_3_subditos_a4e0.m4a	goblin	Mi malignidad, quedan 3 súbditos y una sopa
+goblin_mi_malignidad_quedan_4_subditos_7933.m4a	goblin	Mi malignidad, quedan 4 súbditos y una sopa
+goblin_mi_malignidad_quedan_5_subditos_b795.m4a	goblin	Mi malignidad, quedan 5 súbditos y una sopa
+goblin_mi_malignidad_quedan_6_subditos_7c37.m4a	goblin	Mi malignidad, quedan 6 súbditos y una sopa
+goblin_mi_malignidad_quedan_7_subditos_238b.m4a	goblin	Mi malignidad, quedan 7 súbditos y una sopa
+goblin_mi_malignidad_quedan_8_subditos_1af3.m4a	goblin	Mi malignidad, quedan 8 súbditos y una sopa
+goblin_mi_malignidad_quedan_9_subditos_dc33.m4a	goblin	Mi malignidad, quedan 9 súbditos y una sopa
+goblin_mi_malignidad_quedan_10_subditos_b078.m4a	goblin	Mi malignidad, quedan 10 súbditos y una sopa
+goblin_mi_malignidad_quedan_11_subditos_4da9.m4a	goblin	Mi malignidad, quedan 11 súbditos y una sopa
+goblin_mi_malignidad_quedan_12_subditos_b73a.m4a	goblin	Mi malignidad, quedan 12 súbditos y una sopa
+goblin_mi_malignidad_quedan_13_subditos_4537.m4a	goblin	Mi malignidad, quedan 13 súbditos y una sopa
+goblin_mi_malignidad_quedan_14_subditos_4556.m4a	goblin	Mi malignidad, quedan 14 súbditos y una sopa
+goblin_mi_malignidad_quedan_15_subditos_befa.m4a	goblin	Mi malignidad, quedan 15 súbditos y una sopa
+goblin_mi_malignidad_quedan_16_subditos_8058.m4a	goblin	Mi malignidad, quedan 16 súbditos y una sopa
+goblin_mi_malignidad_quedan_17_subditos_988a.m4a	goblin	Mi malignidad, quedan 17 súbditos y una sopa
+goblin_mi_malignidad_quedan_18_subditos_8afb.m4a	goblin	Mi malignidad, quedan 18 súbditos y una sopa
+goblin_mi_malignidad_quedan_19_subditos_d0f8.m4a	goblin	Mi malignidad, quedan 19 súbditos y una sopa
+goblin_mi_senor_lo_prometi_yo_8ac0.m4a	goblin	Mi señor, lo prometí yo en vuestro nombre. Campaña
+goblin_mi_malignidad_lo_firmasteis_sin_1575.m4a	goblin	Mi malignidad, lo firmasteis. Sin leerlo, como todo
+goblin_mi_senor_y_res_lo_7cce.m4a	goblin	Mi señor, ¿y «res»? Lo pregunto por el registro
+goblin_mi_malignidad_arrasar_aldeas_baja_9a41.m4a	goblin	Mi malignidad, arrasar aldeas baja la recaudación
+goblin_mi_senor_lo_llamaremos_incidente_8dd7.m4a	goblin	Mi señor, lo llamaremos «incidente bovino»
+goblin_mi_senor_desde_que_tienen_1f4d.m4a	goblin	Mi señor, desde que tienen gremio. Y abogado
+goblin_mi_malignidad_desde_que_aprendieron_3a9a.m4a	goblin	Mi malignidad, desde que aprendieron a escribir
+goblin_vuestra_oscuridad_al_menos_no_af05.m4a	goblin	Vuestra Oscuridad, al menos no piden de comer
+goblin_mi_senor_las_sombras_no_e73d.m4a	goblin	Mi señor, las sombras no saben sellar. Se probó
+goblin_mi_malignidad_las_sombras_al_0dd6.m4a	goblin	Mi malignidad, las sombras al menos no cobran
+goblin_mi_malignidad_solo_la_use_0bcb.m4a	goblin	Mi malignidad, solo la usé de metrónomo
+goblin_mi_senor_la_limpie_yo_d89e.m4a	goblin	Mi señor, la limpié yo. Tenía… restos
+goblin_mi_senor_y_mas_caras_6f1c.m4a	goblin	Mi señor, y más caras. Mucho más caras
+goblin_mi_malignidad_una_guerra_antes_7033.m4a	goblin	Mi malignidad, una guerra antes de votar siempre ayuda
+goblin_mi_senor_los_de_lindes_64c0.m4a	goblin	Mi señor, los de lindes son cuatro de cada diez
+goblin_mi_malignidad_el_linde_es_9cda.m4a	goblin	Mi malignidad, el linde es el terror del campo
+goblin_mi_senor_cada_linde_paga_c297.m4a	goblin	Mi señor, cada linde paga tasa. Dejadlos reñir
+goblin_mi_senor_paciencia_las_elecciones_6d56.m4a	goblin	Mi señor, paciencia. Las elecciones ya llegan
+goblin_mi_malignidad_hay_lista_de_5251.m4a	goblin	Mi malignidad, hay lista de espera. Va despacio
+goblin_mi_senor_despacio_vienen_quedan_680f.m4a	goblin	Mi señor, despacio vienen. Quedan 2
+goblin_mi_senor_despacio_vienen_quedan_50e3.m4a	goblin	Mi señor, despacio vienen. Quedan 3
+goblin_mi_senor_despacio_vienen_quedan_2774.m4a	goblin	Mi señor, despacio vienen. Quedan 4
+goblin_mi_senor_despacio_vienen_quedan_17cc.m4a	goblin	Mi señor, despacio vienen. Quedan 5
+goblin_mi_senor_despacio_vienen_quedan_82af.m4a	goblin	Mi señor, despacio vienen. Quedan 6
+goblin_mi_senor_despacio_vienen_quedan_8d8e.m4a	goblin	Mi señor, despacio vienen. Quedan 7
+goblin_mi_senor_despacio_vienen_quedan_63b2.m4a	goblin	Mi señor, despacio vienen. Quedan 8
+goblin_mi_senor_despacio_vienen_quedan_749c.m4a	goblin	Mi señor, despacio vienen. Quedan 9
+goblin_mi_senor_despacio_vienen_quedan_8dc9.m4a	goblin	Mi señor, despacio vienen. Quedan 10
+goblin_mi_senor_despacio_vienen_quedan_10a0.m4a	goblin	Mi señor, despacio vienen. Quedan 11
+goblin_mi_senor_despacio_vienen_quedan_a397.m4a	goblin	Mi señor, despacio vienen. Quedan 12
+goblin_mi_senor_despacio_vienen_quedan_4c39.m4a	goblin	Mi señor, despacio vienen. Quedan 13
+goblin_mi_senor_despacio_vienen_quedan_cf9a.m4a	goblin	Mi señor, despacio vienen. Quedan 14
+goblin_mi_senor_despacio_vienen_quedan_9753.m4a	goblin	Mi señor, despacio vienen. Quedan 15
+goblin_mi_senor_despacio_vienen_quedan_d877.m4a	goblin	Mi señor, despacio vienen. Quedan 16
+goblin_mi_senor_despacio_vienen_quedan_4ca9.m4a	goblin	Mi señor, despacio vienen. Quedan 17
+goblin_mi_senor_despacio_vienen_quedan_77ef.m4a	goblin	Mi señor, despacio vienen. Quedan 18
+goblin_mi_senor_despacio_vienen_quedan_9aba.m4a	goblin	Mi señor, despacio vienen. Quedan 19
+goblin_mi_malignidad_les_pongo_una_71c7.m4a	goblin	Mi malignidad, les pongo una marcha lenta
+goblin_mi_senor_quedan_2_ade4.m4a	goblin	Mi señor, quedan 2
+goblin_mi_senor_quedan_3_dbce.m4a	goblin	Mi señor, quedan 3
+goblin_mi_senor_quedan_4_38f6.m4a	goblin	Mi señor, quedan 4
+goblin_mi_senor_quedan_5_f8ed.m4a	goblin	Mi señor, quedan 5
+goblin_mi_senor_quedan_6_4068.m4a	goblin	Mi señor, quedan 6
+goblin_mi_senor_quedan_7_ea1a.m4a	goblin	Mi señor, quedan 7
+goblin_mi_senor_quedan_8_3ce4.m4a	goblin	Mi señor, quedan 8
+goblin_mi_senor_quedan_9_4b81.m4a	goblin	Mi señor, quedan 9
+goblin_mi_senor_quedan_10_f48c.m4a	goblin	Mi señor, quedan 10
+goblin_mi_senor_quedan_11_6354.m4a	goblin	Mi señor, quedan 11
+goblin_mi_senor_quedan_12_b8ed.m4a	goblin	Mi señor, quedan 12
+goblin_mi_senor_quedan_13_42a2.m4a	goblin	Mi señor, quedan 13
+goblin_mi_senor_quedan_14_cd44.m4a	goblin	Mi señor, quedan 14
+goblin_mi_senor_quedan_15_58ea.m4a	goblin	Mi señor, quedan 15
+goblin_mi_senor_quedan_16_902f.m4a	goblin	Mi señor, quedan 16
+goblin_mi_senor_quedan_17_2437.m4a	goblin	Mi señor, quedan 17
+goblin_mi_senor_quedan_18_37e6.m4a	goblin	Mi señor, quedan 18
+goblin_mi_senor_quedan_19_5da0.m4a	goblin	Mi señor, quedan 19
+goblin_mi_malignidad_2_los_he_ae0a.m4a	goblin	Mi malignidad, 2. Los he contado dos veces
+goblin_mi_malignidad_3_los_he_b977.m4a	goblin	Mi malignidad, 3. Los he contado dos veces
+goblin_mi_malignidad_4_los_he_905e.m4a	goblin	Mi malignidad, 4. Los he contado dos veces
+goblin_mi_malignidad_5_los_he_90ef.m4a	goblin	Mi malignidad, 5. Los he contado dos veces
+goblin_mi_malignidad_6_los_he_bed2.m4a	goblin	Mi malignidad, 6. Los he contado dos veces
+goblin_mi_malignidad_7_los_he_075c.m4a	goblin	Mi malignidad, 7. Los he contado dos veces
+goblin_mi_malignidad_8_los_he_d8e5.m4a	goblin	Mi malignidad, 8. Los he contado dos veces
+goblin_mi_malignidad_9_los_he_261a.m4a	goblin	Mi malignidad, 9. Los he contado dos veces
+goblin_mi_malignidad_10_los_he_a0a7.m4a	goblin	Mi malignidad, 10. Los he contado dos veces
+goblin_mi_malignidad_11_los_he_214c.m4a	goblin	Mi malignidad, 11. Los he contado dos veces
+goblin_mi_malignidad_12_los_he_561a.m4a	goblin	Mi malignidad, 12. Los he contado dos veces
+goblin_mi_malignidad_13_los_he_d684.m4a	goblin	Mi malignidad, 13. Los he contado dos veces
+goblin_mi_malignidad_14_los_he_b8a3.m4a	goblin	Mi malignidad, 14. Los he contado dos veces
+goblin_mi_malignidad_15_los_he_724e.m4a	goblin	Mi malignidad, 15. Los he contado dos veces
+goblin_mi_malignidad_16_los_he_86eb.m4a	goblin	Mi malignidad, 16. Los he contado dos veces
+goblin_mi_malignidad_17_los_he_2bbf.m4a	goblin	Mi malignidad, 17. Los he contado dos veces
+goblin_mi_malignidad_18_los_he_84ca.m4a	goblin	Mi malignidad, 18. Los he contado dos veces
+goblin_mi_malignidad_19_los_he_42ff.m4a	goblin	Mi malignidad, 19. Los he contado dos veces
+goblin_mi_senor_aun_quedan_2_bce2.m4a	goblin	Mi señor, aún quedan 2. Lo siento
+goblin_mi_senor_aun_quedan_3_ce5e.m4a	goblin	Mi señor, aún quedan 3. Lo siento
+goblin_mi_senor_aun_quedan_4_f3fe.m4a	goblin	Mi señor, aún quedan 4. Lo siento
+goblin_mi_senor_aun_quedan_5_3f6a.m4a	goblin	Mi señor, aún quedan 5. Lo siento
+goblin_mi_senor_aun_quedan_6_c0f6.m4a	goblin	Mi señor, aún quedan 6. Lo siento
+goblin_mi_senor_aun_quedan_7_00ab.m4a	goblin	Mi señor, aún quedan 7. Lo siento
+goblin_mi_senor_aun_quedan_8_beb7.m4a	goblin	Mi señor, aún quedan 8. Lo siento
+goblin_mi_senor_aun_quedan_9_d239.m4a	goblin	Mi señor, aún quedan 9. Lo siento
+goblin_mi_senor_aun_quedan_10_cb03.m4a	goblin	Mi señor, aún quedan 10. Lo siento
+goblin_mi_senor_aun_quedan_11_9993.m4a	goblin	Mi señor, aún quedan 11. Lo siento
+goblin_mi_senor_aun_quedan_12_5e94.m4a	goblin	Mi señor, aún quedan 12. Lo siento
+goblin_mi_senor_aun_quedan_13_7931.m4a	goblin	Mi señor, aún quedan 13. Lo siento
+goblin_mi_senor_aun_quedan_14_8ef3.m4a	goblin	Mi señor, aún quedan 14. Lo siento
+goblin_mi_senor_aun_quedan_15_3320.m4a	goblin	Mi señor, aún quedan 15. Lo siento
+goblin_mi_senor_aun_quedan_16_b7ed.m4a	goblin	Mi señor, aún quedan 16. Lo siento
+goblin_mi_senor_aun_quedan_17_a56c.m4a	goblin	Mi señor, aún quedan 17. Lo siento
+goblin_mi_senor_aun_quedan_18_2974.m4a	goblin	Mi señor, aún quedan 18. Lo siento
+goblin_mi_senor_aun_quedan_19_f614.m4a	goblin	Mi señor, aún quedan 19. Lo siento
+goblin_vuestra_oscuridad_2_mas_y_f05f.m4a	goblin	Vuestra Oscuridad, 2 más y a cenar
+goblin_vuestra_oscuridad_3_mas_y_fcac.m4a	goblin	Vuestra Oscuridad, 3 más y a cenar
+goblin_vuestra_oscuridad_4_mas_y_3413.m4a	goblin	Vuestra Oscuridad, 4 más y a cenar
+goblin_vuestra_oscuridad_5_mas_y_cbfc.m4a	goblin	Vuestra Oscuridad, 5 más y a cenar
+goblin_vuestra_oscuridad_6_mas_y_f45e.m4a	goblin	Vuestra Oscuridad, 6 más y a cenar
+goblin_vuestra_oscuridad_7_mas_y_c458.m4a	goblin	Vuestra Oscuridad, 7 más y a cenar
+goblin_vuestra_oscuridad_8_mas_y_edaa.m4a	goblin	Vuestra Oscuridad, 8 más y a cenar
+goblin_vuestra_oscuridad_9_mas_y_a51d.m4a	goblin	Vuestra Oscuridad, 9 más y a cenar
+goblin_vuestra_oscuridad_10_mas_y_5afd.m4a	goblin	Vuestra Oscuridad, 10 más y a cenar
+goblin_vuestra_oscuridad_11_mas_y_b4c7.m4a	goblin	Vuestra Oscuridad, 11 más y a cenar
+goblin_vuestra_oscuridad_12_mas_y_d11a.m4a	goblin	Vuestra Oscuridad, 12 más y a cenar
+goblin_vuestra_oscuridad_13_mas_y_3d5e.m4a	goblin	Vuestra Oscuridad, 13 más y a cenar
+goblin_vuestra_oscuridad_14_mas_y_d93c.m4a	goblin	Vuestra Oscuridad, 14 más y a cenar
+goblin_vuestra_oscuridad_15_mas_y_d849.m4a	goblin	Vuestra Oscuridad, 15 más y a cenar
+goblin_vuestra_oscuridad_16_mas_y_3d4e.m4a	goblin	Vuestra Oscuridad, 16 más y a cenar
+goblin_vuestra_oscuridad_17_mas_y_8719.m4a	goblin	Vuestra Oscuridad, 17 más y a cenar
+goblin_vuestra_oscuridad_18_mas_y_3c38.m4a	goblin	Vuestra Oscuridad, 18 más y a cenar
+goblin_vuestra_oscuridad_19_mas_y_23fc.m4a	goblin	Vuestra Oscuridad, 19 más y a cenar
+goblin_mi_senor_quedan_2_la_b28f.m4a	goblin	Mi señor, quedan 2. La cola llega hasta el foso
+goblin_mi_senor_quedan_3_la_25b8.m4a	goblin	Mi señor, quedan 3. La cola llega hasta el foso
+goblin_mi_senor_quedan_4_la_6285.m4a	goblin	Mi señor, quedan 4. La cola llega hasta el foso
+goblin_mi_senor_quedan_5_la_6e88.m4a	goblin	Mi señor, quedan 5. La cola llega hasta el foso
+goblin_mi_senor_quedan_6_la_e9b9.m4a	goblin	Mi señor, quedan 6. La cola llega hasta el foso
+goblin_mi_senor_quedan_7_la_bccb.m4a	goblin	Mi señor, quedan 7. La cola llega hasta el foso
+goblin_mi_senor_quedan_8_la_8f17.m4a	goblin	Mi señor, quedan 8. La cola llega hasta el foso
+goblin_mi_senor_quedan_9_la_4150.m4a	goblin	Mi señor, quedan 9. La cola llega hasta el foso
+goblin_mi_senor_quedan_10_la_4e12.m4a	goblin	Mi señor, quedan 10. La cola llega hasta el foso
+goblin_mi_senor_quedan_11_la_7455.m4a	goblin	Mi señor, quedan 11. La cola llega hasta el foso
+goblin_mi_senor_quedan_12_la_6a46.m4a	goblin	Mi señor, quedan 12. La cola llega hasta el foso
+goblin_mi_senor_quedan_13_la_c39c.m4a	goblin	Mi señor, quedan 13. La cola llega hasta el foso
+goblin_mi_senor_quedan_14_la_93a0.m4a	goblin	Mi señor, quedan 14. La cola llega hasta el foso
+goblin_mi_senor_quedan_15_la_0e11.m4a	goblin	Mi señor, quedan 15. La cola llega hasta el foso
+goblin_mi_senor_quedan_16_la_ba27.m4a	goblin	Mi señor, quedan 16. La cola llega hasta el foso
+goblin_mi_senor_quedan_17_la_184d.m4a	goblin	Mi señor, quedan 17. La cola llega hasta el foso
+goblin_mi_senor_quedan_18_la_e40b.m4a	goblin	Mi señor, quedan 18. La cola llega hasta el foso
+goblin_mi_senor_quedan_19_la_6343.m4a	goblin	Mi señor, quedan 19. La cola llega hasta el foso
+goblin_mi_senor_solo_2_ya_f139.m4a	goblin	Mi señor, solo 2. Ya huele a cena
+goblin_mi_senor_solo_3_ya_bc6c.m4a	goblin	Mi señor, solo 3. Ya huele a cena
+goblin_mi_senor_solo_4_ya_2098.m4a	goblin	Mi señor, solo 4. Ya huele a cena
+goblin_mi_senor_solo_5_ya_ccb6.m4a	goblin	Mi señor, solo 5. Ya huele a cena
+goblin_mi_senor_solo_6_ya_fdc9.m4a	goblin	Mi señor, solo 6. Ya huele a cena
+goblin_mi_senor_solo_7_ya_d7fa.m4a	goblin	Mi señor, solo 7. Ya huele a cena
+goblin_mi_senor_solo_8_ya_18d1.m4a	goblin	Mi señor, solo 8. Ya huele a cena
+goblin_mi_senor_solo_9_ya_2e8b.m4a	goblin	Mi señor, solo 9. Ya huele a cena
+goblin_mi_senor_solo_10_ya_df02.m4a	goblin	Mi señor, solo 10. Ya huele a cena
+goblin_mi_senor_solo_11_ya_345d.m4a	goblin	Mi señor, solo 11. Ya huele a cena
+goblin_mi_senor_solo_12_ya_dac0.m4a	goblin	Mi señor, solo 12. Ya huele a cena
+goblin_mi_senor_solo_13_ya_b588.m4a	goblin	Mi señor, solo 13. Ya huele a cena
+goblin_mi_senor_solo_14_ya_2de1.m4a	goblin	Mi señor, solo 14. Ya huele a cena
+goblin_mi_senor_solo_15_ya_677b.m4a	goblin	Mi señor, solo 15. Ya huele a cena
+goblin_mi_senor_solo_16_ya_bb74.m4a	goblin	Mi señor, solo 16. Ya huele a cena
+goblin_mi_senor_solo_17_ya_7817.m4a	goblin	Mi señor, solo 17. Ya huele a cena
+goblin_mi_senor_solo_18_ya_d832.m4a	goblin	Mi señor, solo 18. Ya huele a cena
+goblin_mi_senor_solo_19_ya_9791.m4a	goblin	Mi señor, solo 19. Ya huele a cena
+goblin_mi_malignidad_quedan_2_casi_ce7e.m4a	goblin	Mi malignidad, quedan 2. Casi estamos
+goblin_mi_malignidad_quedan_3_casi_e45f.m4a	goblin	Mi malignidad, quedan 3. Casi estamos
+goblin_mi_malignidad_quedan_4_casi_af37.m4a	goblin	Mi malignidad, quedan 4. Casi estamos
+goblin_mi_malignidad_quedan_5_casi_bd66.m4a	goblin	Mi malignidad, quedan 5. Casi estamos
+goblin_mi_malignidad_quedan_6_casi_5fec.m4a	goblin	Mi malignidad, quedan 6. Casi estamos
+goblin_mi_malignidad_quedan_7_casi_972b.m4a	goblin	Mi malignidad, quedan 7. Casi estamos
+goblin_mi_malignidad_quedan_8_casi_993a.m4a	goblin	Mi malignidad, quedan 8. Casi estamos
+goblin_mi_malignidad_quedan_9_casi_cf3e.m4a	goblin	Mi malignidad, quedan 9. Casi estamos
+goblin_mi_malignidad_quedan_10_casi_606d.m4a	goblin	Mi malignidad, quedan 10. Casi estamos
+goblin_mi_malignidad_quedan_11_casi_fc69.m4a	goblin	Mi malignidad, quedan 11. Casi estamos
+goblin_mi_malignidad_quedan_12_casi_7a9b.m4a	goblin	Mi malignidad, quedan 12. Casi estamos
+goblin_mi_malignidad_quedan_13_casi_b07d.m4a	goblin	Mi malignidad, quedan 13. Casi estamos
+goblin_mi_malignidad_quedan_14_casi_8fc6.m4a	goblin	Mi malignidad, quedan 14. Casi estamos
+goblin_mi_malignidad_quedan_15_casi_fcac.m4a	goblin	Mi malignidad, quedan 15. Casi estamos
+goblin_mi_malignidad_quedan_16_casi_9b84.m4a	goblin	Mi malignidad, quedan 16. Casi estamos
+goblin_mi_malignidad_quedan_17_casi_9479.m4a	goblin	Mi malignidad, quedan 17. Casi estamos
+goblin_mi_malignidad_quedan_18_casi_d9e7.m4a	goblin	Mi malignidad, quedan 18. Casi estamos
+goblin_mi_malignidad_quedan_19_casi_ae13.m4a	goblin	Mi malignidad, quedan 19. Casi estamos
+goblin_mi_senor_queda_uno_5788.m4a	goblin	Mi señor, queda uno
+goblin_mi_malignidad_el_ultimo_lo_71e2.m4a	goblin	Mi malignidad, el último. Lo juro por mi pluma
+goblin_mi_senor_os_gusta_la_5371.m4a	goblin	Mi señor, ¿os gusta la música?
+goblin_mi_malignidad_os_agrada_esta_80b4.m4a	goblin	Mi malignidad, ¿os agrada esta pieza?
+goblin_vuestra_oscuridad_va_bien_asi_2395.m4a	goblin	Vuestra Oscuridad, ¿va bien así la música?
+goblin_mi_senor_es_de_vuestro_1f10.m4a	goblin	Mi señor, ¿es de vuestro gusto? La he compuesto yo
+goblin_esa_subvencion_sale_del_arca_cef1.m4a	goblin	Esa subvención sale del arca, y el arca no es un pozo
+goblin_otra_subvencion_apunto_un_agujero_0fcb.m4a	goblin	Otra subvención: apunto un agujero más en las cuentas
+goblin_subvencionar_es_regalar_con_papeleo_607d.m4a	goblin	Subvencionar es regalar con papeleo. Y lo pago yo.
+goblin_una_pension_se_paga_todos_fabd.m4a	goblin	Una pensión se paga todos los meses. Todos. He hecho la cuenta.
+goblin_otra_pension_el_arca_adelgaza_9127.m4a	goblin	Otra pensión: el arca adelgaza y yo con ella
+goblin_si_le_perdonamos_el_impuesto_3baf.m4a	goblin	Si le perdonamos el impuesto, mañana viene el reino entero a por lo mismo
+goblin_menos_impuestos_es_menos_arca_5fbd.m4a	goblin	Menos impuestos es menos arca. Me duele hasta apuntarlo.
+goblin_las_multas_eran_lo_unico_ead5.m4a	goblin	Las multas eran lo único que entraba solo, y vamos y las perdonamos
+goblin_concedido_y_eso_con_que_bccf.m4a	goblin	Concedido… ¿y eso con qué monedas se paga?
+goblin_eso_le_va_a_costar_411c.m4a	goblin	Eso le va a costar al arca más de lo que parece
+goblin_lo_apunto_en_la_columna_d497.m4a	goblin	Lo apunto en la columna de pérdidas, que ya no cabe
+goblin_cada_concedido_son_monedas_que_2f43.m4a	goblin	Cada «concedido» son monedas que no vuelvo a ver
+goblin_si_pagamos_esto_este_mes_f9fd.m4a	goblin	Si pagamos esto, este mes no hay para velas
+goblin_cada_preso_son_dos_sopas_cf35.m4a	goblin	Cada preso son dos sopas al día, y la sopa no es gratis
+goblin_otro_huesped_abajo_mas_paja_8524.m4a	goblin	Otro huésped abajo: más paja, más sopa, más gasto
+goblin_encerrarlo_sale_mas_caro_que_7c4a.m4a	goblin	Encerrarlo sale más caro que soltarlo. Solo lo digo.
+goblin_ese_pagaba_impuestos_ya_no_ebec.m4a	goblin	Ese pagaba impuestos. Ya no.
+goblin_un_contribuyente_menos_lo_descuento_1ede.m4a	goblin	Un contribuyente menos: lo descuento del presupuesto
+goblin_la_ceniza_no_tributa_y_fb93.m4a	goblin	La ceniza no tributa, y barrerla la pagamos nosotros
+goblin_denegado_el_arca_respira_y_b185.m4a	goblin	Denegado: el arca respira. Y yo también.
+goblin_ni_una_moneda_sale_de_0872.m4a	goblin	Ni una moneda sale de aquí. Así da gusto contar.
+goblin_bien_un_aldeano_contento_son_f7fd.m4a	goblin	Bien: un aldeano contento son seis vecinos tranquilos
+goblin_las_aldeas_lo_contaran_en_c290.m4a	goblin	Las aldeas lo contarán en la taberna, y eso nos conviene
+goblin_las_aldeas_refunfunaran_pero_refunfunar_561a.m4a	goblin	Las aldeas refunfuñarán, pero refunfuñar aún no es delito
+goblin_en_las_aldeas_se_acordaran_9196.m4a	goblin	En las aldeas se acordarán de este «no» cuando toque pagar
+goblin_cada_aldeano_muerto_es_un_2e2c.m4a	goblin	Cada aldeano muerto es un surco sin arar
+goblin_los_aldeanos_son_los_que_1a92.m4a	goblin	Los aldeanos son los que pagan los impuestos
+goblin_en_las_aldeas_ya_te_2e9a.m4a	goblin	En las aldeas ya te llaman cosas, y ninguna es «justo»
+goblin_un_aldeano_preso_no_siembra_09fb.m4a	goblin	Un aldeano preso no siembra, y encima hay que darle sopa
+goblin_en_su_aldea_preguntaran_por_c835.m4a	goblin	En su aldea preguntarán por él en la próxima romería
+goblin_si_se_lo_concedemos_todo_5f2d.m4a	goblin	Si se lo concedemos todo, mañana las aldeas pedirán el doble
+goblin_tanto_mimar_a_los_aldeanos_6362.m4a	goblin	Tanto mimar a los aldeanos pondrá celosos a los orcos
+goblin_con_tantos_noes_las_aldeas_c50a.m4a	goblin	Con tantos noes, las aldeas dejarán de venir… y de pagar
+goblin_si_se_lo_negamos_todo_6d2d.m4a	goblin	Si se lo negamos todo, echarán de menos al rey anterior
+goblin_si_sigues_matando_aldeanos_podria_dca5.m4a	goblin	Si sigues matando aldeanos podría costarnos la cosecha de este año
+goblin_otro_aldeano_mas_y_habra_f4b7.m4a	goblin	Otro aldeano más y habrá que segar el trigo con los guardias
+goblin_a_este_paso_en_invierno_3c0e.m4a	goblin	A este paso, en invierno nos comeremos los discursos
+goblin_si_seguimos_encerrando_aldeanos_quien_380a.m4a	goblin	Si seguimos encerrando aldeanos, ¿quién recogerá la cosecha?
+goblin_media_aldea_en_la_mazmorra_74ba.m4a	goblin	Media aldea en la mazmorra: la otra media dejará de pagar
+goblin_los_clanes_orcos_recordaran_el_8df1.m4a	goblin	Los clanes orcos recordarán el favor: nos conviene tenerlos de buenas
+goblin_un_orco_satisfecho_es_un_a28b.m4a	goblin	Un orco satisfecho es un hacha de nuestro lado
+goblin_el_lider_orco_tomara_nota_086e.m4a	goblin	El líder orco tomará nota de la negativa
+goblin_a_los_orcos_un_no_aa4f.m4a	goblin	A los orcos un «no» les dura poco: luego vuelven con más orcos
+goblin_el_lider_orco_no_estara_5637.m4a	goblin	El líder orco no estará contento con eso
+goblin_los_clanes_cuentan_a_sus_e6cd.m4a	goblin	Los clanes cuentan a sus muertos, y luego vienen a cobrarlos
+goblin_encerrar_a_un_orco_es_9a31.m4a	goblin	Encerrar a un orco es invitar a su clan a venir a buscarlo
+goblin_el_lider_orco_preguntara_por_c934.m4a	goblin	El líder orco preguntará por él. A gritos.
+goblin_si_los_orcos_lo_consiguen_e619.m4a	goblin	Si los orcos lo consiguen todo, creerán que mandan ellos
+goblin_tantos_favores_a_los_orcos_89f8.m4a	goblin	Tantos favores a los orcos pondrán nerviosas a las aldeas
+goblin_con_tantas_negativas_los_orcos_1a99.m4a	goblin	Con tantas negativas, los orcos dejarán de pedir y empezarán a coger
+goblin_el_lider_orco_ya_tiene_3b9f.m4a	goblin	El líder orco ya tiene una lista de agravios. Es larga.
+goblin_si_sigues_matando_orcos_nos_5c4e.m4a	goblin	Si sigues matando orcos nos quedaremos sin ejército para la próxima guerra
+goblin_otro_orco_mas_y_los_0281.m4a	goblin	Otro orco más y los clanes cruzarán el río, y no de visita
+goblin_con_tantos_orcos_presos_la_0812.m4a	goblin	Con tantos orcos presos, la mazmorra ya parece un cuartel enemigo
+goblin_si_seguimos_encerrando_orcos_el_6267.m4a	goblin	Si seguimos encerrando orcos, el clan vendrá a por todos a la vez
+goblin_los_nomuertos_son_votantes_muy_3181.m4a	goblin	Los no-muertos son votantes muy fieles: llevan siglos en el censo
+goblin_el_cementerio_entero_hablara_bien_df8e.m4a	goblin	El cementerio entero hablará bien de ti. Bajito, pero bien.
+goblin_los_nomuertos_tienen_toda_la_0e70.m4a	goblin	Los no-muertos tienen toda la eternidad para guardárnosla
+goblin_el_gremio_de_nomuertos_protestara_d815.m4a	goblin	El gremio de no-muertos protestará. Despacio, pero protestará.
+goblin_matar_a_un_muerto_queda_4fda.m4a	goblin	Matar a un muerto queda muy feo en los pregones
+goblin_el_gremio_de_nomuertos_pedira_527e.m4a	goblin	El gremio de no-muertos pedirá explicaciones por escrito
+goblin_un_esqueleto_preso_no_come_ff31.m4a	goblin	Un esqueleto preso no come, pero el cementerio entero se entera
+goblin_los_nigromantes_diran_que_les_88af.m4a	goblin	Los nigromantes dirán que les encerramos la mano de obra
+goblin_si_los_muertos_lo_consiguen_b431.m4a	goblin	Si los muertos lo consiguen todo, los vivos pedirán morirse
+goblin_tanto_favor_a_los_nomuertos_7213.m4a	goblin	Tanto favor a los no-muertos enfadará a los que aún respiran
+goblin_con_tantas_negativas_los_nomuertos_7595.m4a	goblin	Con tantas negativas, los no-muertos volverán a sus tumbas… con nuestros impuestos
+goblin_el_cementerio_ya_murmura_y_e37d.m4a	goblin	El cementerio ya murmura, y son muchísimos más que nosotros
+goblin_si_sigues_deshaciendo_esqueletos_quien_245f.m4a	goblin	Si sigues deshaciendo esqueletos, ¿quién hará el turno de noche?
+goblin_los_nigromantes_cobran_por_cada_7291.m4a	goblin	Los nigromantes cobran por cada uno que hay que volver a levantar
+goblin_si_seguimos_encerrando_esqueletos_nos_dd0a.m4a	goblin	Si seguimos encerrando esqueletos, nos quedamos sin quien trabaje gratis
+goblin_otro_esqueleto_abajo_y_el_9d61.m4a	goblin	Otro esqueleto abajo y el gremio de no-muertos irá a la huelga. Eterna.
+goblin_tener_al_aquelarre_contento_nos_bb8d.m4a	goblin	Tener al aquelarre contento nos ahorra muchas plagas
+goblin_las_brujas_devuelven_los_favores_0c64.m4a	goblin	Las brujas devuelven los favores. A su manera, pero los devuelven.
+goblin_el_aquelarre_se_lo_tomara_80d8.m4a	goblin	El aquelarre se lo tomará como algo personal. Siempre lo hace.
+goblin_decirle_que_no_a_una_8301.m4a	goblin	Decirle que no a una bruja nunca sale gratis
+goblin_el_aquelarre_no_perdona_y_c955.m4a	goblin	El aquelarre no perdona, y maldice con muy buena puntería
+goblin_una_bruja_muerta_son_doce_c156.m4a	goblin	Una bruja muerta son doce brujas enfadadas
+goblin_las_brujas_presas_maldicen_desde_4e9b.m4a	goblin	Las brujas presas maldicen desde dentro: la sopa ya sabe rara
+goblin_el_aquelarre_vendra_a_pedirla_7383.m4a	goblin	El aquelarre vendrá a pedirla. Volando y de noche.
+goblin_si_las_brujas_lo_consiguen_ea20.m4a	goblin	Si las brujas lo consiguen todo, mañana gobernará el aquelarre
+goblin_tanto_favor_a_las_brujas_39dc.m4a	goblin	Tanto favor a las brujas asustará a las aldeas
+goblin_con_tantas_negativas_el_aquelarre_d850.m4a	goblin	Con tantas negativas, el aquelarre dejará de pedir permiso
+goblin_otra_bruja_despechada_y_nos_ed8d.m4a	goblin	Otra bruja despechada y nos lloverán sapos hasta primavera
+goblin_si_sigues_fulminando_brujas_las_b632.m4a	goblin	Si sigues fulminando brujas, las cosechas nacerán malditas
+goblin_otra_bruja_mas_y_el_38bc.m4a	goblin	Otra bruja más y el aquelarre entero nos echará el mal de ojo
+goblin_si_seguimos_encerrando_brujas_la_9f6b.m4a	goblin	Si seguimos encerrando brujas, la mazmorra acabará embrujada
+goblin_con_tantas_brujas_juntas_ahi_8983.m4a	goblin	Con tantas brujas juntas ahí abajo, ya tienen aquelarre propio
+goblin_bien_los_suyos_hablaran_bien_140d.m4a	goblin	Bien: los suyos hablarán bien de nosotros
+goblin_un_favor_hoy_es_un_3a83.m4a	goblin	Un favor hoy es un apoyo mañana
+goblin_los_suyos_tomaran_nota_de_0832.m4a	goblin	Los suyos tomarán nota de la negativa
+goblin_los_suyos_no_estaran_contentos_722b.m4a	goblin	Los suyos no estarán contentos con eso
+goblin_eso_no_nos_hara_mas_59e4.m4a	goblin	Eso no nos hará más queridos
+goblin_los_suyos_preguntaran_por_el_3b6e.m4a	goblin	Los suyos preguntarán por él
+goblin_si_sigues_asi_nos_quedaremos_0d2f.m4a	goblin	Si sigues así nos quedaremos sin súbditos a los que gobernar
+goblin_si_seguimos_asi_habra_mas_5a27.m4a	goblin	Si seguimos así habrá más gente abajo que arriba
+goblin_pluma_mojada_y_hoja_en_eebc.m4a	goblin	Pluma mojada y hoja en blanco. Que pasen
+goblin_edicto_leido_el_que_lo_e47e.m4a	goblin	Edicto leído. El que lo incumpla va a mi lista
+goblin_veinte_subditos_y_un_solo_7d33.m4a	goblin	Veinte súbditos y un solo tintero. Veremos
+goblin_abrid_la_puerta_ya_se_c862.m4a	goblin	Abrid la puerta: ya se les oye quejarse
+goblin_rasca_rasca_09f9.m4a	goblin	RASCA, RASCA
+goblin_siguiente_f39f.m4a	goblin	¿SIGUIENTE?
+goblin_me_duele_la_muneca_2e3d.m4a	goblin	ME DUELE LA MUÑECA
+goblin_falta_un_sello_5813.m4a	goblin	FALTA UN SELLO
+goblin_letra_clara_por_favor_4e6e.m4a	goblin	LETRA CLARA, POR FAVOR
+goblin_este_folio_esta_usado_c0bc.m4a	goblin	ESTE FOLIO ESTÁ USADO
+goblin_hmmm_24b8.m4a	goblin	HMMM
+goblin_tinta_tinta_fbb2.m4a	goblin	TINTA, TINTA…
+goblin_no_me_levanto_eh_58ec.m4a	goblin	NO ME LEVANTO, ¿EH?
+goblin_triplicado_siempre_cc65.m4a	goblin	TRIPLICADO SIEMPRE
+goblin_concedido_que_raro_0205.m4a	goblin	CONCEDIDO… QUÉ RARO
+goblin_apunto_milagro_be66.m4a	goblin	APUNTO: MILAGRO
+goblin_otro_sello_verde_9a24.m4a	goblin	OTRO SELLO VERDE
+goblin_se_acaba_la_tinta_2453.m4a	goblin	SE ACABA LA TINTA
+goblin_bien_por_el_3538.m4a	goblin	¡BIEN POR ÉL!
+goblin_esto_no_cuadra_344c.m4a	goblin	ESTO NO CUADRA
+goblin_ji_ji_que_suerte_3ee2.m4a	goblin	JI, JI, QUÉ SUERTE
+goblin_folio_9412_si_7056.m4a	goblin	FOLIO 9.412: SÍ
+goblin_a_ver_quien_lo_paga_6dd4.m4a	goblin	A VER QUIÉN LO PAGA
+goblin_firmo_y_sello_80ba.m4a	goblin	FIRMO Y SELLO
+goblin_por_triplicado_claro_2c21.m4a	goblin	POR TRIPLICADO, CLARO
+goblin_denegado_como_todo_46b5.m4a	goblin	DENEGADO. COMO TODO
+goblin_tsk_tsk_a877.m4a	goblin	TSK, TSK
+goblin_lo_sabia_e817.m4a	goblin	LO SABÍA
+goblin_otro_no_al_monton_1026.m4a	goblin	OTRO NO AL MONTÓN
+goblin_me_lo_veia_venir_b9ac.m4a	goblin	ME LO VEÍA VENIR
+goblin_apunto_no_973d.m4a	goblin	APUNTO: NO
+goblin_no_rotundo_1fa6.m4a	goblin	NO ROTUNDO
+goblin_a_la_carpeta_roja_7394.m4a	goblin	A LA CARPETA ROJA
+goblin_siguiente_folio_0cfe.m4a	goblin	SIGUIENTE FOLIO
+goblin_que_pena_firme_aqui_54e2.m4a	goblin	QUÉ PENA. FIRME AQUÍ
+goblin_motivo_porque_no_9999.m4a	goblin	MOTIVO: PORQUE NO
+goblin_ay_madre_27bf.m4a	goblin	¡AY, MADRE!
+goblin_no_miro_no_miro_1aba.m4a	goblin	NO MIRO, NO MIRO
+goblin_apunto_ceniza_f76a.m4a	goblin	APUNTO: CENIZA
+goblin_me_tiembla_la_pluma_c2da.m4a	goblin	ME TIEMBLA LA PLUMA
+goblin_como_se_archiva_eso_c239.m4a	goblin	¿CÓMO SE ARCHIVA ESO?
+goblin_baja_en_el_censo_1216.m4a	goblin	BAJA EN EL CENSO
+goblin_glup_7319.m4a	goblin	GLUP
+goblin_esto_mancha_el_folio_1c4c.m4a	goblin	ESTO MANCHA EL FOLIO
+goblin_causa_mirada_3c23.m4a	goblin	CAUSA: MIRADA
+goblin_yo_solo_escribo_eh_4909.m4a	goblin	YO SOLO ESCRIBO, ¿EH?
+goblin_un_expediente_menos_c55d.m4a	goblin	UN EXPEDIENTE MENOS
+goblin_je_je_je_c67a.m4a	goblin	JE, JE, JE
+goblin_tengo_la_llave_78e2.m4a	goblin	TENGO LA LLAVE
+goblin_celda_la_que_quede_1187.m4a	goblin	CELDA… LA QUE QUEDE
+goblin_apunto_a_la_sombra_ce9f.m4a	goblin	APUNTO: A LA SOMBRA
+goblin_otro_para_abajo_a233.m4a	goblin	OTRO PARA ABAJO
+goblin_sin_fecha_de_salida_38f0.m4a	goblin	SIN FECHA DE SALIDA
+goblin_ji_ji_que_cara_f0d3.m4a	goblin	JI, JI, QUÉ CARA
+goblin_firme_aqui_preso_39a2.m4a	goblin	FIRME AQUÍ, PRESO
+goblin_llenita_esta_ya_35be.m4a	goblin	LLENITA ESTÁ YA
+goblin_tintinea_tintinea_7e7f.m4a	goblin	TINTINEA, TINTINEA
+goblin_pension_completa_0505.m4a	goblin	PENSIÓN COMPLETA
+goblin_lo_que_se_sentencie_hoy_5755.m4a	goblin	Lo que se sentencie hoy se recordará en las urnas
+goblin_buen_edicto_dire_que_fue_d336.m4a	goblin	Buen edicto. Diré que fue idea de todos
+goblin_hoy_conviene_no_enfadar_a_baf6.m4a	goblin	Hoy conviene no enfadar a nadie que vote
+goblin_las_encuestas_no_van_bien_4215.m4a	goblin	LAS ENCUESTAS NO VAN BIEN
+goblin_hay_que_pensar_en_las_8d15.m4a	goblin	HAY QUE PENSAR EN LAS ALDEAS
+goblin_los_clanes_estan_inquietos_71d3.m4a	goblin	LOS CLANES ESTÁN INQUIETOS
+goblin_conviene_no_enfadar_al_aquelarre_2c36.m4a	goblin	CONVIENE NO ENFADAR AL AQUELARRE
+goblin_el_gremio_de_nomuertos_observa_8df6.m4a	goblin	EL GREMIO DE NO-MUERTOS OBSERVA
+goblin_todo_tiene_consecuencias_2bba.m4a	goblin	TODO TIENE CONSECUENCIAS
+goblin_esto_lo_apuntan_en_las_9d39.m4a	goblin	ESTO LO APUNTAN EN LAS TABERNAS
+goblin_gobernar_es_contar_enemigos_6937.m4a	goblin	GOBERNAR ES CONTAR ENEMIGOS
+goblin_talan_talan_orden_6992.m4a	goblin	TALÁN, TALÁN: ORDEN
+goblin_el_pueblo_tiene_memoria_poca_f6e7.m4a	goblin	EL PUEBLO TIENE MEMORIA. POCA, PERO TIENE
+goblin_hoy_toco_algo_alegre_o_76e0.m4a	goblin	¿Hoy toco algo alegre o algo de mazmorra?
+goblin_traigo_una_melodia_nueva_dura_9d3d.m4a	goblin	Traigo una melodía nueva. Dura veinte súbditos
+goblin_si_hoy_hay_ejecuciones_toco_6b8b.m4a	goblin	Si hoy hay ejecuciones, toco en menor
+goblin_afinado_mas_o_menos_bae4.m4a	goblin	Afinado. Más o menos
+goblin_el_arca_amanece_llena_a_e8cb.m4a	goblin	El arca amanece llena. A ver cuánto dura
+goblin_hoy_no_se_concede_nada_f9aa.m4a	goblin	Hoy no se concede nada caro. Es una sugerencia
+goblin_he_contado_las_monedas_al_d498.m4a	goblin	He contado las monedas al alba. Están todas. De momento
+goblin_otro_dia_otro_agujero_en_17c4.m4a	goblin	Otro día, otro agujero en las cuentas
+goblin_cada_edicto_gasta_un_pergamino_0c21.m4a	goblin	Cada edicto gasta un pergamino. Lo apunto
+goblin_una_dos_una_dos_87a3.m4a	goblin	UNA, DOS, UNA, DOS…
+goblin_me_falta_una_moneda_c821.m4a	goblin	ME FALTA UNA MONEDA
+goblin_esta_es_falsa_me_la_29fa.m4a	goblin	ESTA ES FALSA. ME LA QUEDO
+goblin_el_oro_no_se_toca_7a98.m4a	goblin	EL ORO NO SE TOCA
+goblin_quien_ha_respirado_aqui_8907.m4a	goblin	¿QUIÉN HA RESPIRADO AQUÍ?
+goblin_cuadra_que_miedo_4fc8.m4a	goblin	CUADRA. QUÉ MIEDO
+goblin_brilla_brilla_b821.m4a	goblin	BRILLA, BRILLA
+goblin_impuesto_por_mirar_4538.m4a	goblin	IMPUESTO POR MIRAR
+goblin_tintinea_distinto_hoy_3940.m4a	goblin	TINTINEA DISTINTO HOY
+goblin_no_es_avaricia_es_orden_721c.m4a	goblin	NO ES AVARICIA, ES ORDEN
+goblin_contra_el_edicto_7be9.m4a	goblin	¡CONTRA EL EDICTO!
+goblin_se_levanta_la_sesion_5877.m4a	goblin	¡SE LEVANTA LA SESIÓN!
+goblin_a_la_corte_no_se_1c81.m4a	goblin	A la corte no se la toca, mi señor. Aún.
