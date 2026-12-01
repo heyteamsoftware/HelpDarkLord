@@ -213,7 +213,7 @@ const ENTRADA = puesto(6);
 // Si el Señor Oscuro tarda en responder sigue entrando gente. Cuando ya no caben en la alfombra se amontonan a
 // los lados del final de la cola y van llenando la sala desde el fondo hacia delante.
 const MINIMA = 4;                          // siempre hay al menos estos esperando
-const PACIENCIA = 7000;                    // ms con una petición sin responder antes de que empiece a llegar más gente
+const PACIENCIA = 10000;                   // ms con una petición sin responder antes de que empiece a llegar más gente
 const ARRIMO = 10;                         // lo más que se adelanta uno del gentío sobre su sitio (unidades nativas)
 const LLEGA = [1500, 3200];                // cada cuánto entra uno mientras nadie responde (ms, al azar entre los dos)
 const LADO = [0.900, 0.436];               // el otro eje del suelo: cruza la alfombra
@@ -1290,7 +1290,7 @@ function decide(d) {
   if (audiencia) { decideCorte(d); return; }               // tiene la palabra un cortesano
   const c = fila[0];
   if (ocupado || cerrando || !c || !c.presentado || c.anda || c.espera > performance.now() || (c.rodilla && c.rodilla.fase === "baja")) return;   // aún arrodillándose: sin pergamino
-  if (d === "mazmorra" && partida.presos.length >= CELDAS) { dicho(actor("guardiaDer") || actor("escriba"), "¡NO CABE NI UNO MÁS!"); return; }
+  if (d === "mazmorra" && partida.presos.length >= CELDAS) { hoy.llena++; dicho(actor("guardiaDer") || actor("escriba"), "¡NO CABE NI UNO MÁS!"); return; }
   ocupado = true;
   if (d !== "matar") levanta(c, performance.now());        // con la sentencia se levanta, mientras cae el sello (sin hacer esperar a nadie)
   reacciona(d);
@@ -1489,9 +1489,9 @@ function edictoDe(dia, baraja) {
   const suyo = J.edictos.find(e => e.dia === de), validos = J.edictos.filter(puedeTocar);
   return suyo && puedeTocar(suyo) ? suyo : validos.length ? validos[(dia * 7 + 3) % validos.length] : null;
 }
-const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, registro: [], gastos: [], audiencias: {} });
+const nuevoHoy = () => ({ n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, reinaDa: 0, reinaSigue: 0, llena: 0, registro: [], gastos: [], audiencias: {} });
 // Lo que lleva la semana (para el consejo de ministros): se suma cada día al cerrarse (ver apuntaSemana).
-const semanaNueva = () => ({ dias: 0, n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, desalojos: 0, gastado: 0, gastoPor: { conceder: 0, mazmorra: 0, matar: 0 }, razas: {} });
+const semanaNueva = () => ({ dias: 0, n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, reinaDa: 0, reinaSigue: 0, llena: 0, desalojos: 0, gastado: 0, gastoPor: { conceder: 0, mazmorra: 0, matar: 0 }, razas: {} });
 const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
   archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] }, semana: semanaNueva(), consejo: null,
   baraja: barajaEdictos() });               // el orden de los edictos de esta partida (ver edictoDe)
@@ -1710,8 +1710,10 @@ function anota(c, d, t) {
   hoy[d]++; turno++; A[d]++; A.razas[c.nombre] = (A.razas[c.nombre] || 0) + 1;
   let cumple = null;
   if (edicto) {
-    cumple = cumpleEdicto(edicto, { ...expediente(c), d, n, anterior: racha.d, musica: tocando() });
+    const x = { ...expediente(c), d, n, anterior: racha.d, musica: tocando() };
+    cumple = cumpleEdicto(edicto, x);
     hoy[cumple ? "cumplidas" : "rotas"]++;
+    if (edicto.reglas.some(r => casa(r.si, x))) hoy.tocadas++;   // las que el edicto tocaba de verdad (el consejo mira solo esas)
     if (!cumple) { dicho(actor("escriba"), "¡CONTRA EL EDICTO!", 250); hablaLaCorte = true; }
   }
   hoy.registro.push({ n, d, raza: c.nombre, quien: c.pide.quien || "", texto: c.pide.texto, cumple });
@@ -1720,6 +1722,7 @@ function anota(c, d, t) {
   if (c.consejo) {
     const { quien } = c.consejo, hecho = c.consejo.d === d, l = ((J.consejos || {}).respuesta || {})[quien];
     partida.lealtad[quien] += hecho ? 1 : -1;
+    if (quien === "reina") { hoy.reinaDa++; if (hecho) hoy.reinaSigue++; }
     if (l && cumple !== false && Math.random() < 0.7) { dicho(actor(quien), azar(l[hecho ? "seguido" : "desoido"]), 1500); hablaLaCorte = "consejo"; }
   }
   if (n % CADA_CUENTA === 0 && n < POR_DIA) {              // toca recuento: cuando acabe quien ya tenía la palabra
@@ -2039,7 +2042,7 @@ let consejoForzado = new URLSearchParams(location.search).has("consejo");
 function apuntaSemana() {                   // el día se cierra: lo suyo, a la cuenta de la semana
   const s = partida.semana || (partida.semana = semanaNueva());
   s.dias++; s.n += hoy.n; s.desalojos += hoy.desalojos || 0;
-  for (const k of ["conceder", "denegar", "matar", "mazmorra", "cumplidas", "rotas"]) s[k] += hoy[k];
+  for (const k of ["conceder", "denegar", "matar", "mazmorra", "cumplidas", "rotas", "tocadas", "reinaDa", "reinaSigue", "llena"]) s[k] = (s[k] || 0) + (hoy[k] || 0);
   for (const g of hoy.gastos) { s.gastado += g.monedas; if (g.d in s.gastoPor) s.gastoPor[g.d] += g.monedas; }
   for (const r of hoy.registro) if (nombres.includes(r.raza) && ["conceder", "denegar", "matar", "mazmorra"].includes(r.d)) {   // solo súbditos, no la corte
     const z = s.razas[r.raza] || (s.razas[r.raza] = { n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0 });
@@ -2048,18 +2051,21 @@ function apuntaSemana() {                   // el día se cierra: lo suyo, a la 
 }
 function hazConsejo(s, semana) {
   const M = J.ministros || {}, parte = d => s.n ? s[d] / s.n : 0;
-  const escriba = parte("matar") >= .35 ? "matar" : parte("conceder") >= .6 ? "conceder" : parte("denegar") >= .6 ? "denegar"
-    : parte("mazmorra") >= .15 ? "mazmorra" : s.rotas > s.cumplidas && s.rotas >= 3 ? "edictos" : "bien";
-  const porDia = s.gastado / Math.max(1, s.dias), causa = ["conceder", "matar", "mazmorra"].reduce((a, b) => s.gastoPor[b] > s.gastoPor[a] ? b : a);
-  const tesorero = porDia >= 60 ? "mucho_" + causa : porDia < 12 ? "ahorro" : "bien";
+  // Umbrales medidos con tools/simulador.js: quien aporrea un botón lo oye la primera semana y al jugador normal le
+  // dicen casi siempre «va bien». La mazmorra no puede pasar de dos al día (CELDAS, SUELTAN): se mira cuántas veces
+  // se ha pulsado con ella llena. Los edictos, solo con las sentencias que el edicto tocaba.
+  const dias = Math.max(1, s.dias), llena = s.llena || 0, tocadas = s.tocadas || 0;
+  const escriba = llena >= 70 ? "mazmorra" : parte("matar") >= .35 ? "matar" : parte("conceder") >= .6 ? "conceder" : parte("denegar") >= .6 ? "denegar"
+    : s.rotas >= 3 && s.rotas > tocadas / 2 ? "edictos" : "bien";
+  const tesorero = s.gastoPor.matar / dias > 120 ? "mucho_matar" : s.gastoPor.conceder / dias > 50 ? "mucho_conceder" : s.gastado / dias < 12 ? "ahorro" : "bien";
   const zs = Object.entries(s.razas).filter(([, z]) => z.n >= 3);
   const mas = f => zs.map(([r, z]) => [r, f(z)]).sort((a, b) => b[1] - a[1])[0] || [null, 0];
   let [raza, v] = mas(z => (z.matar + z.mazmorra) / z.n), politico = v >= .5 ? "maltratada" : null;
   if (!politico) { [raza, v] = mas(z => z.denegar / z.n); politico = v >= .8 ? "ninguneada" : null; }
   if (!politico) { [raza, v] = mas(z => z.conceder / z.n); politico = v >= .8 && zs.length > 1 ? "mimada" : null; }
   if (!politico) { politico = "bien"; raza = null; }
-  const reina = partida.lealtad.reina;
-  const musico = s.desalojos >= 2 ? "desalojos" : reina <= -3 ? "reina_mal" : escriba !== "matar" && parte("matar") >= .25 ? "miedo" : reina >= 3 ? "reina_bien" : "bien";
+  const da = s.reinaDa || 0, caso = da ? (s.reinaSigue || 0) / da : 0;   // la Reina, solo por esta semana: ¿se le hace caso alguna vez?
+  const musico = s.desalojos >= 3 ? "desalojos" : da >= 8 && caso < .1 ? "reina_mal" : escriba !== "matar" && parte("matar") >= .25 ? "miedo" : da >= 4 && caso >= .5 ? "reina_bien" : "bien";
   const pueblo = (M.pueblos || {})[raza] || "los suyos", pon = t => t.replace("{pueblo}", pueblo).replace("{semana}", semana);
   const elige = l => pon(Array.isArray(l) ? l[semana % l.length] : l || "");
   const pasos = [{ titulo: (M.portada || {}).titulo || "Consejo de ministros", texto: pon((M.portada || {}).texto || "") }], avisos = [];
@@ -2070,7 +2076,7 @@ function hazConsejo(s, semana) {
     const tema = que.replace("mucho_", "");     // el escriba y el tesorero pueden quejarse de lo mismo: se recuerda una vez
     if (h.recuerda && avisos.length < 2 && !avisos.some(a => a.tema === tema)) avisos.push({ id: quien + "." + que, tema, raza, recuerda: h.recuerda.map(pon) });   // por orden: sentencias, arca, pueblos, ambiente
   }
-  return { semana, pasos, avisos, reina, visto: false, ultima: null };
+  return { semana, pasos, avisos, visto: false, ultima: null };
 }
 function abreConsejo() {
   if (consejoForzado) {                     // para verlo sin esperar una semana: con lo que lleve la semana o, si no hay nada, el archivo
@@ -2082,16 +2088,18 @@ function abreConsejo() {
   const K = partida.consejo;
   return !!K && abreHojas(K.pasos, () => { K.visto = true; }, "Levantar el consejo");
 }
-// Si hoy ya se está corrigiendo lo que dijo el consejo (mirado con lo que se lleva del día)
+// Si hoy ya se está corrigiendo lo que dijo el consejo: mirado con lo que va del día, llevado a la jornada entera
+// (POR_DIA), y solo desde la sentencia 10 (antes, una racha corta engaña: el simulador lo pillaba celebrando en falso).
+const DESDE_CORRIGE = 10, aDia = (h, x) => x / h.n * POR_DIA;
 const CORREGIDO = {
-  "escriba.conceder": h => h.conceder / h.n < .5, "escriba.denegar": h => h.denegar / h.n < .5, "escriba.matar": h => h.matar / h.n < .2,
-  "escriba.mazmorra": h => h.mazmorra / h.n < .1, "escriba.edictos": h => !h.rotas,
-  "tesorero.mucho_conceder": h => h.gastos.filter(g => g.d === "conceder").reduce((s, g) => s + g.monedas, 0) < 40,
-  "tesorero.mucho_matar": h => h.matar <= 1, "tesorero.mucho_mazmorra": h => h.mazmorra <= 1,
+  "escriba.conceder": h => h.conceder / h.n < .45, "escriba.denegar": h => h.denegar / h.n < .45, "escriba.matar": h => h.matar / h.n < .2,
+  "escriba.mazmorra": h => h.llena <= 2, "escriba.edictos": h => !h.rotas,
+  "tesorero.mucho_conceder": h => aDia(h, h.gastos.filter(g => g.d === "conceder").reduce((s, g) => s + g.monedas, 0)) < 40,
+  "tesorero.mucho_matar": h => aDia(h, h.matar) <= 6,
   "politico.maltratada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),
   "politico.ninguneada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),
   "politico.mimada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d !== "conceder"),
-  "musico.desalojos": h => !h.desalojos, "musico.reina_mal": () => partida.lealtad.reina > partida.consejo.reina, "musico.miedo": h => h.matar / h.n < .15,
+  "musico.desalojos": h => !h.desalojos, "musico.reina_mal": h => h.reinaSigue >= 1, "musico.miedo": h => h.matar / h.n < .15,
 };
 // Como mucho dos veces al día (hacia la sentencia 6 y la 14, nunca cuando le toca el recuento al escriba ni al final),
 // y nunca la misma frase dos veces seguidas. Si ve que ya se corrige, lo celebra una vez y de eso ya no vuelve a hablar.
@@ -2100,7 +2108,7 @@ function recuerdaConsejo(n) {
   if (!avisos.length || hoy.recuerdos >= 2 || n < 6 + 8 * hoy.recuerdos || n % CADA_CUENTA === 0 || n >= POR_DIA - 1) return false;
   const p = actor("politico");
   if (!p || p.oculto || p.ausente) return false;
-  const a = avisos[hoy.recuerdos % avisos.length], ya = (CORREGIDO[a.id] || (() => false))(hoy, a);
+  const a = avisos[hoy.recuerdos % avisos.length], ya = hoy.n >= DESDE_CORRIGE && (CORREGIDO[a.id] || (() => false))(hoy, a);
   if (ya) a.celebrado = true;
   const frases = ((ya ? (J.ministros || {}).mejora : a.recuerda) || []).filter(f => f !== K.ultima);
   if (!frases.length) return false;

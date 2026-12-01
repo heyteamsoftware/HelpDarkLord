@@ -290,10 +290,12 @@ usuario el 01-12-2026: dan consejos sobre qué va bien y qué va mal en el reino
   una portada y un papel por ministro, con él iluminado en la sala y diciéndolo de viva voz. El título dice si lo
   suyo «va bien» o «va mal». Se puede levantar el consejo de un toque. Textos en `contenido/jornada.js`
   (`ministros`); qué mira cada uno, en `hazConsejo` de `sala.html`. En esta primera versión, con lo que el juego
-  ya apunta: el escriba, si una sentencia pasa de la mitad (o los rayos de un tercio) y si se rompen más edictos
-  de los que se cumplen; el tesorero, si se gastan más de 60 monedas al día y en qué; el político, el pueblo peor
-  (o mejor) tratado; el músico, los desalojos, el humor de la Reina y el miedo. Las variables de verdad llegarán
-  cuando exista el simulador.
+  ya apunta: el escriba, si conceder o denegar pasan del 60 % (los rayos, del 35 %), si se pulsa la mazmorra
+  llena más de 70 veces a la semana y si se rompe más de la mitad de lo que el edicto tocaba; el tesorero, si lo
+  concedido pasa de 50 monedas al día o los rayos de 120; el político, el pueblo peor (o mejor) tratado; el músico,
+  3 desalojos o más, si a la Reina no se le hace caso nunca (en la semana) y el miedo. Umbrales medidos con
+  `node tools/simulador.js`: quien aporrea un botón lo oye la primera semana; al jugador normal le dicen «todo va
+  bien» el 92 % de las semanas. Las variables de verdad llegarán con el sistema de las 50.
 
 **2. El goblin político, en la sala, de vez en cuando.** Entre consejo y consejo recuerda los consejos de esa
 semana: solo el más importante o los dos más importantes, como mucho un par de veces por jornada, nunca pisando a

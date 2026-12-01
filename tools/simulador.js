@@ -302,6 +302,7 @@ function juega(estr, semilla, dias, opts = {}) {      // opts: { PACIENCIA, AGUA
       let d = estr.decide(info);
       if (d === "mazmorra" && st.partida.presos.length >= CELDAS) {   // el botón no hace nada: «¡NO CABE NI UNO MÁS!»
         M.bloqueosMazmorra++; bloqueosHoy++;
+        if ("llena" in st.hoy) st.hoy.llena++;   // lo que hace decide() en sala.html al pulsar con la mazmorra llena
         d = estr.siLlena ? estr.siLlena(info) : azarS(BOTONES.filter(b => b !== "mazmorra"));
       }
       const touched = st.edicto && st.edicto.reglas.some(r => api.casa(r.si, x));
@@ -418,6 +419,19 @@ ESTRATEGIAS.forEach((e, k) => {
   resultados[e.id] = [];
   for (let s = 1; s <= SEMILLAS; s++) resultados[e.id].push(juega(e, s, DIAS_JUEGO));
 });
+// Desalojos según lo que tarda el jugador en sentenciar, con la PACIENCIA de sala.html y con otras más largas
+const BARRIDO = { tiempos: [[3, 7], [5, 9], [7, 11], [9, 13], [11, 15], [13, 17]], paciencias: [null, 10000, 12000, 15000] };
+const barrido = [];
+BARRIDO.paciencias.forEach((pac, k) => {
+  progreso(85 + k, `Desalojos con paciencia ${pac || "actual"}`);
+  for (const [a, b] of BARRIDO.tiempos) {
+    const e = { ...ESTRATEGIAS.find(x => x.id === "normal"), id: "barrido", piensa: () => entreS(a, b) };
+    const R = [1, 2, 3].map(sm => juega(e, sm, 28, pac ? { PACIENCIA: pac } : {}));
+    const sem = R.flatMap(r => r.consejos.filter(k => k.semana >= 2));
+    barrido.push({ pac, a, b, porSemana: R.reduce((s, r) => s + r.dias.filter(d => d.dia > 7).reduce((x, d) => x + d.desalojos, 0), 0) / (R.length * 3),
+      musico: sem.filter(k => k.claves.musico === "desalojos").length / Math.max(1, sem.length) });
+  }
+});
 progreso(88, "Escribiendo el informe");
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -433,6 +447,11 @@ const datos0 = datosFrescos();
 const api0 = monta(SRC, EXTRA, { ...datos0 }).api;
 out(`HEY KING · SIMULACIÓN DEL SISTEMA   (${new Date().toISOString().slice(0, 16).replace("T", " ")})`);
 out(`${ESTRATEGIAS.length} jugadores de pega × ${SEMILLAS} semillas × ${SEMANAS} semanas (${DIAS_JUEGO} días, ${api0.POR_DIA} peticiones al día).`);
+out("Cómo: tools/simulador.js saca de sala.html el código de verdad (anota, empiezaDia, siguienteDia, hazConsejo, CORREGIDO, recuerdaConsejo,");
+out("edictoDe, cuesta, peticion, pideLaCorte…) y lo ejecuta con los datos de contenido/. Reimplementado aparte, en pequeño: el flujo del botón");
+out("(decide), quién entra por la puerta, el consejo de la Reina (cuenta si el jugador tarda más de lo que ella tarda en decirlo) y el tiempo de");
+out("la cola (si se tarda más de PACIENCIA entra más gente; a tope AGUANTE ms, desalojo). Sin peticiones enfrentadas; la música, puesta.");
+out("Cada jugador tarda en sentenciar: los que aporrean un botón 1-3 s, el normal 3-9 s, el lento 9-16 s, el del edicto y el del consejo 4-10 s.");
 out(`Constantes leídas de sala.html: POR_DIA ${api0.POR_DIA} · CELDAS ${api0.CELDAS} · SEMANA ${api0.SEMANA} · CADA_CUENTA ${api0.CADA_CUENTA} · RODAJE ${api0.RODAJE} · AFORO ${api0.AFORO} · MINIMA ${api0.MINIMA} · PACIENCIA ${api0.PACIENCIA} ms · AGUANTE ${api0.AGUANTE} ms · A_CONSEJO ${api0.A_CONSEJO}`);
 { const m = (buscaDecl(SRC, "CELDAS") || { texto: "" }).texto.match(/SUELTAN\s*=\s*(\d+)/); out(`SUELTAN ${m ? m[1] : "?"} (presos que salen cada amanecer).`); }
 out(`Código sacado de sala.html: ${SACAR.length} nombres fijos${EXTRA.length ? " + descubiertos: " + EXTRA.join(", ") : ""}.`);
@@ -500,16 +519,77 @@ for (const e of ESTRATEGIAS) {
 out("");
 
 // --- Comprobaciones de las normas y recomendaciones con números
+// --- Semana a semana, con lo que mira hazConsejo (para probar umbrales sin tocar el juego)
+const semanasDe = id => resultados[id].flatMap(r => {
+  const l = [];
+  for (let w = 1; w <= SEMANAS; w++) {
+    const D = r.dias.filter(d => Math.ceil(d.dia / 7) === w), n = D.reduce((s, d) => s + d.conceder + d.denegar + d.matar + d.mazmorra, 0) || 1;
+    const sum = f => D.reduce((s, d) => s + f(d), 0);
+    l.push({ w, n, parte: Object.fromEntries(BOTONES.map(b => [b, sum(d => d[b]) / n])), dia: Object.fromEntries(["conceder", "matar", "mazmorra"].map(c => [c, sum(d => d.gPor[c]) / D.length])),
+      total: sum(d => d.gastado) / D.length, bloqueos: sum(d => d.bloqueos), reinaN: sum(d => d.reinaN), reinaSi: sum(d => d.reinaSi), desalojos: sum(d => d.desalojos), recuerdos: sum(d => d.recuerdos) });
+  }
+  return l;
+});
+const cuantil = (l, q) => { const o = [...l].sort((a, b) => a - b); return o.length ? o[Math.min(o.length - 1, Math.max(0, Math.round(q * (o.length - 1))))] : 0; };
+const W = Object.fromEntries(ESTRATEGIAS.map(e => [e.id, semanasDe(e.id)]));
+const NORMALES = ["normal", "normal_lento", "consejo"], wN = NORMALES.flatMap(id => W[id]);
+out("== LO QUE MIRA EL CONSEJO, POR SEMANA (cuantiles 10 % · 50 % · 90 %) ==");
+out("estrategia                        | monedas/día total | por conceder | por matar | por mazmorra | caso a la Reina (consejos/semana) | mazmorra llena pulsada/semana | recordatorios/semana");
+for (const e of ESTRATEGIAS) {
+  const l = W[e.id], q = f => [0.1, 0.5, 0.9].map(x => Math.round(cuantil(l.map(f), x))).join(" · ");
+  const ratio = l.filter(s => s.reinaN).map(s => 100 * s.reinaSi / s.reinaN);
+  out(`${e.nombre.padEnd(33)} | ${q(s => s.total)} | ${q(s => s.dia.conceder)} | ${q(s => s.dia.matar)} | ${q(s => s.dia.mazmorra)} | ${[0.1, 0.5, 0.9].map(x => Math.round(cuantil(ratio, x))).join(" · ")} % (${Math.round(media(l.map(s => s.reinaN)))}) | ${q(s => s.bloqueos)} | ${q(s => s.recuerdos)}`);
+}
+out("");
+out("== DESALOJOS SEGÚN LO QUE TARDA EL JUGADOR (jugador normal, semanas 2 a 4; el músico se queja con 2 o más a la semana) ==");
+for (const pac of BARRIDO.paciencias) out(`PACIENCIA ${pac || api0.PACIENCIA + " (la de ahora)"} ms: ` + barrido.filter(b => b.pac === pac).map(b => `${b.a}-${b.b} s → ${r1(b.porSemana)}/sem (músico ${Math.round(100 * b.musico)} %)`).join(" · "));
+out("");
+
 out("== ¿CUMPLE LAS NORMAS? ==");
-const fN = fila.find(f => f.e.id === "normal"), fL = fila.find(f => f.e.id === "normal_lento"), fC = fila.find(f => f.e.id === "consejo");
+const fN = fila.find(f => f.e.id === "normal"), fC = fila.find(f => f.e.id === "consejo");
 const ok = (c, t) => out(`${c ? "[SÍ]" : "[NO]"} ${t}`);
 ok(fN.malMedia <= 0.5, `Chill: el jugador normal recibe de media ${r1(fN.malMedia)} «va mal» por consejo (objetivo ≤ 0,5) y «todo va bien» en ${pct(fN.todoBien, fN.n)} de las semanas.`);
 for (const m of MINISTROS) if (fN.porMinistro[m] / fN.n > 0.25) out(`      · el ${m} le riñe al jugador normal en ${pct(fN.porMinistro[m], fN.n)} de las semanas`);
 for (const f of fila.filter(f => f.e.spam)) ok(f.spamOk === f.sem1, `Spam de ${f.e.nombre}: el escriba lo dice la primera semana en ${f.spamOk}/${f.sem1} partidas (${f.escriba1.map(([k, n]) => k + " " + n).join(", ")}).`);
-ok(fila.every(f => f.recMax <= 2), `Recordatorios del político: como mucho ${Math.max(...fila.map(f => f.recMax))} al día (norma: 2).`);
-ok(fila.every(f => !f.seguida), `Nunca la misma frase dos veces seguidas: ${fila.reduce((s, f) => s + f.seguida, 0)} repeticiones seguidas en total.`);
+ok(fila.every(f => f.recMax <= 2), `Recordatorios del político: como mucho ${Math.max(...fila.map(f => f.recMax))} al día (norma: 2). Media del jugador normal: ${r1(fN.recDia)} al día.`);
+const seguidas = fila.reduce((s, f) => s + f.seguida, 0), otraSemana = ESTRATEGIAS.reduce((s, e) => s + resultados[e.id].reduce((x, r) => x + (r.fraseSeguidaOtraSemana || 0), 0), 0);
+ok(!seguidas, `Nunca la misma frase dos veces seguidas en una semana: ${seguidas} veces (y ${otraSemana} veces la última de una semana se repite al empezar la siguiente, con el consejo nuevo).`);
+const cel = ESTRATEGIAS.reduce((a, e) => { for (const r of resultados[e.id]) { a[0] += r.celebra; a[1] += r.celebraFalsa; } return a; }, [0, 0]);
+ok(cel[1] <= cel[0] * 0.2, `Cuando el político celebra que ya se corrige, ¿es verdad al acabar el día? Falsas: ${cel[1]} de ${cel[0]} (${pct(cel[1], cel[0])}).`);
 ok(fC.malMedia <= fN.malMedia, `Hacer caso al consejo mejora: ${r1(fC.malMedia)} «va mal» por consejo frente a ${r1(fN.malMedia)} del normal.`);
+out("");
+
+// --- Recomendaciones, con los números de esta simulación
+out("== RECOMENDACIONES (con los números de esta simulación; no se ha tocado sala.html) ==");
+const spamC = W.solo_conceder, spamM = W.solo_matar, spamZ = [...W.solo_mazmorra, ...W.solo_mazmorra_azar];
+const nC90 = cuantil(wN.map(s => s.dia.conceder), 0.95), sC10 = cuantil(spamC.map(s => s.dia.conceder), 0.05);
+const umbralC = Math.round((nC90 + sC10) / 2 / 5) * 5;
+const nM90 = cuantil(wN.map(s => s.dia.matar), 0.95), sM10 = cuantil(spamM.map(s => s.dia.matar), 0.05);
+const umbralM = Math.max(Math.round((nM90 + sM10) / 2 / 10) * 10, 50);
+const bN = cuantil(wN.map(s => s.bloqueos), 0.95), bZ = cuantil(spamZ.map(s => s.bloqueos), 0.05);
+const umbralB = Math.max(10, Math.round((bN + bZ) / 2 / 5) * 5);
+const ratiosN = wN.filter(s => s.reinaN >= 8).map(s => s.reinaSi / s.reinaN);
+const prueba = R => pct(ratiosN.filter(x => x < R).length, ratiosN.length);
+let k = 1;
+const rec = t => out(`${k++}. ${t}`);
+rec(`EL TESORERO riñe al jugador normal porque suma todo el gasto (umbral 60 monedas/día) y echa la culpa a lo que más pesa. El normal gasta ${Math.round(cuantil(wN.map(s => s.total), 0.5))}/día de mediana (${Math.round(cuantil(wN.map(s => s.dia.conceder), 0.5))} por conceder, ${Math.round(cuantil(wN.map(s => s.dia.matar), 0.5))} por matar y ${Math.round(cuantil(wN.map(s => s.dia.mazmorra), 0.5))} de sopa), casi lo mismo que quien lo concede todo (${Math.round(cuantil(spamC.map(s => s.total), 0.5))}/día): con solo 2 rayos al día le sale «mucho_matar».` +
+  ` Propuesta: mirar cada causa por separado: mucho_conceder si lo concedido pasa de ${umbralC} monedas/día (normal: 95 % de las semanas por debajo de ${Math.round(nC90)}; el que lo concede todo, 95 % por encima de ${Math.round(sC10)}); mucho_matar solo si los rayos pasan de ${umbralM}/día (normal ≤ ${Math.round(nM90)}); y quitar mucho_mazmorra: con ${api0.CELDAS} celdas la sopa no pasa de ${Math.round(cuantil(spamZ.map(s => s.dia.mazmorra), 0.95))}/día ni encerrando a todo el que se puede, y el normal ya llega a ${Math.round(cuantil(wN.map(s => s.dia.mazmorra), 0.5))}.`);
+rec(`EL MÚSICO (la Reina) riñe al jugador normal el ${pct(fN.porMinistro.musico, fN.n)} de las semanas: la lealtad de la Reina es acumulada (nunca vuelve a 0) y quien no la escucha a propósito acierta su consejo por casualidad en un ${Math.round(100 * cuantil(ratiosN, 0.5))} % (le hace caso a ${Math.round(cuantil(wN.map(s => s.reinaSi), 0.5))} de ${Math.round(cuantil(wN.map(s => s.reinaN), 0.5))} a la semana), así que acaba en ${r1(fN.reina)} tras ${SEMANAS} semanas.` +
+  ` Propuesta: que reina_mal mire solo la semana (seguidos/consejos de esos 7 días, con 8 consejos o más) y salte por debajo del 10 % (le saldría al normal en ${prueba(0.10)} de las semanas; con el 15 %, en ${prueba(0.15)}; con el 20 %, en ${prueba(0.20)}). Y que reina_bien salga con el 50 % o más. Si se quiere más chill aún: que la lealtad se acerque a 0 cada amanecer (×0,8).`);
+rec(`LA MAZMORRA no se puede spamear de forma visible: con ${api0.CELDAS} celdas y 2 que salen al amanecer, como mucho entran 2 al día (10 %), por debajo del umbral del escriba (15 %), y el jugador normal llega a lo mismo. El que la aporrea acaba pulsando el botón lleno ${Math.round(cuantil(spamZ.map(s => s.bloqueos), 0.5))} veces a la semana (el normal, ${Math.round(cuantil(wN.map(s => s.bloqueos), 0.5))}), y el consejo le dice otra cosa (lo que haga con el resto: «denegar» o nada).` +
+  ` Propuesta: contar en decide() las pulsaciones con la mazmorra llena (hoy.llena++, a la semana en apuntaSemana) y que el escriba diga «mazmorra» si pasan de ${umbralB} a la semana, mirándolo ANTES que conceder/denegar. El umbral de parte («mazmorra» ≥ 0,15) sobra: nunca se alcanza.`);
+const lento = barrido.filter(b => b.pac === null), primero = lento.find(b => b.musico >= 0.5);
+const buena = BARRIDO.paciencias.filter(Boolean).find(p => barrido.filter(b => b.pac === p && b.a <= 11).every(b => b.musico < 0.25));
+rec(`LOS DESALOJOS castigan al que lee despacio: con PACIENCIA ${api0.PACIENCIA} ms el músico se queja ${primero ? `en cuanto se tarda ${primero.a}-${primero.b} s por petición` : "poco"} (el «normal que lee despacio», ${r1(fila.find(f => f.e.id === "normal_lento").desalojos)} desalojos/semana). Leer una petición, reírse y decidir se lleva fácil 10 s.` +
+  ` Propuesta: ${buena ? `PACIENCIA ${buena} ms (hasta 11-15 s por petición el músico ya no se queja: ${Math.round(100 * (barrido.find(b => b.pac === buena && b.a === 11) || {}).musico)} % de las semanas)` : "PACIENCIA más larga y AGUANTE mayor"}, y que el músico pida 3 desalojos o más en la semana en vez de 2.`);
+const tocaNada = media(fila.map(f => f.ed.sinTocarANadie || 0)), totDias = DIAS_JUEGO * SEMILLAS;
+rec(`LOS EDICTOS: con las 4 hojas que hay (${datos0.nombres.join(", ")}), ${validos.length} de ${datos0.EDICTOS.length} edictos pueden tocar a alguien; el resto se cambia por un sustituto (${pct(fila[0].ed.sustituto || 0, (fila[0].ed.propio || 0) + (fila[0].ed.sustituto || 0) + (fila[0].ed.sinEscrito || 0))} de los días). Aun así, ${pct(tocaNada, totDias)} de los días ninguna de las 20 peticiones casa con el edicto: ese día el edicto no da juego (ni chiste). El jugador que lo ignora cumple igual el ${fN.conformes} de las sentencias; de las que el edicto sí toca, el ${fN.tocadosOk}.` +
+  ` Propuesta: que puedeTocar mire también cuántas peticiones de la baraja casan (p. ej. al menos 1 de cada 20, contando razas, clases y asuntos de las hojas que hay) o que las peticiones de tanda «edicto» entren siempre con su edicto. El escriba («edictos», si se rompen más de los que se cumplen) no salta casi nunca porque toda sentencia que el edicto no toca cuenta como cumplida: mejor contar solo las tocadas (rotas > tocadas/2 y rotas ≥ 3).`);
+rec(`EL POLÍTICO recuerda poco al jugador normal (${r1(fN.recDia)} al día; al que aporrea un botón, 2 al día): los avisos con una sola frase (reina_mal, desalojos, mucho_matar…) solo se pueden decir una vez por semana por la regla de no repetir, y CORREGIDO se mira con el día a medias (en la sentencia 6: «menos de 40 monedas concedidas hoy» casi siempre es verdad tan pronto), así que celebra pronto y se calla: ${pct(cel[1], cel[0])} de las celebraciones no se cumplen al final del día.` +
+  ` Propuesta: 2 o 3 frases por aviso en jornada.js, y CORREGIDO proporcional a lo que va de día (p. ej. tesorero.mucho_conceder: gasto concedido / hoy.n × 20 < ${umbralC}; escriba.X: parte < umbral) y solo a partir de la sentencia 10.`);
+rec(`LO QUE YA FUNCIONA: el spam de conceder, denegar y matar se dice claro la primera semana en todas las partidas (escriba, con la cosilla del goblin), el político nunca pasa de 2 recordatorios al día ni repite frase dentro de la semana, y el político de pueblos no le riñe nunca al jugador normal. Los umbrales del escriba (0,6 · 0,6 · 0,35) dejan en paz al normal (su semana con más rayos: ${Math.round(100 * cuantil(wN.map(s => s.parte.matar), 0.95))} %; con más «sí»: ${Math.round(100 * cuantil(wN.map(s => s.parte.conceder), 0.95))} %).`);
 out("");
 fs.writeFileSync(INFORME, L.join("\n") + "\n");
 console.log(L.join("\n"));
+progreso(100, "Terminado: informe en progreso/simulacion.txt");
 module.exports = { fila, resultados };
