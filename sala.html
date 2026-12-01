@@ -546,8 +546,9 @@ const CORTE = [
   //   visir   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5-6 se tapa los ojos · 7 se frota las manos
   //   verdugo 0-2 quieto · 3 brazos cruzados · 4 levanta el hacha
   //   noble   0-1 quieta · 2 ojos cerrados · 3 aplaude · 4-5 bebe de la copa
+  // (el fotograma 3 de su hoja es otro verdugo, vestido y de brazos cruzados: no se usa, parecía que se cambiaba de ropa)
   { id: "verdugo", hoja: "verdugo", voz: "verdugo", x: 34, y: 112, miraDer: true, parpadea: 1, gestos: [[2, 900]], habladora: 0.2,
-    reaccion: { conceder: [[3, 1200]], denegar: [[3, 900]], matar: [[4, 500], [0, 200], [4, 800]], mazmorra: [[4, 900]] } },
+    reaccion: { conceder: [[2, 1200]], denegar: [[2, 900]], matar: [[4, 500], [0, 200], [4, 800]], mazmorra: [[4, 900]] } },
   { id: "noble", hoja: "noble", voz: "noble", x: 27, y: 114, parpadea: 2, respira: 1, gestos: [[4, 600, 5, 900]], habladora: 0.2,
     reaccion: { conceder: [[2, 1000]], denegar: veces(2, [3, 280], [0, 140]), matar: [[5, 500], [4, 400], [5, 700]], mazmorra: [[4, 500], [5, 700]] } },
   { id: "visir", hoja: "visir", voz: "visir", x: 43, y: 106, parpadea: 2, gestos: [[7, 1400], [1, 600]], habladora: 0.2,
