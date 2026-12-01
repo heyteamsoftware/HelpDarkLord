@@ -71,6 +71,18 @@
   #libroHoja .asiento i { color: #b3242f; font-style: normal; }
   .s-conceder { color: #1f7a33; } .s-denegar { color: #b3242f; } .s-matar { color: #6b1220; } .s-mazmorra { color: #3d566b; }
   #libroHoja .peligro { display: block; margin: calc(var(--u) * 6) auto 0; background: transparent; border: calc(var(--u) * .5) solid #b3242f; color: #b3242f; padding: calc(var(--u) * 1.4) calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); }
+  /* El edicto del día: un pergamino grande en primer plano, con la sala oscurecida detrás. Se quita de un toque. */
+  #edicto { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(13, 10, 18, .74); cursor: pointer;
+            -webkit-tap-highlight-color: transparent; }
+  #edicto[hidden] { display: none; }
+  #edictoHoja { width: 94%; border-style: solid; border-width: calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10);
+                border-image: url(assets/iso/pergamino.png) 12 22 15 fill / calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10) stretch; image-rendering: pixelated;
+                color: #2a1b12; font-weight: 700; text-transform: uppercase; text-align: center; animation: desenrolla .28s steps(5); }
+  @keyframes desenrolla { from { transform: scaleY(.08); opacity: .4; } }
+  #edictoHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 4); }
+  #edictoHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 4); border-top: calc(var(--u) * .5) solid #8a1a1a; }
+  #edictoHoja .texto { font-size: calc(var(--u) * 7.6); line-height: 1.16; letter-spacing: .02em; }
+  #edictoHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; }
   #libroCierra { border: 0; border-top: calc(var(--u) * .7) solid #3b2616; background: #3b2616; color: #f6ecc9; padding: calc(var(--u) * 2.8) 0; font-size: calc(var(--u) * 4.6); }
 </style>
 </head>
@@ -88,6 +100,9 @@
   <button id="zonaEscriba" aria-label="Abrir el libro del escriba" hidden></button>
   <div id="dia"></div>
   <span id="celdas"></span>
+  <div id="edicto" hidden role="button" aria-label="Edicto del día: toca para empezar">
+    <div id="edictoHoja"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div>
+  </div>
   <div id="libro" hidden>
     <div id="libroPestanas"></div>
     <div id="libroHoja"></div>
@@ -118,7 +133,8 @@ const HUECO = 8;                           // aire de más entre el que pide y e
 // guardias se adelantan a empujar. [hueco, separación] según el caso: 0 sin guardias · 1 cordón · 2 cordón adelantado
 const FILA_CORDON = [[HUECO, SEP], [44, 11], [49, 10]];
 let hueco = HUECO, sep = SEP;
-const puesto = i => { const d = i ? hueco + sep * i : 0; return [CABEZA[0] - DIR[0] * d, CABEZA[1] - DIR[1] * d]; };
+let sinCabeza = false;                     // al acabar la jornada nadie tiene la palabra: el primero también se echa atrás con los demás
+const puesto = i => { const d = i || sinCabeza ? hueco + sep * i : 0; return [CABEZA[0] - DIR[0] * d, CABEZA[1] - DIR[1] * d]; };
 const LINEA = 5;                           // los que caben en fila sobre la alfombra; los demás se amontonan detrás
 const ENTRADA = puesto(6);
 // Si el Señor Oscuro tarda en responder sigue entrando gente. Cuando ya no caben en la alfombra se amontonan a
@@ -456,31 +472,38 @@ const EN_LINEA = [24, 10, -4, -18];        // los cuatro de lado a lado, de abaj
 const FORMACION = EN_LINEA.map(b => enSuelo(-27, b));      // donde forman, justo por detrás del que tiene la palabra
 const BARRIDO = EN_LINEA.map(b => enSuelo(-56, b));        // hasta donde avanzan echando a la gente
 let desalojando = false, llenoDesde = 0;
-function desaloja(t) {
+let finDeDia = false;                      // el desalojo en marcha es el de cierre de jornada: se van todos y luego se abre el acta
+function desaloja(t, fin = false) {
   const cuatro = ["refuerzoA", "refuerzoC", "refuerzoD", "refuerzoB"].map(actor);
-  if (cuatro.some(a => !a) || cuatro.some(a => a.refuerzo && (a.ausente || a.ruta.length))) return;   // los del cordón aún no están en su sitio
-  desalojando = true;
+  if (cuatro.some(a => !a)) return false;
+  if (fin ? cuatro.some(a => a.ruta.length) : cuatro.some(a => a.refuerzo && (a.ausente || a.ruta.length))) return false;   // aún van de camino
+  desalojando = true; finDeDia = fin;
   const esquina = RUTA.mazmorra[0];
   bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
-  dice(cuatro[0], azar(VOCES_DESALOJO), t, true);
+  if (fin) { sinCabeza = true; reforzado = true; cordon(true); }          // todos atrás, también el que iba a hablar
+  else dice(cuatro[0], azar(VOCES_DESALOJO), t, true);
   fila.forEach((c, i) => { if (i && Math.random() < 0.4) { c.gesto = "tiembla"; c.hasta = t + 12000; } });   // algunos se lo ven venir, pero nadie se va todavía
   let faltan = cuatro.length;
   const formado = () => {                  // ya están los cuatro en fila: alabardas abajo todos a una... y adelante
     if (--faltan) return;
+    if (fin) dice(cuatro[0], azar(VOCES_DESALOJO), performance.now(), true);
     cuatro.forEach(a => { a.cola = veces(2, ...AMENAZA).map(q => [...q]); a.hasta = 0; a.ocupado = true; });
     setTimeout(() => barre(cuatro), 900);
   };
   cuatro.forEach((a, i) => {
-    a.prisa = 1.7; a.carga = false; a.cola = []; a.hasta = 0; a.ausente = false;
-    a.ruta = a.refuerzo ? [[...FORMACION[i], formado]] : [[esquina[0] + 2 + i * 7, esquina[1] + i * 2], [...FORMACION[i], formado]];
+    const deFuera = a.ausente;             // los que esperan fuera entran doblando la esquina; los del cordón, desde donde estén
+    a.prisa = 1.7; a.carga = false; a.adelantado = false; a.cola = []; a.hasta = 0; a.ausente = false;
+    a.ruta = deFuera ? [[esquina[0] + 2 + i * 7, esquina[1] + i * 2], [...FORMACION[i], formado]] : [[...FORMACION[i], formado]];
   });
+  return true;
 }
 function barre(cuatro) {
   const t = performance.now();
-  partida.archivo.desalojos++; guarda();
+  if (!finDeDia) { partida.archivo.desalojos++; guarda(); }
   if (fila[0]) { fila[0].gesto = null; fila[0].hasta = 0; }
   // la gente sale por delante de la línea: primero los que la tienen más cerca, y nadie se queda a esperarla
-  fila.splice(1).sort((a, b) => b.x - a.x).forEach((c, n) => {
+  // (a media jornada se queda el que tiene la palabra; al cierre, ni ese)
+  fila.splice(finDeDia ? 0 : 1).sort((a, b) => b.x - a.x).forEach((c, n) => {
     if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
     Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 2.2, espera: t + n * 45, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
     fuera.push(c);
@@ -494,11 +517,15 @@ function barre(cuatro) {
 function retira(cuatro) {                  // sala despejada: los cuatro se van por donde vinieron
   const esquina = RUTA.mazmorra[0];
   let faltan = cuatro.length;
-  reforzado = false; cordon(false);
+  let fuera_ = cuatro.length;
+  sinCabeza = false; reforzado = false; cordon(false);
   cuatro.forEach((a, i) => {
     a.cola = []; a.hasta = 0; a.prisa = 1.3; a.adelantado = false; a.carga = false;
-    a.ruta = [[esquina[0] + 2 + i * 7, esquina[1] + i * 2, () => { if (--faltan) return; desalojando = false; llenoDesde = 0; sinResponder = 0; llegada = performance.now() + 300; }],
-              [...a.casa, () => { a.ausente = true; a.prisa = 1; }]];
+    a.ruta = [[esquina[0] + 2 + i * 7, esquina[1] + i * 2, () => { if (--faltan || finDeDia) return; desalojando = false; llenoDesde = 0; sinResponder = 0; llegada = performance.now() + 300; }],
+              [...a.casa, () => {
+                a.ausente = true; a.prisa = 1;
+                if (!--fuera_ && finDeDia) { finDeDia = false; desalojando = false; llenoDesde = 0; sinResponder = 0; abreLibro("hoy", true); }   // sala vacía: el acta
+              }]];
   });
 }
 // Con los refuerzos en la sala el gentío no se está quieto: se va arrimando al trono a pasitos, hasta que los
@@ -798,7 +825,7 @@ function sueltaFrase() {
 }
 function decide(d) {
   if (pausado) return;
-  if (anuncio) { anuncio = null; return; }                 // estaba leyéndose el edicto: el primer toque solo lo quita
+  if (anuncio) { quitaEdicto(); return; }                  // estaba leyéndose el edicto: el primer toque solo lo quita
   if (audiencia) { decideCorte(d); return; }               // tiene la palabra un cortesano
   const c = fila[0];
   if (ocupado || cerrando || !c || !c.presentado || c.anda || c.espera > performance.now()) return;
@@ -965,7 +992,7 @@ Object.values(partida.cadenas).forEach(c => { c.turno = -99; });
 const guarda = () => { try { localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida)); } catch (e) { /* no pasa nada: solo no se recuerda */ } };
 
 let hoy = nuevoHoy(), edicto = null, racha = { d: null, n: 0 }, turno = 0;
-let anuncio = null, anuncioHasta = 0;      // el edicto, leído en el pergamino al empezar el día
+let anuncio = null;                        // el edicto del día está a la vista (pergamino en primer plano): nadie habla hasta que se quita
 let audiencia = null;                      // un cortesano tiene la palabra
 let cerrando = 0, cerrado = false;         // despachada la última del día: se levanta la sesión
 let pausado = false;                       // con el libro abierto la sala se queda quieta
@@ -980,6 +1007,9 @@ function pintaDia() {
 }
 const quitaCorte = () => { bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; }); };
 const dicho = (a, frase, ms = 0) => setTimeout(() => { if (a && frase) { quitaCorte(); dice(a, frase, performance.now(), true); } }, ms);
+const capaEdicto = document.getElementById("edicto"), hojaEdicto = document.getElementById("edictoHoja");
+function quitaEdicto() { anuncio = null; capaEdicto.hidden = true; }      // leído: empieza la audiencia
+capaEdicto.addEventListener("click", quitaEdicto);
 function estampa(d) {
   const [rotulo, color] = SELLOS[d];
   sello.textContent = rotulo; sello.style.color = color; sello.style.borderColor = color; sello.classList.add("ya");
@@ -993,8 +1023,10 @@ function empiezaDia() {
   if (v && verdugoDeBaja) { verdugoDeBaja = false; v.oculto = false; v.ausente = false; v.ruta = []; [v.x, v.y] = v.casa; }
   pintaDia(); guarda();
   if (edicto) {
-    anuncio = { saludo: `Edicto del día ${partida.dia}`, texto: edicto.texto };
-    anuncioHasta = performance.now() + 7000;
+    anuncio = edicto;
+    hojaEdicto.querySelector(".titulo").textContent = `Edicto del día ${partida.dia}`;
+    hojaEdicto.querySelector(".texto").textContent = edicto.texto;
+    capaEdicto.hidden = false;
     dicho(actor("escriba"), "¡EDICTO DEL DÍA!", 400);
   }
   llegada = performance.now() + 400;
@@ -1129,17 +1161,19 @@ function silencioGuardias(t) {
   if (!reforzado) refuerza(true); else empujon = 0;
 }
 
-// --- Fin del día: el escriba levanta la sesión, los que quedaban se van por donde vinieron y se abre el acta
+// --- Fin del día: el escriba levanta la sesión y los cuatro guardias desalojan la sala entera (forman, bajan las
+// alabardas y sacan a todo el mundo por donde entró). Con la sala ya vacía se abre el acta del día.
 function finJornada(t) {
+  if (!actor("refuerzoA")) {               // sin hoja de guardias no hay quien desaloje: se van solos
+    fila.splice(0).forEach((c, n) => {
+      if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
+      Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 1.2, espera: t + 300 + n * 140, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
+      fuera.push(c);
+    });
+    setTimeout(() => abreLibro("hoy", true), 3600);
+  } else if (!desaloja(t, true)) return;   // algún guardia va aún de camino: se intenta en el fotograma siguiente
   cerrado = true; pendienteRival = null; escribe(null);
   dicho(actor("escriba"), "¡SE LEVANTA LA SESIÓN!");
-  fila.splice(0).forEach((c, n) => {
-    if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
-    Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 1.2, espera: t + 300 + n * 140, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
-    fuera.push(c);
-  });
-  if (reforzado) refuerza(false);
-  setTimeout(() => abreLibro("hoy", true), 3600);
 }
 function siguienteDia() {
   acta = false; libro.hidden = true; pausado = false;
@@ -1158,7 +1192,7 @@ let pestana = "hoy", acta = false, borrar = false;
 const el = (tag, clase, txt) => { const e = document.createElement(tag); if (clase) e.className = clase; if (txt !== undefined) e.textContent = txt; return e; };
 function abreLibro(cual, esActa) {
   if (!libro.hidden && !esActa) return;
-  anuncio = null; pestana = cual || "hoy"; acta = !!esActa; borrar = false; pausado = true; libro.hidden = false;
+  quitaEdicto(); pestana = cual || "hoy"; acta = !!esActa; borrar = false; pausado = true; libro.hidden = false;
   pintaLibro();
 }
 function cierraLibro() {
@@ -1233,7 +1267,6 @@ function pintaLibro() {
 }
 libroCierra.onclick = cierraLibro;
 zonaEscriba.onclick = () => abreLibro("hoy");
-pergamino.addEventListener("click", () => { anuncio = null; });   // un toque al pergamino y el edicto se da por leído
 function colocaEscriba() {                 // la zona pulsable, encima del escriba y su mesa
   const a = actor("escriba");
   if (!a) return;
@@ -1255,7 +1288,7 @@ function bucle(t) {
   corte.forEach(a => actua(a, t, dt));
 
   const p = fila[0];
-  if (anuncio) { escribe(anuncio); if (t > anuncioHasta) anuncio = null; }      // el edicto del día, lo primero
+  if (anuncio) escribe(null);              // el edicto del día está en primer plano: hasta que se quite, nadie pide nada
   else if (audiencia) escribe(audiencia.pide);
   else if (p && !p.anda && p.espera <= t && !ocupado && !cerrando) {
     if (!p.presentado && !pideLaCorte(t)) presenta(p, t);  // antes de que hable, puede colarse un cortesano
