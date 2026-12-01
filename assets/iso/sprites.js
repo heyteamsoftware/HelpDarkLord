@@ -65,5 +65,33 @@ const SPR = {
     "h": 49,
     "n": 12,
     "px": 1
+  },
+  "goblin_escriba": {
+    "w": 46,
+    "h": 45,
+    "n": 15,
+    "px": 1,
+    "reposo": 40
+  },
+  "goblin_politico": {
+    "w": 46,
+    "h": 43,
+    "n": 16,
+    "px": 1,
+    "reposo": 36
+  },
+  "goblin_musico": {
+    "w": 38,
+    "h": 45,
+    "n": 14,
+    "px": 1,
+    "reposo": 33
+  },
+  "goblin_tesorero": {
+    "w": 43,
+    "h": 41,
+    "n": 6,
+    "px": 1,
+    "reposo": 39
   }
 };

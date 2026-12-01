@@ -165,8 +165,8 @@ const PLAZAS = (() => {                    // sitios del gentío [x, y, lo más 
     const x = bx + LADO[0] * 12 * j + (azarFijo(i * 17 + j) - 0.5) * 4, y = by + LADO[1] * 12 * j + (azarFijo(i * 31 + j * 7) - 0.5) * 3;
     if (x < 5 || x > 86 || y > 195) continue;              // fuera de la sala o encima de los botones
     if (y < 143 - 0.5 * x) continue;                       // pegados a la pared están los cortesanos
-    if (x > 58) continue;                                  // libre: el que tiene la palabra y el paso hacia la mesa del escriba
-    if (y > 178 || (x > 44 && y > 170)) continue;          // la zona de secretarios: las tres mesas en fila, abajo
+    if (x > 58) continue;                                  // libre: el que tiene la palabra y el paso hacia los secretarios
+    if (x > 40 && y > 160) continue;                       // los secretarios: sus cuatro mesas, abajo a la derecha
     if (cercaDeGuardia(x, y)) continue;
     let e = 0;                                             // cuánto puede adelantarse sin meterse en esas zonas
     while (e < ARRIMO && x + DIR[0] * (e + 1) <= 60 && !cercaDeGuardia(x + DIR[0] * (e + 1), y + DIR[1] * (e + 1))) e++;
@@ -177,7 +177,7 @@ const PLAZAS = (() => {                    // sitios del gentío [x, y, lo más 
 })();
 const AFORO = LINEA + PLAZAS.length;
 // Por dónde se va cada uno, siempre hacia la derecha. Los despachados (concedido o denegado) se van por su pie en
-// línea recta, en diagonal: pasan POR DELANTE del guardia de la derecha y por encima de la mesa del escriba. A los
+// línea recta, en diagonal: pasan POR DELANTE del guardia de la derecha y por detrás de los secretarios. A los
 // detenidos se los lleva el guardia por detrás de su puesto. (Por la izquierda se entra... y se sale corriendo
 // cuando desalojan la sala.)
 const RUTA = {
@@ -382,10 +382,14 @@ function pintaBichos(t, dt) {
 //             8-9 concede · 10-11 deniega · 12-13 mata (ojos encendidos) · 14-15 manda a la mazmorra
 //    guardia  0 firme · 1 parpadeo · 2 cambia el peso · 3 mira de reojo · 4-5 conceder · 6-7 denegar · 8-9 matar · 10-11 mazmorra · 12-15 anda
 //    reina    0 sentada · 1 parpadeo · 2 se abanica · 3 se mira las uñas · 4-5 conceder · 6-7 denegar · 8-9 matar · 10-11 mazmorra · 12-15 anda
-//    escriba  0 atento · 1 parpadeo · 2 moja la pluma · 3-4 escribe · 5 levanta la hoja · 6 la deja en el montón
-//             7-8 conceder (celebra) · 9-10 denegar (niega con el dedo) · 11-12 matar (se esconde) · 13-14 mazmorra (enseña las llaves)
+//    (los cuatro goblins secretarios llevan su orden apuntado en su ficha)
 // ====================================================================================================
 const veces = (n, ...pasos) => Array.from({ length: n }, () => pasos).flat();
+// Dónde se sienta cada secretario (escriba, político, músico, tesorero): dos delante y dos detrás, en la rejilla
+// del suelo, mirando todos como el Señor Oscuro. Delante van el escriba y el político; detrás, músico y tesorero.
+// x, y = la esquina izquierda de cada mesa; de una a la de al lado hay un paso de 27 x 13 (la rejilla del suelo).
+const SECRETARIOS = [[51, 183], [78, 196], [78, 170], [105, 183]];
+const BOCA_GOBLIN = [16, 27];
 const ESCRIBIR = [[3, 130], [4, 130], [3, 110], [4, 110], [3, 130], [4, 300], [5, 380], [6, 360]];
 const CORTE = [
   { id: "senor", hoja: "senor", voz: "senor", x: 98, y: 111, espejo: true, sombra: false, delante: [[145, 143, 22, 30]], parpadea: 1,
@@ -404,24 +408,39 @@ const CORTE = [
     reaccion: { conceder: veces(2, [4, 220], [5, 220]), denegar: veces(2, [6, 260], [7, 260]), matar: veces(3, [8, 200], [9, 200]), mazmorra: [[3, 900]] } })),
   { id: "reina", hoja: "reina", voz: "reina", x: 121, y: 120, espejo: true, sombra: false, parpadea: 1, gestos: [[2, 2200], [3, 1800]], habladora: 0.6,
     reaccion: { conceder: [[4, 500], [5, 700]], denegar: [[6, 500], [7, 700]], matar: veces(3, [8, 220], [9, 220]), mazmorra: [[10, 700], [11, 700]] } },
-  // el escriba: la mesa es un mueble fijo y encima va solo el goblin
-  { id: "escriba", hoja: "escriba", mueble: "escriba_mesa", voz: "escriba", x: 86, y: 194, parpadea: 1, gestos: [[2, 700]], atiende: [[1, 90], [0, 60], [1, 90]], habladora: 0.25,
-    reaccion: { conceder: [...veces(3, [7, 170], [8, 170]), ...ESCRIBIR], denegar: [...veces(2, [9, 240], [10, 240]), ...ESCRIBIR],
-                matar: [...veces(7, [11, 120], [12, 120]), ...ESCRIBIR], mazmorra: [...veces(3, [13, 210], [14, 210]), ...ESCRIBIR] } },
-  // El músico: un goblin de túnica morada sentado ante su sintetizador, en una mesa de madera a juego con la del
-  // escriba y a su lado. La música es dungeon synth, así que toca tranquilo, sin aspavientos. Se le toca con el
-  // dedo: arranca (y suena la música) o para y se queda de brazos cruzados. `toca` es la secuencia que repite
-  // mientras suena.
-  //   teclista   0 quieto, brazos cruzados · 1 cierra los ojos · 2-5 toca
-  { id: "teclista", hoja: "teclista", x: 13, y: 195, sombra: false, parpadea: 0, gestos: [[1, 1100]], toca: [[2, 620], [3, 620], [4, 800], [5, 620]] },
-  // El tesorero: otro goblin de mesa, entre el músico y el escriba (los tres forman la zona de secretarios). Cuenta
-  // el oro del reino y sufre o disfruta cada sentencia según lo que le cueste al arca.
-  //   tesorero   0 quieto, manos sobre las monedas · 1 cierra los ojos · 2 mira una moneda con el monóculo · 3 la muerde
-  //              4 paga llorando · 5 se frota las manos · 6 se abraza al cofre, asustado · 7 echa la llave al cofre
-  //              8-10 cuenta monedas · 11 gira la llave, con sonrisa de lobo
-  { id: "tesorero", hoja: "tesorero", voz: "tesorero", x: 48, y: 195, sombra: false, parpadea: 1, habladora: 0.25,
-    gestos: [[2, 1000], [2, 500, 3, 800], [8, 320, 9, 320, 10, 320, 8, 320, 9, 320, 10, 320]],
-    reaccion: { conceder: [[4, 1500]], denegar: [[5, 1300]], matar: [[6, 1600]], mazmorra: [[7, 600], [11, 900]] } },
+  // LOS SECRETARIOS: cuatro goblins pequeños, cada uno en su mesa, en dos filas de dos abajo a la derecha y todos
+  // mirando hacia donde mira el Señor Oscuro. Los cuatro son el mismo goblin con la misma mesa (hojas de
+  // tools/secretario.py, con la mesa dentro de cada fotograma); x, y = esquina izquierda de la mesa.
+  // `boca` dice dónde le sale el bocadillo: [hasta la cabeza desde x, alto de la cabeza sobre y].
+  //   escriba   0 atento · 1 parpadeo · 2 moja la pluma · 3-4 escribe · 5 levanta la hoja · 6 la deja en el montón
+  //             7 celebra · 8-9 niega con el dedo · 10 se tapa los ojos · 11 se esconde tras la mesa
+  //             12-13 enseña las llaves · 14 bosteza
+  { id: "escriba", hoja: "goblin_escriba", voz: "escriba", x: SECRETARIOS[0][0], y: SECRETARIOS[0][1], sombra: false, boca: BOCA_GOBLIN, parpadea: 1,
+    gestos: [[2, 700], [14, 1100]], atiende: [[1, 90], [0, 60], [1, 90]], habladora: 0.25,
+    reaccion: { conceder: [...veces(3, [7, 190], [0, 150]), ...ESCRIBIR], denegar: [...veces(2, [8, 240], [9, 240]), ...ESCRIBIR],
+                matar: [[10, 450], [11, 1200], ...ESCRIBIR], mazmorra: [...veces(3, [12, 210], [13, 210]), ...ESCRIBIR] } },
+  // El político: vive de los votos y de quedar bien. Aplaude lo que da votos, se lava las manos de lo que los quita.
+  //   politico  0 sonrisa falsa, manos sobre la mesa · 1 parpadeo · 2 se ajusta la escarapela · 3 toca la campanilla
+  //             4-5 da un discurso · 6 mete un voto en la urna · 7 saluda · 8-9 conceder (aplaude)
+  //             10-11 denegar (se encoge de hombros, niega) · 12-13 matar (disimula, se tapa los ojos)
+  //             14 mazmorra (señala, acusador) · 15 se frota las manos
+  { id: "politico", hoja: "goblin_politico", voz: "politico", x: SECRETARIOS[1][0], y: SECRETARIOS[1][1], sombra: false, boca: BOCA_GOBLIN, parpadea: 1, habladora: 0.3,
+    gestos: [[2, 1000], [3, 300, 0, 200, 3, 300], [4, 500, 5, 500, 4, 500], [6, 1100], [7, 400, 0, 200, 7, 400]],
+    reaccion: { conceder: veces(3, [8, 200], [9, 200]), denegar: [[10, 900], [11, 700]], matar: [[12, 900], [13, 900]], mazmorra: [[14, 1100], [15, 700]] } },
+  // El músico: toca tranquilo (la música es dungeon synth). Se le toca con el dedo: arranca (y suena la música) o
+  // para y se queda de brazos cruzados. `toca` es la secuencia que repite mientras suena.
+  //   teclista  0 quieto, brazos cruzados · 1-4 toca · 5 toca inspirado, ojos cerrados · 6 floritura con la mano
+  //             7 puño en alto · 8 aplaude · 9 aporrea el teclado · 10 se tapa los oídos · 11 se esconde tras el teclado
+  //             12 toca con sonrisa malvada · 13 bosteza
+  { id: "teclista", hoja: "goblin_musico", x: SECRETARIOS[2][0], y: SECRETARIOS[2][1], sombra: false, boca: BOCA_GOBLIN, parpadea: 0, gestos: [[13, 1100]],
+    toca: [[1, 620], [2, 620], [3, 800], [4, 620], [1, 620], [5, 900], [3, 620], [6, 700]],
+    reaccion: { conceder: veces(2, [7, 260], [8, 260]), denegar: [[9, 500], [0, 700]], matar: [[10, 700], [11, 900]], mazmorra: [[12, 1200]] } },
+  // El tesorero: cuenta el oro del reino y sufre o disfruta cada sentencia según lo que le cueste al arca.
+  //   tesorero  0 quieto, la mano sobre las monedas · 1 coge una moneda · 2 cuenta con el dedo en alto
+  //             3 se frota las manos · 4 enseña la llave, sonriente · 5 lanza una moneda al aire
+  { id: "tesorero", hoja: "goblin_tesorero", voz: "tesorero", x: SECRETARIOS[3][0], y: SECRETARIOS[3][1], sombra: false, boca: BOCA_GOBLIN, parpadea: 0, habladora: 0.25,
+    gestos: [[1, 320, 0, 320, 1, 320, 0, 320, 1, 320], [5, 800], [2, 900], [3, 900]],
+    reaccion: { conceder: [[2, 1500]], denegar: [[3, 1300]], matar: veces(5, [1, 140], [0, 140]), mazmorra: [[4, 1500]] } },
   // Cortesanos. Gemini no dibujó todas las reacciones de cada uno, así que cada ficha dice qué fotogramas tiene:
   //   bufon   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5 se tapa los ojos
   //   visir   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5-6 se tapa los ojos · 7 se frota las manos
@@ -884,7 +903,7 @@ pintaMusica();
 function colocaMusicos() {                 // ajusta la zona pulsable a lo que ocupan los músicos en la sala
   const ms = corte.filter(a => a.toca);
   if (!ms.length) return;
-  const x0 = Math.min(...ms.map(a => a.x - a.meta.px / K)), x1 = Math.max(...ms.map(a => a.x + (a.meta.w - a.meta.px) / K));
+  const x0 = Math.min(...ms.map(a => a.x - a.meta.px / K)), x1 = Math.max(...ms.map(a => a.x + ((a.meta.reposo ?? a.meta.w) - a.meta.px) / K));
   const y0 = Math.min(...ms.map(a => a.y - a.meta.h / K)), y1 = Math.max(...ms.map(a => a.y));
   Object.assign(zonaMusicos.style, { left: x0 / 134 * 100 + "%", top: y0 / 240 * 100 + "%", width: (x1 - x0) / 134 * 100 + "%", height: (y1 - y0) / 240 * 100 + "%" });
   zonaMusicos.hidden = false; botonMusica.hidden = true;
@@ -1272,7 +1291,7 @@ zonaEscriba.onclick = () => abreLibro("hoy");
 function colocaEscriba() {                 // la zona pulsable, encima del escriba y su mesa
   const a = actor("escriba");
   if (!a) return;
-  Object.assign(zonaEscriba.style, { left: (a.x - a.meta.px / K) / 134 * 100 + "%", top: (a.y - a.meta.h / K) / 240 * 100 + "%", width: a.meta.w / K / 134 * 100 + "%", height: a.meta.h / K / 240 * 100 + "%" });
+  Object.assign(zonaEscriba.style, { left: (a.x - a.meta.px / K) / 134 * 100 + "%", top: (a.y - a.meta.h / K) / 240 * 100 + "%", width: (a.meta.reposo ?? a.meta.w) / K / 134 * 100 + "%", height: a.meta.h / K / 240 * 100 + "%" });
   zonaEscriba.hidden = false;
 }
 
@@ -1320,10 +1339,10 @@ function bucle(t) {
   ilumina();
 
   bocadillos = bocadillos.filter(b => {
-    const q = b.quien, alto = (q.meta ? (q.mueble ? 34 : q.meta.h / K) : ENT[q.nombre].h / K);
+    const q = b.quien, alto = (q.meta ? (q.boca ? q.boca[1] : q.meta.h / K) : ENT[q.nombre].h / K);
     if (t > b.hasta || q.estado === "ausente" || q.estado === "frito") { b.e.remove(); return false; }
     const medio = b.e.offsetWidth / 2 + 2;                 // que no se salga por los lados
-    const x = Math.max(medio, Math.min(juego.clientWidth - medio, (q.x + (q.mueble ? 30 : 0)) * u));
+    const x = Math.max(medio, Math.min(juego.clientWidth - medio, (q.x + (q.boca ? q.boca[0] : 0)) * u));
     b.e.style.left = x + "px"; b.e.style.top = (q.y - alto - 2) * u + "px"; return true;
   });
   requestAnimationFrame(bucle);

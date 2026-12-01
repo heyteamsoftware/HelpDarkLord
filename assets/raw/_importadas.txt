@@ -28,3 +28,7 @@ musicos2.jpg  <- Gemini, los dos músicos como goblins (pianista con piano y gob
 teclista.jpg  <- Gemini, goblin encapuchado de dungeon synth con teclado sobre soporte en X, 6 fotogramas (trae rayas de rejilla: se trocea con tools/rejilla.py), 2026-12-01
 teclista2.jpg  <- Gemini, goblin músico de túnica morada sentado ante un sintetizador sobre mesa de madera (a juego con el escriba), 6 fotogramas, 2026-12-01
 tesorero.jpg  <- Gemini (chat nuevo), goblin tesorero con mesa, cofre, monedas y balanza, 12 fotogramas en 4x3 (trae rayas de rejilla: se trocea con tools/rejilla.py), 2026-12-01
+secretario_escriba.jpg  <- Gemini (chat de los cuatro secretarios), goblin escriba pequeño con su mesa, 16 fotogramas en 4x4 sin rayas (el 8.º viene sin mesa: no se usa); se trocea con tools/secretario.py, 2026-12-01
+secretario_politico.jpg  <- Gemini (mismo chat), goblin político de levita azul con caja y campanilla, 16 fotogramas en 4x4, 2026-12-01
+secretario_musico.jpg  <- Gemini (mismo chat), goblin músico de túnica morada con teclado, 16 fotogramas en 4x4 (los dos primeros sin mesa; salió mirando al otro lado: se voltea), 2026-12-01
+secretario_tesorero.jpg  <- Gemini (mismo chat), goblin tesorero con monedas, 16 fotogramas en 4x4 (la mesa cambia de tamaño entre filas: solo se usan 6 de mesa pequeña), 2026-12-01
