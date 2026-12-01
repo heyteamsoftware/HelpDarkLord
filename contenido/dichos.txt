@@ -1,57 +1,122 @@
-# Frases de la corte con voz grabada: archivo de assets/audio <TAB> frase tal cual sale en el bocadillo.
-# Tras tocar esta lista: python -P tools/dichos.py
-goblin_01_puertas_abiertas.m4a	Mi señor, vos. Firmasteis «puertas abiertas»
-goblin_02_un_voto.m4a	Mi malignidad, cada uno de esos es un voto
-goblin_03_muertos_impuestos.m4a	Mi malignidad, porque los muertos no pagan impuestos
-goblin_04_muertos_no_votan.m4a	Mi señor, porque los muertos no votan. Aún
-goblin_05_actas_defuncion.m4a	Mi tenebroso señor, serían demasiadas actas de defunción
-goblin_06_cojin.m4a	Mi señor, un cojín no entra en el presupuesto
-goblin_07_calaveras.m4a	Mi malignidad, son calaveras. No dan más de sí
-goblin_08_hoy_hay_sopa.m4a	Mi malignidad, hoy hay sopa. Es lo que da el arca
-goblin_09_tiemblan_igual.m4a	Mi señor, tiemblan igual. Mirad qué letra traen
-goblin_10_formulario_asusta.m4a	Mi malignidad, el formulario asusta más que la maza
-goblin_11_formulario_tasa.m4a	Vuestra Oscuridad, cada formulario lleva tasa. Cobramos
-goblin_12_tapiasteis.m4a	Mi señor, las tapiasteis en el último asedio
-goblin_13_era_el_politico.m4a	Mi malignidad, yo creía que era el político
-goblin_14_conquistar_facil.m4a	Mi señor, conquistar es fácil. Lo difícil es gobernar
-goblin_15_vino_de_camino.m4a	Mi señor, a mí no. El vino ya viene de camino
-goblin_16_yo_solo_toco.m4a	Mi malignidad, a mí tampoco: yo solo toco
-goblin_17_alteza.m4a	Mi señor, ¿y «Alteza»? Pregunto por un amigo
-goblin_18_majestad_mazmorra.m4a	Mi malignidad, apuntado: «Majestad», mazmorra
-goblin_19_lo_mismo.m4a	Mi señor, hoy en día viene a ser lo mismo
-goblin_20_funcionario_soy_yo.m4a	Mi malignidad, el funcionario soy yo. Vos firmáis
-goblin_21_funcionario_cobra.m4a	Vuestra Oscuridad, el funcionario al menos cobra
-goblin_22_la_llevais_puesta.m4a	Mi señor, la lleváis puesta
-goblin_23_la_empenamos.m4a	Mi malignidad, la empeñamos. Era algo temporal
-goblin_24_aguantad.m4a	Mi señor, aguantad así hasta las elecciones
-goblin_25_se_os_pase.m4a	Mi malignidad, que se os pase pronto: sale caro
-goblin_26_por_si_no_se_repite.m4a	Vuestra Oscuridad, lo apunto por si no se repite
-goblin_27_vendran_igual.m4a	Mi señor, apuntado. Vendrán igual
-goblin_28_apunte_ayer.m4a	Mi malignidad, eso mismo apunté ayer
-goblin_29_no_servira.m4a	Vuestra Oscuridad, lo apunto. No servirá de nada
-goblin_30_casilla_uno.m4a	Mi señor, lo pone el formulario. Casilla uno
-goblin_31_eh_tu.m4a	Mi malignidad, probaron «Eh, tú» y acabó mal
-goblin_32_oh_afina.m4a	Mi señor, porque «Oh» afina mejor que «Eh»
-goblin_33_es_la_cabeza.m4a	Mi señor, eso es la cabeza. El yelmo no duele
-goblin_34_mas_bajito.m4a	Mi malignidad, ¿toco más bajito?
-goblin_35_folio_tres.m4a	Mi señor, consta. Folio tres, con buena letra
-goblin_36_legislatura.m4a	Mi malignidad, por eso lo llaman «legislatura»
-goblin_37_otra_pieza.m4a	Mi señor, para eso estoy yo. ¿Otra pieza?
-goblin_38_leer_cartas.m4a	Mi señor, las cartas tendría que leerlas yo
-goblin_39_cuervo.m4a	Mi malignidad, cada carta es un cuervo. Sale caro
-goblin_40_veros_el_yelmo.m4a	Vuestra Oscuridad, al votante le gusta veros el yelmo
-goblin_41_sin_vacaciones.m4a	Mi señor, el mal no tiene vacaciones. Lo miré
-goblin_42_seguid.m4a	Mi malignidad, descansar no da monedas. Seguid
-goblin_43_sopa_fria.m4a	Mi señor, la sopa fría alimenta igual y ahorra leña
-goblin_44_campana.m4a	Mi señor, lo prometí yo en vuestro nombre. Campaña
-goblin_45_sin_leerlo.m4a	Mi malignidad, lo firmasteis. Sin leerlo, como todo
-goblin_46_res.m4a	Mi señor, ¿y «res»? Lo pregunto por el registro
-goblin_47_recaudacion.m4a	Mi malignidad, arrasar aldeas baja la recaudación
-goblin_48_incidente_bovino.m4a	Mi señor, lo llamaremos «incidente bovino»
-goblin_49_gremio_y_abogado.m4a	Mi señor, desde que tienen gremio. Y abogado
-goblin_50_aprendieron_a_escribir.m4a	Mi malignidad, desde que aprendieron a escribir
-goblin_51_no_piden_de_comer.m4a	Vuestra Oscuridad, al menos no piden de comer
-goblin_52_sombras_sellar.m4a	Mi señor, las sombras no saben sellar. Se probó
-goblin_53_sombras_no_cobran.m4a	Mi malignidad, las sombras al menos no cobran
-goblin_54_metronomo.m4a	Mi malignidad, solo la usé de metrónomo
-goblin_55_la_limpie_yo.m4a	Mi señor, la limpié yo. Tenía… restos
+# Frases de la corte con voz grabada: archivo de assets/audio <TAB> de quién es la voz <TAB> frase tal cual sale en el bocadillo.
+# La voz: goblin (escriba, político, músico y tesorero comparten voz) o reina. Tras tocar esta lista: python -P tools/dichos.py
+# Las de la Reina las genera y apunta tools/voz_reina.py.
+reina_yo_no_pienso_tocarlo_cari_72c1.m4a	reina	YO NO PIENSO TOCARLO, CARI
+reina_pues_el_mio_es_comodisimo_8c35.m4a	reina	PUES EL MÍO ES COMODÍSIMO, CARI
+reina_cenaras_cuando_acabes_con_todos_fa80.m4a	reina	CENARÁS CUANDO ACABES CON TODOS, AMOR
+reina_te_dije_que_conquistaras_uno_93ff.m4a	reina	TE DIJE QUE CONQUISTARAS UNO MÁS PEQUEÑO
+reina_en_la_tintoreria_cari_tenia_1210.m4a	reina	EN LA TINTORERÍA, CARI. TENÍA SANGRE
+reina_pues_quitatelo_amor_ah_no_e8a9.m4a	reina	PUES QUÍTATELO, AMOR. AH, NO, QUE NO SALE
+reina_descansaras_cuando_seas_un_espectro_9a28.m4a	reina	DESCANSARÁS CUANDO SEAS UN ESPECTRO, CARI
+reina_lo_prometiste_en_la_boda_3245.m4a	reina	LO PROMETISTE EN LA BODA, CARI
+reina_te_miro_como_me_da_788b.m4a	reina	TE MIRO COMO ME DA LA GANA, CARI
+reina_no_te_miro_a_ti_4467.m4a	reina	NO TE MIRO A TI. MIRO LA COLA QUE QUEDA
+reina_asi_miraba_mi_madre_y_df8a.m4a	reina	ASÍ MIRABA MI MADRE. Y CONQUISTÓ TRES REINOS
+reina_no_me_des_ideas_amor_d960.m4a	reina	NO ME DES IDEAS, AMOR
+reina_daselo_que_me_da_pena_719d.m4a	reina	DÁSELO, QUE ME DA PENA
+reina_yo_se_lo_daria_cari_e447.m4a	reina	YO SE LO DARÍA, CARI
+reina_ni_se_te_ocurra_amor_e9d8.m4a	reina	NI SE TE OCURRA, AMOR
+reina_dile_que_no_y_ya_1397.m4a	reina	DILE QUE NO Y YA ESTÁ
+reina_me_cae_mal_fulminalo_4c6f.m4a	reina	ME CAE MAL. FULMÍNALO
+reina_a_este_rayo_cari_4dc2.m4a	reina	A ESTE, RAYO, CARI
+reina_al_sotano_y_que_piense_72c2.m4a	reina	AL SÓTANO, Y QUE PIENSE
+reina_encierralo_un_ratito_04ed.m4a	reina	ENCIÉRRALO UN RATITO
+reina_asi_me_gusta_de6d.m4a	reina	ASÍ ME GUSTA
+reina_que_bien_me_escuchas_2078.m4a	reina	QUÉ BIEN ME ESCUCHAS
+reina_ya_no_me_escuchas_6282.m4a	reina	YA NO ME ESCUCHAS
+reina_luego_hablamos_cari_d569.m4a	reina	LUEGO HABLAMOS, CARI
+reina_con_la_venia_7e84.m4a	reina	¡CON LA VENIA!
+reina_lo_quiero_verde_9b4e.m4a	reina	LO QUIERO VERDE
+reina_duermes_en_la_torre_9c81.m4a	reina	DUERMES EN LA TORRE
+reina_falta_mucho_para_la_cena_449c.m4a	reina	¿FALTA MUCHO PARA LA CENA?
+reina_este_trono_es_mas_bajo_5be9.m4a	reina	ESTE TRONO ES MÁS BAJO QUE EL TUYO.
+reina_me_aburro_fulmina_a_alguien_e614.m4a	reina	ME ABURRO. FULMINA A ALGUIEN.
+reina_esa_antorcha_esta_torcida_3926.m4a	reina	ESA ANTORCHA ESTÁ TORCIDA.
+reina_tu_escriba_me_mira_raro_c7e0.m4a	reina	TU ESCRIBA ME MIRA RARO.
+reina_cuanta_gente_y_que_poca_ce95.m4a	reina	CUÁNTA GENTE Y QUÉ POCA ROPA BUENA.
+reina_me_voy_bueno_me_quedo_f941.m4a	reina	ME VOY. BUENO, ME QUEDO UN RATO.
+reina_has_visto_al_visir_yo_f1c8.m4a	reina	¿HAS VISTO AL VISIR? YO TAMPOCO. MALO.
+reina_sientate_recto_que_te_miran_e64a.m4a	reina	SIÉNTATE RECTO, QUE TE MIRAN.
+reina_hoy_vienen_muchos_esqueletos_no_3fa3.m4a	reina	HOY VIENEN MUCHOS ESQUELETOS, ¿NO?
+reina_mi_madre_viene_el_jueves_f49a.m4a	reina	MI MADRE VIENE EL JUEVES. AVISADO ESTÁS.
+reina_ese_bicho_de_la_pared_b4bb.m4a	reina	ESE BICHO DE LA PARED ME CAE BIEN.
+reina_querido_te_estas_ablandando_d4f6.m4a	reina	QUERIDO, TE ESTÁS ABLANDANDO.
+reina_otra_vez_si_luego_se_2b0c.m4a	reina	¿OTRA VEZ SÍ? LUEGO SE ACOSTUMBRAN.
+reina_mi_madre_ya_me_lo_7257.m4a	reina	MI MADRE YA ME LO ADVIRTIÓ: ES BUENO.
+reina_que_generoso_que_asco_f202.m4a	reina	QUÉ GENEROSO. QUÉ ASCO.
+reina_a_mi_nunca_me_concedes_4047.m4a	reina	A MÍ NUNCA ME CONCEDES NADA.
+reina_eso_lo_pagamos_nosotros_lo_38d0.m4a	reina	ESO LO PAGAMOS NOSOTROS, ¿LO SABES?
+reina_anota_escriba_hoy_ha_sonreido_b480.m4a	reina	ANOTA, ESCRIBA: HOY HA SONREÍDO.
+reina_por_menos_fulminaste_a_mi_9504.m4a	reina	POR MENOS FULMINASTE A MI PRIMO.
+reina_el_mal_ya_no_es_16b3.m4a	reina	EL MAL YA NO ES LO QUE ERA.
+reina_muy_bien_y_lo_mio_69be.m4a	reina	MUY BIEN. ¿Y LO MÍO PARA CUÁNDO?
+reina_que_no_se_entere_el_1983.m4a	reina	QUE NO SE ENTERE EL OTRO REINO.
+reina_me_gusta_no_se_por_1c66.m4a	reina	ME GUSTA. NO SÉ POR QUÉ, PERO ME GUSTA.
+reina_un_dia_te_van_a_289a.m4a	reina	UN DÍA TE VAN A PEDIR EL TRONO.
+reina_vaya_hoy_has_desayunado_bien_5d76.m4a	reina	VAYA, HOY HAS DESAYUNADO BIEN.
+reina_concedido_concedido_que_ordinariez_7812.m4a	reina	CONCEDIDO, CONCEDIDO… ¡QUÉ ORDINARIEZ!
+reina_si_yo_fuera_senor_oscuro_11a3.m4a	reina	SI YO FUERA SEÑOR OSCURO… EN FIN.
+reina_te_van_a_perder_el_cd17.m4a	reina	TE VAN A PERDER EL MIEDO, CARIÑO.
+reina_ese_me_caia_bien_raro_5586.m4a	reina	ESE ME CAÍA BIEN. RARO EN MÍ.
+reina_aplaudo_porque_toca_no_por_c99d.m4a	reina	APLAUDO PORQUE TOCA, NO POR GANAS.
+reina_ves_cuando_quieres_eres_un_91b1.m4a	reina	¿VES? CUANDO QUIERES, ERES UN ENCANTO.
+reina_bien_dicho_que_trabaje_757e.m4a	reina	BIEN DICHO. QUE TRABAJE.
+reina_yo_le_habria_dicho_que_a08d.m4a	reina	YO LE HABRÍA DICHO QUE NO MÁS ALTO.
+reina_pobre_en_fin_que_hay_645d.m4a	reina	POBRE. EN FIN, ¿QUÉ HAY DE CENAR?
+reina_no_pues_a_mi_me_bce0.m4a	reina	¿NO? PUES A MÍ ME PARECÍA RAZONABLE.
+reina_asi_me_gusta_firme_y_6d0e.m4a	reina	ASÍ ME GUSTA: FIRME Y ANTIPÁTICO.
+reina_se_ha_ido_sin_hacer_8ef1.m4a	reina	SE HA IDO SIN HACER REVERENCIA.
+reina_ni_que_fueramos_una_beneficencia_62cb.m4a	reina	NI QUE FUÉRAMOS UNA BENEFICENCIA.
+reina_lo_mismo_me_dijiste_de_5463.m4a	reina	LO MISMO ME DIJISTE DE LA BODA.
+reina_ese_vuelve_manana_ya_veras_3e6a.m4a	reina	ESE VUELVE MAÑANA, YA VERÁS.
+reina_tanto_no_cansa_querido_d28b.m4a	reina	TANTO NO CANSA, QUERIDO.
+reina_un_no_elegante_casi_me_a38f.m4a	reina	UN NO ELEGANTE. CASI ME EMOCIONO.
+reina_a_veces_un_no_es_a4de.m4a	reina	A VECES UN NO ES UN REGALO. HOY NO.
+reina_mira_que_carita_ha_puesto_397c.m4a	reina	MIRA QUÉ CARITA HA PUESTO. DELICIOSO.
+reina_eso_que_se_busque_otro_093c.m4a	reina	ESO, QUE SE BUSQUE OTRO SEÑOR OSCURO.
+reina_denegar_es_gratis_me_encanta_9c69.m4a	reina	DENEGAR ES GRATIS. ME ENCANTA.
+reina_que_peticion_mas_vulgar_por_8c12.m4a	reina	QUÉ PETICIÓN MÁS VULGAR, POR FAVOR.
+reina_yo_no_digo_nada_pero_c5f3.m4a	reina	YO NO DIGO NADA, PERO LO HABRÍA DADO.
+reina_otro_disgustado_ya_van_cuarenta_fa62.m4a	reina	OTRO DISGUSTADO. YA VAN CUARENTA.
+reina_has_estado_seco_como_tu_dd73.m4a	reina	HAS ESTADO SECO. COMO TU MADRE.
+reina_no_es_no_lo_aprendio_9fd3.m4a	reina	NO ES NO. LO APRENDIÓ DE MÍ.
+reina_la_alfombra_querido_la_alfombra_34da.m4a	reina	¡LA ALFOMBRA, QUERIDO, LA ALFOMBRA!
+reina_otra_vez_ceniza_en_mi_f089.m4a	reina	OTRA VEZ CENIZA EN MI VESTIDO.
+reina_avisa_antes_que_me_despeinas_e3e7.m4a	reina	AVISA ANTES, QUE ME DESPEINAS.
+reina_ese_no_habia_hecho_nada_63f7.m4a	reina	ESE NO HABÍA HECHO NADA. EN FIN.
+reina_que_mirada_asi_me_enamoraste_593f.m4a	reina	QUÉ MIRADA. ASÍ ME ENAMORASTE.
+reina_era_necesario_si_claro_que_7752.m4a	reina	¿ERA NECESARIO? SÍ, CLARO QUE SÍ.
+reina_luego_no_hay_quien_pague_0d93.m4a	reina	LUEGO NO HAY QUIEN PAGUE IMPUESTOS.
+reina_huele_a_pollo_que_hambre_d542.m4a	reina	HUELE A POLLO. QUÉ HAMBRE ME ENTRA.
+reina_el_tercero_de_hoy_te_98b6.m4a	reina	EL TERCERO DE HOY. TE NOTO TENSO.
+reina_a_ese_le_debia_dinero_5cba.m4a	reina	A ESE LE DEBÍA DINERO. GRACIAS.
+reina_barred_eso_antes_de_la_984e.m4a	reina	BARRED ESO ANTES DE LA CENA.
+reina_con_lo_que_cuesta_criar_9250.m4a	reina	CON LO QUE CUESTA CRIAR UN SÚBDITO.
+reina_menos_rayos_y_mas_dialogo_9724.m4a	reina	MENOS RAYOS Y MÁS DIÁLOGO. ES BROMA.
+reina_me_has_dejado_sorda_del_ffa5.m4a	reina	ME HAS DEJADO SORDA DEL OJO.
+reina_un_dia_te_vas_a_d448.m4a	reina	UN DÍA TE VAS A QUEDAR BIZCO.
+reina_las_botas_estan_bien_me_4548.m4a	reina	LAS BOTAS ESTÁN BIEN. ME LAS QUEDO.
+reina_no_mires_asi_a_mi_bd52.m4a	reina	NO MIRES ASÍ A MI MADRE EL JUEVES.
+reina_te_has_quedado_a_gusto_f47f.m4a	reina	¿TE HAS QUEDADO A GUSTO? PUES YA ESTÁ.
+reina_que_pena_tenia_buena_letra_42b3.m4a	reina	QUÉ PENA. TENÍA BUENA LETRA.
+reina_asi_no_llegamos_al_censo_ff06.m4a	reina	ASÍ NO LLEGAMOS AL CENSO, CARIÑO.
+reina_la_mazmorra_esta_llena_te_c4b8.m4a	reina	LA MAZMORRA ESTÁ LLENA, TE LO DIJE.
+reina_a_ese_ponedle_celda_interior_dfba.m4a	reina	A ESE PONEDLE CELDA INTERIOR.
+reina_otro_inquilino_que_no_paga_a5cc.m4a	reina	OTRO INQUILINO QUE NO PAGA.
+reina_que_le_den_sopa_la_9e5c.m4a	reina	QUE LE DEN SOPA. LA DE AYER.
+reina_llevadlo_despacio_que_lo_vea_6eb9.m4a	reina	LLEVADLO DESPACIO, QUE LO VEA BIEN.
+reina_alli_abajo_hay_mas_gente_f0b4.m4a	reina	ALLÍ ABAJO HAY MÁS GENTE QUE ARRIBA.
+reina_mi_madre_visita_el_jueves_baf2.m4a	reina	MI MADRE VISITA EL JUEVES. JUNTADLOS.
+reina_ni_matas_ni_perdonas_que_1433.m4a	reina	NI MATAS NI PERDONAS. QUÉ TIBIEZA.
+reina_guardia_espalda_recta_al_arrastrar_a6c4.m4a	reina	GUARDIA, ESPALDA RECTA AL ARRASTRAR.
+reina_a_la_sombra_que_aqui_dc1d.m4a	reina	A LA SOMBRA, QUE AQUÍ SOBRA.
+reina_ya_veremos_que_hacemos_con_da45.m4a	reina	YA VEREMOS QUÉ HACEMOS CON ÉL. O NO.
+reina_ese_canta_ponedlo_lejos_de_ace8.m4a	reina	ESE CANTA. PONEDLO LEJOS DE MI TORRE.
+reina_la_llave_no_la_pierdas_4af7.m4a	reina	LA LLAVE NO LA PIERDAS OTRA VEZ.
+reina_un_anito_alli_y_sale_22ec.m4a	reina	UN AÑITO ALLÍ Y SALE HECHO UN SOL.
+reina_que_manera_de_llenar_el_5515.m4a	reina	QUÉ MANERA DE LLENAR EL SÓTANO.
+reina_se_lo_ha_tomado_bien_b4a5.m4a	reina	SE LO HA TOMADO BIEN. SOSPECHOSO.
+reina_habra_que_ampliar_otra_derrama_18bb.m4a	reina	HABRÁ QUE AMPLIAR. OTRA DERRAMA.
+reina_a_pan_y_agua_bueno_d0e5.m4a	reina	A PAN Y AGUA. BUENO, A AGUA.
+reina_no_lo_junteis_con_el_ad19.m4a	reina	NO LO JUNTÉIS CON EL BARDO. ES CRUEL.
+reina_me_da_pena_ya_se_1105.m4a	reina	ME DA PENA. YA SE ME HA PASADO.

@@ -521,9 +521,8 @@ function desaloja(t, fin = false) {
   if (fin ? cuatro.some(a => a.ruta.length) : cuatro.some(a => a.refuerzo && (a.ausente || a.ruta.length))) return false;   // aún van de camino
   desalojando = true; finDeDia = fin;
   const esquina = RUTA.mazmorra[0];
-  bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
   if (fin) { sinCabeza = true; reforzado = true; cordon(true); }          // todos atrás, también el que iba a hablar
-  else dice(cuatro[0], azar(VOCES_DESALOJO), t, true);
+  else pide(cuatro[0], azar(VOCES_DESALOJO), { antes: true, aguanta: 2000 });
   fila.forEach((c, i) => { if (i && Math.random() < 0.4) { c.gesto = "tiembla"; c.hasta = t + 12000; } });   // algunos se lo ven venir, pero nadie se va todavía
   let faltan = cuatro.length;
   const formado = () => {                  // ya están los cuatro en fila: alabardas abajo todos a una... y adelante
@@ -597,8 +596,7 @@ function gentio(t, dt) {
     a.ruta = [[...ADELANTE[CORDON.indexOf(a.puesto)], () => gesto(a)]];
   });
   if (hueco !== FILA_CORDON[2][0]) cordon(2);              // y la fila, otro poco más atrás
-  bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
-  dice(azar(guardias), azar(VOCES_REFUERZO), t, true);
+  pide(azar(guardias), azar(VOCES_REFUERZO), { antes: true, aguanta: 2000 });
   setTimeout(atras, 300);                  // la gente recula en cuanto ve bajar las alabardas
 }
 function atras() {                         // todo el gentío de vuelta a su sitio, deprisa
@@ -622,7 +620,7 @@ function reacciona(d) {                    // toda la corte reacciona a la decis
     const principal = a.id === "senor" || a.id === "escriba", varios = turno[a.hoja].length > 1;
     const espera = principal ? 0 : varios ? entre(60, 130) + turno[a.hoja].indexOf(a) * entre(240, 340) : entre(60, 380), ritmo = varios ? entre(0.8, 1.3) : 1;
     a.cola = [[a.f, espera], ...pasos.map(([f, ms]) => [f, ms * ritmo])]; a.hasta = 0; a.ocupado = true;
-    if (Math.random() < (a.habladora ?? 0.15)) { const f = fraseCorte(a.voz, (a.vozDe || {})[d] || d); if (f) setTimeout(() => dice(a, f, performance.now(), true), entre(500, 1100)); }
+    if (Math.random() < (a.habladora ?? 0.15)) { const f = fraseCorte(a.voz, (a.vozDe || {})[d] || d); if (f) dicho(a, f, entre(500, 1100), { unico: true, aguanta: 2500 }); }
   });
 }
 function atienden() { corte.forEach(a => { if (!a.ocupado && a.atiende) { a.cola = a.atiende.map(p => [...p]); a.hasta = 0; } }); }
@@ -641,7 +639,7 @@ function actua(a, t, dt) {
   a.parpadeo -= dt; a.gesto -= dt;
   if (a.parpadeo <= 0) { a.cola.push([a.parpadea, 140]); a.parpadeo = entre(1800, 5000); }
   else if (a.gesto <= 0 && a.gestos) { const gsto = azar(a.gestos); for (let i = 0; i < gsto.length; i += 2) a.cola.push([gsto[i], gsto[i + 1]]); a.gesto = entre(3500, 9000);
-    if (Math.random() < 0.18 && !ocupado && !a.ausente && !conVoz()) dice(a, fraseCorte(a.voz, "reposo"), t, true); }       // de vez en cuando suelta algo por su cuenta
+    if (Math.random() < 0.18 && !ocupado && !a.ausente && !conVoz() && !colaCorte.length) dice(a, fraseCorte(a.voz, "reposo"), t, true); }       // de vez en cuando suelta algo por su cuenta
 }
 // ====================================================================================================
 //  HABLAR
@@ -673,19 +671,47 @@ function porDecir(donde, txt) {            // deja en `donde` el texto entero si
 }
 const destapa = (tr, n) => { tr.vis.data = tr.txt.slice(0, n); tr.resto.textContent = tr.txt.slice(n); };
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
-// Frases de la corte con voz grabada (por ahora, los goblins): si lo que va a decir un bocadillo está en DICHOS
-// (assets/audio/dichos.js, que saca tools/dichos.py de la lista contenido/dichos.txt), además de escribirse suena. Y
+// Frases de la corte con voz grabada: si lo que va a decir un bocadillo está en DICHOS con la voz de quien habla
+// (assets/audio/dichos.js, que saca tools/dichos.py de la lista contenido/dichos.txt), además de escribirse suena. Los
+// cuatro goblins comparten voz; la de la Reina es Ximena (tools/voz_reina.py). Y
 // entonces mandan el audio: las letras salen a lo que dura el clip y la boca se abre y se cierra con la voz (`boca`:
 // un 1 o un 0 por cada PASO_BOCA milisegundos del clip). De la corte solo suena uno a la vez, y si habla el Señor
 // Oscuro se callan.
 const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
-const vocesCorte = {};
-for (const f in DICHO) { const a = new Audio(DICHO[f].a); a.preload = "auto"; vocesCorte[f] = a; }
+const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", reina: "reina" };   // por id de la ficha
+const vocesCorte = {};                     // voz → frase → su audio
+for (const v in DICHO) { vocesCorte[v] = {}; for (const f in DICHO[v]) { const a = new Audio(DICHO[v][f].a); a.preload = "auto"; vocesCorte[v][f] = a; } }
 let vozCorte = null;                       // el clip de la corte que está sonando
-function callaVozCorte() {                 // se acabó: fuera el audio y el bocadillo que lo decía
-  if (!vozCorte) return;
-  vozCorte.pause(); vozCorte = null;
-  bocadillos = bocadillos.filter(b => { if (b.voz) b.e.remove(); return !b.voz; });
+// TURNO DE PALABRA. En la corte habla uno cada vez y nadie interrumpe a nadie: quien quiere decir algo pide la
+// palabra (pide) y se pone a la cola; lo dice cuando ha acabado el que hablaba (y el Señor Oscuro, si sonaba su voz)
+// y ha pasado un respiro. Si para entonces ya no viene a cuento (se ha dictado otra sentencia, ha esperado
+// demasiado) se lo calla. El único que puede cortar a alguien es el Señor Oscuro: cuando él habla, la corte calla.
+const RESPIRO = 650;                       // lo que se espera tras acabar uno antes de que empiece otro
+let colaCorte = [];
+const hablando = b => b.h.n < b.h.txt.length || (!!b.voz && !b.voz.paused && !b.voz.ended);
+function corteLibre(t) {
+  const b = bocadillos.find(b => b.deCorte);
+  return !b || (!!b.calla && t > b.calla + RESPIRO);
+}
+// aguanta: cuánto puede esperar su turno · vale(): sigue viniendo a cuento · luego(): al decirlo (su gesto)
+// antes: pasa delante de los que esperan · unico: solo si no hay nadie hablando ni esperando (comentarios de relleno)
+function pide(a, frase, o = {}) {
+  if (!a || !frase) return;
+  if (o.unico && (colaCorte.length || !corteLibre(performance.now()))) return;
+  const p = { a, frase, n: hoy.n, caduca: performance.now() + (o.aguanta ?? 6000), vale: o.vale, luego: o.luego };
+  if (o.antes) colaCorte.unshift(p); else colaCorte.push(p);
+}
+function daLaPalabra(t) {                  // cada fotograma: si está libre el turno, habla el siguiente de la cola
+  for (const b of bocadillos) if (!b.calla && !hablando(b)) b.calla = t;
+  if (!colaCorte.length || conVoz() || !corteLibre(t)) return;
+  const p = colaCorte.shift();
+  if (t > p.caduca || p.n !== hoy.n || (p.vale && !p.vale()) || p.a.ausente || p.a.oculto) return;
+  quitaCorte(); dice(p.a, p.frase, t, true);
+  if (p.luego) p.luego();
+}
+function callaCorte() {                    // habla el Señor Oscuro: quien estuviera hablando se calla (lo ya dicho se queda)
+  if (vozCorte) { vozCorte.pause(); vozCorte = null; }
+  bocadillos = bocadillos.filter(b => { const fuera = b.deCorte && hablando(b); if (fuera) b.e.remove(); return !fuera; });
 }
 // El Señor Oscuro habla solo de viva voz: mientras suena un clip suyo mueve la cabeza (fotogramas de cabeceo de su
 // hoja, tabla `cabeza` de la ficha: [1 píxel abajo, 2 píxeles abajo]) al compás de CABECEO.
@@ -854,9 +880,9 @@ function dice(quien, frase, t, deCorte = false) {
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
   const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); juego.appendChild(e);
   const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
-  const v = vocesCorte[frase];
+  const voz = VOZ_DE[quien.id], v = voz && vocesCorte[voz] && vocesCorte[voz][frase];
   if (v) {                                 // tiene voz grabada: suena, y el bocadillo va a su compás
-    const d = DICHO[frase], fin = b.h.cuando[b.h.cuando.length - 1] || 1;
+    const d = DICHO[voz][frase], fin = b.h.cuando[b.h.cuando.length - 1] || 1;
     b.h.cuando = b.h.cuando.map(c => c * d.ms * 0.88 / fin);
     b.hasta = Math.max(b.hasta, t + d.ms + 900); b.voz = v; b.boca = d.boca;
     if (vozCorte) vozCorte.pause();
@@ -985,18 +1011,20 @@ function suena(d, i) {                     // i: cuál de la lista (si no se dic
   if (i === undefined) do i = Math.floor(Math.random() * lista.length); while (lista.length > 1 && i === ultimaVoz[d]);
   ultimaVoz[d] = i;
   if (sonando) sonando.pause();            // si aún hablaba la anterior, se corta
-  callaVozCorte();                         // y si hablaba un goblin, se calla: habla el Señor Oscuro
+  callaCorte();                            // y si hablaba alguien de la corte, se calla: habla el Señor Oscuro
   turnoVoz++;
   sonando = lista[i]; sonando.currentTime = 0;
   sonando.play().catch(() => {});          // el navegador solo deja sonar tras una pulsación real
 }
 const CUENTA = SUELTAS.findIndex(s => s[2] === "cuenta");
 let preguntaHasta = 0;                         // hasta que el escriba no responde, no se vuelve a preguntar
-function sueltaFrase(i) {
+function sueltaFrase(i, n = hoy.n) {
+  if (n !== hoy.n) return;                 // mientras esperaba se ha dictado otra sentencia: ya no viene a cuento
   if (sonando && !sonando.ended && !sonando.paused) {      // aún está diciendo «¡Concedido!»: espera a que acabe
-    sonando.addEventListener("ended", () => setTimeout(() => sueltaFrase(i), 250), { once: true }); return;
+    sonando.addEventListener("ended", () => setTimeout(() => sueltaFrase(i, n), 250), { once: true }); return;
   }
   if (ocupado) return;                     // ya está despachando al siguiente: se la calla
+  if (colaCorte.length || !corteLibre(performance.now())) { setTimeout(() => sueltaFrase(i, n), 300); return; }   // habla alguien de la corte: espera a que acabe
   const quedan = POR_DIA - hoy.n;
   if (i === undefined) i = sacaSuelta(quedan);
   suena("suelta", i);
@@ -1040,19 +1068,18 @@ function contestan(cual) {                     // acabó de hablar el Señor Osc
   if (!ops.length) return;
   const [id, frase] = azar(ops), guardias = GUARDIAS_DEL_TRONO.map(actor).filter(enSuSitio);
   const a = id === "guardias" ? azar(guardias) : actor(id);
-  quitaCorte(); dice(a, frase.replace("{n}", quedan), performance.now(), true);
   const gesto = azar(GESTO_RESPUESTA[id] || [[]]);
-  (id === "guardias" ? guardias : [a]).forEach((x, k) => {   // los guardias se cuadran los dos, uno un poco después
-    if (gesto.length) { x.cola = [...(k ? [[0, 260]] : []), ...gesto.map(p => [...p])]; x.hasta = 0; }
-  });
+  pide(a, frase.replace("{n}", quedan), { antes: true, aguanta: 3500, luego: () => (id === "guardias" ? guardias : [a]).forEach((x, k) => {
+    if (gesto.length) { x.cola = [...(k ? [[0, 260]] : []), ...gesto.map(p => [...p])]; x.hasta = 0; }   // los guardias se cuadran los dos, uno un poco después
+  }) });
 }
 function respondeEscriba() {               // «Quedan 12, mi señor»: frases en contenido/jornada.js (cuenta)
   const e = actor("escriba"), quedan = POR_DIA - hoy.n, C = J.cuenta || {};
   if (!e || e.ausente || cerrado || quedan <= 0) return;
   const lista = quedan === 1 ? C.uno : quedan <= 3 && C.pocos ? C.pocos : C.quedan;
   const frase = lista && lista.length ? azar(lista).replace("{n}", quedan) : quedan === 1 ? "Mi señor, queda uno" : `Mi señor, quedan ${quedan}`;
-  quitaCorte(); dice(e, frase, performance.now(), true);
-  if (!e.ocupado) { e.cola = [[5, 900], [6, 450]]; e.hasta = 0; }     // levanta la hoja, la mira y la deja en el montón
+  pide(e, frase, { aguanta: 9000, vale: () => POR_DIA - hoy.n === quedan,
+    luego: () => { if (!e.ocupado) { e.cola = [[5, 900], [6, 450]]; e.hasta = 0; } } });     // levanta la hoja, la mira y la deja en el montón
 }
 function decide(d) {
   if (pausado) return;
@@ -1237,7 +1264,7 @@ function pintaDia() {
   botonMazmorra.classList.toggle("llena", partida.presos.length >= CELDAS);
 }
 const quitaCorte = () => { bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; }); };
-const dicho = (a, frase, ms = 0) => setTimeout(() => { if (a && frase) { quitaCorte(); dice(a, frase, performance.now(), true); } }, ms);
+const dicho = (a, frase, ms = 0, o) => { const n = hoy.n; setTimeout(() => { if (hoy.n === n) pide(a, frase, o); }, ms); };   // pide la palabra al cabo de ms
 const capaEdicto = document.getElementById("edicto"), hojaEdicto = document.getElementById("edictoHoja");
 function quitaEdicto() {                   // leído: se abre la puerta y empieza la audiencia
   if (!anuncio) return;
@@ -1323,10 +1350,8 @@ function aconseja(p) {
   const ds = Object.keys(l).filter(d => l[d].length && !(d === "mazmorra" && partida.presos.length >= CELDAS));
   if (!ds.length) return;
   const d = azar(ds);
-  p.consejo = { quien, d };
-  setTimeout(() => {
-    if (fila[0] !== p || ocupado || pausado) { p.consejo = null; return; }
-    quitaCorte(); dice(a, azar(l[d]), performance.now(), true);
+  setTimeout(() => {                       // el consejo solo cuenta si llega a darlo antes de la sentencia
+    pide(a, azar(l[d]), { aguanta: 6000, vale: () => fila[0] === p && !ocupado && !pausado, luego: () => { p.consejo = { quien, d }; } });
   }, 1300);
 }
 
@@ -1612,7 +1637,8 @@ function bucle(t) {
     if (suena ? b.boca[Math.floor(ms / PASO_VOZ)] === "1" : !(b.voz && b.voz.ended) && bocaAbierta(b.h, t)) hablan.add(b.quien);
   }
   if (vozCorte && !bocadillos.some(b => b.voz === vozCorte)) { vozCorte.pause(); vozCorte = null; }   // se fue su bocadillo: calla
-  if (preguntaMusica && t > preguntaMusica && tocando() && !anuncio && !cerrando && !ocupado && !bocadillos.some(b => b.deCorte)) {
+  daLaPalabra(t);
+  if (preguntaMusica && t > preguntaMusica && tocando() && !anuncio && !cerrando && !ocupado && !bocadillos.some(b => b.deCorte) && !colaCorte.length && !conVoz()) {
     const m = corte.find(a => a.toca && !a.ausente && !a.oculto), frases = J.musica || [];
     preguntaMusica = 0;
     if (m && frases.length) dice(m, azar(frases), t, true);

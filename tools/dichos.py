@@ -4,13 +4,14 @@ Los goblins (y quien venga detrás) dicen sus frases en un bocadillo. Si la fras
 y la boca del personaje se mueve con el audio: abierta mientras hay voz, cerrada en los silencios entre sílabas y
 palabras. Aquí se mide eso de cada clip (el volumen cada PASO milisegundos) y se deja apuntado para el juego.
 
-Qué frase dice cada clip está en contenido/dichos.txt: una línea por clip, «archivo<TAB>frase». La frase tiene que
-ser exactamente la del bocadillo (la de contenido/jornada.js, con el número ya puesto si lleva {n}): el juego busca
-el audio por el texto que va a decir. Para añadir voces: dejar el .m4a en assets/audio, apuntar la línea y volver a
-pasar esta herramienta.
+Qué frase dice cada clip está en contenido/dichos.txt: una línea por clip, «archivo<TAB>voz<TAB>frase». La voz es de
+quién es (goblin: los cuatro secretarios comparten voz; reina). La frase tiene que ser exactamente la del bocadillo
+(la de contenido/jornada.js o comentarios.js, con el número ya puesto si lleva {n}): el juego busca el audio por
+quién habla y qué va a decir. Para añadir voces: dejar el .m4a en assets/audio, apuntar la línea y volver a pasar
+esta herramienta. (Las de la Reina las hace tools/voz_reina.py, que también apunta la línea.)
 
 Uso:  python -P tools/dichos.py
-Crea  assets/audio/dichos.js  (const DICHOS = { frase: { a: audio, ms: duración, boca: "0110…" } }, PASO_BOCA)
+Crea  assets/audio/dichos.js  (const DICHOS = { voz: { frase: { a: audio, ms: duración, boca: "0110…" } } }, PASO_BOCA)
 """
 import json
 import pathlib
@@ -45,26 +46,28 @@ def boca(ruta):
 
 
 def main():
-    textos = (RAIZ / "contenido" / "jornada.js").read_text(encoding="utf-8")
+    textos = "".join((RAIZ / "contenido" / n).read_text(encoding="utf-8") for n in ("jornada.js", "comentarios.js"))
     dichos, avisos = {}, []
     for linea in LISTA.read_text(encoding="utf-8").splitlines():
         if not linea.strip() or linea.startswith("#"):
             continue
-        archivo, frase = [x.strip() for x in linea.split(chr(9), 1)]
+        archivo, voz, frase = [x.strip() for x in linea.split(chr(9), 2)]
         ruta = AUDIO / archivo
         assert ruta.exists(), f"falta {archivo}"
-        assert frase not in dichos, f"frase repetida: {frase}"
+        assert frase not in dichos.setdefault(voz, {}), f"frase repetida: {frase}"
         ms, bits = boca(ruta)
-        dichos[frase] = {"a": f"assets/audio/{archivo}", "ms": ms, "boca": bits}
+        dichos[voz][frase] = {"a": f"assets/audio/{archivo}", "ms": ms, "boca": bits}
         if f'"{frase}"' not in textos:
             avisos.append(frase)
     salida = "const PASO_BOCA = " + str(PASO) + ";" + chr(10) + "const DICHOS = " + json.dumps(dichos, ensure_ascii=False, indent=1) + ";" + chr(10)
     (AUDIO / "dichos.js").write_text(salida, encoding="utf-8")
-    abiertas = [d["boca"].count("1") / len(d["boca"]) for d in dichos.values()]
-    cambios = [sum(a != b for a, b in zip(d["boca"], d["boca"][1:])) / (d["ms"] / 1000) for d in dichos.values()]
-    print(f"{len(dichos)} frases con voz · boca abierta el {100 * np.mean(abiertas):.0f} % del tiempo · {np.mean(cambios):.1f} cambios por segundo")
+    todos = [d for v in dichos.values() for d in v.values()]
+    abiertas = [d["boca"].count("1") / len(d["boca"]) for d in todos]
+    cambios = [sum(a != b for a, b in zip(d["boca"], d["boca"][1:])) / (d["ms"] / 1000) for d in todos]
+    print(", ".join(f"{v}: {len(f)}" for v, f in dichos.items()), end=" · ")
+    print(f"{len(todos)} frases con voz · boca abierta el {100 * np.mean(abiertas):.0f} % del tiempo · {np.mean(cambios):.1f} cambios por segundo")
     for f in avisos:
-        print("  OJO, no está tal cual en jornada.js (con número fijo es normal):", f)
+        print("  OJO, no está tal cual en jornada.js ni comentarios.js (con número fijo es normal):", f)
 
 
 if __name__ == "__main__":
