@@ -1347,7 +1347,7 @@ function expediente(c) {
   if (!clase && N) { const f = Object.keys(N.hojas).find(k => N.hojas[k] === c.nombre); if (f) [raza, clase, sexo] = f.split("/"); }   // las que no llevan figura (enfrentadas, reserva): la de su hoja
   return { raza: raza || c.nombre, clase, sexo, de, asunto: p.asunto,
     estamento: N && N.clases[clase] ? N.clases[clase].estamento : undefined, grupo: N && N.razas[raza] ? N.razas[raza].grupo : undefined,
-    saludo: (p.saludo || "").split(/[\s,]/)[0], pregunta: t.includes("¿"), frases: (t.match(/[.!?…]+(?=\s|$)/g) || []).length, letras: t.length };
+    saludo: (p.saludo || "").split(/[\s,]/)[0], pregunta: t.includes("¿"), verbo: /exij|exig/i.test(t) ? "exigir" : /reclam/i.test(t) ? "reclamar" : /solicit/i.test(t) ? "solicitar" : /pid[oe]|pedimos/i.test(t) ? "pedir" : "otro", frases: (t.match(/[.!?…]+(?=\s|$)/g) || []).length, letras: t.length };
 }
 function casa(si, x) {
   for (const [k, v] of Object.entries(si || {})) {
@@ -1361,7 +1361,7 @@ function casa(si, x) {
 }
 const cumpleEdicto = (e, x) => e.reglas.every(r => !casa(r.si, x) || (r.solo ? r.solo.includes(x.d) : !r.prohibe.some(s => s === x.d || (s === "anterior" && x.d === x.anterior))));
 // Un edicto sobre trolls no pinta nada mientras no puedan venir trolls: ¿hay hoy alguien en la cola a quien le pueda tocar?
-const DEL_MOMENTO = ["n", "musica"], tocan = new Map();
+const DEL_MOMENTO = ["n", "musica", "anterior"], tocan = new Map();
 function puedeTocar(e) {
   if (!tocan.has(e)) tocan.set(e, typeof PETICIONES_BETA === "undefined" || e.reglas.some(r => {
     const si = Object.fromEntries(Object.entries(r.si || {}).filter(([k]) => !DEL_MOMENTO.includes(k)));

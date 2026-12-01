@@ -3,6 +3,21 @@
 Qué hace que ganes o pierdas. **Todo es propuesta** salvo lo marcado como «decidido»; los números son de partida y
 se ajustarán con un simulador antes de tocar el juego.
 
+## 0. Lo primero (manda sobre todo lo demás)
+
+**Decidido (usuario, 01-12-2026):**
+
+1. **Lo más importante es que haga reír.** Es un juego surrealista: tienen que darse situaciones absurdas todos
+   los días, jugando con el lore y con la burocracia. Una variable, una crisis, un edicto o un informe que solo
+   mueve números y no deja un chiste, se cambia o se quita. El sistema va detrás del chiste, nunca delante.
+2. **Es un juego de chill.** No puede ser difícil. Las variables no están para castigar: están para que no dé
+   igual pulsar siempre el mismo botón (el spam) y para que el reino conteste con algo gracioso.
+3. **El jugador siempre sabe cómo va**, porque se lo dicen claro: una vez por semana el **consejo de ministros
+   goblins** y, entre consejo y consejo, el goblin político de la sala, de vez en cuando y sin agobiar (punto 7).
+
+Todo lo que sigue se lee con estas tres normas por delante. Donde algo de abajo suene a simulador exigente, gana
+lo de aquí.
+
 ## 1. De qué va la partida
 
 **Decidido (usuario, 01-12-2026):**
@@ -33,8 +48,9 @@ derrocan antes. El buen gobernante es el que aguanta en medio.
    de varios días que se puede salvar decidiendo bien.
 6. **Las consecuencias llegan por lo que ya existe:** el pergamino de la mañana, peticiones que solo vienen si pasa
    algo, cortesanos que piden la palabra y los papeles de los secretarios. No hay eventos de sala nuevos.
-7. **No hay barras ni números en pantalla.** El estado del reino se da a entender en los papeles y en los
-   comentarios, nunca se dice directamente (punto 7).
+7. **No hay barras ni números en pantalla.** El estado del reino se cuenta con palabras: claro en el consejo de
+   ministros de cada semana y en los recordatorios del político, y con las cosillas de cada goblin en los papeles
+   de diario (punto 7).
 
 ## 3. Las 50 variables
 
@@ -88,20 +104,21 @@ Cada petición mueve a la vez su raza y su estamento: una elfa noble cuenta para
 | 24 | Úrsulo, el verdugo (35) | Trabajo: cada rayo le quita el oficio | Descuida la mazmorra: fugas |
 | 25 | Los guardias (60) | Cobrar y que no le toque siempre a Derecho | Miran para otro lado el día del golpe |
 
-**La lealtad de un secretario es la calidad de su papel.** Ninguno dice las cosas claras, pero con el tesorero
-contento sus insinuaciones apuntan a la verdad; con el tesorero enfadado dice «vamos tirando» pase lo que pase. Lo mismo el político con los pueblos, el escriba con el
-archivo y el verdugo con la mazmorra. Los cuatro son goblins y primos: la relación con los goblins (3) tira de
+**La lealtad de un secretario es el humor de su papel.** En el consejo de ministros todos dicen la verdad y se
+les entiende (punto 7); lo que cambia es cómo: con el tesorero contento lo cuenta con detalle y con consejo, con
+el tesorero enfadado lo suelta de mala gana («el arca está vacía; no pienso añadir nada»). Lo mismo el político
+con los pueblos, el escriba con el archivo y el verdugo con la mazmorra. Los cuatro son goblins y primos: la relación con los goblins (3) tira de
 los cuatro.
 
 ### D. El Estado
 
 | # | Variable | Qué es | Si se va de las manos |
 |---|---|---|---|
-| 26 | Tesoro | Las monedas del arca | Vacío: nadie cobra. Rebosante: Hacienda ahoga y baja la Popularidad |
+| 26 | Tesoro | Las monedas del arca: lo que entra por los Impuestos menos lo que se gasta | Vacío: nadie cobra. Rebosante: Hacienda ahoga y baja la Popularidad |
 | 27 | Compromisos | Gasto fijo de cada día: pensiones, pagas y subvenciones concedidas, sopa de presos | Se comen el Tesoro sin que hagas nada |
 | 28 | Despensa (60) | Grano y sopa | Vacía: sube el Hambre |
-| 29 | Ejército (60) | Fuerza para una guerra | Débil: te invaden. Fuerte y parado: quiere guerra |
-| 30 | Paga de la tropa (40) | Cuánto se le debe al ejército (hoy cobra en vales de sopa) | Motín |
+| 29 | Impuestos (50) | Cuánto aprieta Hacienda: respiración, sombra, diezmo, multas y tasas. Lo sube y lo baja cada sentencia sobre impuestos | Flojos: el arca no se llena. Apretados: baja la Popularidad, los humanos dejan de pagar y crece la Resistencia |
+| 30 | Ejército (60) | Su fuerza y si cobra (hoy, en vales de sopa) | Débil: te invaden. Sin cobrar: motín. Fuerte y parado: quiere guerra |
 | 31 | Orden público (60) | Que el reino funcione sin que mires | Bajo: saqueos. Alto de más: sube el Miedo y baja la Popularidad |
 | 32 | Mazmorra | Presos (ya existe: tiene aforo) | Llena: no cabe nadie y cuesta sopa |
 | 33 | Papeleo (40) | Expedientes atascados | Todo tarda: los efectos buenos llegan tarde |
@@ -126,7 +143,7 @@ los cuatro.
 | 42 | Conspiración | Poco Miedo, Reina aburrida, nobleza y guardias descontentos, arca vacía | **Usurpación del trono** |
 | 43 | La Resistencia del Bien | Humanos y elfos enfadados, héroes consentidos | Atentado o levantamiento |
 | 44 | El Elegido | Poca Legitimidad, héroes matados (mártires), profecías concedidas | Tobías se despierta: batalla final |
-| 45 | Los Nostálgicos | Orcos sin paga o demasiado mimados, ejército parado | La guerra pequeña |
+| 45 | Los Nostálgicos | Orcos sin cobrar o demasiado mimados, ejército parado | La guerra pequeña |
 | 46 | Tensión con el reino vecino | Ejército débil, elfos y enanos enfadados, poco Miedo | **Guerra** |
 | 47 | Huelga | La villa, los enanos y los esqueletos enfadados | Huelga general: no entra una moneda |
 | 48 | Hambre | Despensa vacía, campo y medianos enfadados | Hambruna y saqueos |
@@ -155,7 +172,7 @@ Cada sentencia hace seis cosas, por este orden. Los números son de partida.
 
 | Asuntos | Mueven |
 |---|---|
-| impuestos, multa, licencia, herencia, seguro, precios | Tesoro (conceder es perdonar: el arca pierde) |
+| impuestos, multa, licencia, herencia, seguro, precios | Impuestos (conceder es perdonar: Hacienda afloja y mañana entra menos en el Tesoro) |
 | subvención, pensión, paga | Compromisos: gasto que se queda para siempre |
 | comida, animales | Despensa y Hambre |
 | ejército | Ejército y Nostálgicos |
@@ -190,17 +207,18 @@ el censo goblin. Llevan su efecto escrito a mano.
 
 Cuando todos salen andando y la sala se queda vacía, el reino echa cuentas:
 
-1. **Tesoro** = lo que había + recaudación (según el Censo y la relación con humanos y enanos) − Compromisos −
+1. **Tesoro** = lo que había + recaudación (según los Impuestos, el Censo y la relación con humanos y enanos) − Compromisos −
    sopa de presos − lo que se lleve la Corrupción.
 2. **Despensa** = + cosecha (el campo, los medianos y el mes del año) − lo que comen el Censo, el Ejército y los
    presos. Si llega a cero, sube el **Hambre**.
-3. **Paga de la tropa:** si el Tesoro no llega, se paga en vales y la paga baja; con ella, los orcos y las armas.
+3. **El Ejército cobra:** si el Tesoro no llega, se le paga en vales y pierde fuerza; con él bajan los orcos y las armas.
+   Y los **Impuestos** pasan factura: apretados, cada noche restan Popularidad y relación con los humanos; flojos, la suman.
 4. **Miedo** pierde 2 cada noche: el miedo se olvida. Hay que alimentarlo o aprender a vivir sin él.
 5. **Popularidad** se acerca un poco a la media de los diez pueblos, pesada por cuántos son.
 6. **Conspiración** sube si el Miedo está por debajo de 40, si la Reina, la nobleza o los guardias están por
    debajo de 30 o si el Tesoro está vacío. Baja con el Miedo por encima de 60.
 7. **Resistencia** y **el Elegido** suben con humanos y elfos enfadados y con poca Legitimidad.
-8. **Nostálgicos** suben con la paga baja o con el Ejército fuerte y parado.
+8. **Nostálgicos** suben con el Ejército sin cobrar, o fuerte y parado.
 9. **Tensión con el vecino** sube con el Ejército débil y baja con el Miedo.
 10. **Huelga, Hambre y Corrupción** suben según la tabla F.
 11. **Los jueves** pasa revista la madre de la Reina: mira la alfombra, el arca y la mazmorra, y su opinión fija
@@ -211,6 +229,11 @@ Lo que más se ha movido sale al día siguiente en el pergamino de la mañana, d
 («Los enanos han dejado de cantar en la mina», «El arca suena a hueco»).
 
 ## 6. Avisos, crisis y maneras de caer
+
+**Con el juego en chill (punto 0):** una crisis es sobre todo una semana de situaciones cómicas en la cola, no un
+examen. Nadie cae por un despiste: para caer hay que haber desoído al consejo de ministros varias semanas
+seguidas en lo mismo. Los umbrales de abajo se ajustarán en el simulador con esa idea: el jugador que varía sus
+sentencias y hace un poco de caso a los goblins llega al día 365 sin sufrir.
 
 Toda amenaza pasa por tres escalones:
 
@@ -244,21 +267,45 @@ Ganarla da Miedo y Legitimidad; perderla es caer o quedar tributario.
 
 ## 7. Qué ve el jugador
 
-**Decidido:** nada de barras, números ni flechas. Los papeles **dan a entender** cómo va el reino, solo con
-palabras y sin decirlo nunca directamente, porque los goblins tienen sus cosillas: el tesorero no escribe «el arca
-está vacía», escribe «he empezado a contar también los botones». Cada variable tiene cinco escalones y cada
-escalón varias frases de insinuación, en la voz y con el interés de quien firma el papel.
+**Decidido:** nada de barras, números ni flechas: solo palabras. Y hay tres maneras de enterarse, de más clara a
+más goblin:
+
+**1. El consejo de ministros goblins, una vez por semana** (días 7, 14, 21…; 52 en el año). Decidido por el
+usuario el 01-12-2026: dan consejos sobre qué va bien y qué va mal en el reino, **con palabras y de forma clara**.
+
+- Los ministros son los goblins de la sala, cada uno con su cartera: el tesorero (el arca, los impuestos y la
+  despensa), el político (los pueblos, los oficios y la popularidad), el escriba (el censo, el papeleo y la
+  palabra dada) y el verdugo (el orden, la mazmorra y el miedo).
+- Cada consejo dice **pocas cosas**: lo que mejor va, lo que peor va y un consejo para la semana. Nunca la lista
+  entera de variables.
+- **Primero la frase clara, después la cosilla del goblin.** «Los orcos están enfadados: lleváis ocho días sin
+  darles nada. Yo les daría algo, aunque fuera una gallina.» La gracia va detrás del dato, no en su lugar.
+- **Es el freno del spam.** Si la semana ha sido de un solo botón, el consejo lo dice con todas las letras y
+  cuenta lo que ha pasado por ello: «Esta semana lo habéis concedido todo. El arca os lo agradece desde el
+  fondo, que es donde está.» «Esta semana habéis fulminado a tantos que la cola viene con las botas ya quitadas,
+  por ahorrar.»
+- Cómo se presenta (propuesta): como el pergamino de la mañana, antes de abrir la cola, un papel por ministro.
+
+**2. El goblin político, en la sala, de vez en cuando.** Entre consejo y consejo recuerda los consejos de esa
+semana: solo el más importante o los dos más importantes, como mucho un par de veces por jornada, nunca pisando a
+otro personaje que esté hablando y nunca dos veces seguidas el mismo. Sin agobiar: si el jugador ya le está
+haciendo caso, se calla o lo celebra.
+
+**3. Los papeles de diario,** que ya existen. Aquí sí caben las cosillas de los goblins: el tesorero no escribe
+«el arca está vacía», escribe «he empezado a contar también los botones». Son el adorno y el chiste del día; lo
+que hay que saber ya lo ha dicho claro el consejo.
 
 | Quién | Su papel | Qué cuenta |
 |---|---|---|
 | El escriba | Hoy · Archivo (ya existen) | Además: Censo, Papeleo, Palabra y Fama de justo |
 | El político | La corte (ya existe) | Los diez pueblos, los siete estamentos, Popularidad, rumores y, desde el mes 12, la encuesta |
-| El tesorero | El arca (ya existe) | Tesoro, Compromisos, Despensa y paga de la tropa |
+| El tesorero | El arca (ya existe) | Tesoro, Impuestos, Compromisos, Despensa y lo que se le debe a la tropa |
 | El verdugo | La mazmorra (ya existe) | Presos, Orden, Miedo y fugas |
 | El músico | El ambiente (nuevo) | La Reina, su madre y cómo está cada uno de la Torre |
 | Pergamino de la mañana | Parte del reino | Lo que cambió anoche y los avisos |
 
-Y la voz: la Reina, el político y el tesorero ya comentan cada sentencia; pasan a decir la verdad de los números.
+Y la voz: la Reina, el político y el tesorero ya comentan cada sentencia; el político, además, recuerda los
+consejos de la semana.
 
 ## 8. Cómo se aprende: un bloque por mes
 
@@ -268,16 +315,16 @@ Popularidad) y cada mes despierta un bloque, que es el tema del mes del calendar
 | Mes | Tema | Despierta |
 |---|---|---|
 | 1 | Se abren las audiencias | Los diez pueblos, Tesoro, la Reina, Miedo y Popularidad |
-| 2 | La campaña de la renta | Compromisos, Corrupción, el tesorero |
+| 2 | La campaña de la renta | Impuestos, Compromisos, Corrupción, el tesorero |
 | 3 | El censo | Censo, Papeleo, los estamentos, el escriba |
 | 4 | La siembra | Despensa, Hambre, el campo |
-| 5 | Las maniobras | Ejército, paga, Nostálgicos, tensión con el vecino |
+| 5 | Las maniobras | Ejército, Nostálgicos, tensión con el vecino |
 | 6 | El verano de la armadura negra | Palabra, Fama de justo, Mano |
 | 7 | La feria | Huelga, la villa, la calle |
 | 8 | La cosecha | Orden público, mazmorra, el verdugo, los guardias |
 | 9 | El mes de los difuntos | Cementerio, Legitimidad, la Resistencia y el Elegido |
 | 10 | Las obras de la Torre | Conspiración, la nobleza, la madre de la Reina |
-| 11 | El invierno de la sopa | Todo a la vez: es el mes difícil |
+| 11 | El invierno de la sopa | Todo a la vez: es el mes con más lío (más situaciones, no más castigo) |
 | 12 | La campaña electoral | El rival y la encuesta |
 
 Una variable dormida no puede hacerte caer. Las crisis graves no empiezan antes del mes 3.
@@ -331,13 +378,17 @@ Elegido, Grumbak, Thorda la sindicalista, el visir… o la vaca Margarita, si se
 
 **Cerradas (usuario, 01-12-2026):**
 
-- **Los informes insinúan, no dicen.** Los papeles dan a entender cómo va el reino, pero nunca lo dicen
-  directamente, «porque los goblins tienen sus cosillas»: cada secretario cuenta lo suyo a su manera y según le
-  conviene.
+- **Lo primero es que haga reír, y es un juego de chill:** no puede ser difícil (punto 0).
+- **Consejo de ministros goblins cada semana,** que dice claro y con palabras qué va bien y qué va mal; el goblin
+  político lo recuerda en la sala de vez en cuando, sin agobiar. Sirve también para que no valga el spam de un
+  botón. (Corrige lo que se había apuntado antes de que los informes solo insinuaran: las cosillas de los goblins
+  se quedan en los papeles de diario y en el tono.)
 - **Solo palabras.** Ni números ni flechas (las monedas del arca, que ya se ven, aparte).
 - **El reino vecino** es lo que queda del bando de la Luz al otro lado del río, que nunca firmó la rendición
   porque nadie llevó el formulario.
 - **Ganar por miedo es ganar,** pero con un final de segunda. El final bueno pide mayoría de verdad.
+- **La lista de 50 vale, con los Impuestos dentro** (variable 29). Para seguir siendo 50, la paga de la tropa ha
+  pasado a formar parte del Ejército.
 
 **Abiertas:**
 
@@ -345,5 +396,3 @@ Elegido, Grumbak, Thorda la sindicalista, el visir… o la vaca Margarita, si se
    Propuesta: el escriba encuentra un defecto de forma en el golpe (así se ganó la guerra) y **se repite el mes
    desde su primer día**, con el reino como estaba entonces; las jornadas perdidas se recuperan seguidas, porque
    los días se acumulan. Alternativas: empezar de cero, o seguir gobernando como títere del que te derrocó.
-2. **La lista de 50** (punto 3): qué sobra y qué falta. Fuera se han quedado, por ejemplo, las maldiciones sueltas
-   y el dragón Escaldo como variable propia.

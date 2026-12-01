@@ -272,7 +272,8 @@ mes», buena parte de sus edictos y dos o tres cadenas largas. Los nombres son p
 
 Están en `contenido/edictos.js` y son **datos**: cada uno dice a quién toca (raza, clase, estamento, asunto, puesto
 en la cola, música, cómo viene escrita la petición) y qué sentencias prohíbe o deja. El juego los aplica solo y
-`comprobar.py` los vigila. Escritos: los 30 del mes 1 y 6 de reserva.
+`comprobar.py` los vigila. **Escritos los 365** (uno por día, del 1 al 365) y 6 de reserva: nombran las diez razas,
+las 64 clases, los ocho estamentos y los 40 asuntos.
 
 **Receta de un edicto:** una premisa absurda dicha como ley («hoy los orcos son legalmente gallinas») y una
 consecuencia que se pueda comprobar («a una gallina no se la encierra»). El texto tiene que dejar claro a quién
@@ -297,8 +298,8 @@ Más los cinco de las elecciones (días 361 a 365). Unos 12 de cada mes van con 
 3. Siempre queda al menos una sentencia permitida para cada petición.
 4. El edicto de un día tiene que tocarle al menos a dos de los veinte que vienen ese día (lo mira `comprobar.py`),
    y dos peticiones de ese día llegan sabiéndolo (las «del edicto»).
-5. **Dureza creciente:** los meses 1 a 3 prohíben una sentencia a un grupo; después llegan los que obligan a una,
-   los de dos reglas y los que dependen de la sentencia anterior.
+5. **Fáciles de entender todo el año** (el juego es de chill, no puede ser difícil): un edicto es una sola regla
+   que se pilla a la primera. Lo que cambia de un mes a otro es el chiste y el tema, no la dificultad.
 6. Mientras una raza no tenga quien venga a la cola, su edicto no sale: el juego pone otro que sí pueda tocarle a
    alguien.
 

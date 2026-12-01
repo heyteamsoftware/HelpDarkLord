@@ -45,6 +45,8 @@ MECANISMOS = "papeleo desproporcion literal remate logica oficina cuento confesi
 TANDAS = ("mes", "edicto")
 REPARTO_DIA = {"cadena": 3, "mes": 2, "edicto": 2}          # lo demás, sueltas; y al menos una mínima
 DECISIONES = ("conceder", "denegar", "matar", "mazmorra")
+VERBOS = (("exigir", r"exij|exig"), ("reclamar", r"reclam"), ("solicitar", r"solicit"), ("pedir", r"pid[oe]|pedimos"))   # cómo pide, por este orden
+SALUDOS = ("Oh", "Salve", "Ave", "Loado", "Saludos")
 TIPOS_EDICTO = ("raza", "clase", "asunto", "forma", "mixto")
 MIN_TOCADOS = 2            # a cuántos de los veinte tiene que poder tocarle el edicto de su día
 CORTESANOS = ("bufon", "visir", "verdugo", "mago", "noble", "bardo")
@@ -245,13 +247,14 @@ def expediente(n, p):
             "estamento": n["clases"][clase]["estamento"] if clase in n["clases"] else None,
             "grupo": n["razas"][p["raza"]]["grupo"] if p["raza"] in n["razas"] else None,
             "saludo": re.split(r"[\s,]", p["saludo"])[0], "pregunta": "¿" in t,
+            "verbo": next((v for v, r in VERBOS if re.search(r, t, re.I)), "otro"),
             "frases": len(re.findall(r"[.!?…]+(?=\s|$)", t)), "letras": len(t)}
 
 
 def casa(si, x):
     """¿Le toca la regla a este expediente? Lo del momento (el puesto, la música) no se mira: puede darse."""
     for k, v in (si or {}).items():
-        if k in ("n", "musica"):
+        if k in ("n", "musica", "anterior"):
             continue
         y = x[k]
         if isinstance(v, bool):
@@ -269,7 +272,8 @@ def edictos(n):
     """Los edictos de contenido/edictos.js: que estén bien escritos y que sus condiciones existan."""
     es = carga("edictos.js", "[", "]")
     listas = {"raza": list(n["razas"]), "de": list(n["razas"]), "clase": list(n["clases"]), "sexo": ["f", "m"],
-              "estamento": sorted({c["estamento"] for c in n["clases"].values()}), "grupo": ["pueblos", "no-muertos"], "asunto": ASUNTOS}
+              "estamento": sorted({c["estamento"] for c in n["clases"].values()}), "grupo": ["pueblos", "no-muertos"], "asunto": ASUNTOS,
+              "anterior": list(DECISIONES), "verbo": [v for v, _ in VERBOS] + ["otro"], "saludo": list(SALUDOS)}
     ids, dias, textos, nombrado = set(), {}, {}, collections.defaultdict(set)
     for e in es:
         i = e.get("id")
@@ -323,7 +327,7 @@ def edictos(n):
                 elif k in ("frases", "letras"):
                     if not (isinstance(v, dict) and v and set(v) <= {"min", "max"}):
                         mal(f"edicto {i}: {k} lleva min o max")
-                elif k != "saludo":
+                else:
                     mal(f"edicto {i}: condición desconocida {k}")
         for a, b in ((a, b) for a in e["reglas"] for b in e["reglas"] if a is not b and a.get("si") == b.get("si")):
             mal(f"edicto {i}: dos reglas con la misma condición")
