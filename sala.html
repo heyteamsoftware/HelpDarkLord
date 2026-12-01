@@ -61,11 +61,12 @@
   .boton.llena { background: rgba(13, 10, 18, .6); }
   #zonaEscriba, #zonaSenor, #zonaVerdugo, #zonaPolitico, #zonaTesorero { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
   /* EL ROLLO: los pergaminos que se abren en primer plano (el de la mañana y los papeles de la corte) son un rollo
-     con un cilindro arriba y otro abajo (assets/iso/rollo.png, de tools/rollo.py: 18 px de rollo, 13 de lado). Se
+     con un cilindro arriba y otro abajo (assets/iso/rollo.png, de tools/rollo.py: 36 px de rollo, 27 de lado). Se
      desenrolla: el de arriba se queda en su sitio y la caja crece hacia abajo a saltos, con el de abajo colgando;
      al cerrarlo se enrolla igual, hacia arriba. */
-  .rollo { border-style: solid; border-width: calc(var(--u) * 12) calc(var(--u) * 8.67);
-           border-image: url(assets/iso/rollo.png) 18 13 18 13 fill / calc(var(--u) * 12) calc(var(--u) * 8.67) stretch round; image-rendering: pixelated; color: #2a1b12; }
+  .rollo { border-style: solid; border-width: calc(var(--u) * 24) calc(var(--u) * 18);
+           border-image: url(assets/iso/rollo.png?v=__VERSION__) 36 27 36 27 fill / calc(var(--u) * 24) calc(var(--u) * 18) stretch round; image-rendering: pixelated; color: #2a1b12; }
+  .rollo > .dentro { padding: 0 calc(var(--u) * 2); }                    /* el texto no toca el canto de la hoja */
   #libro { position: absolute; inset: 0; z-index: 6; background: rgba(13, 10, 18, .72); font-size: calc(var(--u) * 4.3); line-height: 1.2; }
   #libro[hidden] { display: none; }
   #libro.fuera { background: transparent; transition: background .2s; pointer-events: none; }

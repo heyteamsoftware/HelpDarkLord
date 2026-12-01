@@ -1,108 +1,80 @@
 """El rollo de pergamino que se desenrolla: los papeles de la corte y el pergamino de la mañana.
 
-Dibuja assets/iso/rollo.png, una sola pieza de 189 x 52 píxeles que el juego estira con border-image:
+Parte del dibujo de Gemini (assets/raw/rollo.png: un pergamino abierto, de frente, sobre magenta liso; es una
+captura de pantalla de la imagen, con el marco gris del visor alrededor, que aquí se descarta) y saca de
+él assets/iso/rollo.png, una sola pieza de ANCHO px de ancho que el juego estira con border-image:
 
-  arriba (18 px)   el rollo de arriba: el papel enrollado entre dos pomos de madera, y debajo su sombra en la hoja
-  centro (16 px)   un tramo de hoja con los bordes mordidos; se repite hacia abajo todo lo que haga falta
-  abajo  (18 px)   el rollo de abajo, lo que queda por desenrollar
+  arriba (ARRIBA px)   el rollo de arriba, con sus pomos de madera, y su sombra sobre la hoja
+  centro (TRAMO px)    un tramo de hoja; se repite hacia abajo todo lo que haga falta
+  abajo  (ABAJO px)    el rollo de abajo, lo que queda por desenrollar
 
-Los lados son de 13 px (el pomo sobresale de la hoja). En sala.html, `.rollo` lo usa con
-border-image-slice: 18 13 18 13, y el desenrollado es el alto de la caja creciendo: el rollo de abajo baja solo.
+Los lados miden LADO px (lo que sobresalen los pomos, hasta el canto de la hoja). En sala.html, `.rollo` lo usa
+con border-image-slice: ARRIBA LADO ABAJO LADO, y el desenrollado es el alto de la caja creciendo: el rollo de
+abajo baja solo. Si cambia alguna medida hay que cambiarla también allí (el programa las escribe al acabar).
 
-DIBUJO PROVISIONAL hecho por código para montar el mecanismo. El definitivo se pide a Gemini con estas mismas
-medidas (o se recorta a ellas) y se guarda encima.
+El dibujo se reduce a la densidad del resto del juego (1 píxel gordo de Gemini = 1,5 px), se le quita el magenta
+y se le acorta la paleta. El tramo que se repite es una franja de la hoja elegida a mano (DESDE) donde los cantos
+van rectos, con el interior de un solo color para que no se note la junta.
 
 Uso:  python -P tools/rollo.py     Crea assets/iso/rollo.png y assets/iso/_vista_rollo.png (montado, x4)
 """
 import pathlib
-import random
 
+import numpy as np
 from PIL import Image
 
-ISO = pathlib.Path(__file__).resolve().parent.parent / "assets" / "iso"
-W, ROLLO, TRAMO, LADO = 189, 18, 16, 13
-
-NEGRO = (30, 20, 16, 255)
-PAPEL, PAPEL_CLARO, PAPEL_SOMBRA, PAPEL_OSCURO, CANTO = (246, 224, 170, 255), (255, 240, 198, 255), (226, 196, 136, 255), (196, 160, 100, 255), (168, 128, 74, 255)
-MADERA = [(72, 40, 22, 255), (112, 66, 32, 255), (156, 98, 46, 255), (198, 138, 70, 255)]     # de sombra a brillo
-HOJA_X0, HOJA_X1 = 7, W - 8            # entre qué columnas va la hoja (dentro de los lados)
-
-
-def cilindro(im, x0, x1, y0, y1, tonos, brillo):
-    """Un cilindro tumbado: contorno negro y bandas de sombra a brillo y otra vez a sombra."""
-    alto = y1 - y0 + 1
-    for y in range(y0, y1 + 1):
-        k = (y - y0) / (alto - 1)                        # 0 arriba, 1 abajo
-        if y in (y0, y1):
-            color = NEGRO
-        elif k < 0.2:
-            color = tonos[2]
-        elif k < 0.38:
-            color = brillo
-        elif k < 0.6:
-            color = tonos[2]
-        elif k < 0.82:
-            color = tonos[1]
-        else:
-            color = tonos[0]
-        for x in range(x0, x1 + 1):
-            im.putpixel((x, y), NEGRO if x in (x0, x1) else color)
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+ORIGEN, ISO = RAIZ / "assets" / "raw" / "rollo.png", RAIZ / "assets" / "iso"
+ANCHO = 195                        # de pomo a pomo: el 97 % de los 201 px de ancho de la sala
+COLORES = 56
+CONTORNO = (40, 26, 30)
+ARRIBA, ABAJO, LADO = 36, 36, 27   # filas del rollo de arriba (con su sombra) y del de abajo; columnas de cada lado
+DESDE, TRAMO = 150, 18             # el tramo de hoja que se repite: fila donde empieza y cuántas filas
 
 
-def pomo(im, x0, y0):
-    """El pomo de madera de un extremo: 9 px de ancho, 16 de alto, con las esquinas redondeadas."""
-    cilindro(im, x0, x0 + 8, y0, y0 + 15, MADERA, MADERA[3])
-    for dx, dy in ((0, 0), (8, 0), (0, 15), (8, 15)):
-        im.putpixel((x0 + dx, y0 + dy), (0, 0, 0, 0))
-    for dx, dy in ((1, 1), (7, 1), (1, 14), (7, 14)):
-        im.putpixel((x0 + dx, y0 + dy), NEGRO)
-    for y in range(y0 + 2, y0 + 14):                     # el anillo: una raya oscura cerca del papel
-        im.putpixel((x0 + 6 if x0 == 0 else x0 + 2, y), MADERA[0])
-
-
-def rollo(im, y0):
-    """Un rollo: el papel enrollado (un cilindro claro) con un pomo a cada lado. Ocupa de y0+1 a y0+16."""
-    cilindro(im, 6, W - 7, y0 + 3, y0 + 14, [PAPEL_OSCURO, PAPEL_SOMBRA, PAPEL], PAPEL_CLARO)
-    for x in range(20, W - 20, 23):                      # vetas del papel enrollado
-        for y in range(y0 + 10, y0 + 14):
-            im.putpixel((x + (y % 2), y), PAPEL_OSCURO)
-    pomo(im, 0, y0 + 1)
-    pomo(im, W - 9, y0 + 1)
-
-
-def hoja(im, y0, y1, azar):
-    """Un tramo de hoja entre las filas y0 e y1, con los cantos mordidos."""
-    for y in range(y0, y1 + 1):
-        entra = azar.choice([0, 0, 0, 1, 1, 2])
-        sale = azar.choice([0, 0, 0, 1, 1, 2])
-        a, b = HOJA_X0 + entra, HOJA_X1 - sale
-        for x in range(a, b + 1):
-            d = min(x - a, b - x)
-            im.putpixel((x, y), NEGRO if d == 0 else CANTO if d == 1 else PAPEL_SOMBRA if d < 4 else PAPEL)
+def recortado():
+    """El pergamino solo, sin magenta, reducido a ANCHO px y con la paleta corta. Devuelve la imagen RGBA."""
+    rgb = np.asarray(Image.open(ORIGEN).convert("RGB")).astype(int)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    magenta = (r - g > 100) & (b - g > 100)
+    rgb[~magenta & (r - g > 25) & (b - g > 25)] = CONTORNO               # el halo morado entre el contorno y el magenta es contorno
+    ys, xs = np.where(magenta)                                           # la caja del magenta: fuera queda el marco de la captura
+    caja = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    im = Image.fromarray(rgb.astype(np.uint8)).crop(caja)
+    fondo = Image.fromarray((magenta * 255).astype(np.uint8)).crop(caja)
+    figura = fondo.point(lambda v: 255 - v)
+    x0, y0, x1, y1 = figura.getbbox()
+    im, figura = im.crop((x0, y0, x1, y1)), figura.crop((x0, y0, x1, y1))
+    oscuro = Image.new("RGB", im.size, CONTORNO)                     # bajo lo transparente, contorno: que el borde no tire a rosa
+    im = Image.composite(im, oscuro, figura)
+    alto = round(im.height * ANCHO / im.width)
+    im = im.resize((ANCHO, alto), Image.LANCZOS).quantize(COLORES, method=Image.MAXCOVERAGE, dither=Image.NONE).convert("RGB")
+    alfa = figura.resize((ANCHO, alto), Image.LANCZOS).point(lambda v: 255 if v > 127 else 0)
+    im.putalpha(alfa)
+    return im
 
 
 def main():
-    azar = random.Random(7)
-    im = Image.new("RGBA", (W, ROLLO + TRAMO + ROLLO), (0, 0, 0, 0))
-    hoja(im, ROLLO - 4, ROLLO + TRAMO + 3, azar)         # la hoja asoma bajo el rollo de arriba y entra en el de abajo
-    for y, tono in ((ROLLO - 3, PAPEL_OSCURO), (ROLLO - 2, PAPEL_SOMBRA)):          # sombra del rollo de arriba sobre la hoja
-        for x in range(HOJA_X0 + 3, HOJA_X1 - 2):
-            im.putpixel((x, y), tono)
-    for x in range(HOJA_X0 + 3, HOJA_X1 - 2):                                       # y la hoja se oscurece al meterse en el de abajo
-        im.putpixel((x, ROLLO + TRAMO + 2), PAPEL_SOMBRA)
-    rollo(im, -1)                                        # el de arriba, pegado al borde
-    rollo(im, ROLLO + TRAMO + 1)                         # el de abajo
-    im.save(ISO / "rollo.png")
+    im = recortado()
+    alto = im.height
+    a = np.asarray(im).copy()
+    hoja = a[DESDE:DESDE + TRAMO].copy()
+    papel = tuple(int(v) for v in np.median(a[alto // 2 - 20:alto // 2 + 20, ANCHO // 2 - 30:ANCHO // 2 + 30].reshape(-1, 4), axis=0))
+    DENTRO = LADO + 8                                                    # de aquí hacia el centro la hoja es lisa (sin motas que corten la junta)
+    for trozo in (hoja, a[ARRIBA - 6:ARRIBA], a[alto - ABAJO:alto - ABAJO + 4]):
+        trozo[:, DENTRO:ANCHO - DENTRO] = papel
+    pieza = np.concatenate([a[:ARRIBA], hoja, a[alto - ABAJO:]])
+    Image.fromarray(pieza).save(ISO / "rollo.png")
 
-    # vista: montado con el centro repetido, sobre el gris de la sala
-    veces = 5
-    vista = Image.new("RGBA", (W + 12, ROLLO * 2 + TRAMO * veces + 12), (52, 46, 66, 255))
-    vista.alpha_composite(im.crop((0, 0, W, ROLLO)), (6, 6))
-    for k in range(veces):
-        vista.alpha_composite(im.crop((0, ROLLO, W, ROLLO + TRAMO)), (6, 6 + ROLLO + TRAMO * k))
-    vista.alpha_composite(im.crop((0, ROLLO + TRAMO, W, ROLLO * 2 + TRAMO)), (6, 6 + ROLLO + TRAMO * veces))
+    veces = 5                                                            # vista: montado con el centro repetido, sobre el gris de la sala
+    vista = Image.new("RGBA", (ANCHO + 12, ARRIBA + TRAMO * veces + ABAJO + 12), (52, 46, 66, 255))
+    vista.alpha_composite(Image.fromarray(np.concatenate([a[:ARRIBA]] + [hoja] * veces + [a[alto - ABAJO:]])), (6, 6))
     vista.resize((vista.width * 4, vista.height * 4), Image.NEAREST).save(ISO / "_vista_rollo.png")
-    print("rollo.png", im.size)
+    print(f"rollo.png {pieza.shape[1]}x{pieza.shape[0]} · el pergamino reducido mide {ANCHO}x{alto}")
+    print(f"border-image-slice: {ARRIBA} {LADO} {ABAJO} {LADO} · border-width: {ARRIBA / 1.5:.2f}u {LADO / 1.5:.2f}u {ABAJO / 1.5:.2f}u")
+    for y in list(range(0, 48)) + list(range(alto - 48, alto)):          # perfil, para elegir ARRIBA, ABAJO y LADO
+        fila = np.where(a[y, :, 3] > 0)[0]
+        print(y, fila.min() if len(fila) else "-", fila.max() if len(fila) else "-", end=" | " if y % 6 != 5 else "\n")
 
 
 if __name__ == "__main__":
