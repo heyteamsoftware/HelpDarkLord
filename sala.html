@@ -48,6 +48,8 @@
                width: max-content; max-width: calc(var(--u) * 92); text-align: center;   /* las frases largas parten en dos líneas */
                border: calc(var(--u) * .67) solid #17131f; padding: 0 calc(var(--u) * 2); font-size: calc(var(--u) * 4.6); line-height: 1.15; z-index: 3; }
   .bocadillo.corte { background: #e9d7ff; }
+  /* cuántos quedan por atender hoy: lo lleva el escriba en un bocadillo fijo, por debajo de los que van y vienen */
+  #pendientes { font-size: calc(var(--u) * 3.9); z-index: 2; }
   /* Jornada: el rótulo del día, las celdas de la mazmorra y el libro del escriba */
   #dia { position: absolute; left: 0; right: 0; top: calc(var(--u) * .3); text-align: center; font-size: calc(var(--u) * 3.6); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
          color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; pointer-events: none; z-index: 2; }
@@ -101,6 +103,7 @@
   <button id="musicos" aria-label="Músicos" hidden></button>
   <button id="zonaEscriba" aria-label="Abrir el libro del escriba" hidden></button>
   <div id="dia"></div>
+  <div id="pendientes" class="bocadillo corte" hidden></div>
   <span id="celdas"></span>
   <div id="edicto" hidden role="button" aria-label="Edicto del día: toca para empezar">
     <div id="edictoHoja"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div>
@@ -1022,9 +1025,19 @@ let verdugoDeBaja = false, hachaSegura = false, pendienteRival = null, guardiasH
 const rotuloDia = document.getElementById("dia"), rotuloCeldas = document.getElementById("celdas");
 const botonMazmorra = document.querySelector(".boton[data-d=mazmorra]");
 function pintaDia() {
-  rotuloDia.textContent = `Día ${partida.dia} · ${Math.min(hoy.n + 1, POR_DIA)}/${POR_DIA}`;
+  rotuloDia.textContent = `Día ${partida.dia}`;        // cuántos quedan por atender lo dice el escriba (ver pintaPendientes)
   rotuloCeldas.textContent = `${partida.presos.length}/${CELDAS}`;
   botonMazmorra.classList.toggle("llena", partida.presos.length >= CELDAS);
+}
+const pendientes = document.getElementById("pendientes");
+function pintaPendientes() {               // «QUEDAN 12»: sale del escriba mientras no esté diciendo otra cosa
+  const e = actor("escriba"), quedan = POR_DIA - hoy.n;
+  const ver = !!e && !e.oculto && !anuncio && !cerrado && quedan > 0 && !bocadillos.some(b => b.quien === e);
+  pendientes.hidden = !ver;
+  if (!ver) return;
+  const frase = quedan === 1 ? "Queda 1" : `Quedan ${quedan}`, boca = e.boca || [0, e.meta.h / K];
+  if (pendientes.textContent !== frase) pendientes.textContent = frase;
+  pendientes.style.left = (e.x + boca[0]) * u + "px"; pendientes.style.top = (e.y - boca[1] - 2) * u + "px";
 }
 const quitaCorte = () => { bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; }); };
 const dicho = (a, frase, ms = 0) => setTimeout(() => { if (a && frase) { quitaCorte(); dice(a, frase, performance.now(), true); } }, ms);
@@ -1099,6 +1112,26 @@ function aconseja(p) {
   }, 1300);
 }
 
+// --- Los secretarios opinan de la sentencia. El tesorero, de lo que le cuesta al arca: conceder algo que se paga con
+// dinero, dar de comer a un preso más o perder a uno que pagaba impuestos. El político, de a quién enfada: cada raza
+// tiene detrás a los suyos (aldeas, clanes, gremio de no-muertos, aquelarre) y, si hoy ya se le ha hecho lo mismo a
+// otro de esa raza, avisa de adónde lleva insistir. Como mucho habla uno de los dos. Frases en contenido/jornada.js.
+const TEMAS_DINERO = ["subvención", "pensiones", "impuestos", "paga", "tesoro", "multas", "seguros", "herencia"];
+const SUENA_A_DINERO = /subvenci|pensi[oó]n|indemniz|reembols|sueldo|salario|jornal|presupuesto|financ|monedas?|impuesto|tribut|exenci|\bbeca|compensaci|costee|\barca\b|tesoro|préstamo|deuda|multa/i;
+function opinan(c, d) {
+  const T = J.tesoro || {}, P = J.politica || {}, temas = c.pide.temas || [];
+  const deDinero = temas.some(x => TEMAS_DINERO.includes(x)) || SUENA_A_DINERO.test(c.pide.texto);
+  const gasto = d === "conceder" ? (deDinero ? [T[temas.find(x => T[x])] || T.conceder, 0.9] : null)
+              : d === "mazmorra" ? [T.mazmorra, 0.4] : d === "matar" ? [T.matar, 0.3] : deDinero ? [T.ahorro, 0.3] : null;
+  const lleva = hoy.registro.filter(r => r.raza === c.nombre && r.d === d).length;      // contando esta
+  const R = P[c.nombre] || P.general || {};
+  const aviso = lleva >= 2 && (R.insiste || {})[d] ? [R.insiste[d], 0.85] : [R[d], d === "matar" || d === "mazmorra" ? 0.6 : 0.3];
+  const hablan = [["tesorero", gasto], ["politico", aviso]].filter(([id, o]) => { const a = actor(id); return a && !a.oculto && o && o[0] && o[0].length && Math.random() < o[1]; });
+  if (!hablan.length) return;
+  const [id, [frases]] = azar(hablan);
+  dicho(actor(id), azar(frases), 700);
+}
+
 // --- Lo que se apunta de cada sentencia: el recuento del día, el edicto, el consejo, la racha, la mazmorra, la cadena y el rival
 function anota(c, d, t) {
   const n = ++hoy.n, A = partida.archivo;
@@ -1117,6 +1150,7 @@ function anota(c, d, t) {
   }
   racha = racha.d === d ? { d, n: racha.n + 1 } : { d, n: 1 };
   if (racha.n >= 3 && racha.n % 2 === 1 && (J.rachas || {})[d]) dicho(actor("senor"), azar(J.rachas[d]), 2800);
+  else if (cumple !== false && !c.consejo) opinan(c, d);  // si no habla ya el escriba, el consejero o el Señor
   if (d === "mazmorra") partida.presos.push({ quien: c.pide.quien || c.nombre, raza: c.nombre, dia: partida.dia });
   if (d === "matar" && c.pide.quien) partida.muertos.push(c.pide.quien);
   if (c.pide.cadena) partida.cadenas[c.pide.cadena.nombre] = { visto: c.pide.cadena.orden, turno };
@@ -1345,6 +1379,7 @@ function bucle(t) {
     const x = Math.max(medio, Math.min(juego.clientWidth - medio, (q.x + (q.boca ? q.boca[0] : 0)) * u));
     b.e.style.left = x + "px"; b.e.style.top = (q.y - alto - 2) * u + "px"; return true;
   });
+  pintaPendientes();
   requestAnimationFrame(bucle);
 }
 

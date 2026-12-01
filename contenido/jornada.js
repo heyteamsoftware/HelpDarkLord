@@ -41,6 +41,84 @@ rachas: {
   mazmorra: ["A ESTE PASO HABRÁ QUE AMPLIAR EL SÓTANO.", "LA MAZMORRA NO ES UN TRASTERO. BUENO, UN POCO SÍ.", "ABAJO VAN A TENER QUE HACER TURNOS PARA DORMIR."],
 },
 
+// TESORO: lo que dice el tesorero cuando una sentencia le cuesta dinero al estado. Conceder algo que se paga
+// (por tema de la petición, o `conceder` si no hay frases de ese tema), mantener a un preso más (`mazmorra`),
+// perder a un contribuyente (`matar`) y, de vez en cuando, el alivio de denegar un gasto (`ahorro`).
+tesoro: {
+  "subvención": ["Esa subvención sale del arca, y el arca no es un pozo", "Otra subvención: apunto un agujero más en las cuentas", "Subvencionar es regalar con papeleo. Y lo pago yo."],
+  pensiones:    ["Una pensión se paga todos los meses. Todos. He hecho la cuenta.", "Otra pensión: el arca adelgaza y yo con ella"],
+  impuestos:    ["Si le perdonamos el impuesto, mañana viene el reino entero a por lo mismo", "Menos impuestos es menos arca. Me duele hasta apuntarlo."],
+  multas:       ["Las multas eran lo único que entraba solo, y vamos y las perdonamos"],
+  conceder:     ["Concedido… ¿y eso con qué monedas se paga?", "Eso le va a costar al arca más de lo que parece", "Lo apunto en la columna de pérdidas, que ya no cabe", "Cada «concedido» son monedas que no vuelvo a ver", "Si pagamos esto, este mes no hay para velas"],
+  mazmorra:     ["Cada preso son dos sopas al día, y la sopa no es gratis", "Otro huésped abajo: más paja, más sopa, más gasto", "Encerrarlo sale más caro que soltarlo. Solo lo digo."],
+  matar:        ["Ese pagaba impuestos. Ya no.", "Un contribuyente menos: lo descuento del presupuesto", "La ceniza no tributa, y barrerla la pagamos nosotros"],
+  ahorro:       ["Denegado: el arca respira. Y yo también.", "Ni una moneda sale de aquí. Así da gusto contar."],
+},
+
+// POLÍTICA: lo que dice el político de cada sentencia, según la raza del que pedía (detrás de cada uno están los
+// suyos). `insiste` es para cuando hoy ya se le ha hecho lo mismo a otro de esa raza: avisa de adónde lleva seguir.
+// `general` vale para las razas que no tienen frases propias.
+politica: {
+  campesino: {
+    conceder: ["Bien: un aldeano contento son seis vecinos tranquilos", "Las aldeas lo contarán en la taberna, y eso nos conviene"],
+    denegar:  ["Las aldeas refunfuñarán, pero refunfuñar aún no es delito", "En las aldeas se acordarán de este «no» cuando toque pagar"],
+    matar:    ["Cada aldeano muerto es un surco sin arar", "Los aldeanos son los que pagan los impuestos", "En las aldeas ya te llaman cosas, y ninguna es «justo»"],
+    mazmorra: ["Un aldeano preso no siembra, y encima hay que darle sopa", "En su aldea preguntarán por él en la próxima romería"],
+    insiste: {
+      conceder: ["Si se lo concedemos todo, mañana las aldeas pedirán el doble", "Tanto mimar a los aldeanos pondrá celosos a los orcos"],
+      denegar:  ["Con tantos noes, las aldeas dejarán de venir… y de pagar", "Si se lo negamos todo, echarán de menos al rey anterior"],
+      matar:    ["Si sigues matando aldeanos podría costarnos la cosecha de este año", "Otro aldeano más y habrá que segar el trigo con los guardias", "A este paso, en invierno nos comeremos los discursos"],
+      mazmorra: ["Si seguimos encerrando aldeanos, ¿quién recogerá la cosecha?", "Media aldea en la mazmorra: la otra media dejará de pagar"],
+    },
+  },
+  orco: {
+    conceder: ["Los clanes orcos recordarán el favor: nos conviene tenerlos de buenas", "Un orco satisfecho es un hacha de nuestro lado"],
+    denegar:  ["El líder orco tomará nota de la negativa", "A los orcos un «no» les dura poco: luego vuelven con más orcos"],
+    matar:    ["El líder orco no estará contento con eso", "Los clanes cuentan a sus muertos, y luego vienen a cobrarlos"],
+    mazmorra: ["Encerrar a un orco es invitar a su clan a venir a buscarlo", "El líder orco preguntará por él. A gritos."],
+    insiste: {
+      conceder: ["Si los orcos lo consiguen todo, creerán que mandan ellos", "Tantos favores a los orcos pondrán nerviosas a las aldeas"],
+      denegar:  ["Con tantas negativas, los orcos dejarán de pedir y empezarán a coger", "El líder orco ya tiene una lista de agravios. Es larga."],
+      matar:    ["Si sigues matando orcos nos quedaremos sin ejército para la próxima guerra", "Otro orco más y los clanes cruzarán el río, y no de visita"],
+      mazmorra: ["Con tantos orcos presos, la mazmorra ya parece un cuartel enemigo", "Si seguimos encerrando orcos, el clan vendrá a por todos a la vez"],
+    },
+  },
+  esqueleto: {
+    conceder: ["Los no-muertos son votantes muy fieles: llevan siglos en el censo", "El cementerio entero hablará bien de ti. Bajito, pero bien."],
+    denegar:  ["Los no-muertos tienen toda la eternidad para guardárnosla", "El gremio de no-muertos protestará. Despacio, pero protestará."],
+    matar:    ["Matar a un muerto queda muy feo en los pregones", "El gremio de no-muertos pedirá explicaciones por escrito"],
+    mazmorra: ["Un esqueleto preso no come, pero el cementerio entero se entera", "Los nigromantes dirán que les encerramos la mano de obra"],
+    insiste: {
+      conceder: ["Si los muertos lo consiguen todo, los vivos pedirán morirse", "Tanto favor a los no-muertos enfadará a los que aún respiran"],
+      denegar:  ["Con tantas negativas, los no-muertos volverán a sus tumbas… con nuestros impuestos", "El cementerio ya murmura, y son muchísimos más que nosotros"],
+      matar:    ["Si sigues deshaciendo esqueletos, ¿quién hará el turno de noche?", "Los nigromantes cobran por cada uno que hay que volver a levantar"],
+      mazmorra: ["Si seguimos encerrando esqueletos, nos quedamos sin quien trabaje gratis", "Otro esqueleto abajo y el gremio de no-muertos irá a la huelga. Eterna."],
+    },
+  },
+  bruja: {
+    conceder: ["Tener al aquelarre contento nos ahorra muchas plagas", "Las brujas devuelven los favores. A su manera, pero los devuelven."],
+    denegar:  ["El aquelarre se lo tomará como algo personal. Siempre lo hace.", "Decirle que no a una bruja nunca sale gratis"],
+    matar:    ["El aquelarre no perdona, y maldice con muy buena puntería", "Una bruja muerta son doce brujas enfadadas"],
+    mazmorra: ["Las brujas presas maldicen desde dentro: la sopa ya sabe rara", "El aquelarre vendrá a pedirla. Volando y de noche."],
+    insiste: {
+      conceder: ["Si las brujas lo consiguen todo, mañana gobernará el aquelarre", "Tanto favor a las brujas asustará a las aldeas"],
+      denegar:  ["Con tantas negativas, el aquelarre dejará de pedir permiso", "Otra bruja despechada y nos lloverán sapos hasta primavera"],
+      matar:    ["Si sigues fulminando brujas, las cosechas nacerán malditas", "Otra bruja más y el aquelarre entero nos echará el mal de ojo"],
+      mazmorra: ["Si seguimos encerrando brujas, la mazmorra acabará embrujada", "Con tantas brujas juntas ahí abajo, ya tienen aquelarre propio"],
+    },
+  },
+  general: {
+    conceder: ["Bien: los suyos hablarán bien de nosotros", "Un favor hoy es un apoyo mañana"],
+    denegar:  ["Los suyos tomarán nota de la negativa"],
+    matar:    ["Los suyos no estarán contentos con eso", "Eso no nos hará más queridos"],
+    mazmorra: ["Los suyos preguntarán por él"],
+    insiste: {
+      matar:    ["Si sigues así nos quedaremos sin súbditos a los que gobernar"],
+      mazmorra: ["Si seguimos así habrá más gente abajo que arriba"],
+    },
+  },
+},
+
 // CONSEJOS: a veces la Reina o el visir opinan antes de que decidas. Hacerles caso (o no) mueve su lealtad.
 consejos: {
   reina: {
