@@ -4215,6 +4215,1056 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_senor_un_momento_lo_b7ed.m4a",
    "ms": 14652,
    "boca": "111101111010000001111011101100001111011110111101110110110011100000000000000000000000011110111100000000000000000000011110111101011110111101111011001111011110111101000000000000000000000000111101111000000111011110111101111011101110000001111011110111100111101111011110111100111101111011010110111100"
+  },
+  "Mi señor, yo creí que era zumo": {
+   "a": "assets/audio/goblin_mi_senor_yo_crei_que_3078.m4a",
+   "ms": 1904,
+   "boca": "111101111010000000111101101111001100000"
+  },
+  "Mi malignidad, la vendí. Daban muy buen precio": {
+   "a": "assets/audio/goblin_mi_malignidad_la_vendi_daban_eb1d.m4a",
+   "ms": 3460,
+   "boca": "1111011110111100000011110011000000000000000000000011110111101011001000"
+  },
+  "Vuestra Oscuridad, la repartí en campaña. Arrasamos": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_la_reparti_en_374e.m4a",
+   "ms": 3924,
+   "boca": "0111011110011110110000011110111011110101100000000000000000000000011110111100000"
+  },
+  "Mi señor, le dimos al recaudador. Cuenta como comida": {
+   "a": "assets/audio/goblin_mi_senor_le_dimos_al_bbcf.m4a",
+   "ms": 3831,
+   "boca": "11110111101000000111101111011110101110000000000000000000000111101111011110100"
+  },
+  "Mi malignidad, el dragón come más que la corte entera": {
+   "a": "assets/audio/goblin_mi_malignidad_el_dragon_come_0d60.m4a",
+   "ms": 2694,
+   "boca": "111101111011110000011110111101111011001110110110010000"
+  },
+  "Vuestra Oscuridad, lo alimenta el pueblo. Voluntariamente": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_lo_alimenta_el_893e.m4a",
+   "ms": 4017,
+   "boca": "011101111001111011000001111011110111101000000000000000000000000111100111101000000"
+  },
+  "Mi señor, y solo es la primera página": {
+   "a": "assets/audio/goblin_mi_senor_y_solo_es_03a5.m4a",
+   "ms": 2206,
+   "boca": "111101111010000011110111101101111001110000000"
+  },
+  "Mi malignidad, una firma vuestra vale más que mil votos": {
+   "a": "assets/audio/goblin_mi_malignidad_una_firma_vuestra_33fc.m4a",
+   "ms": 2879,
+   "boca": "1111011110111100000111100111101110111101111001111010010000"
+  },
+  "Vuestra Oscuridad, firmad con menos tinta. Es cara": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_firmad_con_menos_aa36.m4a",
+   "ms": 3878,
+   "boca": "011101111001111011000000011110001111011100100100000000000000000000001111011000"
+  },
+  "Mi señor, las escaleras no piden sueldo": {
+   "a": "assets/audio/goblin_mi_senor_las_escaleras_no_cfb7.m4a",
+   "ms": 2368,
+   "boca": "111101111010000001111011110111101011110111100100"
+  },
+  "Mi malignidad, son seiscientos escalones. Los conté": {
+   "a": "assets/audio/goblin_mi_malignidad_son_seiscientos_escalones_983d.m4a",
+   "ms": 3947,
+   "boca": "1111011110111100000011110111101111011011110000000000000000000000000011101111010"
+  },
+  "Vuestra Oscuridad, al pueblo le gusta veros sudar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_al_pueblo_le_858e.m4a",
+   "ms": 2601,
+   "boca": "01110111100111101100000111011110111100110111011110000"
+  },
+  "Mi señor, la profecía tenía erratas. La copié yo": {
+   "a": "assets/audio/goblin_mi_senor_la_profecia_tenia_b4d7.m4a",
+   "ms": 3854,
+   "boca": "111101111010000001111001101111011110110000000000000000000000000011110011101100"
+  },
+  "Mi malignidad, el mundo lo dejamos para el segundo mandato": {
+   "a": "assets/audio/goblin_mi_malignidad_el_mundo_lo_12b1.m4a",
+   "ms": 2995,
+   "boca": "111101111011110000011110111101101111001111011011110101110000"
+  },
+  "Vuestra Oscuridad, el mundo sale carísimo": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_el_mundo_sale_d12c.m4a",
+   "ms": 2345,
+   "boca": "01110111100111101100000111101111011110111100000"
+  },
+  "Mi señor, ha pedido cita. Para dentro de un año": {
+   "a": "assets/audio/goblin_mi_senor_ha_pedido_cita_f367.m4a",
+   "ms": 3437,
+   "boca": "111101111010000011011110101100000000000000000000011110110111101100000"
+  },
+  "Mi malignidad, los héroes ya no salen en las encuestas": {
+   "a": "assets/audio/goblin_mi_malignidad_los_heroes_ya_8d6b.m4a",
+   "ms": 2810,
+   "boca": "111101111011110000001111011101111011110100101001100100000"
+  },
+  "Mi señor, le tenía preparada una música épica": {
+   "a": "assets/audio/goblin_mi_senor_le_tenia_preparada_b416.m4a",
+   "ms": 2670,
+   "boca": "111101111010000001101111001111011110111101011100000100"
+  },
+  "Mi señor, yo os acompaño. ¿En re menor?": {
+   "a": "assets/audio/goblin_mi_senor_yo_os_acompano_4d69.m4a",
+   "ms": 3320,
+   "boca": "1111011110100000001111010110111000000000000000000000001111011110110"
+  },
+  "Mi malignidad, apunto «risa» en vuestra agenda": {
+   "a": "assets/audio/goblin_mi_malignidad_apunto_risa_en_9d5d.m4a",
+   "ms": 3065,
+   "boca": "11110111101111000001101110111000011110110000011110011101100100"
+  },
+  "Vuestra Oscuridad, mejor no. Baja la intención de voto": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_mejor_no_baja_1fd6.m4a",
+   "ms": 3971,
+   "boca": "01110111100111101100000111101111000000000000000000000001111011101100111101100100"
+  },
+  "Mi señor, ya lo hemos devuelto a su aldea": {
+   "a": "assets/audio/goblin_mi_senor_ya_lo_hemos_bb5c.m4a",
+   "ms": 2299,
+   "boca": "1111011110100000001111011110111100111100111100"
+  },
+  "Mi malignidad, el mediano reclama daños": {
+   "a": "assets/audio/goblin_mi_malignidad_el_mediano_reclama_9b60.m4a",
+   "ms": 2322,
+   "boca": "11110111101111000001111011110111001111010000000"
+  },
+  "Vuestra Oscuridad, los medianos votan poco. No pasa nada": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_los_medianos_votan_f77f.m4a",
+   "ms": 4156,
+   "boca": "011101111001111011000001111011110110111100110000000000000000000000001111011110100000"
+  },
+  "Mi señor, cada uno trae una factura": {
+   "a": "assets/audio/goblin_mi_senor_cada_uno_trae_e522.m4a",
+   "ms": 2113,
+   "boca": "1111011110100000011110111101111011100111000"
+  },
+  "Mi malignidad, es el correo. Traen todas las quejas": {
+   "a": "assets/audio/goblin_mi_malignidad_es_el_correo_3fdb.m4a",
+   "ms": 3808,
+   "boca": "11110111101111000001111010111101000000000000000000000011110011110110100100000"
+  },
+  "Vuestra Oscuridad, son espías. Míos": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_son_espias_mios_9875.m4a",
+   "ms": 3274,
+   "boca": "011101111001111011000000111100111100000000000000000000000011110000"
+  },
+  "Mi señor, la puse en el archivo. Por orden alfabético": {
+   "a": "assets/audio/goblin_mi_senor_la_puse_en_441c.m4a",
+   "ms": 3924,
+   "boca": "1111011110100000011101111011110011110000000000000000000000111101111011110100100"
+  },
+  "Mi malignidad, la usé de tambor. Suena preciosa": {
+   "a": "assets/audio/goblin_mi_malignidad_la_use_de_c21a.m4a",
+   "ms": 3692,
+   "boca": "11110111101111000000111101111011110000000000000000000000001111011100111000"
+  },
+  "Vuestra Oscuridad, la tasaron. Vale muy poco": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_la_tasaron_vale_108f.m4a",
+   "ms": 3553,
+   "boca": "011101111001111011000001111011110000000000000000000000001111011110100100"
+  },
+  "Mi señor, desde el edicto cuarenta. Lo firmasteis dormido": {
+   "a": "assets/audio/goblin_mi_senor_desde_el_edicto_68aa.m4a",
+   "ms": 4133,
+   "boca": "11110111101000000011110111001011110001000000000000000000000011101111010111101110100"
+  },
+  "Mi malignidad, el que duerme no sale en los cuadros": {
+   "a": "assets/audio/goblin_mi_malignidad_el_que_duerme_20ac.m4a",
+   "ms": 2670,
+   "boca": "111101111011110000011101111011110111101101100110000000"
+  },
+  "Mi señor, os toco una nana. Muy oscura": {
+   "a": "assets/audio/goblin_mi_senor_os_toco_una_f5ee.m4a",
+   "ms": 3390,
+   "boca": "11110111101000001110111101111000000000000000000000000011110110111100"
+  },
+  "Mi señor, por fin lo entendéis": {
+   "a": "assets/audio/goblin_mi_senor_por_fin_lo_2140.m4a",
+   "ms": 1811,
+   "boca": "1111011110100000011001111011110100000"
+  },
+  "Mi malignidad, hoy llevamos cuarenta velas": {
+   "a": "assets/audio/goblin_mi_malignidad_hoy_llevamos_cuarenta_0988.m4a",
+   "ms": 2322,
+   "boca": "11110111101111000001111011110110111101010000000"
+  },
+  "Vuestra Oscuridad, la llamaremos «penumbra sostenible»": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_la_llamaremos_penumbra_c519.m4a",
+   "ms": 3042,
+   "boca": "0111011110011110110000011110111101000000001111011110011100000"
+  },
+  "Mi señor, pero vos tenéis más cuernos": {
+   "a": "assets/audio/goblin_mi_senor_pero_vos_teneis_a9f2.m4a",
+   "ms": 2136,
+   "boca": "1111011110100000111101101111011110110000000"
+  },
+  "Mi malignidad, mide lo mismo. Con alzas": {
+   "a": "assets/audio/goblin_mi_malignidad_mide_lo_mismo_ab7d.m4a",
+   "ms": 3320,
+   "boca": "1111011110111100000011110111100000000000000000000000000111100010000"
+  },
+  "Vuestra Oscuridad, y tiene más deudas. Lo comprobé": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_y_tiene_mas_ff43.m4a",
+   "ms": 3785,
+   "boca": "0111011110011110110000011011110110011010000000000000000000000000111101111000"
+  },
+  "Mi señor, cobraba menos. Mucho menos": {
+   "a": "assets/audio/goblin_mi_senor_cobraba_menos_mucho_89c6.m4a",
+   "ms": 3367,
+   "boca": "11110111101000000111101111000000000000000000000000001111011110100000"
+  },
+  "Mi malignidad, traía buenas referencias. De otros ogros": {
+   "a": "assets/audio/goblin_mi_malignidad_traia_buenas_referencias_48d5.m4a",
+   "ms": 4087,
+   "boca": "1111011110111100000011110111101110111000100000000000000000000000001111011110110000"
+  },
+  "Vuestra Oscuridad, los ogros son un colectivo importante": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_los_ogros_son_a931.m4a",
+   "ms": 2949,
+   "boca": "01110111100111101100000111101111011110111101111001101100000"
+  },
+  "Mi señor, ya medimos las puertas. Faltan dos palmos": {
+   "a": "assets/audio/goblin_mi_senor_ya_medimos_las_c66f.m4a",
+   "ms": 4040,
+   "boca": "111101111010000000111101111011011101000000000000000000000000001111011110110000000"
+  },
+  "Mi malignidad, agrandarlas cuesta un dineral": {
+   "a": "assets/audio/goblin_mi_malignidad_agrandarlas_cuesta_un_0cda.m4a",
+   "ms": 2438,
+   "boca": "1111011110111100000111101111011001110111101111000"
+  },
+  "Mi señor, al menos suenan bonito al rozar": {
+   "a": "assets/audio/goblin_mi_senor_al_menos_suenan_e699.m4a",
+   "ms": 2322,
+   "boca": "11110111101000001111011110111101111011110001100"
+  },
+  "Mi señor, los aplausos los guardo para el mitin": {
+   "a": "assets/audio/goblin_mi_senor_los_aplausos_los_f9e8.m4a",
+   "ms": 2554,
+   "boca": "1111011110100000011110111101111001111001111000000000"
+  },
+  "Mi malignidad, os toco una fanfarria. Sale más barata": {
+   "a": "assets/audio/goblin_mi_malignidad_os_toco_una_3836.m4a",
+   "ms": 4040,
+   "boca": "111101111011110000011100101111011101100000000000000000000000000111101111011100100"
+  },
+  "Vuestra Oscuridad, los aplaudidores cobran por palmada": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_los_aplaudidores_cobran_523f.m4a",
+   "ms": 2926,
+   "boca": "01110111100111101100000111100111101111001111001101101100000"
+  },
+  "Mi señor, siete años de mala suerte. Lo apunté": {
+   "a": "assets/audio/goblin_mi_senor_siete_anos_de_f351.m4a",
+   "ms": 3692,
+   "boca": "11110111101000000011101111011110111101000000000000000000000000011101100110"
+  },
+  "Mi malignidad, y el espejo no estaba pagado": {
+   "a": "assets/audio/goblin_mi_malignidad_y_el_espejo_fb68.m4a",
+   "ms": 2485,
+   "boca": "11110111101111000000111100110011110101111011110000"
+  },
+  "Mi señor, yo sigo diciendo que sois el más oscuro": {
+   "a": "assets/audio/goblin_mi_senor_yo_sigo_diciendo_cff2.m4a",
+   "ms": 2763,
+   "boca": "11110111101000000011110111100111100111101111011110111100"
+  },
+  "Mi señor, y lo peor del papeleo es que no se acaba": {
+   "a": "assets/audio/goblin_mi_senor_y_lo_peor_5a79.m4a",
+   "ms": 2856,
+   "boca": "1111011110100000111101111011110111101111001111011101101000"
+  },
+  "Mi malignidad, perderla llevaba aún más papeleo": {
+   "a": "assets/audio/goblin_mi_malignidad_perderla_llevaba_aun_9d5a.m4a",
+   "ms": 2577,
+   "boca": "1111011100111100000111101111011110111101100101000000"
+  },
+  "Vuestra Oscuridad, y aún llegan facturas de la guerra": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_y_aun_llegan_c5ab.m4a",
+   "ms": 2694,
+   "boca": "011101111001111011000001111011110110100111101110100000"
+  },
+  "Mi señor, el nigromante está de baja. Se le murió alguien": {
+   "a": "assets/audio/goblin_mi_senor_el_nigromante_esta_2d23.m4a",
+   "ms": 4087,
+   "boca": "1111011110100000111101111010111011110110000000000000000000000000011110111101000000"
+  },
+  "Mi malignidad, un consejero callado no da votos": {
+   "a": "assets/audio/goblin_mi_malignidad_un_consejero_callado_f762.m4a",
+   "ms": 2670,
+   "boca": "111101111011110000011101111001111010111101111010000000"
+  },
+  "Vuestra Oscuridad, el nigromante cobra por cadáver": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_el_nigromante_cobra_143a.m4a",
+   "ms": 2647,
+   "boca": "01110111100111101100000111101111011101111011011110000"
+  },
+  "Mi señor, es la torre. Sin chimenea, por ahorro": {
+   "a": "assets/audio/goblin_mi_senor_es_la_torre_2edd.m4a",
+   "ms": 3808,
+   "boca": "11110111101000001111010111100000000000000000000000011101111011100001111011000"
+  },
+  "Mi malignidad, el alma no gasta leña. Mejor así": {
+   "a": "assets/audio/goblin_mi_malignidad_el_alma_no_b445.m4a",
+   "ms": 3762,
+   "boca": "1111011110111100000111101111011110110000000000000000000000000001111011110100"
+  },
+  "Mi señor, os toco algo que caliente. Un bolero": {
+   "a": "assets/audio/goblin_mi_senor_os_toco_algo_30c6.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000111011011110111101010000000000000000000000000111101111000"
+  },
+  "Mi señor, brillan como dos brasas": {
+   "a": "assets/audio/goblin_mi_senor_brillan_como_dos_555e.m4a",
+   "ms": 2113,
+   "boca": "1111011110100000001111010111101111010110000"
+  },
+  "Mi malignidad, más brillo asusta al votante": {
+   "a": "assets/audio/goblin_mi_malignidad_mas_brillo_asusta_411c.m4a",
+   "ms": 2461,
+   "boca": "11110111101111000000111101111011110011110011000000"
+  },
+  "Vuestra Oscuridad, a menos brillo, menos gasto": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_a_menos_brillo_fe53.m4a",
+   "ms": 2763,
+   "boca": "01110111100111101100000111101101110100000011110111000100"
+  },
+  "Mi señor, los cocodrilos salían carísimos": {
+   "a": "assets/audio/goblin_mi_senor_los_cocodrilos_salian_46fb.m4a",
+   "ms": 2485,
+   "boca": "11110111101000000111010111101111011110111101000000"
+  },
+  "Mi malignidad, vinieron solos. Traen una petición": {
+   "a": "assets/audio/goblin_mi_malignidad_vinieron_solos_traen_d765.m4a",
+   "ms": 3785,
+   "boca": "1111011110111100000001111011110110000000000000000000000001111011011100111000"
+  },
+  "Vuestra Oscuridad, los patos dan muy buena imagen": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_los_patos_dan_0b4e.m4a",
+   "ms": 2670,
+   "boca": "011101111001111011000001111011110111101111011011000000"
+  },
+  "Mi señor, cuando acabe el mandato. Si lo acabáis": {
+   "a": "assets/audio/goblin_mi_senor_cuando_acabe_el_232f.m4a",
+   "ms": 3738,
+   "boca": "111101111010000001111010111101110110000000000000000000000001111011110100000"
+  },
+  "Mi malignidad, después de las elecciones. Si ganamos": {
+   "a": "assets/audio/goblin_mi_malignidad_despues_de_las_e040.m4a",
+   "ms": 3878,
+   "boca": "111101111011110000000110011110111100111000000000000000000000000001111011100000"
+  },
+  "Vuestra Oscuridad, las vacaciones no están presupuestadas": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_las_vacaciones_no_42bb.m4a",
+   "ms": 3088,
+   "boca": "01110111100111101100000111101110111100111101111011011011000000"
+  },
+  "Mi señor, las maldiciones tardan tres días hábiles": {
+   "a": "assets/audio/goblin_mi_senor_las_maldiciones_tardan_7581.m4a",
+   "ms": 2902,
+   "boca": "11110111101000000111101111011110011110101110011011000000000"
+  },
+  "Mi malignidad, mejor así. El maldito tenía familia votante": {
+   "a": "assets/audio/goblin_mi_malignidad_mejor_asi_el_6c78.m4a",
+   "ms": 4203,
+   "boca": "1111011110111100000011110111101000000000000000000001111011110011110011110111101000000"
+  },
+  "Mi señor, quizá fui yo. Desafiné justo al final": {
+   "a": "assets/audio/goblin_mi_senor_quiza_fui_yo_365c.m4a",
+   "ms": 3785,
+   "boca": "1111011110100000011011001101110000000000000000000000111101111011110101111000"
+  },
+  "Mi señor, por eso subimos el impuesto al granjero": {
+   "a": "assets/audio/goblin_mi_senor_por_eso_subimos_0a9a.m4a",
+   "ms": 2647,
+   "boca": "11110111101000000111101111011110111101111011100011100"
+  },
+  "Mi malignidad, ese libro lo prohibimos. ¿Dónde lo leísteis?": {
+   "a": "assets/audio/goblin_mi_malignidad_ese_libro_lo_9254.m4a",
+   "ms": 4040,
+   "boca": "111101111011110000011110111101101110100000000000000000000000000011110111100111000"
+  },
+  "Vuestra Oscuridad, los granjeros no pueden permitírselo": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_los_granjeros_no_0ac4.m4a",
+   "ms": 2902,
+   "boca": "01110111100111101100000111101101111011101111011110100000000"
+  },
+  "Mi señor, es la sopa de anoche. Tiene vida propia": {
+   "a": "assets/audio/goblin_mi_senor_es_la_sopa_b06c.m4a",
+   "ms": 3669,
+   "boca": "11110111101000001111011110111101000000000000000000000000011110111011001000"
+  },
+  "Mi malignidad, no gasta leña. Lo considero un avance": {
+   "a": "assets/audio/goblin_mi_malignidad_no_gasta_lena_2c2c.m4a",
+   "ms": 3994,
+   "boca": "11110111101111000000111101011110000000000000000000000000011110111101111011100000"
+  },
+  "Mi señor, burbujea a ritmo. Me gusta": {
+   "a": "assets/audio/goblin_mi_senor_burbujea_a_ritmo_fa11.m4a",
+   "ms": 3274,
+   "boca": "111101111010000000111101111011100100000000000000000000011110100110"
+  },
+  "Mi señor, hoy libran. Es el día del orco": {
+   "a": "assets/audio/goblin_mi_senor_hoy_libran_es_3311.m4a",
+   "ms": 3320,
+   "boca": "1111011110100000111101111000000000000000000000011110111101111000100"
+  },
+  "Mi malignidad, los mandé a casa. Ahorro en rancho": {
+   "a": "assets/audio/goblin_mi_malignidad_los_mande_a_7b37.m4a",
+   "ms": 3715,
+   "boca": "111101111011110000001111011110110000000000000000000000001111011110111000000"
+  },
+  "Vuestra Oscuridad, están repartiendo panfletos": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_estan_repartiendo_panfletos_6891.m4a",
+   "ms": 2601,
+   "boca": "01110111100111101100000110111101111011110100010000000"
+  },
+  "Mi señor, yo lo recordaré por vos. Todo": {
+   "a": "assets/audio/goblin_mi_senor_yo_lo_recordare_587d.m4a",
+   "ms": 3367,
+   "boca": "11110111101000000011110111101111011011000000000000000000000000111100"
+  },
+  "Mi malignidad, se os olvidarían las promesas. Mejor": {
+   "a": "assets/audio/goblin_mi_malignidad_se_os_olvidarian_b9a7.m4a",
+   "ms": 3924,
+   "boca": "1111011110111100000001111011110111101101111000100000000000000000000000011101110"
+  },
+  "Mi señor, a mí las partituras se me olvidan solas": {
+   "a": "assets/audio/goblin_mi_senor_a_mi_las_1a8f.m4a",
+   "ms": 2763,
+   "boca": "11110111101000001111011011010111101111011110101111000000"
+  },
+  "Mi señor, os traje tinta roja. Nadie lo notará": {
+   "a": "assets/audio/goblin_mi_senor_os_traje_tinta_f8aa.m4a",
+   "ms": 3808,
+   "boca": "11110111101000001111011110011110111001100000000000000000000001111011110111100"
+  },
+  "Mi malignidad, la tinta es más barata. Por poco": {
+   "a": "assets/audio/goblin_mi_malignidad_la_tinta_es_4127.m4a",
+   "ms": 3762,
+   "boca": "1111011110111100000011110111101111011110001000000000000000000000011101101100"
+  },
+  "Vuestra Oscuridad, pálido estáis muy interesante": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_palido_estais_muy_9d8d.m4a",
+   "ms": 2601,
+   "boca": "01110111100111101100000111101110111101111011011000000"
+  },
+  "Mi señor, todo. Y gratis": {
+   "a": "assets/audio/goblin_mi_senor_todo_y_gratis_4ef5.m4a",
+   "ms": 2601,
+   "boca": "11110111101000001111000000000000000000000111100010000"
+  },
+  "Mi malignidad, dinero. Siempre es dinero": {
+   "a": "assets/audio/goblin_mi_malignidad_dinero_siempre_es_ce5f.m4a",
+   "ms": 3297,
+   "boca": "111101111011110000000111101000000000000000000000111101111011110100"
+  },
+  "Vuestra Oscuridad, lo tengo apuntado. En doce tomos": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_lo_tengo_apuntado_b853.m4a",
+   "ms": 3854,
+   "boca": "011101111001111011000001110111100110110000000000000000000000011110111011000000"
+  },
+  "Mi señor, y chillan afinados. Mejor que el coro": {
+   "a": "assets/audio/goblin_mi_senor_y_chillan_afinados_faea.m4a",
+   "ms": 3692,
+   "boca": "11110111101000001101111011011110100000000000000000000000111011101110111100"
+  },
+  "Mi malignidad, no pagan alquiler": {
+   "a": "assets/audio/goblin_mi_malignidad_no_pagan_alquiler_612b.m4a",
+   "ms": 1881,
+   "boca": "11110111001111000000111011110100101000"
+  },
+  "Vuestra Oscuridad, ya los censé. Son cuarenta": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_ya_los_cense_1b3e.m4a",
+   "ms": 3599,
+   "boca": "011101111001111011000000011110110111000000000000000000000001111011100100"
+  },
+  "Mi señor, no consta. Nadie lo vio": {
+   "a": "assets/audio/goblin_mi_senor_no_consta_nadie_d4cb.m4a",
+   "ms": 3088,
+   "boca": "11110111101000000111011100110000000000000000000001111011101100"
+  },
+  "Mi malignidad, lástima. Queda muy bien en los retratos": {
+   "a": "assets/audio/goblin_mi_malignidad_lastima_queda_muy_00f9.m4a",
+   "ms": 3692,
+   "boca": "11110111101111000000111011100000000000000000000011110111101111010011010000"
+  },
+  "Mi señor, fue mi música. Lo sabía": {
+   "a": "assets/audio/goblin_mi_senor_fue_mi_musica_cd10.m4a",
+   "ms": 3135,
+   "boca": "111101111010000000111101111001100000000000000000000011110111100"
+  },
+  "Mi señor, los rayos se cobran aparte": {
+   "a": "assets/audio/goblin_mi_senor_los_rayos_se_ea93.m4a",
+   "ms": 2159,
+   "boca": "11110111101000000111101111011011110111000000"
+  },
+  "Mi malignidad, lo colgaremos en cada aldea": {
+   "a": "assets/audio/goblin_mi_malignidad_lo_colgaremos_en_a567.m4a",
+   "ms": 2345,
+   "boca": "11110111101111000000110111101111011011110011000"
+  },
+  "Vuestra Oscuridad, el pintor huyó. Dejó la tela": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_el_pintor_huyo_94c4.m4a",
+   "ms": 3599,
+   "boca": "011101111001111011000001110111101101100000000000000000000001111011011100"
+  },
+  "Mi señor, quedasteis segundo. Detrás del recaudador": {
+   "a": "assets/audio/goblin_mi_senor_quedasteis_segundo_detras_959d.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000011110011110110010000000000000000000000111101111011110111000"
+  },
+  "Mi malignidad, el jurado está en la mazmorra": {
+   "a": "assets/audio/goblin_mi_malignidad_el_jurado_esta_9149.m4a",
+   "ms": 2368,
+   "boca": "111101111011110000011110111101101111011000111000"
+  },
+  "Vuestra Oscuridad, el premio no trae dinero. No merece": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_el_premio_no_a226.m4a",
+   "ms": 4040,
+   "boca": "011101111001111011000001110111101110111101000000000000000000000000000111101100000"
+  },
+  "Mi señor, según el pueblo, sí": {
+   "a": "assets/audio/goblin_mi_senor_segun_el_pueblo_bcdd.m4a",
+   "ms": 2090,
+   "boca": "111101111010000000111101101111010000001110"
+  },
+  "Mi malignidad, hay doce quejas por la lluvia. Firmadas": {
+   "a": "assets/audio/goblin_mi_malignidad_hay_doce_quejas_0909.m4a",
+   "ms": 4040,
+   "boca": "111101111011110000011110111101101100111101101110000000000000000000000011110110000"
+  },
+  "Vuestra Oscuridad, la lluvia no tributa. Una pena": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_la_lluvia_no_b574.m4a",
+   "ms": 3692,
+   "boca": "01110111100111101100000011110111101111010110000000000000000000001111011000"
+  },
+  "Mi señor, el albañil también era malvado": {
+   "a": "assets/audio/goblin_mi_senor_el_albanil_tambien_3fe6.m4a",
+   "ms": 2299,
+   "boca": "1111011110100000111101111010111101111010110000"
+  },
+  "Mi malignidad, la maldad no impermeabiliza. Lo miré": {
+   "a": "assets/audio/goblin_mi_malignidad_la_maldad_no_ff44.m4a",
+   "ms": 3808,
+   "boca": "11110111101111000000111101111011110111100100100000000000000000000000111101100"
+  },
+  "Mi señor, la humedad me desafina las teclas": {
+   "a": "assets/audio/goblin_mi_senor_la_humedad_me_3486.m4a",
+   "ms": 2415,
+   "boca": "1111011110100000011110111101111001111000110000000"
+  },
+  "Mi señor, el horario lo marca el reglamento": {
+   "a": "assets/audio/goblin_mi_senor_el_horario_lo_70b6.m4a",
+   "ms": 2438,
+   "boca": "1111011110100000111101111011110101101101100000000"
+  },
+  "Mi malignidad, el poder absoluto también tiene horario": {
+   "a": "assets/audio/goblin_mi_malignidad_el_poder_absoluto_d29d.m4a",
+   "ms": 2879,
+   "boca": "1111011110111100000111101111011110111011110101111011100000"
+  },
+  "Vuestra Oscuridad, cerrar antes no ahorra nada": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_cerrar_antes_no_8c3d.m4a",
+   "ms": 2577,
+   "boca": "0111011110011110110000000111101111001111011110100000"
+  },
+  "Mi señor, lo usamos de formulario. Faltaba papel": {
+   "a": "assets/audio/goblin_mi_senor_lo_usamos_de_ae66.m4a",
+   "ms": 3785,
+   "boca": "1111011110100000011110111101101111011000000000000000000000000111101111011000"
+  },
+  "Mi malignidad, era de pergamino del caro": {
+   "a": "assets/audio/goblin_mi_malignidad_era_de_pergamino_65e5.m4a",
+   "ms": 2206,
+   "boca": "111101111011110000011110101111011110100110000"
+  },
+  "Vuestra Oscuridad, la mitad no sabe leer. Da igual": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_la_mitad_no_ac29.m4a",
+   "ms": 3831,
+   "boca": "01110111100111101100000111100111101111011110000000000000000000000001111011100"
+  },
+  "Mi señor, y no pagabais la leña": {
+   "a": "assets/audio/goblin_mi_senor_y_no_pagabais_3282.m4a",
+   "ms": 1950,
+   "boca": "1111011110100000011110111101101111000000"
+  },
+  "Mi malignidad, el infierno también tenía colas": {
+   "a": "assets/audio/goblin_mi_malignidad_el_infierno_tambien_ed85.m4a",
+   "ms": 2601,
+   "boca": "11110111101111000001111001111001111010111100111100000"
+  },
+  "Mi señor, y la música era mejor. Lo reconozco": {
+   "a": "assets/audio/goblin_mi_senor_y_la_musica_8840.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000111101111011110111101100000000000000000000000111101111001100"
+  },
+  "Mi señor, vendrán veinte. Como todos los días": {
+   "a": "assets/audio/goblin_mi_senor_vendran_veinte_como_31d1.m4a",
+   "ms": 3599,
+   "boca": "111101111010000000111101111001000000000000000000000011110111101101110000"
+  },
+  "Mi malignidad, quizá sea un votante indeciso": {
+   "a": "assets/audio/goblin_mi_malignidad_quiza_sea_un_c2c2.m4a",
+   "ms": 2461,
+   "boca": "11110111101111000000110111101111011110110101100000"
+  },
+  "Mi señor, quizá sea yo. Llevo aquí todo el rato": {
+   "a": "assets/audio/goblin_mi_senor_quiza_sea_yo_c5cd.m4a",
+   "ms": 3692,
+   "boca": "11110111101000000110111101101100000000000000000000000111100111101111010100"
+  },
+  "Mi señor, porque salimos baratos": {
+   "a": "assets/audio/goblin_mi_senor_porque_salimos_baratos_d486.m4a",
+   "ms": 1997,
+   "boca": "1111011110100000011011110111101110000000"
+  },
+  "Mi malignidad, porque sabemos escribir. Algunos": {
+   "a": "assets/audio/goblin_mi_malignidad_porque_sabemos_escribir_e010.m4a",
+   "ms": 3599,
+   "boca": "111101111011110000011101111011110101111000000000000000000000011110111000"
+  },
+  "Vuestra Oscuridad, porque nadie más se presentó": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_porque_nadie_mas_a8c7.m4a",
+   "ms": 2415,
+   "boca": "0111011110011110110000011101111011110101001001000"
+  },
+  "Mi señor, vale con el puño. Lo dice el reglamento": {
+   "a": "assets/audio/goblin_mi_senor_vale_con_el_1b7a.m4a",
+   "ms": 3854,
+   "boca": "111101111010000000111101111011000000000000000000000000011110111101111010000000"
+  },
+  "Mi malignidad, el sello nuevo tarda una semana": {
+   "a": "assets/audio/goblin_mi_malignidad_el_sello_nuevo_7a4f.m4a",
+   "ms": 2508,
+   "boca": "111101111011110000011110111101111011110110010110000"
+  },
+  "Mi señor, el puño marca un ritmo estupendo": {
+   "a": "assets/audio/goblin_mi_senor_el_puno_marca_a007.m4a",
+   "ms": 2461,
+   "boca": "11110111101000001111011110110111101101100101100100"
+  },
+  "Mi señor, hablan así a todo el mundo. Es su acento": {
+   "a": "assets/audio/goblin_mi_senor_hablan_asi_a_b296.m4a",
+   "ms": 3785,
+   "boca": "1111011110100000111101111011011110011011000000000000000000000111101111001100"
+  },
+  "Mi malignidad, es que hablan muy despacio": {
+   "a": "assets/audio/goblin_mi_malignidad_es_que_hablan_35b8.m4a",
+   "ms": 2206,
+   "boca": "111101111011110000011110111101111010110000000"
+  },
+  "Vuestra Oscuridad, y luego no pagan": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_y_luego_no_9ff5.m4a",
+   "ms": 2067,
+   "boca": "011101111001111011000001111011110011010000"
+  },
+  "Mi señor, hay petición formal. Con escalera": {
+   "a": "assets/audio/goblin_mi_senor_hay_peticion_formal_1504.m4a",
+   "ms": 3460,
+   "boca": "1111011110100000111011110111011011000000000000000000000001111011110100"
+  },
+  "Mi malignidad, son un voto bajito pero fiel": {
+   "a": "assets/audio/goblin_mi_malignidad_son_un_voto_19ea.m4a",
+   "ms": 2438,
+   "boca": "1111011110111100000011110111101110110101110011000"
+  },
+  "Vuestra Oscuridad, bajar el trono cuesta. Subirlos a ellos, no": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_bajar_el_trono_fe64.m4a",
+   "ms": 4690,
+   "boca": "0111011110011110110000001111011101111011001100000000000000000000001111011110111101110000001100"
+  },
+  "Mi señor, decidlo más bajo. Son mucho censo": {
+   "a": "assets/audio/goblin_mi_senor_decidlo_mas_bajo_cc18.m4a",
+   "ms": 3785,
+   "boca": "1111011110100000001101111011101100100000000000000000000001111011110111101100"
+  },
+  "Mi malignidad, se les cae algo. Lo voy recogiendo": {
+   "a": "assets/audio/goblin_mi_malignidad_se_les_cae_ecee.m4a",
+   "ms": 3808,
+   "boca": "11110111101111000000011110101111000000000000000000000000001111011101101100000"
+  },
+  "Vuestra Oscuridad, no comen. Eso me gusta": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_no_comen_eso_c180.m4a",
+   "ms": 3390,
+   "boca": "01110111100111101100000111101111000000000000000000000111101111000100"
+  },
+  "Mi señor, desde el martes. Le da miedo pasar": {
+   "a": "assets/audio/goblin_mi_senor_desde_el_martes_cb8a.m4a",
+   "ms": 3506,
+   "boca": "11110111101000000011110111001000000000000000000000001111011110111101000"
+  },
+  "Mi malignidad, es un troll de los nuestros. Votará": {
+   "a": "assets/audio/goblin_mi_malignidad_es_un_troll_db03.m4a",
+   "ms": 3529,
+   "boca": "11110111101111000001111011110111100111001100000000000000000000000110110"
+  },
+  "Mi señor, se duerme con mi música. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_se_duerme_con_9953.m4a",
+   "ms": 3646,
+   "boca": "1111011110100000001111011110111101111001000000000000000000000011110110110"
+  },
+  "Mi señor, una guerra pequeñita y tan contentos": {
+   "a": "assets/audio/goblin_mi_senor_una_guerra_pequenita_e7b6.m4a",
+   "ms": 2554,
+   "boca": "1111011110100000111101111011110101101110110100010000"
+  },
+  "Mi malignidad, no hay guerras pequeñitas. Todas son caras": {
+   "a": "assets/audio/goblin_mi_malignidad_no_hay_guerras_5ce3.m4a",
+   "ms": 4017,
+   "boca": "111101111011110000001111011110010100001000000000000000000000000111101111011100000"
+  },
+  "Vuestra Oscuridad, apunto «menos orcos». Para el censo": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_apunto_menos_orcos_4529.m4a",
+   "ms": 4249,
+   "boca": "0111011110011110110000011011101100000111101111011000000000000000000000001111011110110"
+  },
+  "Mi señor, sudan cuando os ven. Es buena señal": {
+   "a": "assets/audio/goblin_mi_senor_sudan_cuando_os_85c3.m4a",
+   "ms": 3669,
+   "boca": "11110111101000000011110101111010011000000000000000000000011101111011010000"
+  },
+  "Mi malignidad, húmedos pero numerosos": {
+   "a": "assets/audio/goblin_mi_malignidad_humedos_pero_numerosos_e1cd.m4a",
+   "ms": 2206,
+   "boca": "111101111011110000011110111011110111101110000"
+  },
+  "Mi señor, y desafinan al llorar": {
+   "a": "assets/audio/goblin_mi_senor_y_desafinan_al_dcf4.m4a",
+   "ms": 1881,
+   "boca": "11110111101000001111011011110111101100"
+  },
+  "Mi señor, firmó en el libro de visitas": {
+   "a": "assets/audio/goblin_mi_senor_firmo_en_el_afbe.m4a",
+   "ms": 2252,
+   "boca": "1111011110100000001111011110111101111010100000"
+  },
+  "Mi malignidad, las galletas os las cargué en la cuenta": {
+   "a": "assets/audio/goblin_mi_malignidad_las_galletas_os_58f4.m4a",
+   "ms": 2786,
+   "boca": "11110111101111000000111101111011110111011110111101000100"
+  },
+  "Mi señor, y la Muerte tararea fatal": {
+   "a": "assets/audio/goblin_mi_senor_y_la_muerte_7024.m4a",
+   "ms": 2113,
+   "boca": "1111011110100000011110110111101111011110000"
+  },
+  "Mi señor, la hora del papeleo": {
+   "a": "assets/audio/goblin_mi_senor_la_hora_del_9c49.m4a",
+   "ms": 1811,
+   "boca": "1111011110100000011110111101111011000"
+  },
+  "Mi malignidad, la hora de un vals. ¿Os animáis?": {
+   "a": "assets/audio/goblin_mi_malignidad_la_hora_de_7162.m4a",
+   "ms": 3576,
+   "boca": "111101111011110000001111011110111100000000000000000000000001111011110000"
+  },
+  "Vuestra Oscuridad, la hora de salir en los retratos": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_la_hora_de_a6f7.m4a",
+   "ms": 2670,
+   "boca": "011101111001111011000001111011110111101111000111000000"
+  },
+  "Mi señor, de aguantaros. Con todo respeto": {
+   "a": "assets/audio/goblin_mi_senor_de_aguantaros_con_eb5e.m4a",
+   "ms": 3437,
+   "boca": "111101111010000001111010111100000000000000000000000111011110110110100"
+  },
+  "Mi malignidad, de horas. Llevo ciento doce": {
+   "a": "assets/audio/goblin_mi_malignidad_de_horas_llevo_30ce.m4a",
+   "ms": 3460,
+   "boca": "1111011110111100000001111000000000000000000000000001111001111011100000"
+  },
+  "Mi señor, de música. Cada nota cuesta lo suyo": {
+   "a": "assets/audio/goblin_mi_senor_de_musica_cada_41f5.m4a",
+   "ms": 3669,
+   "boca": "11110111101000000011110110110000000000000000000001111011100110111101100100"
+  },
+  "Mi señor, vuestros enemigos están en la cola": {
+   "a": "assets/audio/goblin_mi_senor_vuestros_enemigos_estan_bf31.m4a",
+   "ms": 2485,
+   "boca": "11110111101000000011110111101111011101111010111100"
+  },
+  "Mi malignidad, se esconden en las encuestas": {
+   "a": "assets/audio/goblin_mi_malignidad_se_esconden_en_ffa3.m4a",
+   "ms": 2345,
+   "boca": "11110111101111000000011101111011110100111010000"
+  },
+  "Mi señor, la luna llena me inspira. Compondré algo": {
+   "a": "assets/audio/goblin_mi_senor_la_luna_llena_a9fb.m4a",
+   "ms": 3831,
+   "boca": "11110111101000000111101111011110000110100000000000000000000000111101111010100"
+  },
+  "Mi señor, un poquito. Lo justo para imponer": {
+   "a": "assets/audio/goblin_mi_senor_un_poquito_lo_7ac0.m4a",
+   "ms": 3460,
+   "boca": "1111011110100000111101011011000000000000000000001110111010111101111000"
+  },
+  "Mi malignidad, el azufre está carísimo este año": {
+   "a": "assets/audio/goblin_mi_malignidad_el_azufre_esta_5e32.m4a",
+   "ms": 2601,
+   "boca": "11110111101111000001111011110101101111011110011100000"
+  },
+  "Vuestra Oscuridad, con un toque de menta ganáis votos": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_con_un_toque_af83.m4a",
+   "ms": 2879,
+   "boca": "0111011110011110110000001111011011110110111101100110000000"
+  },
+  "Mi señor, la pesadilla comía demasiado heno": {
+   "a": "assets/audio/goblin_mi_senor_la_pesadilla_comia_01e0.m4a",
+   "ms": 2438,
+   "boca": "1111011110100000011011110111011110111101111000000"
+  },
+  "Mi malignidad, la vendimos. Ahora tira de un carro": {
+   "a": "assets/audio/goblin_mi_malignidad_la_vendimos_ahora_5289.m4a",
+   "ms": 3808,
+   "boca": "11110111101111000000111100110000000000000000000000000111101011110111011101000"
+  },
+  "Mi señor, os toco un galope. Cerrad los ojos": {
+   "a": "assets/audio/goblin_mi_senor_os_toco_un_04e9.m4a",
+   "ms": 3808,
+   "boca": "11110111101000001111011011110111000000000000000000000000001111001111000110000"
+  },
+  "Mi señor, y solo es el índice": {
+   "a": "assets/audio/goblin_mi_senor_y_solo_es_f0e8.m4a",
+   "ms": 1881,
+   "boca": "11110111101000000111101111011110100100"
+  },
+  "Mi malignidad, es el programa electoral. Resumido": {
+   "a": "assets/audio/goblin_mi_malignidad_es_el_programa_33ec.m4a",
+   "ms": 3785,
+   "boca": "1111011110111100000111101111011110110111100000000000000000000000111101111000"
+  },
+  "Vuestra Oscuridad, el pergamino lo pagó el súbdito": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_el_pergamino_lo_b09e.m4a",
+   "ms": 2740,
+   "boca": "0111011110011110110000011101111011110101011110100100000"
+  },
+  "Mi señor, trescientas doce. Las conté yo": {
+   "a": "assets/audio/goblin_mi_senor_trescientas_doce_las_fb22.m4a",
+   "ms": 3367,
+   "boca": "11110111101000000111011110101100100000000000000000000111101111011100"
+  },
+  "Mi malignidad, cada oveja paga diezmo. Contadlas bien": {
+   "a": "assets/audio/goblin_mi_malignidad_cada_oveja_paga_5ed0.m4a",
+   "ms": 3924,
+   "boca": "1111011110111100000011110110110111101100000000000000000000000000111101100110000"
+  },
+  "Vuestra Oscuridad, los pastores lo agradecen mucho": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_los_pastores_lo_f8f7.m4a",
+   "ms": 2717,
+   "boca": "0111011110011110110000011110100111101111011011110000000"
+  },
+  "Mi señor, así no se mella. Ahorro": {
+   "a": "assets/audio/goblin_mi_senor_asi_no_se_eca8.m4a",
+   "ms": 3042,
+   "boca": "1111011110100000111101111011101100000000000000000000001111000"
+  },
+  "Mi malignidad, la usé para abrir una carta. Perdón": {
+   "a": "assets/audio/goblin_mi_malignidad_la_use_para_0c7e.m4a",
+   "ms": 3762,
+   "boca": "1111011110111100000011110111101111011110111001000000000000000000000011110100"
+  },
+  "Vuestra Oscuridad, la vaina está en el archivo": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_la_vaina_esta_64ff.m4a",
+   "ms": 2438,
+   "boca": "0111011110011110110000011110111101011110110110000"
+  },
+  "Mi señor, por eso lo dice": {
+   "a": "assets/audio/goblin_mi_senor_por_eso_lo_6b6a.m4a",
+   "ms": 1602,
+   "boca": "111101111010000001111011110100000"
+  },
+  "Mi malignidad, los cuernos cuentan como corona": {
+   "a": "assets/audio/goblin_mi_malignidad_los_cuernos_cuentan_76b5.m4a",
+   "ms": 2461,
+   "boca": "11110111101111000000111011110100111101111011101000"
+  },
+  "Vuestra Oscuridad, una corona no entra en el presupuesto": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_una_corona_no_7f64.m4a",
+   "ms": 2879,
+   "boca": "0111011110011110110000011110111101111010111100101001100000"
+  },
+  "Mi señor, llegaron tres. Las archivé": {
+   "a": "assets/audio/goblin_mi_senor_llegaron_tres_las_5a9a.m4a",
+   "ms": 3204,
+   "boca": "11110111101000000011110110111000000000000000000000001111011110100"
+  },
+  "Mi malignidad, es buena señal. Subís en las encuestas": {
+   "a": "assets/audio/goblin_mi_malignidad_es_buena_senal_a36a.m4a",
+   "ms": 3924,
+   "boca": "1111011110111100000111101111011110000000000000000000000011110111101110111011000"
+  },
+  "Mi señor, una era mía. Era una canción": {
+   "a": "assets/audio/goblin_mi_senor_una_era_mia_e899.m4a",
+   "ms": 3367,
+   "boca": "11110111101000001111011110100000000000000000000000011110111100111000"
+  },
+  "Mi señor, las bibliotecas tienen más telarañas": {
+   "a": "assets/audio/goblin_mi_senor_las_bibliotecas_tienen_4f28.m4a",
+   "ms": 2670,
+   "boca": "111101111010000001111011110101100111101100111100000000"
+  },
+  "Mi malignidad, las arañas trabajan gratis. Me gustan": {
+   "a": "assets/audio/goblin_mi_malignidad_las_aranas_trabajan_c76a.m4a",
+   "ms": 3947,
+   "boca": "1111011110111100000011110111100111101111010000000000000000000000000011110101100"
+  },
+  "Mi señor, las arañas no se quejan de mi música": {
+   "a": "assets/audio/goblin_mi_senor_las_aranas_no_9098.m4a",
+   "ms": 2647,
+   "boca": "11110111101000000111101111011110101111011110111100100"
+  },
+  "Mi señor, con el banco. A plazos": {
+   "a": "assets/audio/goblin_mi_senor_con_el_banco_fc76.m4a",
+   "ms": 3042,
+   "boca": "1111011110100000011110111011000000000000000000000110110010000"
+  },
+  "Mi malignidad, con el banco. Vence el viernes": {
+   "a": "assets/audio/goblin_mi_malignidad_con_el_banco_b3b5.m4a",
+   "ms": 3437,
+   "boca": "111101111011110000001111011101000000000000000000000011110111101000000"
+  },
+  "Vuestra Oscuridad, conmigo. Era para la campaña": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_conmigo_era_para_3896.m4a",
+   "ms": 3553,
+   "boca": "011101111001111011000000111101100000000000000000000111101111010011000000"
+  },
+  "Mi señor, lo apunté para que no se os olvide": {
+   "a": "assets/audio/goblin_mi_senor_lo_apunte_para_8ff4.m4a",
+   "ms": 2461,
+   "boca": "11110111101000000111101101101110111101111010110000"
+  },
+  "Mi malignidad, llevo toda la semana ensayando el cántico": {
+   "a": "assets/audio/goblin_mi_malignidad_llevo_toda_la_7838.m4a",
+   "ms": 2926,
+   "boca": "11110111101111000000011110111101011110111101111000110000000"
+  },
+  "Vuestra Oscuridad, las velas del ritual corren de vuestra cuenta": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_las_velas_del_0e85.m4a",
+   "ms": 3204,
+   "boca": "01110111100111101100000111101110111101111000111101111011010001000"
+  },
+  "Mi señor, son los presos. Se están mudando de celda": {
+   "a": "assets/audio/goblin_mi_senor_son_los_presos_91cd.m4a",
+   "ms": 3901,
+   "boca": "1111011110100000011110111101110000000000000000000000001110111101111011101001100"
+  },
+  "Mi malignidad, es el sótano. Ya cobramos alquiler": {
+   "a": "assets/audio/goblin_mi_malignidad_es_el_sotano_ffe1.m4a",
+   "ms": 3669,
+   "boca": "11110111101111000001111011110100000000000000000000000001101111011110010000"
+  },
+  "Mi señor, era yo. Buscaba el atril": {
+   "a": "assets/audio/goblin_mi_senor_era_yo_buscaba_ff17.m4a",
+   "ms": 3088,
+   "boca": "11110111101000001111011100000000000000000000011101111010011000"
+  },
+  "Mi señor, tienen cola. Como nosotros": {
+   "a": "assets/audio/goblin_mi_senor_tienen_cola_como_4411.m4a",
+   "ms": 3158,
+   "boca": "1111011110100000011110011110000000000000000000001111011110110000"
+  },
+  "Mi malignidad, los dioses no votan. No les hagáis caso": {
+   "a": "assets/audio/goblin_mi_malignidad_los_dioses_no_3046.m4a",
+   "ms": 4017,
+   "boca": "111101111011110000001110111101111010000000000000000000000000011110111101101100100"
+  },
+  "Mi señor, quizá falta música. Os toco algo de culto": {
+   "a": "assets/audio/goblin_mi_senor_quiza_falta_musica_065d.m4a",
+   "ms": 3971,
+   "boca": "11110111101000000110110111101111001100000000000000000000011101101111011001101100"
+  },
+  "Mi señor, el queso está racionado": {
+   "a": "assets/audio/goblin_mi_senor_el_queso_esta_515f.m4a",
+   "ms": 2067,
+   "boca": "111101111010000011110111101011110010110000"
+  },
+  "Mi malignidad, apunto: poder y queso": {
+   "a": "assets/audio/goblin_mi_malignidad_apunto_poder_y_ca2b.m4a",
+   "ms": 2322,
+   "boca": "11110111101111000001101110111000011110101110100"
+  },
+  "Vuestra Oscuridad, el poder engorda menos": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_el_poder_engorda_aed9.m4a",
+   "ms": 2345,
+   "boca": "01110111100111101100000111011110111101110000000"
+  },
+  "Mi señor, ¡bum! ¿Así?": {
+   "a": "assets/audio/goblin_mi_senor_bum_asi_2e53.m4a",
+   "ms": 2368,
+   "boca": "111101111010000001111000000000000000000001111010"
+  },
+  "Mi malignidad, un trueno de alquiler vale un ojo": {
+   "a": "assets/audio/goblin_mi_malignidad_un_trueno_de_1003.m4a",
+   "ms": 2554,
+   "boca": "1111011110111100000111101111011100111101111001000000"
+  },
+  "Vuestra Oscuridad, el mago del tiempo está de baja": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_el_mago_del_315b.m4a",
+   "ms": 2694,
+   "boca": "011101111001111011000001111011110101110110011110100100"
+  },
+  "Mi señor, viene mañana. Con factura": {
+   "a": "assets/audio/goblin_mi_senor_viene_manana_con_fc59.m4a",
+   "ms": 3112,
+   "boca": "111101111010000000111101111010000000000000000000000111100011100"
+  },
+  "Mi malignidad, las de dormir no hacen falta. Dormís en las audiencias": {
+   "a": "assets/audio/goblin_mi_malignidad_las_de_dormir_e86b.m4a",
+   "ms": 4667,
+   "boca": "1111011110111100000011110111101111001110110010000000000000000000000011110111101111011100100000"
+  },
+  "Vuestra Oscuridad, la bruja quiere un ministerio": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_la_bruja_quiere_94db.m4a",
+   "ms": 2461,
+   "boca": "01110111100111101100000111101111011110111001100000"
+  },
+  "Mi señor, vais por el siete. Lo llevo yo": {
+   "a": "assets/audio/goblin_mi_senor_vais_por_el_7ec8.m4a",
+   "ms": 3344,
+   "boca": "1111011110100000001111011110111000000000000000000000000111101111010"
+  },
+  "Mi malignidad, os marco el ritmo. Uno, dos…": {
+   "a": "assets/audio/goblin_mi_malignidad_os_marco_el_7fd8.m4a",
+   "ms": 3692,
+   "boca": "11110111101111000001111011011110100000000000000000000000011110100000111000"
+  },
+  "Vuestra Oscuridad, contad hasta cien. Hay elecciones": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_contad_hasta_cien_3950.m4a",
+   "ms": 3854,
+   "boca": "011101111001111011000000111101110110110000000000000000000000111101100011000000"
+  },
+  "Mi señor, su retrato aún asusta al servicio": {
+   "a": "assets/audio/goblin_mi_senor_su_retrato_aun_cca4.m4a",
+   "ms": 2601,
+   "boca": "11110111101000000011110111101111011110111101010001000"
+  },
+  "Mi malignidad, y lo dejó todo pagado. Qué mujer": {
+   "a": "assets/audio/goblin_mi_malignidad_y_lo_dejo_4cd4.m4a",
+   "ms": 3599,
+   "boca": "111101111011110000011110100111101011110000000000000000000000000111101100"
+  },
+  "Mi señor, le tocaba nanas. Y lloraba de rabia": {
+   "a": "assets/audio/goblin_mi_senor_le_tocaba_nanas_3737.m4a",
+   "ms": 3738,
+   "boca": "111101111010000001111011110110000000000000000000000000111101111011011100000"
+  },
+  "Mi señor, avergonzado. Me escribió una carta": {
+   "a": "assets/audio/goblin_mi_senor_avergonzado_me_escribio_47fd.m4a",
+   "ms": 3576,
+   "boca": "111101111010000011110111011010000000000000000000011110011110111101100100"
+  },
+  "Mi malignidad, orgulloso. Lo diremos así": {
+   "a": "assets/audio/goblin_mi_malignidad_orgulloso_lo_diremos_4f67.m4a",
+   "ms": 3413,
+   "boca": "111101111011110000011110111101100000000000000000000001111011110100100"
+  },
+  "Mi señor, yo estoy orgulloso. Por si sirve de algo": {
+   "a": "assets/audio/goblin_mi_senor_yo_estoy_orgulloso_ee91.m4a",
+   "ms": 3854,
+   "boca": "111101111010000000111101111011110010000000000000000000000111101111011110101000"
   }
  }
 };

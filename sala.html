@@ -222,6 +222,7 @@
 <script src="contenido/peticiones.js?v=__VERSION__"></script>
 <script src="contenido/comentarios.js?v=__VERSION__"></script>
 <script src="contenido/jornada.js?v=__VERSION__"></script>
+<script src="contenido/senor.js?v=__VERSION__"></script>
 <script src="contenido/edictos.js?v=__VERSION__"></script>
 <script src="contenido/objetos.js?v=__VERSION__"></script>
 <script src="assets/iso/objetos.js?v=__VERSION__"></script>
@@ -1274,74 +1275,56 @@ document.addEventListener("visibilitychange", () => {
   if (murmullo.currentTime > 0) { murmullo.play().catch(() => {}); fuego.play().catch(() => {}); }
   if (conMusica && bsoEmpezada && !dormido) bso.play().catch(() => {});
 });
-// Voces de los botones: al pulsar suena una al azar, sin repetir la anterior. Los botones sin audios callan.
-const VOCES = {
-  conceder: [1, 2, 3, 4, 5].map(n => `assets/audio/concedido_${n}.m4a`),
-  denegar: [1, 2, 3, 4, 5].map(n => `assets/audio/denegado_${n}.m4a`),
-  mazmorra: [1, 2, 3, 4, 5].map(n => `assets/audio/mazmorra_${n}.m4a`),
-  silencio: ["assets/audio/silencio.m4a"],     // lo dice el Señor Oscuro al apagar la música
-  musica: ["assets/audio/musica.m4a"],         // y esto al volver a ponerla
-};
+// LA VOZ DEL SEÑOR OSCURO: todo lo que dice está en contenido/senor.js (los clips, de tools/voz_senor.py). Al pulsar
+// un botón suena una de su grupo al azar, sin repetir la de antes. MATAR calla cuando fulmina con los ojos: solo
+// habla cuando manda al verdugo (grupo «verdugo», ver decide). Los clips se piden según hacen falta (son casi
+// doscientos y el móvil no deja tener tantos audios abiertos a la vez): de cada grupo se deja ya elegida, y
+// cargándose, la siguiente que dirá.
+const SEN = typeof SENOR !== "undefined" ? SENOR : {};
+const dosCifras = i => String(i + 1).padStart(2, "0");
+const VOCES = {};
+for (const g of ["conceder", "denegar", "mazmorra", "verdugo", "silencio", "musica"]) VOCES[g] = (SEN[g] || []).map((_, i) => `assets/audio/senor_${g}_${dosCifras(i)}.m4a`);
 // Frases sueltas del Señor Oscuro: cada cierto número de decisiones, entre un súbdito y el siguiente, suelta una al
-// azar, de viva voz (sin bocadillo: el texto se apunta solo para saber qué dice el audio). Para añadir otra basta una
-// línea más: [audio, lo que dice, clave]. La clave dice quién le contesta cuando acaba de hablar: a la marcada
-// "cuenta", el escriba con los que quedan por atender hoy (es el contador de la jornada, y esa misma pregunta la hace
-// también al tocarle, zonaSenor); a las demás, uno de la corte (goblins, guardias o la Reina) con una de las frases
-// de JORNADA.respuestas[clave] (contenido/jornada.js). Salen barajadas: no repite ninguna hasta haberlas dicho todas.
+// azar, de viva voz (sin bocadillo: el texto es solo para saber qué dice el audio). Vienen de SENOR.sueltas como
+// [clave, frase]; aquí, [audio, frase, clave]. La clave dice quién le contesta cuando acaba de hablar: a «cuenta»
+// («¿Cuántos quedan?»), el escriba con los que quedan por atender hoy (es el contador de la jornada, y esa misma
+// pregunta la hace también al tocarle, zonaSenor); a las demás, uno de la corte con una de las frases de
+// JORNADA.respuestas[clave] (contenido/jornada.js). Salen barajadas: no repite ninguna hasta haberlas dicho todas.
 // Si tras la sentencia ya va a hablar otro de la corte, la frase suelta espera a la siguiente.
-const SUELTAS = [
-  ["assets/audio/cuantos_quedan.m4a", "¿Cuántos quedan?", "cuenta"],
-  ["assets/audio/sabandijas.m4a", "¿Desde cuándo admitimos a sabandijas en el reino?", "sabandijas"],
-  ["assets/audio/limpiado_trono.m4a", "¿Alguien ha limpiado el trono esta mañana?", "limpiado_trono"],
-  ["assets/audio/suelta_01_tanta_gente.m4a", "¿Quién ha dejado entrar a tanta gente?", "tanta_gente"],
-  ["assets/audio/suelta_02_matamos_a_todos.m4a", "¡Recordadme por qué no los matamos a todos!", "matamos_a_todos"],
-  ["assets/audio/suelta_03_trono_incomodo.m4a", "Este trono no se inventó para estar cómodo.", "trono_incomodo"],
-  ["assets/audio/suelta_04_la_cena.m4a", "¿Falta mucho para la cena?", "la_cena"],
-  ["assets/audio/suelta_05_formularios.m4a", "En mis tiempos el pueblo temblaba. Ahora rellena formularios.", "formularios"],
-  ["assets/audio/suelta_06_huele_a_aldeano.m4a", "Que alguien abra una ventana, huele a aldeano.", "huele_a_aldeano"],
-  ["assets/audio/suelta_07_para_esto.m4a", "¿Conquisté el reino para esto?", "para_esto"],
-  ["assets/audio/suelta_08_vino.m4a", "¿A quién hay que fulminar para que me traigan vino?", "vino"],
-  ["assets/audio/suelta_09_majestad.m4a", "El siguiente que me llame Majestad va a la mazmorra.", "majestad"],
-  ["assets/audio/suelta_10_tirano_funcionario.m4a", "Yo quería ser un tirano, no un funcionario.", "tirano_funcionario"],
-  ["assets/audio/suelta_11_capa_buena.m4a", "¿Alguien sabe dónde he puesto mi capa buena?", "capa_buena"],
-  ["assets/audio/suelta_12_magnanimo.m4a", "Hoy me he levantado magnánimo. ¡Se me pasará!", "magnanimo"],
-  ["assets/audio/suelta_13_manana_nadie.m4a", "Escriba, apunta: mañana no viene nadie.", "manana_nadie"],
-  ["assets/audio/suelta_14_oh_senor_oscuro.m4a", "¿Por qué todos empiezan con «Oh, Señor Oscuro»?", "oh_senor_oscuro"],
-  ["assets/audio/suelta_15_duele_el_yelmo.m4a", "Me duele el yelmo.", "duele_el_yelmo"],
-  ["assets/audio/suelta_16_gobernar_aburrido.m4a", "Que conste que yo avisé de que gobernar era aburrido.", "gobernar_aburrido"],
-  ["assets/audio/suelta_17_por_carta.m4a", "¿Seguro que no se puede hacer esto por carta?", "por_carta"],
-  ["assets/audio/suelta_18_el_mal_no_descansa.m4a", "El mal no descansa. Y por lo visto yo tampoco.", "el_mal_no_descansa"],
-  ["assets/audio/suelta_19_la_sopa.m4a", "A ver, el siguiente, que se me enfría la sopa.", "la_sopa"],
-  ["assets/audio/suelta_20_audiencias_diarias.m4a", "No recuerdo haber prometido audiencias diarias.", "audiencias_diarias"],
-  ["assets/audio/suelta_21_vaca.m4a", "Si vuelvo a oír la palabra «vaca», arraso una aldea.", "vaca"],
-  ["assets/audio/suelta_22_esqueletos_quejas.m4a", "¿Desde cuándo los esqueletos tienen quejas?", "esqueletos_quejas"],
-  ["assets/audio/suelta_23_reina_mia.m4a", "Reina mía, no me mires así.", "reina_mia"],
-  ["assets/audio/suelta_24_ejercito_de_sombras.m4a", "Tengo un ejército de sombras y me paso el día sellando papeles.", "ejercito_de_sombras"],
-  ["assets/audio/suelta_25_mi_maza.m4a", "¿Quién ha tocado mi maza?", "mi_maza"],
-  ["assets/audio/suelta_26_las_guerras.m4a", "Echo de menos las guerras. Eran más cortas.", "las_guerras"],
-  ["assets/audio/suelta_27_guardias_firmes.m4a", "¡Guardias, más firmes! Que parezca que mando.", "guardias_firmes"],
-  ["assets/audio/suelta_28_lindes.m4a", "Trescientos años de terror para acabar oyendo problemas de lindes.", "lindes"],
-  ["assets/audio/suelta_29_derrocarme.m4a", "Otro día sin que nadie intente derrocarme. ¡Qué desilusión!", "derrocarme"],
-  ["assets/audio/suelta_30_sin_prisa.m4a", "¡Que pase el siguiente! Despacio. Sin prisa ninguna.", "sin_prisa"],
-];
+const SUELTAS = (SEN.sueltas || []).map(([clave, frase]) => [`assets/audio/senor_suelta_${clave}.m4a`, frase, clave]);
 const CADA_SUELTA = [3, 6];                    // decisiones entre una frase suelta y la siguiente (al azar entre los dos)
 VOCES.suelta = SUELTAS.map(s => s[0]);
 let faltanSuelta = Math.round(entre(2, 4));
-const voces = {}, ultimaVoz = {};
-for (const d in VOCES) voces[d] = VOCES[d].map(u => { const a = new Audio(u); a.preload = "auto"; return a; });
+const ultimaVoz = {}, clipsSenor = {}, proximaVoz = {};
+function clipSenor(u) {                    // el audio de ese clip (se crea la primera vez y empieza a cargarse)
+  if (!clipsSenor[u]) { clipsSenor[u] = new Audio(u + "?v=" + VERSION); clipsSenor[u].preload = "auto"; }
+  return clipsSenor[u];
+}
+function eligeVoz(d) {                     // una al azar que no sea la última que dijo
+  const n = VOCES[d].length; let i;
+  do i = Math.floor(Math.random() * n); while (n > 1 && i === ultimaVoz[d]);
+  return i;
+}
+function preparaVoz(d) {                   // deja elegida y cargándose la siguiente de ese botón
+  if (d === "suelta" || !VOCES[d] || !VOCES[d].length) return;
+  proximaVoz[d] = eligeVoz(d); clipSenor(VOCES[d][proximaVoz[d]]);
+}
+for (const d in VOCES) preparaVoz(d);
 let sonando = null, turnoVoz = 0;          // turnoVoz: cuántas voces han sonado (para saber si a una la cortó otra)
-function suena(d, i) {                     // i: cuál de la lista (si no se dice, una al azar que no sea la de antes)
-  const lista = voces[d];
-  if (!lista) return;
-  if (i === undefined) do i = Math.floor(Math.random() * lista.length); while (lista.length > 1 && i === ultimaVoz[d]);
+function suena(d, i) {                     // i: cuál de la lista (si no se dice, la que estaba preparada)
+  const lista = VOCES[d];
+  if (!lista || !lista.length) return;
+  if (i === undefined) i = proximaVoz[d] ?? eligeVoz(d);
   ultimaVoz[d] = i;
   if (sonando) sonando.pause();            // si aún hablaba la anterior, se corta
   callaCorte();                            // y si hablaba alguien de la corte, se calla: habla el Señor Oscuro
   turnoVoz++;
-  sonando = lista[i]; sonando.currentTime = 0;
+  sonando = clipSenor(lista[i]); sonando.currentTime = 0;
   sonando.play().catch(() => {});          // el navegador solo deja sonar tras una pulsación real
+  preparaVoz(d);
 }
 const CUENTA = SUELTAS.findIndex(s => s[2] === "cuenta");
+if (CUENTA >= 0) clipSenor(SUELTAS[CUENTA][0]);
 let preguntaHasta = 0;                         // hasta que el escriba no responde, no se vuelve a preguntar
 function sueltaFrase(i, n = hoy.n) {
   if (n !== hoy.n) return;                 // mientras esperaba se ha dictado otra sentencia: ya no viene a cuento
@@ -1367,7 +1350,7 @@ function sacaSuelta(quedan) {
   const vale = i => !(i === CUENTA && quedan <= 0) && (i === CUENTA || !SUELTAS[i][2] || !J.respuestas || !J.respuestas[SUELTAS[i][2]] || quienesContestan(SUELTAS[i][2], quedan).length);
   for (let vuelta = 0; vuelta < 2; vuelta++) {
     const k = bolsaSueltas.findIndex(vale);                // la primera que venga a cuento (hay quien le conteste)
-    if (k >= 0) return bolsaSueltas.splice(k, 1)[0];
+    if (k >= 0) { const i = bolsaSueltas.splice(k, 1)[0]; bolsaSueltas.slice(0, 2).forEach(j => clipSenor(SUELTAS[j][0])); return i; }
     bolsaSueltas = SUELTAS.map((_, i) => i).filter(i => i !== ultimaVoz.suelta).sort(() => Math.random() - 0.5);
   }
   return CUENTA;
@@ -1417,7 +1400,10 @@ function decide(d) {
   ocupado = true;
   if (d !== "matar") levanta(c, performance.now());        // con la sentencia se levanta, mientras cae el sello (sin hacer esperar a nadie)
   reacciona(d);
-  suena(d);
+  // MATAR: se decide ya si va el verdugo, que es lo único que dice en voz alta («¡Verdugo, haz lo tuyo!»); con el rayo calla
+  const conVerdugo = d === "matar" && verdugoLibre() && (hachaSegura || (window.__hacha ?? Math.random() < A_HACHA));
+  if (conVerdugo) hachaSegura = false;
+  suena(conVerdugo ? "verdugo" : d);
   const [rotulo, color] = SELLOS[d];
   sello.textContent = rotulo; sello.style.color = color; sello.style.borderColor = color; sello.classList.add("ya");
   setTimeout(() => {
@@ -1427,8 +1413,6 @@ function decide(d) {
     anota(c, d, t);
     sinResponder = 0; llegada = Math.max(llegada, t + 1500);   // respondido: deja de llegar gente (salvo que queden pocos)
     colaReacciona(d, t);
-    const conVerdugo = d === "matar" && verdugoLibre() && (hachaSegura || (window.__hacha ?? Math.random() < A_HACHA));
-    if (conVerdugo) hachaSegura = false;
     if (conVerdugo) ajusticia(c, t);
     else if (d === "matar") ejecuta(c, t);
     else if (d === "mazmorra") detiene(c, t);

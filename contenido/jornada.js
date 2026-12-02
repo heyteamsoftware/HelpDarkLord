@@ -123,8 +123,8 @@ cuenta: {
   uno:    ["Mi señor, queda uno", "Mi malignidad, el último. Lo juro por mi pluma"],
 },
 
-// RESPUESTAS: lo que le contestan al Señor Oscuro cuando suelta una de sus frases de viva voz (lista SUELTAS de
-// sala.html: cada frase lleva la clave de aquí). Al acabar el audio contesta UNO, al azar entre los que estén en la
+// RESPUESTAS: lo que le contestan al Señor Oscuro cuando suelta una de sus frases de viva voz (SENOR.sueltas, en
+// contenido/senor.js: cada frase lleva la clave de aquí). Al acabar el audio contesta UNO, al azar entre los que estén en la
 // sala: [quién, frase]. Quién: escriba · politico · teclista · tesorero · reina · guardias (uno de los dos del trono).
 // Los goblins empiezan siempre por el tratamiento («Mi señor», «Mi malignidad», «Vuestra Oscuridad»…) y jamás dicen
 // «Majestad». {n} son los súbditos que quedan por atender hoy. Delante de cada clave, lo que dice el Señor Oscuro.
@@ -193,6 +193,146 @@ respuestas: {
   derrocarme: [["politico", "Mi señor, paciencia. Las elecciones ya llegan"], ["escriba", "Mi malignidad, hay lista de espera. Va despacio"], ["guardias", "¡MI SEÑOR, SI QUERÉIS LO INTENTAMOS NOSOTROS!"], ["reina", "NO ME DES IDEAS, AMOR"]],
   // «¡Que pase el siguiente! Despacio. Sin prisa ninguna.»
   sin_prisa: [["escriba", "Mi señor, despacio vienen. Quedan {n}"], ["teclista", "Mi malignidad, les pongo una marcha lenta"], ["guardias", "¡MI SEÑOR, YA PASA! ¡DESPACITO!"]],
+  // «¿Quién se ha bebido mi poción de la eternidad? Estaba en la despensa.»
+  pocion: [["escriba", "Mi señor, yo creí que era zumo"], ["tesorero", "Mi malignidad, la vendí. Daban muy buen precio"], ["politico", "Vuestra Oscuridad, la repartí en campaña. Arrasamos"]],
+  // «¿Alguien ha dado de comer al dragón?»
+  dragon: [["escriba", "Mi señor, le dimos al recaudador. Cuenta como comida"], ["tesorero", "Mi malignidad, el dragón come más que la corte entera"], ["politico", "Vuestra Oscuridad, lo alimenta el pueblo. Voluntariamente"]],
+  // «Me duele la mano de tanto firmar.»
+  firmar: [["escriba", "Mi señor, y solo es la primera página"], ["politico", "Mi malignidad, una firma vuestra vale más que mil votos"], ["tesorero", "Vuestra Oscuridad, firmad con menos tinta. Es cara"]],
+  // «Construí la torre más alta del reino y subo andando.»
+  torre_alta: [["tesorero", "Mi señor, las escaleras no piden sueldo"], ["escriba", "Mi malignidad, son seiscientos escalones. Los conté"], ["politico", "Vuestra Oscuridad, al pueblo le gusta veros sudar"]],
+  // «Según la profecía, a estas horas yo ya dominaba el mundo.»
+  profecia: [["escriba", "Mi señor, la profecía tenía erratas. La copié yo"], ["politico", "Mi malignidad, el mundo lo dejamos para el segundo mandato"], ["tesorero", "Vuestra Oscuridad, el mundo sale carísimo"]],
+  // «¿No venía hoy un héroe a matarme? Me había arreglado.»
+  heroe: [["escriba", "Mi señor, ha pedido cita. Para dentro de un año"], ["politico", "Mi malignidad, los héroes ya no salen en las encuestas"], ["teclista", "Mi señor, le tenía preparada una música épica"]],
+  // «Llevo semanas sin practicar mi risa malvada.»
+  risa_malvada: [["teclista", "Mi señor, yo os acompaño. ¿En re menor?"], ["escriba", "Mi malignidad, apunto «risa» en vuestra agenda"], ["politico", "Vuestra Oscuridad, mejor no. Baja la intención de voto"]],
+  // «Mi capa arrastra todo lo que pisa. Hoy, un mediano.»
+  capa_arrastra: [["escriba", "Mi señor, ya lo hemos devuelto a su aldea"], ["tesorero", "Mi malignidad, el mediano reclama daños"], ["politico", "Vuestra Oscuridad, los medianos votan poco. No pasa nada"]],
+  // «¿Por qué hay tantos cuervos en las almenas?»
+  cuervos: [["tesorero", "Mi señor, cada uno trae una factura"], ["escriba", "Mi malignidad, es el correo. Traen todas las quejas"], ["politico", "Vuestra Oscuridad, son espías. Míos"]],
+  // «Alguien ha movido mi calavera favorita.»
+  calavera: [["escriba", "Mi señor, la puse en el archivo. Por orden alfabético"], ["teclista", "Mi malignidad, la usé de tambor. Suena preciosa"], ["tesorero", "Vuestra Oscuridad, la tasaron. Vale muy poco"]],
+  // «¿Está prohibida la siesta para los señores del mal?»
+  siesta: [["escriba", "Mi señor, desde el edicto cuarenta. Lo firmasteis dormido"], ["politico", "Mi malignidad, el que duerme no sale en los cuadros"], ["teclista", "Mi señor, os toco una nana. Muy oscura"]],
+  // «La oscuridad eterna sale carísima en velas.»
+  velas: [["tesorero", "Mi señor, por fin lo entendéis"], ["escriba", "Mi malignidad, hoy llevamos cuarenta velas"], ["politico", "Vuestra Oscuridad, la llamaremos «penumbra sostenible»"]],
+  // «El reino vecino tiene un señor oscuro más alto. Lo sé.»
+  reino_vecino: [["politico", "Mi señor, pero vos tenéis más cuernos"], ["escriba", "Mi malignidad, mide lo mismo. Con alzas"], ["tesorero", "Vuestra Oscuridad, y tiene más deudas. Lo comprobé"]],
+  // «¿Quién ha contratado a un ogro de cocinero?»
+  ogro_cocinero: [["tesorero", "Mi señor, cobraba menos. Mucho menos"], ["escriba", "Mi malignidad, traía buenas referencias. De otros ogros"], ["politico", "Vuestra Oscuridad, los ogros son un colectivo importante"]],
+  // «Estos cuernos se enganchan en todas las puertas.»
+  cuernos: [["escriba", "Mi señor, ya medimos las puertas. Faltan dos palmos"], ["tesorero", "Mi malignidad, agrandarlas cuesta un dineral"], ["teclista", "Mi señor, al menos suenan bonito al rozar"]],
+  // «Cuando entro en la sala, ¿no debería aplaudir alguien?»
+  aplausos: [["politico", "Mi señor, los aplausos los guardo para el mitin"], ["teclista", "Mi malignidad, os toco una fanfarria. Sale más barata"], ["tesorero", "Vuestra Oscuridad, los aplaudidores cobran por palmada"]],
+  // «Espejito, espejito… Ah, no, que lo rompí.»
+  espejo: [["escriba", "Mi señor, siete años de mala suerte. Lo apunté"], ["tesorero", "Mi malignidad, y el espejo no estaba pagado"], ["teclista", "Mi señor, yo sigo diciendo que sois el más oscuro"]],
+  // «Lo peor de ganar la guerra es el papeleo.»
+  papeleo: [["escriba", "Mi señor, y lo peor del papeleo es que no se acaba"], ["politico", "Mi malignidad, perderla llevaba aún más papeleo"], ["tesorero", "Vuestra Oscuridad, y aún llegan facturas de la guerra"]],
+  // «Llamad al nigromante. Quiero un consejero que no hable.»
+  nigromante: [["escriba", "Mi señor, el nigromante está de baja. Se le murió alguien"], ["politico", "Mi malignidad, un consejero callado no da votos"], ["tesorero", "Vuestra Oscuridad, el nigromante cobra por cadáver"]],
+  // «¿Hace frío o es mi alma?»
+  frio: [["escriba", "Mi señor, es la torre. Sin chimenea, por ahorro"], ["tesorero", "Mi malignidad, el alma no gasta leña. Mejor así"], ["teclista", "Mi señor, os toco algo que caliente. Un bolero"]],
+  // «¿Se me ven bien los ojos hoy? Brillan poco.»
+  ojos_rojos: [["escriba", "Mi señor, brillan como dos brasas"], ["politico", "Mi malignidad, más brillo asusta al votante"], ["tesorero", "Vuestra Oscuridad, a menos brillo, menos gasto"]],
+  // «¿Quién ha llenado el foso de patos?»
+  foso: [["tesorero", "Mi señor, los cocodrilos salían carísimos"], ["escriba", "Mi malignidad, vinieron solos. Traen una petición"], ["politico", "Vuestra Oscuridad, los patos dan muy buena imagen"]],
+  // «¿Cuándo me tocan vacaciones?»
+  vacaciones: [["escriba", "Mi señor, cuando acabe el mandato. Si lo acabáis"], ["politico", "Mi malignidad, después de las elecciones. Si ganamos"], ["tesorero", "Vuestra Oscuridad, las vacaciones no están presupuestadas"]],
+  // «Lancé una maldición esta mañana y aún no ha hecho efecto.»
+  maldicion: [["escriba", "Mi señor, las maldiciones tardan tres días hábiles"], ["politico", "Mi malignidad, mejor así. El maldito tenía familia votante"], ["teclista", "Mi señor, quizá fui yo. Desafiné justo al final"]],
+  // «He leído que los señores oscuros siempre caen ante un granjero.»
+  granjero: [["politico", "Mi señor, por eso subimos el impuesto al granjero"], ["escriba", "Mi malignidad, ese libro lo prohibimos. ¿Dónde lo leísteis?"], ["tesorero", "Vuestra Oscuridad, los granjeros no pueden permitírselo"]],
+  // «¿Por qué burbujea solo el caldero?»
+  caldero: [["escriba", "Mi señor, es la sopa de anoche. Tiene vida propia"], ["tesorero", "Mi malignidad, no gasta leña. Lo considero un avance"], ["teclista", "Mi señor, burbujea a ritmo. Me gusta"]],
+  // «¿Dónde está mi ejército? Hoy no he oído ni un grito.»
+  ejercito: [["escriba", "Mi señor, hoy libran. Es el día del orco"], ["tesorero", "Mi malignidad, los mandé a casa. Ahorro en rancho"], ["politico", "Vuestra Oscuridad, están repartiendo panfletos"]],
+  // «Si me hago un hechizo de olvido, ¿se me olvida el día de hoy?»
+  olvido: [["escriba", "Mi señor, yo lo recordaré por vos. Todo"], ["politico", "Mi malignidad, se os olvidarían las promesas. Mejor"], ["teclista", "Mi señor, a mí las partituras se me olvidan solas"]],
+  // «Firmo con sangre por tradición. Me estoy quedando pálido.»
+  sangre: [["escriba", "Mi señor, os traje tinta roja. Nadie lo notará"], ["tesorero", "Mi malignidad, la tinta es más barata. Por poco"], ["politico", "Vuestra Oscuridad, pálido estáis muy interesante"]],
+  // «¿Y qué quiere el pueblo, exactamente?»
+  pueblo_quiere: [["politico", "Mi señor, todo. Y gratis"], ["tesorero", "Mi malignidad, dinero. Siempre es dinero"], ["escriba", "Vuestra Oscuridad, lo tengo apuntado. En doce tomos"]],
+  // «Hay murciélagos en la sala del trono. Por fin algo de ambiente.»
+  murcielagos: [["teclista", "Mi señor, y chillan afinados. Mejor que el coro"], ["tesorero", "Mi malignidad, no pagan alquiler"], ["escriba", "Vuestra Oscuridad, ya los censé. Son cuarenta"]],
+  // «Creo que esta mañana he sonreído. Que no vuelva a pasar.»
+  sonrisa: [["escriba", "Mi señor, no consta. Nadie lo vio"], ["politico", "Mi malignidad, lástima. Queda muy bien en los retratos"], ["teclista", "Mi señor, fue mi música. Lo sabía"]],
+  // «Quiero un retrato mío. Más alto. Y con más rayos.»
+  retrato: [["tesorero", "Mi señor, los rayos se cobran aparte"], ["politico", "Mi malignidad, lo colgaremos en cada aldea"], ["escriba", "Vuestra Oscuridad, el pintor huyó. Dejó la tela"]],
+  // «¿Me darán este año el premio al malvado del mes?»
+  malvado_del_mes: [["politico", "Mi señor, quedasteis segundo. Detrás del recaudador"], ["escriba", "Mi malignidad, el jurado está en la mazmorra"], ["tesorero", "Vuestra Oscuridad, el premio no trae dinero. No merece"]],
+  // «Si llueve, ¿también es culpa mía?»
+  lluvia: [["politico", "Mi señor, según el pueblo, sí"], ["escriba", "Mi malignidad, hay doce quejas por la lluvia. Firmadas"], ["tesorero", "Vuestra Oscuridad, la lluvia no tributa. Una pena"]],
+  // «Esta torre tiene humedades. Y eso que es de pura maldad.»
+  humedades: [["tesorero", "Mi señor, el albañil también era malvado"], ["escriba", "Mi malignidad, la maldad no impermeabiliza. Lo miré"], ["teclista", "Mi señor, la humedad me desafina las teclas"]],
+  // «Tengo poder absoluto y no puedo cerrar antes la ventanilla.»
+  poder_absoluto: [["escriba", "Mi señor, el horario lo marca el reglamento"], ["politico", "Mi malignidad, el poder absoluto también tiene horario"], ["tesorero", "Vuestra Oscuridad, cerrar antes no ahorra nada"]],
+  // «¿Dónde está mi cartel de "no molestar"?»
+  no_molestar: [["escriba", "Mi señor, lo usamos de formulario. Faltaba papel"], ["tesorero", "Mi malignidad, era de pergamino del caro"], ["politico", "Vuestra Oscuridad, la mitad no sabe leer. Da igual"]],
+  // «En el infierno, al menos, había calefacción.»
+  infierno: [["tesorero", "Mi señor, y no pagabais la leña"], ["escriba", "Mi malignidad, el infierno también tenía colas"], ["teclista", "Mi señor, y la música era mejor. Lo reconozco"]],
+  // «Mi horóscopo dice que hoy conoceré a alguien. Que no venga.»
+  horoscopo: [["escriba", "Mi señor, vendrán veinte. Como todos los días"], ["politico", "Mi malignidad, quizá sea un votante indeciso"], ["teclista", "Mi señor, quizá sea yo. Llevo aquí todo el rato"]],
+  // «¿Por qué todos mis secuaces son goblins?»
+  secuaces: [["tesorero", "Mi señor, porque salimos baratos"], ["escriba", "Mi malignidad, porque sabemos escribir. Algunos"], ["politico", "Vuestra Oscuridad, porque nadie más se presentó"]],
+  // «Se me ha roto el sello. ¿Puedo seguir sellando con el puño?»
+  sello_roto: [["escriba", "Mi señor, vale con el puño. Lo dice el reglamento"], ["tesorero", "Mi malignidad, el sello nuevo tarda una semana"], ["teclista", "Mi señor, el puño marca un ritmo estupendo"]],
+  // «¿Por qué los elfos me hablan como si yo fuera tonto?»
+  elfos: [["politico", "Mi señor, hablan así a todo el mundo. Es su acento"], ["escriba", "Mi malignidad, es que hablan muy despacio"], ["tesorero", "Vuestra Oscuridad, y luego no pagan"]],
+  // «Los medianos piden que baje el trono. Dicen que no me ven.»
+  medianos: [["escriba", "Mi señor, hay petición formal. Con escalera"], ["politico", "Mi malignidad, son un voto bajito pero fiel"], ["tesorero", "Vuestra Oscuridad, bajar el trono cuesta. Subirlos a ellos, no"]],
+  // «Los zombis huelen. Lo digo con todo el respeto.»
+  zombis: [["politico", "Mi señor, decidlo más bajo. Son mucho censo"], ["escriba", "Mi malignidad, se les cae algo. Lo voy recogiendo"], ["tesorero", "Vuestra Oscuridad, no comen. Eso me gusta"]],
+  // «¿Ese troll de la cola lleva ahí desde ayer?»
+  troll: [["escriba", "Mi señor, desde el martes. Le da miedo pasar"], ["politico", "Mi malignidad, es un troll de los nuestros. Votará"], ["teclista", "Mi señor, se duerme con mi música. Lo siento"]],
+  // «Los orcos me piden más guerras. Y yo, menos orcos.»
+  orcos: [["politico", "Mi señor, una guerra pequeñita y tan contentos"], ["tesorero", "Mi malignidad, no hay guerras pequeñitas. Todas son caras"], ["escriba", "Vuestra Oscuridad, apunto «menos orcos». Para el censo"]],
+  // «Los humanos son tan… húmedos.»
+  humanos: [["escriba", "Mi señor, sudan cuando os ven. Es buena señal"], ["politico", "Mi malignidad, húmedos pero numerosos"], ["teclista", "Mi señor, y desafinan al llorar"]],
+  // «Ayer vino la Muerte a tomar el té. Y no dejó ni una galleta.»
+  la_muerte: [["escriba", "Mi señor, firmó en el libro de visitas"], ["tesorero", "Mi malignidad, las galletas os las cargué en la cuenta"], ["teclista", "Mi señor, y la Muerte tararea fatal"]],
+  // «¿Qué hora es? Y no me digáis "la hora del mal".»
+  que_hora: [["escriba", "Mi señor, la hora del papeleo"], ["teclista", "Mi malignidad, la hora de un vals. ¿Os animáis?"], ["politico", "Vuestra Oscuridad, la hora de salir en los retratos"]],
+  // «¿Los goblins pedís paga extra? ¿Extra de qué?»
+  paga_extra: [["tesorero", "Mi señor, de aguantaros. Con todo respeto"], ["escriba", "Mi malignidad, de horas. Llevo ciento doce"], ["teclista", "Mi señor, de música. Cada nota cuesta lo suyo"]],
+  // «Esta noche hay luna llena. Mis enemigos se esconderán.»
+  luna_llena: [["escriba", "Mi señor, vuestros enemigos están en la cola"], ["politico", "Mi malignidad, se esconden en las encuestas"], ["teclista", "Mi señor, la luna llena me inspira. Compondré algo"]],
+  // «¿Me huele el aliento a azufre? Sinceramente.»
+  azufre: [["escriba", "Mi señor, un poquito. Lo justo para imponer"], ["tesorero", "Mi malignidad, el azufre está carísimo este año"], ["politico", "Vuestra Oscuridad, con un toque de menta ganáis votos"]],
+  // «Echo de menos cabalgar a lomos de una pesadilla.»
+  pesadilla: [["tesorero", "Mi señor, la pesadilla comía demasiado heno"], ["escriba", "Mi malignidad, la vendimos. Ahora tira de un carro"], ["teclista", "Mi señor, os toco un galope. Cerrad los ojos"]],
+  // «Este pergamino llega hasta el suelo. Y sigue.»
+  pergamino_largo: [["escriba", "Mi señor, y solo es el índice"], ["politico", "Mi malignidad, es el programa electoral. Resumido"], ["tesorero", "Vuestra Oscuridad, el pergamino lo pagó el súbdito"]],
+  // «Nací para destruir. Y aquí estoy, contando ovejas.»
+  ovejas: [["escriba", "Mi señor, trescientas doce. Las conté yo"], ["tesorero", "Mi malignidad, cada oveja paga diezmo. Contadlas bien"], ["politico", "Vuestra Oscuridad, los pastores lo agradecen mucho"]],
+  // «Mi espada maldita lleva un año sin salir de la vaina.»
+  espada: [["tesorero", "Mi señor, así no se mella. Ahorro"], ["teclista", "Mi malignidad, la usé para abrir una carta. Perdón"], ["escriba", "Vuestra Oscuridad, la vaina está en el archivo"]],
+  // «La Reina dice que mi corona es pequeña. No tengo corona.»
+  corona: [["escriba", "Mi señor, por eso lo dice"], ["politico", "Mi malignidad, los cuernos cuentan como corona"], ["tesorero", "Vuestra Oscuridad, una corona no entra en el presupuesto"]],
+  // «Hoy no me ha llegado ni una amenaza de muerte. ¿Me estoy ablandando?»
+  amenazas: [["escriba", "Mi señor, llegaron tres. Las archivé"], ["politico", "Mi malignidad, es buena señal. Subís en las encuestas"], ["teclista", "Mi señor, una era mía. Era una canción"]],
+  // «Quiero más telarañas en el techo. Esto parece una biblioteca.»
+  telaranas: [["escriba", "Mi señor, las bibliotecas tienen más telarañas"], ["tesorero", "Mi malignidad, las arañas trabajan gratis. Me gustan"], ["teclista", "Mi señor, las arañas no se quejan de mi música"]],
+  // «¿Con quién firmé el pacto de sangre? No me acuerdo.»
+  pacto: [["escriba", "Mi señor, con el banco. A plazos"], ["tesorero", "Mi malignidad, con el banco. Vence el viernes"], ["politico", "Vuestra Oscuridad, conmigo. Era para la campaña"]],
+  // «¿A qué hora era el ritual de medianoche? Ah, a medianoche.»
+  ritual: [["escriba", "Mi señor, lo apunté para que no se os olvide"], ["teclista", "Mi malignidad, llevo toda la semana ensayando el cántico"], ["tesorero", "Vuestra Oscuridad, las velas del ritual corren de vuestra cuenta"]],
+  // «Algo se mueve en el sótano. Algo mío.»
+  sotano: [["escriba", "Mi señor, son los presos. Se están mudando de celda"], ["tesorero", "Mi malignidad, es el sótano. Ya cobramos alquiler"], ["teclista", "Mi señor, era yo. Buscaba el atril"]],
+  // «Recé a los dioses oscuros y no contestan.»
+  dioses: [["escriba", "Mi señor, tienen cola. Como nosotros"], ["politico", "Mi malignidad, los dioses no votan. No les hagáis caso"], ["teclista", "Mi señor, quizá falta música. Os toco algo de culto"]],
+  // «Tengo hambre de poder. Y de algo con queso.»
+  queso: [["tesorero", "Mi señor, el queso está racionado"], ["escriba", "Mi malignidad, apunto: poder y queso"], ["politico", "Vuestra Oscuridad, el poder engorda menos"]],
+  // «Cuando hablo deberían sonar truenos. Que alguien se encargue.»
+  truenos: [["teclista", "Mi señor, ¡bum! ¿Así?"], ["tesorero", "Mi malignidad, un trueno de alquiler vale un ojo"], ["escriba", "Vuestra Oscuridad, el mago del tiempo está de baja"]],
+  // «¿Ha venido la bruja con mis pociones? Las de dormir.»
+  bruja: [["escriba", "Mi señor, viene mañana. Con factura"], ["tesorero", "Mi malignidad, las de dormir no hacen falta. Dormís en las audiencias"], ["politico", "Vuestra Oscuridad, la bruja quiere un ministerio"]],
+  // «Estoy contando hasta diez. Por el bien de todos.»
+  hasta_diez: [["escriba", "Mi señor, vais por el siete. Lo llevo yo"], ["teclista", "Mi malignidad, os marco el ritmo. Uno, dos…"], ["politico", "Vuestra Oscuridad, contad hasta cien. Hay elecciones"]],
+  // «Mi abuela fue la primera Señora Oscura. Ella sí que daba miedo.»
+  abuela: [["escriba", "Mi señor, su retrato aún asusta al servicio"], ["tesorero", "Mi malignidad, y lo dejó todo pagado. Qué mujer"], ["teclista", "Mi señor, le tocaba nanas. Y lloraba de rabia"]],
+  // «Mi tutor de maldad estaría orgulloso. O avergonzado. No sé.»
+  tutor: [["escriba", "Mi señor, avergonzado. Me escribió una carta"], ["politico", "Mi malignidad, orgulloso. Lo diremos así"], ["teclista", "Mi señor, yo estoy orgulloso. Por si sirve de algo"]],
 },
 
 // ARCA: lo que le cuesta a la corte cada sentencia, en monedas. Lo apunta el tesorero y se ve tocándole.

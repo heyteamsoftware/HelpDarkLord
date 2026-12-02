@@ -1,0 +1,175 @@
+senor_conceder_01.m4a	¡Concedido!
+senor_conceder_02.m4a	¡Concedido! Y ahora, fuera.
+senor_conceder_03.m4a	Hágase.
+senor_conceder_04.m4a	Sea. Por esta vez.
+senor_conceder_05.m4a	¡Concedido! No te acostumbres.
+senor_conceder_06.m4a	Aprobado. Qué remedio.
+senor_conceder_07.m4a	Que así conste.
+senor_conceder_08.m4a	Tómalo y vete.
+senor_conceder_09.m4a	¡Concedido! Antes de que me arrepienta.
+senor_conceder_10.m4a	Lo tendrás. Y me deberás una.
+senor_conceder_11.m4a	Está bien. Pero sin sonreír.
+senor_conceder_12.m4a	Firmado. Desaparece.
+senor_conceder_13.m4a	Hoy estoy generoso. ¡Concedido!
+senor_conceder_14.m4a	Concedido. Y no se lo cuentes a nadie.
+senor_conceder_15.m4a	Vale. Sello y fuera.
+senor_conceder_16.m4a	¡Concedido! Qué pereza me das.
+senor_conceder_17.m4a	Que se cumpla. Rápido.
+senor_conceder_18.m4a	Te lo concedo. Por aburrimiento.
+senor_conceder_19.m4a	¡Sí! Y ahora, silencio.
+senor_conceder_20.m4a	Concedido. El tesorero llorará.
+senor_denegar_01.m4a	¡Denegado!
+senor_denegar_02.m4a	No.
+senor_denegar_03.m4a	¡Ni hablar!
+senor_denegar_04.m4a	Denegado. Siguiente.
+senor_denegar_05.m4a	Jamás.
+senor_denegar_06.m4a	¡Denegado! Y da gracias.
+senor_denegar_07.m4a	Ni en mil años.
+senor_denegar_08.m4a	No. Y no insistas.
+senor_denegar_09.m4a	¡Rechazado!
+senor_denegar_10.m4a	Qué gracioso. No.
+senor_denegar_11.m4a	¡Denegado! Con todo mi desprecio.
+senor_denegar_12.m4a	Ni lo sueñes.
+senor_denegar_13.m4a	Ni hoy ni nunca.
+senor_denegar_14.m4a	No. Lárgate.
+senor_denegar_15.m4a	Me lo he pensado. No.
+senor_denegar_16.m4a	¡Denegado! Vuelve el siglo que viene.
+senor_denegar_17.m4a	¡Ja! No.
+senor_denegar_18.m4a	Por encima de mi cadáver. Y no pienso morirme.
+senor_denegar_19.m4a	Denegado. Fuera de mi vista.
+senor_denegar_20.m4a	¿Eso pides? Denegado.
+senor_mazmorra_01.m4a	¡Llévatelo!
+senor_mazmorra_02.m4a	¡A la mazmorra!
+senor_mazmorra_03.m4a	¡Encerradlo!
+senor_mazmorra_04.m4a	¡Sal de mi vista!
+senor_mazmorra_05.m4a	Que se pudra abajo.
+senor_mazmorra_06.m4a	¡Guardia! Este, abajo.
+senor_mazmorra_07.m4a	A pensar un rato a oscuras.
+senor_mazmorra_08.m4a	¡Abajo con él!
+senor_mazmorra_09.m4a	¡Fuera! A la celda.
+senor_mazmorra_10.m4a	Celda con vistas a nada.
+senor_mazmorra_11.m4a	Una temporadita a la sombra.
+senor_mazmorra_12.m4a	¡Guardia, sácalo de aquí!
+senor_mazmorra_13.m4a	Ya hablaremos. Abajo.
+senor_mazmorra_14.m4a	Pan duro y agua turbia. Para siempre.
+senor_mazmorra_15.m4a	¡A la mazmorra, y sin postre!
+senor_mazmorra_16.m4a	Allí abajo hay ratas. Os llevaréis bien.
+senor_mazmorra_17.m4a	Encerradlo hasta que se me olvide.
+senor_mazmorra_18.m4a	¡Abajo! Y cerrad bien.
+senor_mazmorra_19.m4a	Te sentará bien la humedad.
+senor_mazmorra_20.m4a	¡Que lo bajen! Ya.
+senor_verdugo_01.m4a	¡Verdugo, haz lo tuyo!
+senor_verdugo_02.m4a	¡Verdugo! Tienes trabajo.
+senor_verdugo_03.m4a	Verdugo, este es para ti.
+senor_verdugo_04.m4a	¡Que venga el verdugo!
+senor_verdugo_05.m4a	Verdugo, afila. Y date prisa.
+senor_verdugo_06.m4a	Verdugo, ¿te apetece uno?
+senor_verdugo_07.m4a	Verdugo, sin hacer ruido. Que estoy despachando.
+senor_verdugo_08.m4a	¡Verdugo! Que no se manche la alfombra.
+senor_verdugo_09.m4a	Verdugo, llévatelo. Y vuelve para el siguiente.
+senor_verdugo_10.m4a	¡Verdugo! Hoy te lo has ganado.
+senor_silencio_01.m4a	¡Silencio!
+senor_musica_01.m4a	¡Música!
+senor_suelta_cuenta.m4a	¿Cuántos quedan?
+senor_suelta_sabandijas.m4a	¿Desde cuándo admitimos a sabandijas en el reino?
+senor_suelta_limpiado_trono.m4a	¿Alguien ha limpiado el trono esta mañana?
+senor_suelta_tanta_gente.m4a	¿Quién ha dejado entrar a tanta gente?
+senor_suelta_matamos_a_todos.m4a	¡Recordadme por qué no los matamos a todos!
+senor_suelta_trono_incomodo.m4a	Este trono no se inventó para estar cómodo.
+senor_suelta_la_cena.m4a	¿Falta mucho para la cena?
+senor_suelta_formularios.m4a	En mis tiempos el pueblo temblaba. Ahora rellena formularios.
+senor_suelta_huele_a_aldeano.m4a	Que alguien abra una ventana, huele a aldeano.
+senor_suelta_para_esto.m4a	¿Conquisté el reino para esto?
+senor_suelta_vino.m4a	¿A quién hay que fulminar para que me traigan vino?
+senor_suelta_majestad.m4a	El siguiente que me llame Majestad va a la mazmorra.
+senor_suelta_tirano_funcionario.m4a	Yo quería ser un tirano, no un funcionario.
+senor_suelta_capa_buena.m4a	¿Alguien sabe dónde he puesto mi capa buena?
+senor_suelta_magnanimo.m4a	Hoy me he levantado magnánimo. ¡Se me pasará!
+senor_suelta_manana_nadie.m4a	Escriba, apunta: mañana no viene nadie.
+senor_suelta_oh_senor_oscuro.m4a	¿Por qué todos empiezan con «Oh, Señor Oscuro»?
+senor_suelta_duele_el_yelmo.m4a	Me duele el yelmo.
+senor_suelta_gobernar_aburrido.m4a	Que conste que yo avisé de que gobernar era aburrido.
+senor_suelta_por_carta.m4a	¿Seguro que no se puede hacer esto por carta?
+senor_suelta_el_mal_no_descansa.m4a	El mal no descansa. Y por lo visto yo tampoco.
+senor_suelta_la_sopa.m4a	A ver, el siguiente, que se me enfría la sopa.
+senor_suelta_audiencias_diarias.m4a	No recuerdo haber prometido audiencias diarias.
+senor_suelta_vaca.m4a	Si vuelvo a oír la palabra «vaca», arraso una aldea.
+senor_suelta_esqueletos_quejas.m4a	¿Desde cuándo los esqueletos tienen quejas?
+senor_suelta_reina_mia.m4a	Reina mía, no me mires así.
+senor_suelta_ejercito_de_sombras.m4a	Tengo un ejército de sombras y me paso el día sellando papeles.
+senor_suelta_mi_maza.m4a	¿Quién ha tocado mi maza?
+senor_suelta_las_guerras.m4a	Echo de menos las guerras. Eran más cortas.
+senor_suelta_guardias_firmes.m4a	¡Guardias, más firmes! Que parezca que mando.
+senor_suelta_lindes.m4a	Trescientos años de terror para acabar oyendo problemas de lindes.
+senor_suelta_derrocarme.m4a	Otro día sin que nadie intente derrocarme. ¡Qué desilusión!
+senor_suelta_sin_prisa.m4a	¡Que pase el siguiente! Despacio. Sin prisa ninguna.
+senor_suelta_pocion.m4a	¿Quién se ha bebido mi poción de la eternidad? Estaba en la despensa.
+senor_suelta_dragon.m4a	¿Alguien ha dado de comer al dragón?
+senor_suelta_firmar.m4a	Me duele la mano de tanto firmar.
+senor_suelta_torre_alta.m4a	Construí la torre más alta del reino y subo andando.
+senor_suelta_profecia.m4a	Según la profecía, a estas horas yo ya dominaba el mundo.
+senor_suelta_heroe.m4a	¿No venía hoy un héroe a matarme? Me había arreglado.
+senor_suelta_risa_malvada.m4a	Llevo semanas sin practicar mi risa malvada.
+senor_suelta_capa_arrastra.m4a	Mi capa arrastra todo lo que pisa. Hoy, un mediano.
+senor_suelta_cuervos.m4a	¿Por qué hay tantos cuervos en las almenas?
+senor_suelta_calavera.m4a	Alguien ha movido mi calavera favorita.
+senor_suelta_siesta.m4a	¿Está prohibida la siesta para los señores del mal?
+senor_suelta_velas.m4a	La oscuridad eterna sale carísima en velas.
+senor_suelta_reino_vecino.m4a	El reino vecino tiene un señor oscuro más alto. Lo sé.
+senor_suelta_ogro_cocinero.m4a	¿Quién ha contratado a un ogro de cocinero?
+senor_suelta_cuernos.m4a	Estos cuernos se enganchan en todas las puertas.
+senor_suelta_aplausos.m4a	Cuando entro en la sala, ¿no debería aplaudir alguien?
+senor_suelta_espejo.m4a	Espejito, espejito… Ah, no, que lo rompí.
+senor_suelta_papeleo.m4a	Lo peor de ganar la guerra es el papeleo.
+senor_suelta_nigromante.m4a	Llamad al nigromante. Quiero un consejero que no hable.
+senor_suelta_frio.m4a	¿Hace frío o es mi alma?
+senor_suelta_ojos_rojos.m4a	¿Se me ven bien los ojos hoy? Brillan poco.
+senor_suelta_foso.m4a	¿Quién ha llenado el foso de patos?
+senor_suelta_vacaciones.m4a	¿Cuándo me tocan vacaciones?
+senor_suelta_maldicion.m4a	Lancé una maldición esta mañana y aún no ha hecho efecto.
+senor_suelta_granjero.m4a	He leído que los señores oscuros siempre caen ante un granjero.
+senor_suelta_caldero.m4a	¿Por qué burbujea solo el caldero?
+senor_suelta_ejercito.m4a	¿Dónde está mi ejército? Hoy no he oído ni un grito.
+senor_suelta_olvido.m4a	Si me hago un hechizo de olvido, ¿se me olvida el día de hoy?
+senor_suelta_sangre.m4a	Firmo con sangre por tradición. Me estoy quedando pálido.
+senor_suelta_pueblo_quiere.m4a	¿Y qué quiere el pueblo, exactamente?
+senor_suelta_murcielagos.m4a	Hay murciélagos en la sala del trono. Por fin algo de ambiente.
+senor_suelta_sonrisa.m4a	Creo que esta mañana he sonreído. Que no vuelva a pasar.
+senor_suelta_retrato.m4a	Quiero un retrato mío. Más alto. Y con más rayos.
+senor_suelta_malvado_del_mes.m4a	¿Me darán este año el premio al malvado del mes?
+senor_suelta_lluvia.m4a	Si llueve, ¿también es culpa mía?
+senor_suelta_humedades.m4a	Esta torre tiene humedades. Y eso que es de pura maldad.
+senor_suelta_poder_absoluto.m4a	Tengo poder absoluto y no puedo cerrar antes la ventanilla.
+senor_suelta_no_molestar.m4a	¿Dónde está mi cartel de «no molestar»?
+senor_suelta_infierno.m4a	En el infierno, al menos, había calefacción.
+senor_suelta_horoscopo.m4a	Mi horóscopo dice que hoy conoceré a alguien. Que no venga.
+senor_suelta_secuaces.m4a	¿Por qué todos mis secuaces son goblins?
+senor_suelta_sello_roto.m4a	Se me ha roto el sello. ¿Puedo seguir sellando con el puño?
+senor_suelta_elfos.m4a	¿Por qué los elfos me hablan como si yo fuera tonto?
+senor_suelta_medianos.m4a	Los medianos piden que baje el trono. Dicen que no me ven.
+senor_suelta_zombis.m4a	Los zombis huelen. Lo digo con todo el respeto.
+senor_suelta_troll.m4a	¿Ese troll de la cola lleva ahí desde ayer?
+senor_suelta_orcos.m4a	Los orcos me piden más guerras. Y yo, menos orcos.
+senor_suelta_humanos.m4a	Los humanos son tan… húmedos.
+senor_suelta_la_muerte.m4a	Ayer vino la Muerte a tomar el té. Y no dejó ni una galleta.
+senor_suelta_que_hora.m4a	¿Qué hora es? Y no me digáis «la hora del mal».
+senor_suelta_paga_extra.m4a	¿Los goblins pedís paga extra? ¿Extra de qué?
+senor_suelta_luna_llena.m4a	Esta noche hay luna llena. Mis enemigos se esconderán.
+senor_suelta_azufre.m4a	¿Me huele el aliento a azufre? Sinceramente.
+senor_suelta_pesadilla.m4a	Echo de menos cabalgar a lomos de una pesadilla.
+senor_suelta_pergamino_largo.m4a	Este pergamino llega hasta el suelo. Y sigue.
+senor_suelta_ovejas.m4a	Nací para destruir. Y aquí estoy, contando ovejas.
+senor_suelta_espada.m4a	Mi espada maldita lleva un año sin salir de la vaina.
+senor_suelta_corona.m4a	La Reina dice que mi corona es pequeña. No tengo corona.
+senor_suelta_amenazas.m4a	Hoy no me ha llegado ni una amenaza de muerte. ¿Me estoy ablandando?
+senor_suelta_telaranas.m4a	Quiero más telarañas en el techo. Esto parece una biblioteca.
+senor_suelta_pacto.m4a	¿Con quién firmé el pacto de sangre? No me acuerdo.
+senor_suelta_ritual.m4a	¿A qué hora era el ritual de medianoche? Ah, a medianoche.
+senor_suelta_sotano.m4a	Algo se mueve en el sótano. Algo mío.
+senor_suelta_dioses.m4a	Recé a los dioses oscuros y no contestan.
+senor_suelta_queso.m4a	Tengo hambre de poder. Y de algo con queso.
+senor_suelta_truenos.m4a	Cuando hablo deberían sonar truenos. Que alguien se encargue.
+senor_suelta_bruja.m4a	¿Ha venido la bruja con mis pociones? Las de dormir.
+senor_suelta_hasta_diez.m4a	Estoy contando hasta diez. Por el bien de todos.
+senor_suelta_abuela.m4a	Mi abuela fue la primera Señora Oscura. Ella sí que daba miedo.
+senor_suelta_tutor.m4a	Mi tutor de maldad estaría orgulloso. O avergonzado. No sé.
