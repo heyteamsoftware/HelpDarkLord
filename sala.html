@@ -17,11 +17,19 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; background: #0d0a12; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }   /* la página nunca se desplaza: el juego cabe entero */
-  body { display: flex; justify-content: center; align-items: flex-start; font-family: "Tiny5", monospace; }
+  body { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-family: "Tiny5", monospace; }
+  /* En los móviles más alargados que la sala (20:9…) sobra alto: la sala va abajo (los botones, a mano del pulgar) y
+     lo de arriba lo llena el muro del castillo, que sigue el marco de piedra del pergamino (assets/iso/muro.png, de
+     Gemini, pegado por abajo a la sala y del mismo ancho; si sobra más de lo que mide, arriba sigue la oscuridad).
+     Con el menú delante, el mismo muro con los colores de los ladrillos de la portada (muro_portada.png). En pantallas
+     anchas no sobra alto y no se ve. Originales en assets/raw/muro. */
+  #muro { flex: 1 1 0; width: min(100vw, calc(100vh * 134 / 240)); width: min(100vw, calc(100dvh * 134 / 240));
+          background: #010101 url(assets/iso/muro.png) center bottom / 100% auto no-repeat; image-rendering: pixelated; }
+  body:has(#menu:not([hidden])) #muro { background-color: #0a0d28; background-image: url(assets/iso/muro_portada.png); }
   /* --u = una unidad nativa (la sala mide 134x240 unidades). Todo lo que va en HTML se mide en --u. */
   /* Nunca se deforma: manda el lado que antes se acabe. En el móvil 100vh cuenta también lo que tapa la barra del
      navegador y obligaba a bajar; 100dvh es el alto que se ve de verdad (el vh queda de reserva para navegadores viejos). */
-  #juego { position: relative; width: min(100vw, calc(100vh * 134 / 240)); width: min(100vw, calc(100dvh * 134 / 240)); aspect-ratio: 134 / 240; overflow: hidden; --u: 1px; }
+  #juego { flex: none; position: relative; width: min(100vw, calc(100vh * 134 / 240)); width: min(100vw, calc(100dvh * 134 / 240)); aspect-ratio: 134 / 240; overflow: hidden; --u: 1px; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
   #juego.tiembla canvas { animation: tiembla .28s steps(4); }
   @keyframes tiembla { 25% { transform: translate(calc(var(--u) * 1), 0); } 50% { transform: translate(calc(var(--u) * -1), calc(var(--u) * 1)); } 75% { transform: translate(0, calc(var(--u) * -1)); } }
@@ -212,7 +220,7 @@
   #menuHoja button[hidden] { display: none; }
   /* La carga del principio: un porcentaje que tarda al menos CARGA_MS (aunque esté todo listo antes) y una frase
      de oficina. Va en unidades de la pantalla y no en --u, porque sale antes de que el juego mida nada. */
-  #carga { position: absolute; inset: 0; z-index: 40; background: #0d0a12; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  #carga { position: fixed; inset: 0; z-index: 40; background: #0d0a12; display: flex; flex-direction: column; align-items: center; justify-content: center;
            --w: min(100vw, calc(100dvh * 134 / 240)); color: #f6ecc9; text-transform: uppercase; font-weight: 700; transition: opacity .25s; }
   #carga.fuera { opacity: 0; pointer-events: none; }
   #carga[hidden] { display: none; }
@@ -223,6 +231,7 @@
 </style>
 </head>
 <body>
+<div id="muro"></div>
 <div id="juego">
   <div id="carga"><div class="pct">0%</div><div class="barra"><i></i></div><div class="que">Buscando el formulario…</div></div>
   <canvas id="c" width="201" height="360"></canvas>
