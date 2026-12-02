@@ -6,7 +6,7 @@
 #       bash tools/android.sh --solo-apk  (solo compila)
 #
 # Copia a app/www lo mismo que se sube al servidor (ver tools/desplegar.sh): sala.html (como index.html, con
-# __VERSION__ cambiado por la hora), contenido/*.js, juego/*.js, assets/iso (sin vistas ni copias) y assets/audio.
+# __VERSION__ cambiado por la hora), contenido/*.js, juego/*.js, assets/iso (sin vistas ni copias), assets/audio y assets/fuentes.
 # Luego `npx cap sync android` y gradle. El APK queda en app/android/app/build/outputs/apk/debug/app-debug.apk.
 # Necesita el SDK de Android (en %LOCALAPPDATA%/Android/Sdk) y un JDK 17.
 set -euo pipefail
@@ -18,7 +18,7 @@ ADB="$SDK/platform-tools/adb.exe"
 VERSION=$(date +%Y%m%d%H%M%S)
 
 rm -rf app/www && mkdir -p app/www
-tar cf - --exclude='assets/iso/_*' --exclude='assets/iso/sala_v*' sala.html contenido/*.js juego/*.js assets/iso assets/audio | tar xf - -C app/www
+tar cf - --exclude='assets/iso/_*' --exclude='assets/iso/sala_v*' sala.html contenido/*.js juego/*.js assets/iso assets/audio assets/fuentes | tar xf - -C app/www
 sed "s/__VERSION__/$VERSION/g" sala.html > app/www/index.html && rm app/www/sala.html
 du -sh app/www | cut -f1
 

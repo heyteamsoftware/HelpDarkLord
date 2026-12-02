@@ -3,25 +3,51 @@ package com.heyteamsoftware.senoroscuro;
 import android.os.Bundle;
 import android.view.WindowManager;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.BridgeActivity;
 
-/** Señor Oscuro: el juego (index.html) a pantalla completa, sin barras, y con la pantalla siempre encendida mientras se juega. */
+/**
+ * Señor Oscuro: el juego (index.html) a pantalla completa, sin barras, y con la pantalla siempre encendida mientras se juega.
+ * El gesto de «atrás» no hace nada (cerraría la app y el día a medias no se guarda); para salir, el de ir a inicio.
+ * Al irse a otra app se avisa al juego («hk-pausa») para que calle la música y las voces, y al volver («hk-sigue»).
+ */
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         pantallaCompleta();
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() { }
+        });
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        avisa("hk-pausa");
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        avisa("hk-sigue");
     }
 
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) pantallaCompleta();       // al volver de otra app o tras sacar las barras con el dedo
+    }
+
+    private void avisa(String evento) {
+        if (getBridge() != null && getBridge().getWebView() != null)
+            getBridge().getWebView().post(() -> getBridge().getWebView().evaluateJavascript("dispatchEvent(new Event('" + evento + "'))", null));
     }
 
     private void pantallaCompleta() {

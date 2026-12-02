@@ -8,8 +8,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d0a12">
 <title>Señor Oscuro · Falta un Formulario</title>
-<link href="https://fonts.googleapis.com/css2?family=Tiny5&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fuentes/tiny5-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* La letra va dentro del juego (Tiny5, de Google Fonts, licencia OFL): así se ve igual sin internet, también en la app */
+  @font-face { font-family: "Tiny5"; font-display: swap; src: url(assets/fuentes/tiny5-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Tiny5"; font-display: swap; src: url(assets/fuentes/tiny5-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; background: #0d0a12; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }   /* la página nunca se desplaza: el juego cabe entero */
   body { display: flex; justify-content: center; align-items: flex-start; font-family: "Tiny5", monospace; }
@@ -1345,10 +1350,12 @@ function murmura(t, dt) {
 // En el móvil se juega a pantalla completa: se pide al pulsar INICIAR (el navegador solo la da tras un toque) y, si
 // el jugador se sale (el gesto de atrás), se vuelve a pedir con el siguiente toque. Vertical si el móvil deja fijarlo.
 // En el iPhone Safari no la da a una página: allí, añadida a la pantalla de inicio, se abre ya sin barras (metas de arriba).
+// En la app de Android (Capacitor, carpeta app/) no se pide: la app ya va a pantalla completa y en vertical por su cuenta.
 const EN_MOVIL = matchMedia("(pointer: coarse)").matches;
+const EN_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 function pantallaCompleta() {
   const d = document.documentElement, pide = d.requestFullscreen || d.webkitRequestFullscreen;
-  if (!EN_MOVIL || !pide || document.fullscreenElement || document.webkitFullscreenElement) return;
+  if (!EN_MOVIL || EN_APP || !pide || document.fullscreenElement || document.webkitFullscreenElement) return;
   Promise.resolve(pide.call(d, { navigationUI: "hide" })).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("portrait").catch(() => {})).catch(() => {});
 }
 addEventListener("pointerup", () => { if (document.getElementById("menu").hidden) pantallaCompleta(); });
@@ -1359,11 +1366,29 @@ const arrancaBso = e => {
   murmullo.play().then(() => { removeEventListener("pointerdown", arrancaBso); removeEventListener("keydown", arrancaBso); }).catch(() => {});
 };
 addEventListener("pointerdown", arrancaBso); addEventListener("keydown", arrancaBso);
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { bso.pause(); murmullo.pause(); fuego.pause(); return; }
+// Al salir del juego (otra app, bloquear el móvil) se calla todo; al volver, sigue donde estaba. Las voces que se quedan
+// a medias siguen al volver (si no, quien espera a que acaben para hablar se quedaría esperando). La app de Android
+// avisa además con «hk-pausa» y «hk-sigue» (MainActivity), por si el navegador de dentro no da el visibilitychange.
+let enPausa = false, vocesParadas = [];
+function pausaJuego() {
+  if (enPausa) return;
+  enPausa = true;
+  bso.pause(); murmullo.pause(); fuego.pause();
+  vocesParadas = [...Object.values(vocesCorte), ...Object.values(clipsSenor), laser].filter(a => !a.paused && !a.ended);
+  for (const a of vocesParadas) a.pause();
+  if (ctxSon && ctxSon.state === "running") ctxSon.suspend().catch(() => {});
+}
+function sigueJuego() {
+  if (!enPausa) return;
+  enPausa = false;
+  if (ctxSon && ctxSon.state === "suspended") ctxSon.resume().catch(() => {});
+  for (const a of vocesParadas) a.play().catch(() => {});
+  vocesParadas = [];
   if (murmullo.currentTime > 0) { murmullo.play().catch(() => {}); fuego.play().catch(() => {}); }
   if (conMusica && bsoEmpezada && !dormido) bso.play().catch(() => {});
-});
+}
+document.addEventListener("visibilitychange", () => document.hidden ? pausaJuego() : sigueJuego());
+addEventListener("hk-pausa", pausaJuego); addEventListener("hk-sigue", () => { if (!document.hidden) sigueJuego(); });
 // LA VOZ DEL SEÑOR OSCURO: todo lo que dice está en contenido/senor.js (los clips, de tools/voz_senor.py). Al pulsar
 // un botón suena una de su grupo al azar, sin repetir la de antes. MATAR calla cuando fulmina con los ojos: solo
 // habla cuando manda al verdugo (grupo «verdugo», ver decide). Los clips se piden según hacen falta (son casi
