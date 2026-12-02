@@ -17,10 +17,14 @@ import com.getcapacitor.BridgeActivity;
  * Al irse a otra app se avisa al juego («hk-pausa») para que calle la música y las voces, y al volver («hk-sigue»).
  */
 public class MainActivity extends BridgeActivity {
+    private Actualizador actualizador;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(HeyKingPlugin.class);    // la cámara de arriba y cerrar el juego (ver HeyKingPlugin)
+        Actualizador.elige(this);               // el juego bajado del servidor, si es más nuevo que el del APK (ver Actualizador)
         super.onCreate(savedInstanceState);
+        actualizador = new Actualizador(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         pantallaCompleta();
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -39,6 +43,7 @@ public class MainActivity extends BridgeActivity {
     public void onResume() {
         super.onResume();
         avisa("hk-sigue");
+        if (actualizador != null) actualizador.busca();   // ¿hay versión nueva en el servidor? (en segundo plano)
     }
 
     @Override

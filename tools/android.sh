@@ -5,8 +5,11 @@
 # Uso:  bash tools/android.sh            (compila e instala en el móvil conectado por USB)
 #       bash tools/android.sh --solo-apk  (solo compila)
 #
-# Copia a app/www lo mismo que se sube al servidor (ver tools/desplegar.sh): sala.html (como index.html, con
-# __VERSION__ cambiado por la hora), contenido/*.js, juego/*.js, assets/iso (sin vistas ni copias), assets/audio y assets/fuentes.
+# Copia a app/www lo mismo que se sube al servidor (tools/paquete.sh: sala.html como index.html, con __VERSION__
+# cambiado por la hora, el contenido, los dibujos, el audio, la letra y la lista de huellas) y la dirección del servidor.
+# Con eso la app SE ACTUALIZA SOLA: cada vez que se despliega (tools/desplegar.sh), al abrirla se baja lo que ha
+# cambiado y lo pone la siguiente vez que se abre (Actualizador.java). Reinstalar solo hace falta si cambia la parte
+# de Android (app/android). FUENTE=<carpeta> empaqueta otra copia del juego (ver tools/paquete.sh).
 # Luego `npx cap sync android` y gradle. El APK queda en app/android/app/build/outputs/apk/debug/app-debug.apk.
 # Necesita el SDK de Android (en %LOCALAPPDATA%/Android/Sdk) y un JDK 17.
 set -euo pipefail
@@ -17,9 +20,9 @@ export ANDROID_HOME="$SDK"
 ADB="$SDK/platform-tools/adb.exe"
 VERSION=$(date +%Y%m%d%H%M%S)
 
-rm -rf app/www && mkdir -p app/www
-tar cf - --exclude='assets/iso/_*' --exclude='assets/iso/sala_v*' sala.html contenido/*.js juego/*.js assets/iso assets/audio assets/fuentes | tar xf - -C app/www
-sed "s/__VERSION__/$VERSION/g" sala.html > app/www/index.html && rm app/www/sala.html
+bash tools/paquete.sh app/www "$VERSION"                    # lo mismo que se sube al servidor, con su lista de huellas
+# dónde mira la app si hay versión nueva: la dirección del servidor (de tools/despliegue.env, que no va al repositorio)
+if [ -f tools/despliegue.env ]; then source tools/despliegue.env; printf '{"url": "%s"}' "$DIRECCION" > app/www/actualiza.json; fi
 du -sh app/www | cut -f1
 
 cd app
