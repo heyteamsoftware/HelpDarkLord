@@ -19,32 +19,38 @@
   html, body { height: 100%; margin: 0; background: #0d0a12; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }   /* la página nunca se desplaza: el juego cabe entero */
   body { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-family: "Tiny5", monospace; }
   /* En los móviles más alargados que la sala (20:9…) sobra alto: la sala va abajo (los botones, a mano del pulgar) y
-     lo de arriba lo llena el muro del castillo, que sigue el marco de piedra del pergamino (assets/iso/muro.png, de
-     Gemini, pegado por abajo a la sala y del mismo ancho; si sobra más de lo que mide, arriba sigue la oscuridad).
-     Con el menú delante, el mismo muro con los colores de los ladrillos de la portada (muro_portada.png). En pantallas
-     anchas no sobra alto y no se ve. Originales en assets/raw/muro. */
+     lo de arriba lo llena el techo de la sala (la sala alta que dibujó el usuario: tools/sala_alta.py), que pinta el
+     lienzo del juego sobresaliendo por encima; #muro es solo el hueco que le deja. Con el menú delante, un muro con
+     los colores de los ladrillos de la portada (muro_portada.png, de Gemini; original en assets/raw/muro). En
+     pantallas anchas no sobra alto y no se ve. */
   #muro { flex: 1 1 0; width: min(100vw, calc(100vh * 134 / 240)); width: min(100vw, calc(100dvh * 134 / 240));
-          background: #010101 url(assets/iso/muro.png) center bottom / 100% auto no-repeat; image-rendering: pixelated; }
-  body:has(#menu:not([hidden])) #muro { background-color: #0a0d28; background-image: url(assets/iso/muro_portada.png); }
+          background: #15141f center bottom / 100% auto no-repeat; image-rendering: pixelated; }
+  body:has(#menu:not([hidden])) #muro { position: relative; z-index: 5; background-color: #0a0d28; background-image: url(assets/iso/muro_portada.png); }
   /* --u = una unidad nativa (la sala mide 134x240 unidades). Todo lo que va en HTML se mide en --u. */
   /* Nunca se deforma: manda el lado que antes se acabe. En el móvil 100vh cuenta también lo que tapa la barra del
      navegador y obligaba a bajar; 100dvh es el alto que se ve de verdad (el vh queda de reserva para navegadores viejos). */
-  #juego { flex: none; position: relative; width: min(100vw, calc(100vh * 134 / 240)); width: min(100vw, calc(100dvh * 134 / 240)); aspect-ratio: 134 / 240; overflow: hidden; --u: 1px; }
+  #juego { flex: none; position: relative; overflow-x: clip; overflow-y: visible; width: min(100vw, calc(100vh * 134 / 240)); width: min(100vw, calc(100dvh * 134 / 240)); aspect-ratio: 134 / 240; --u: 1px; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  /* El lienzo del juego lleva encima de la sala el techo (assets/iso/techo.png, 120 filas): sobresale por arriba del
+     marco del juego, sobre #muro, y se ve lo que quepa en la pantalla. La sala sigue en sus coordenadas de siempre. */
+  #c { top: calc(-100% / 3); height: calc(100% * 4 / 3); }
   #juego.tiembla canvas { animation: tiembla .28s steps(4); }
   @keyframes tiembla { 25% { transform: translate(calc(var(--u) * 1), 0); } 50% { transform: translate(calc(var(--u) * -1), calc(var(--u) * 1)); } 75% { transform: translate(0, calc(var(--u) * -1)); } }
 
-  /* Pergamino: pieza aparte. Los bordes son fijos y el centro se estira, así que crece con el texto. */
+  /* Pergamino: pieza aparte. Los bordes son fijos y el centro se estira, así que crece con el texto. Solo se ve
+     cuando hay algo escrito. En los móviles alargados sube a lo alto de la pantalla, sobre el techo (--arriba: lo
+     que se ve por encima de la sala, ver #muro), y deja la sala a la vista; ahí cabe la letra más grande (ajusta). */
   #pergamino {
-    position: absolute; left: 0; top: 0; width: 100%;
+    position: absolute; left: 0; top: var(--arriba, 0px); width: 100%;
+    transition: min-height .15s, opacity .2s, visibility .2s;
     min-height: calc(var(--u) * 50);
     border-style: solid;
     border-width: calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10);
     border-image: url(assets/iso/pergamino.png) 12 22 15 fill / calc(var(--u) * 8) calc(var(--u) * 14.67) calc(var(--u) * 10) stretch;
     image-rendering: pixelated;
     display: flex; align-items: center; justify-content: center;
-    transition: min-height .15s;
   }
+  #pergamino.vacio { opacity: 0; visibility: hidden; }
   #texto { color: #2a1b12; font-weight: 700; text-transform: uppercase; text-align: center; line-height: 1.12; letter-spacing: .02em;
            font-size: calc(var(--u) * var(--cuerpo, 6.8)); padding: calc(var(--u) * 1) 0; }
   #texto .saludo { display: block; color: #8a1a1a; font-size: .84em; margin-bottom: calc(var(--u) * 1.4); }   /* tratamiento al Señor Oscuro */
@@ -52,7 +58,7 @@
      encoge con el resto cuando ajusta() achica la letra para no pasar de ALTO_MAX */
   #texto .cabecera { display: block; font-size: .56em; line-height: 1.15; letter-spacing: .05em; color: #7a6846; margin-bottom: calc(var(--u) * 1.1); }
   #texto .cabecera b { color: #5a2a12; }
-  #sello { position: absolute; left: 50%; top: calc(var(--u) * 25); transform: translate(-50%, -50%) rotate(-8deg) scale(1.6); opacity: 0;
+  #sello { position: absolute; left: 50%; top: calc(var(--u) * 25 + var(--arriba, 0px)); transform: translate(-50%, -50%) rotate(-8deg) scale(1.6); opacity: 0;
            font-size: calc(var(--u) * 10.5); font-weight: 700; padding: 0 calc(var(--u) * 3); border: calc(var(--u) * 1) solid; white-space: nowrap; pointer-events: none; background: rgba(246, 236, 201, .9); }
   #sello.ya { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); transition: transform .12s, opacity .05s; }
 
@@ -234,8 +240,8 @@
 <div id="muro"></div>
 <div id="juego">
   <div id="carga"><div class="pct">0%</div><div class="barra"><i></i></div><div class="que">Buscando el formulario…</div></div>
-  <canvas id="c" width="201" height="360"></canvas>
-  <div id="pergamino"><div id="texto"></div></div>
+  <canvas id="c" width="201" height="480"></canvas>
+  <div id="pergamino" class="vacio"><div id="texto"></div></div>
   <div id="muescaPergamino"></div>
   <div id="sello"></div>
   <button class="boton" data-d="denegar"  style="left:4.7%;top:83.4%;width:44.1%;height:6.4%" aria-label="Denegar"></button>
@@ -294,6 +300,7 @@
 <script src="contenido/edictos.js?v=__VERSION__"></script>
 <script src="contenido/objetos.js?v=__VERSION__"></script>
 <script src="assets/iso/objetos.js?v=__VERSION__"></script>
+<script src="assets/iso/llamas.js?v=__VERSION__"></script>
 <script src="juego/motor.js?v=__VERSION__"></script>
 <script src="contenido/reino.js?v=__VERSION__"></script>
 <script>
@@ -492,7 +499,16 @@ const juego = document.getElementById("juego"), cv = document.getElementById("c"
 const pergamino = document.getElementById("pergamino"), texto = document.getElementById("texto"), sello = document.getElementById("sello");
 g.imageSmoothingEnabled = false;
 let u = 1;                                 // píxeles de pantalla por unidad nativa
-new ResizeObserver(() => { u = juego.clientWidth / 134; juego.style.setProperty("--u", u + "px"); ajusta(); }).observe(juego);
+// arriba: cuánto sube el pergamino por encima de la sala, en unidades (en los móviles alargados, hasta casi lo alto de
+// la pantalla; con un margen para la cámara). 0 si la sala ocupa todo el alto.
+let arriba = 0;
+const muro = document.getElementById("muro");
+const mide = () => {
+  u = juego.clientWidth / 134;
+  arriba = Math.max(0, Math.min(muro.offsetHeight / u, ARRIBA / K) - 3);   // nunca por encima del techo dibujado
+  juego.style.setProperty("--u", u + "px"); juego.style.setProperty("--arriba", -arriba * u + "px"); ajusta();
+};
+new ResizeObserver(mide).observe(juego); new ResizeObserver(mide).observe(muro);
 
 const img = {};
 // Al desplegar, tools/desplegar.sh cambia __VERSION__ por la hora de la subida, aquí y en los <script>: así el navegador
@@ -514,15 +530,22 @@ function sombra(x, y, ancho = 9) {
 
 // ====================================================================================================
 //  ANTORCHAS Y LUZ
-//  La sala no lleva antorchas dibujadas: son sprites animados y cada una ilumina su trozo de pared.
+//  La antorcha de la pared y las velas de la lámpara están dibujadas en la sala alta; sus llamas se recortaron
+//  (tools/sala_alta.py: assets/iso/llamas.png y llamas.js) y aquí se pintan encima, temblando: cada una cambia a
+//  saltos irregulares de forma (se estira o se encoge una fila, la punta se va a un lado) y de brillo. Las luces
+//  (la antorcha y la lámpara entera) aclaran la penumbra a su alrededor y la antorcha suelta alguna chispa.
 // ====================================================================================================
-const ANTORCHAS = [ { x: 53, y: 79, espejo: false }, { x: 126, y: 77, espejo: true } ];
-const SALA = [50, 197];                    // franja vertical de la pantalla que ocupa la sala
+const ARRIBA = 120;                        // filas del lienzo por encima de la sala (el techo: assets/iso/techo.png)
+const FUEGOS = (typeof LLAMAS !== "undefined" ? LLAMAS : []).map((l, i) => ({ ...l, y: l.y - ARRIBA, lado: 0, alto: 0, brillo: 0, cambia: 0, fase: i * 1.7 }));
+// luces: la antorcha alumbra su trozo de pared y suelta chispas; cada vela, un corro pequeño
+const ANTORCHAS = [ { x: 72.3, y: 38, radio0: 28, chispas: true },
+  ...FUEGOS.filter(f => !f.antorcha).map(f => ({ x: (f.x + f.w / 2) / K, y: (f.y + f.h / 2) / K, radio0: 7 })) ];
+const SALA = [-ARRIBA / K, 197];           // franja vertical de la pantalla que ocupa la sala (con el techo)
 const PENUMBRA = "rgba(14, 8, 34, .14)";   // penumbra muy ligera: la sala debe verse casi igual que sin luces
 const RADIO = 28;
-const capa = document.createElement("canvas"); capa.width = W; capa.height = H;
-const gs = capa.getContext("2d");
-ANTORCHAS.forEach((a, i) => Object.assign(a, { fase: i * 2.3, f: i, cambia: 0, radio: RADIO }));
+const capa = document.createElement("canvas"); capa.width = W; capa.height = H + ARRIBA;
+const gs = capa.getContext("2d"); gs.setTransform(1, 0, 0, 1, 0, ARRIBA);
+ANTORCHAS.forEach((a, i) => Object.assign(a, { fase: i * 2.3, cambia: 0, radio: a.radio0 }));
 let chispas = [];
 
 function disco(c, cx, cy, r) {             // círculo de píxel duro, sin suavizado (todo en píxeles del lienzo)
@@ -532,23 +555,49 @@ function arde(t) {                         // parpadeo: cambia de fotograma y de
   for (const a of ANTORCHAS) {
     if (t < a.cambia) continue;
     a.cambia = t + 80 + Math.random() * 70;
-    a.f = (a.f + 1 + (Math.random() < 0.25 ? 1 : 0)) % SPR.antorcha.n;
-    a.radio = RADIO + entre(-1.5, 1.5) + 1.5 * Math.sin(t / 240 + a.fase);
-    if (Math.random() < 0.07) chispas.push({ x: a.x + entre(-1.5, 1.5), y: a.y - 11, vx: entre(-2, 2), vy: -entre(5, 10), fin: t + entre(500, 1100) });
+    a.radio = a.radio0 * (1 + (entre(-1.5, 1.5) + 1.5 * Math.sin(t / 240 + a.fase)) / 28);
+    if (a.chispas && Math.random() < 0.07) chispas.push({ x: a.x + entre(-1.5, 1.5), y: a.y - 6, vx: entre(-2, 2), vy: -entre(5, 10), fin: t + entre(500, 1100) });
+  }
+  for (const f of FUEGOS) {
+    if (t < f.cambia) continue;
+    f.cambia = t + (f.antorcha ? 70 : 90) + Math.random() * 110;
+    f.lado = azar(f.antorcha ? [-2, -1, -1, 0, 0, 1, 1, 2] : [-1, 0, 0, 0, 1]);
+    f.alto = azar(f.antorcha ? [-2, -1, 0, 0, 1, 2] : [-1, 0, 0, 1]);
+    f.brillo = Math.random() < 0.3 ? entre(0.15, 0.45) : 0;
   }
 }
-function pintaAntorchas() { for (const a of ANTORCHAS) sprite("antorcha", SPR.antorcha, a.f, a.x, a.y, a.espejo); }
+// cada llama, fila a fila desde abajo: la punta se va hacia `lado` (las filas de abajo casi no se mueven) y la llama
+// gana o pierde `alto` filas (repitiendo o saltándose las de la punta)
+function pintaLlama(f, alfa) {
+  const filas = [];
+  for (let r = 0; r < f.h; r++) filas.push(r);
+  if (f.alto < 0) filas.splice(0, Math.min(-f.alto, f.h - 2)); else for (let i = 0; i < f.alto; i++) filas.unshift(filas[0]);
+  const n = filas.length;
+  g.globalAlpha = alfa;
+  filas.forEach((r, i) => {
+    const dx = Math.round(f.lado * Math.max(0, 1 - (i + 0.5) / n * 1.4));
+    g.drawImage(img.llamas, f.sx, r, f.w, 1, f.x + dx, f.y + f.h - n + i, f.w, 1);
+  });
+  g.globalAlpha = 1;
+}
+function pintaAntorchas() {
+  if (!img.llamas) return;
+  for (const f of FUEGOS) {
+    pintaLlama(f, 1);
+    if (f.brillo) { g.globalCompositeOperation = "lighter"; pintaLlama(f, f.brillo); g.globalCompositeOperation = "source-over"; }
+  }
+}
 function pintaChispas(t, dt) {
   chispas = chispas.filter(c => t < c.fin);
   for (const c of chispas) { c.x += c.vx * dt / 1000; c.y += c.vy * dt / 1000; g.fillStyle = c.fin - t > 350 ? "#ffd866" : "#e0642c"; g.fillRect(px(c.x), px(c.y), 1, 1); }
 }
 function ilumina() {
-  const llama = SPR.antorcha.h / K - 4;    // la luz nace en la llama, no en el soporte
-  gs.globalCompositeOperation = "source-over"; gs.clearRect(0, 0, W, H);
+  const llama = 0;                         // las luces ya están puestas en la llama
+  gs.globalCompositeOperation = "source-over"; gs.clearRect(0, -ARRIBA, W, H + ARRIBA);
   gs.fillStyle = PENUMBRA; gs.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0]));
   gs.globalCompositeOperation = "destination-out";
   for (const a of ANTORCHAS) for (const [k, alfa] of [[1, .3], [.74, .4], [.5, .5], [.28, .6]]) { gs.fillStyle = `rgba(0,0,0,${alfa})`; disco(gs, px(a.x), px(a.y - llama), a.radio * k * K); }
-  g.drawImage(capa, 0, 0);
+  g.drawImage(capa, 0, -ARRIBA);
   g.globalCompositeOperation = "lighter";  // encima, un resplandor cálido por anillos
   for (const a of ANTORCHAS) for (const [k, color] of [[.78, "rgba(255,110,30,.09)"], [.52, "rgba(255,150,50,.11)"], [.3, "rgba(255,200,90,.13)"], [.14, "rgba(255,235,150,.16)"]]) { g.fillStyle = color; disco(g, px(a.x), px(a.y - llama), a.radio * k * K); }
   g.globalCompositeOperation = "source-over";
@@ -558,16 +607,18 @@ function ilumina() {
 //  BICHOS DE PARED
 //  De vez en cuando una cucaracha cruza un muro o una araña baja de su hilo. Son de 3 píxeles: no llevan dibujo.
 // ====================================================================================================
-// Paños de muro (unidades nativas): x0, x1, techo, y la línea del suelo (suelo en x0 y pendiente).
+// Paños de muro de la sala alta (unidades nativas; el techo, en negativo, queda por encima de la sala): x0, x1, de
+// dónde cuelgan las arañas (techo: el arranque de los arcos), y la línea del suelo (suelo en x0 y pendiente).
 const MUROS = [
-  { x0: 3,   x1: 56,  techo: 53, suelo: 111, pend: -0.47 },   // muro izquierdo
-  { x0: 61,  x1: 88,  techo: 53, suelo: 84,  pend: 0.45 },    // muro del fondo, hasta el trono
-  { x0: 119, x1: 131, techo: 53, suelo: 96,  pend: 0.45 },    // detrás del trono pequeño
+  { x0: 3,   x1: 29,  techo: -28, suelo: 111, pend: -0.47 },  // muro izquierdo, hasta la columna
+  { x0: 42,  x1: 66,  techo: -18, suelo: 92,  pend: -0.47 },  // muro izquierdo, de la columna a la esquina
+  { x0: 68,  x1: 95,  techo: -22, suelo: 84,  pend: 0.45 },   // muro del fondo, hasta las ventanas
+  { x0: 119, x1: 131, techo: 25,  suelo: 96,  pend: 0.45 },   // bajo la ventana, detrás del trono pequeño
 ];
 let bichos = [], proximoBicho = 2500;
 function sueltaBicho(t, tipo) {
   const m = azar(MUROS), x = entre(m.x0 + 2, m.x1 - 2), suelo = m.suelo + m.pend * (x - m.x0) - 5;
-  if (tipo ? tipo === "arana" : Math.random() < 0.4) bichos.push({ tipo: "arana", x, y: m.techo, techo: m.techo, baja: entre(8, Math.min(26, suelo - m.techo)), fase: 0, espera: 0 });
+  if (tipo ? tipo === "arana" : Math.random() < 0.4) bichos.push({ tipo: "arana", x, y: m.techo, techo: m.techo, baja: entre(12, Math.min(70, suelo - m.techo - 12)), fase: 0, espera: 0 });
   else {
     const haciaDer = Math.random() < 0.5;
     bichos.push({ tipo: "cucaracha", m, x: haciaDer ? m.x0 : m.x1, alto: entre(6, suelo - m.techo - 4), dir: haciaDer ? 1 : -1, vel: entre(5, 9), pausa: t + entre(400, 1500), anda: 0 });
@@ -1067,7 +1118,7 @@ function cabecera(p, quien) {              // el <span> de la cabecera, o null s
 }
 function escribe(p, quien = null) {        // p = { saludo, texto }: el saludo va arriba, en tinta roja, y debajo la petición
   if (p === escrito) return;
-  escrito = p; texto.textContent = ""; lectura = null;
+  escrito = p; texto.textContent = ""; lectura = null; pergamino.classList.toggle("vacio", !p);
   if (p) {
     const cab = cabecera(p, quien);        // la cabecera no se dice: está escrita desde el principio
     if (cab) texto.append(cab);
@@ -1093,7 +1144,7 @@ function muescaCorte() {
   if (!q) return;
   const x = Math.max(14.67 + 4, Math.min(134 - 14.67 - 4, q.x + (q.boca ? q.boca[0] : 0)));
   muescaPergamino.style.left = x * u + "px";
-  muescaPergamino.style.top = pergamino.offsetHeight - 6 * u + "px";
+  muescaPergamino.style.top = pergamino.offsetTop + pergamino.offsetHeight - 6 * u + "px";
 }
 function lee(t) {                         // destapa lo que ya lleva dicho de la petición
   if (!lectura) return;
@@ -1104,9 +1155,10 @@ function lee(t) {                         // destapa lo que ya lleva dicho de la
 }
 pergamino.addEventListener("click", () => { if (lectura) lectura.h.ini = -1e9; });   // un toque en el pergamino: entera de una vez
 function ajusta() {                        // crece con el texto hasta el tope; si aun así no cabe, se achica la letra
-  let cuerpo = 6.8;
+  const tope = ALTO_MAX + arriba;          // en los móviles alargados empieza más arriba: cabe más y con letra más grande
+  let cuerpo = 6.8 * Math.min(1.3, tope / ALTO_MAX);
   texto.style.setProperty("--cuerpo", cuerpo);
-  while (pergamino.offsetHeight > ALTO_MAX * u + 1 && cuerpo > 3.7) { cuerpo -= 0.25; texto.style.setProperty("--cuerpo", cuerpo); }
+  while (pergamino.offsetHeight > tope * u + 1 && cuerpo > 3.7) { cuerpo -= 0.25; texto.style.setProperty("--cuerpo", cuerpo); }
   window.__pergamino = { alto: Math.round(pergamino.offsetHeight / u), cuerpo, letras: escrito ? (escrito.saludo + escrito.texto).length : 0 };
 }
 
@@ -3058,6 +3110,8 @@ function bucle(t) {
   }
   murmura(t, dt);
 
+  g.setTransform(1, 0, 0, 1, 0, ARRIBA);   // (0, 0) sigue siendo la esquina de la sala; el techo queda en y < 0
+  if (img.techo) g.drawImage(img.techo, 0, -ARRIBA);
   g.drawImage(img.sala, 0, 0);
   pintaRotulos();
   arde(t); pintaAntorchas(); pintaBichos(t, dt);
@@ -3107,7 +3161,7 @@ const MANIQUIES = new URLSearchParams(location.search).has("maniquies") ? { seno
 const DE_PIE = new Set(Object.values(PIE));                 // hojas de andar de la corte: están en ENT, pero no son súbditos
 const nombres = Object.keys(ENT).filter(n => !DE_PIE.has(n));
 const hojas = [...new Set(CORTE.filter(d => !DE_BAJA.includes(d.id)).flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
-Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "delante", "antorcha", ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
+Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "techo", "llamas", "delante", ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
   nombres.forEach(midaCabezas);
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
   despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
