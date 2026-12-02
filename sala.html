@@ -806,11 +806,13 @@ const CORTE = [
   // Cortesanos. Gemini no dibujó todas las reacciones de cada uno, así que cada ficha dice qué fotogramas tiene:
   //   bufon   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5 se tapa los ojos
   //   visir   0-1 quieto · 2 ojos cerrados · 3 aplaude · 4 brazos cruzados · 5-6 se tapa los ojos · 7 se frota las manos
-  //   verdugo 0-2 quieto · 3 brazos cruzados · 4 levanta el hacha
+  //   verdugo 0 quieto, el hacha en el suelo · 1 ojos cerrados · 2 brazos cruzados · 3 se encoge de hombros · 4-7 anda
+  //           con el hacha al hombro · 8 levanta el hacha · 9 el hacha en alto · 10 asiente · 11 pulgar arriba
+  //           (hoja nueva de Gemini del 02-12-2026, con el estilo de los súbditos: la vieja no pegaba con nadie)
   //   noble   0-1 quieta · 2 ojos cerrados · 3 aplaude · 4-5 bebe de la copa
-  // (el fotograma 3 de su hoja es otro verdugo, vestido y de brazos cruzados: no se usa, parecía que se cambiaba de ropa)
-  { id: "verdugo", hoja: "verdugo", voz: "verdugo", x: 34, y: 112, miraDer: true, parpadea: 1, gestos: [[2, 900]], habladora: 0.2,
-    reaccion: { conceder: [[2, 1200]], denegar: [[2, 900]], matar: [[4, 500], [0, 200], [4, 800]], mazmorra: [[4, 900]] } },
+  { id: "verdugo", hoja: "verdugo", voz: "verdugo", x: 34, y: 112, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 900]], habladora: 0.2,
+    anda: [4, 5, 6, 7],
+    reaccion: { conceder: [[11, 1200]], denegar: [[3, 1000]], matar: [[8, 250], [9, 600], [8, 200], [9, 800]], mazmorra: [[10, 1100]] } },
   { id: "noble", hoja: "noble", voz: "noble", x: 27, y: 114, parpadea: 2, respira: 1, gestos: [[4, 600, 5, 900]], habladora: 0.2,
     reaccion: { conceder: [[2, 1000]], denegar: veces(2, [3, 280], [0, 140]), matar: [[5, 500], [4, 400], [5, 700]], mazmorra: [[4, 500], [5, 700]] } },
   { id: "visir", hoja: "visir", voz: "visir", x: 43, y: 106, parpadea: 2, gestos: [[7, 1400], [1, 600]], habladora: 0.2,
@@ -1759,7 +1761,7 @@ function ajusticia(c, t) {
             [c.x + 9, c.y - 2, () => { c.espera = 0; c.ruta = RUTA.mazmorra.map(q => [...q]); avanza(700); dice(v, azar(VOCES_VERDUGO), performance.now(), true); }],
             [esquina[0] + 9, esquina[1] - 2], [puerta[0] + 9, puerta[1] - 2], [puerta[0] + 50, puerta[1]],   // se pierde de vista un rato
             [puerta[0] + 9, puerta[1] - 2], [esquina[0], esquina[1] - 4], [CABEZA[0] - 16, CABEZA[1] - 9],
-            [v.casa[0], v.casa[1], () => { v.cola = [[4, 600], [0, 200]]; v.hasta = 0; }]];   // de vuelta, levanta el hacha: hecho
+            [v.casa[0], v.casa[1], () => { v.cola = [[8, 200], [9, 700], [11, 900]]; v.hasta = 0; }]];   // de vuelta, levanta el hacha y pulgar arriba: hecho
 }
 function linea(x0, y0, x1, y1, color, grosor) {            // línea de píxel duro (Bresenham), en píxeles del lienzo
   let dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, e = dx + dy;

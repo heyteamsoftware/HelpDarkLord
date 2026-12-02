@@ -3,7 +3,8 @@
 Uso:  python -P tools/npc.py <hoja.jpg> <nombre> [alto|raza] [opciones JSON]
       alto: altura en píxeles del fotograma 0 (de pie) en el juego, o el nombre de la raza (ALTO_RAZA); por defecto
       humano. Las demás razas van más altas o más bajas: enanos, goblins y medianos, bastante menos.
-      opciones: lo que cambie respecto a la plantilla, p. ej. '{"anda": [4, 6], "mano": [[22, 30], [6, 30]]}'
+      opciones: lo que cambie respecto a la plantilla, p. ej. '{"anda": [4, 6], "mano": [[22, 30], [6, 30]]}';
+      "rejilla": [4, 3] trocea por la rejilla y no por los huecos (si un objeto suelto, como un hacha, sale aparte)
 Crea  assets/iso/<nombre>.png (tira), assets/iso/_vista_<nombre>.png (ampliada, para revisar) y su ficha en
       assets/iso/enteros.js, sin tocar las de los demás.
 
@@ -156,7 +157,14 @@ def main():
     im = Image.open(archivo).convert("RGB")
     rgba = im.copy()
     rgba.putalpha(ImageChops.invert(mascara_fondo(im)))
-    filas = recortes(rgba)
+    if "rejilla" in anims:          # trocear por la rejilla (columnas, filas) en vez de por los huecos: para dibujos con
+        cols, nf = anims.pop("rejilla")    # piezas sueltas (un hacha cuyo mango se pierde al reducir), sin igualar filas
+        cw, ch = rgba.width / cols, rgba.height / nf
+        filas = [[c.crop(c.getbbox()) for c in (rgba.crop((round(i * cw), round(j * ch), round((i + 1) * cw), round((j + 1) * ch)))
+                                                for i in range(cols))] for j in range(nf)]
+        anims["igualar"] = False
+    else:
+        filas = recortes(rgba)
     fotogramas = [f for fila in filas for f in fila]
     print(f"{len(fotogramas)} fotogramas en {len(filas)} filas: {[len(f) for f in filas]}")
     if len(sys.argv) <= 4 and [len(f) for f in filas] != [4, 4, 4]:       # con opciones propias se acepta otra rejilla
@@ -170,7 +178,8 @@ def main():
     if max(usados) >= len(fotogramas):
         sys.exit(f"las animaciones piden el fotograma {max(usados)} y la hoja solo tiene {len(fotogramas)}")
 
-    fotogramas = iguala_filas(fotogramas, filas)
+    if anims.pop("igualar", True):
+        fotogramas = iguala_filas(fotogramas, filas)
     hoja, info = tira(fotogramas, alto, "arriba", colores=28)
     hoja.save(ISO / f"{nombre}.png")
     avisos = revisa(hoja, info, filas)
