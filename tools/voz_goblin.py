@@ -7,7 +7,8 @@ agudo, se deja una pausa y el resto de la frase va seco y algo más grave. Las f
 tratamiento se dicen enteras con la voz seca.
 
 SOLO TIENEN VOZ LAS FRASES DIRIGIDAS AL SEÑOR OSCURO (usuario, 01-12-2026): las que llevan su tratamiento (AL_SENOR).
-Y las que se anuncian en voz alta a toda la sala (las de la noche, J.noche: el pregonero, la medianoche, «todos a cenar»).
+Y las que se anuncian en voz alta a toda la sala (las de la noche, J.noche: el pregonero, la medianoche, «todos a cenar»;
+y los edictos de contenido/edictos.js, que el pregonero lee enteros cada mañana).
 Cuando los goblins hablan de sus cosas (comentan una sentencia, cuentan monedas, refunfuñan) es solo texto: el
 bocadillo, con su soniquete. Las que tuvieran audio de antes y ya no les toque, aquí se retiran (línea y archivo).
 
@@ -46,7 +47,8 @@ EMPIEZA = re.compile(r"^((?:Mi señor|Mi malignidad|Vuestra Oscuridad|Mi tenebro
 # se dirige al Señor Oscuro quien le da tratamiento, al principio o en medio de la frase
 AL_SENOR = re.compile(r"\b(mi señor|mi malignidad|vuestra oscuridad|mi tenebroso señor|su tenebrosidad|majestad tenebrosa|oscuro señor|señor oscuro)\b", re.I)
 GOBLINS = ["escriba", "politico", "teclista", "tesorero"]
-SUELTAS = ["¡CONTRA EL EDICTO!", "¡SE LEVANTA LA SESIÓN!", "A la corte no se la toca, mi señor. Aún."]    # las dice el escriba (sala.html)
+SUELTAS = ["¡CONTRA EL EDICTO!", "¡SE LEVANTA LA SESIÓN!", "A la corte no se la toca, mi señor. Aún.",
+           "Señor Oscuro, nos falta un formulario."]    # las dice el escriba (sala.html)
 
 SACA = r"""
 const fs = require("fs");
@@ -70,6 +72,9 @@ if (RE) {
 }
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
 const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof o === "object" ? Object.values(o).forEach(h) : typeof o === "string" && alto.push(o); })(J.noche);
+// los edictos (contenido/edictos.js): el pregonero los lee enteros a toda la sala
+const E = fs.existsSync("contenido/edictos.js") ? new Function(fs.readFileSync("contenido/edictos.js", "utf8") + ";return EDICTOS")() : [];
+for (const e of E) { todas.push(e.texto); alto.push(e.texto); }
 console.log(JSON.stringify({ todas: [...new Set(todas)], alto }));
 """ % json.dumps(GOBLINS)
 

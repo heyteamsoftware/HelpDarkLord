@@ -5265,6 +5265,1866 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_senor_yo_estoy_orgulloso_ee91.m4a",
    "ms": 3854,
    "boca": "111101111010000000111101111011110010000000000000000000000111101111011110101000"
+  },
+  "Señor Oscuro, nos falta un formulario.": {
+   "a": "assets/audio/goblin_senor_oscuro_nos_falta_un_5f44.m4a",
+   "ms": 2067,
+   "boca": "011110110111100000011101111010010111100000"
+  },
+  "Hasta medianoche los orcos son legalmente gallinas. A una gallina no se la encierra: se la despluma o se la deja.": {
+   "a": "assets/audio/goblin_hasta_medianoche_los_orcos_son_1445.m4a",
+   "ms": 6594,
+   "boca": "110111101111011110111101111011110111101111001000000000000000000000000001111011110111101111011001111000000001111010111101111011100110"
+  },
+  "La justicia no tiene eco. Ninguna sentencia puede repetir la anterior, ni aunque le haga ilusión.": {
+   "a": "assets/audio/goblin_la_justicia_no_tiene_eco_1e59.m4a",
+   "ms": 5619,
+   "boca": "11110101101111011110001100000000000000000000011110111101111001110111101110111100111101000001111001111011011110000"
+  },
+  "El oro es alérgico a la paja. Hoy no se concede nada a la gente del campo, pero se le sonríe.": {
+   "a": "assets/audio/goblin_el_oro_es_alergico_a_3250.m4a",
+   "ms": 5573,
+   "boca": "1111011110111101011110110010000000000000000000000111101110111101111011110011110110110000000000111101111011010000"
+  },
+  "Los muertos no pueden morir en horario de oficina. Hoy no se ejecuta a ningún esqueleto, por redundante.": {
+   "a": "assets/audio/goblin_los_muertos_no_pueden_morir_470c.m4a",
+   "ms": 5735,
+   "boca": "1111011011011011110111101111011110101001010000000000000000000000111101111011011110111101110111101000011110111100000"
+  },
+  "Los impuestos son hoy sagrados, y lo sagrado no se toca. Toda petición sobre impuestos se deniega con reverencia.": {
+   "a": "assets/audio/goblin_los_impuestos_son_hoy_sagrados_64ad.m4a",
+   "ms": 6339,
+   "boca": "1111011110111101111011110100000111101111011110110110100000000000000000000001111011101111011110111011110111101110111101111000100"
+  },
+  "Los humanos son hoy turistas en su propio reino. A un turista no se le mata ni se le encierra: da mala fama.": {
+   "a": "assets/audio/goblin_los_humanos_son_hoy_turistas_cfcc.m4a",
+   "ms": 6130,
+   "boca": "111101111011110101111001101111011110111000000000000000000000000011110111101111011110110111101111000111010000001111010110000"
+  },
+  "La generosidad desafina. Queda prohibido conceder nada mientras suene la música.": {
+   "a": "assets/audio/goblin_la_generosidad_desafina_queda_prohibido_6123.m4a",
+   "ms": 4667,
+   "boca": "1111011110111011100110000000000000000000000011110111101101100111101111011110111101110111001000"
+  },
+  "Las brujas son hoy testigos de la luna, y la luna no declara. Toda bruja queda denegada por incomparecencia lunar.": {
+   "a": "assets/audio/goblin_las_brujas_son_hoy_testigos_d185.m4a",
+   "ms": 6246,
+   "boca": "11110111101111011100111101111011100000111101111011101110000000000000000000000001111011110011110111101011110110110111011101100"
+  },
+  "Por una errata, hoy cada goblin cuenta como tres. A tres a la vez no se les dice que no ni se les ejecuta: no hay rayos para tanto.": {
+   "a": "assets/audio/goblin_por_una_errata_hoy_cada_1b06.m4a",
+   "ms": 7129,
+   "boca": "11110111100110000001101111011110111100111001000000000000000000000000111101111011011110110110110111101111010010110110000011110111101011101100100"
+  },
+  "La familia es un asunto privado del Estado. Hoy no se concede nada que lleve dentro suegra, cuñado, marido o hijo.": {
+   "a": "assets/audio/goblin_la_familia_es_un_asunto_e55d.m4a",
+   "ms": 6711,
+   "boca": "110111101111011110111011110101100111000000000000000000000001111011110110111101111010111101111011110100000001111011000000111101111000100"
+  },
+  "Lo que está bajo tierra no existe hasta que sube. Hoy los enanos constan como no venidos: no se les puede conceder nada.": {
+   "a": "assets/audio/goblin_lo_que_esta_bajo_tierra_9fb7.m4a",
+   "ms": 6664,
+   "boca": "11011101111011011110101111011011001011110010000000000000000000001111011110111101110110011110111101100000011110111001111011011110110100"
+  },
+  "Las peticiones pares pertenecen a ayer, y lo de ayer no se concede. Las impares son de quien las encuentre.": {
+   "a": "assets/audio/goblin_las_peticiones_pares_pertenecen_a_62e7.m4a",
+   "ms": 6037,
+   "boca": "1110101101111001111001011110111100111000001111011110111101010011010000000000000000000000111101011110111101111011001110100"
+  },
+  "El ejército está de maniobras imaginarias. Hoy la gente de armas consta en otro sitio y no se la puede encerrar aquí.": {
+   "a": "assets/audio/goblin_el_ejercito_esta_de_maniobras_5646.m4a",
+   "ms": 6316,
+   "boca": "1110111011110011110111101111010011100000000000000000000000000111100111101111011011110111101111010111101111010011110011110100000"
+  },
+  "Los elfos hablan tan despacio que su petición acaba mañana. Hoy no se les puede denegar: todavía no han terminado.": {
+   "a": "assets/audio/goblin_los_elfos_hablan_tan_despacio_4633.m4a",
+   "ms": 6316,
+   "boca": "1111010111101111011101100100111010100111101111000000000000000000000000000111101111011011110111101000000011110111101111010110000"
+  },
+  "Las preguntas no se contestan: se archivan. Toda petición que traiga una pregunta queda denegada hasta que afirme algo.": {
+   "a": "assets/audio/goblin_las_preguntas_no_se_contestan_bc1f.m4a",
+   "ms": 6478,
+   "boca": "1110111101111011101111001100000001101111000000000000000000000000111101110111001111011110011110111011110111101111001011011110110100"
+  },
+  "Los funcionarios son hoy mobiliario de oficina. Al mobiliario no se le ejecuta ni se le encierra: se inventaría.": {
+   "a": "assets/audio/goblin_los_funcionarios_son_hoy_mobiliario_8c24.m4a",
+   "ms": 6293,
+   "boca": "111011110111101111011110101111010010100000000000000000000000011110111101111011110100101101111011110001111000000011110101111000"
+  },
+  "Los medianos son hoy invitados de honor. Al invitado se le concede todo, por si acaso se queda a cenar.": {
+   "a": "assets/audio/goblin_los_medianos_son_hoy_invitados_4483.m4a",
+   "ms": 5898,
+   "boca": "1111011110111101111011110110111100000000000000000000000111101011110111101101111011110000000111101111011110111100111100"
+  },
+  "Quejarse de la cola es hoy deporte oficial. Al deportista no se le dice que no: se le premia o se le retira.": {
+   "a": "assets/audio/goblin_quejarse_de_la_cola_es_970d.m4a",
+   "ms": 6269,
+   "boca": "110111101111001111011110110111010010111000000000000000000000011110011011011110111101101101110000000011110111101111011110110100"
+  },
+  "Hoy los trolls son piedra a efectos legales, también de noche. A una piedra no se le concede nada ni se la ejecuta.": {
+   "a": "assets/audio/goblin_hoy_los_trolls_son_piedra_a2fd.m4a",
+   "ms": 6409,
+   "boca": "111100111101111001111011001101101111010000000111101111000000000000000000000000011110101111011110110111011110111101111000101101000"
+  },
+  "El primero del día siempre tiene razón. El décimo, nunca. Los demás, según sople el sótano.": {
+   "a": "assets/audio/goblin_el_primero_del_dia_siempre_6921.m4a",
+   "ms": 6896,
+   "boca": "111101111011011100111011011110100110000000000000000000000111101011110000011110110000000000000000000001111011100000001111011110111101111000"
+  },
+  "Los niños son hoy mayores de edad hasta la merienda. A un adulto de esa talla no se le concede nada.": {
+   "a": "assets/audio/goblin_los_ninos_son_hoy_mayores_a396.m4a",
+   "ms": 5364,
+   "boca": "111101111011110111101011110110111010100000000000000000000000001111011110111101110111101111011011001110110100"
+  },
+  "Desde hoy los zombis cuentan como público. Al público no se le encierra ni se le ejecuta: se le deja mirar.": {
+   "a": "assets/audio/goblin_desde_hoy_los_zombis_cuentan_50d8.m4a",
+   "ms": 5968,
+   "boca": "011110111100111100011110011101100000100000000000000000000011101111011110111100111101111011001011010000000111101111011100"
+  },
+  "Hoy la magia no existe, por descanso del personal. Lo que no existe no se castiga: ni mazmorra ni rayo en asuntos de magia.": {
+   "a": "assets/audio/goblin_hoy_la_magia_no_existe_be1e.m4a",
+   "ms": 7105,
+   "boca": "11110111011110111100100000011110011110111101111000000000000000000000000111101111011011110101101111000001111000111101111011110111101101111001000"
+  },
+  "Quien salude con un Ave es hoy legalmente un pájaro. A un pájaro no se le concede nada: se le enjaula o se le suelta.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_ave_7e10.m4a",
+   "ms": 6664,
+   "boca": "01111011110111101111011110111101110111001100100000000000000000000000111100111101111011101110111101000000001111011110111101111011001100"
+  },
+  "La nobleza ha sido declarada especie protegida. Hoy no se ejecuta ni se encierra a ningún noble: se le aguanta.": {
+   "a": "assets/audio/goblin_la_nobleza_ha_sido_declarada_0e1c.m4a",
+   "ms": 6293,
+   "boca": "111101101111011110011110110001111011100110000000000000000000000011110111101101111011110101111011110111101110000001111001100100"
+  },
+  "Lo que no se ve no se sentencia. Hoy los fantasmas quedan denegados por falta de bulto.": {
+   "a": "assets/audio/goblin_lo_que_no_se_ve_b498.m4a",
+   "ms": 5039,
+   "boca": "11110111101111011110111000110000000000000000000001111010111011110000111101111011000110111100101000100"
+  },
+  "El hambre es hoy de mala educación. A quien venga por asuntos de comida se le concede sin mirarle el plato.": {
+   "a": "assets/audio/goblin_el_hambre_es_hoy_de_aca0.m4a",
+   "ms": 5805,
+   "boca": "111101111011110111101111011100000000000000000000000100111101110111101111011011110111101011001111011110111101001100100"
+  },
+  "Hoy la pobreza tributa. Al mendigo se le concede algo, lo que sea, para poder cobrárselo.": {
+   "a": "assets/audio/goblin_hoy_la_pobreza_tributa_al_da4d.m4a",
+   "ms": 5689,
+   "boca": "111101111001101111011000000000000000000000111101111011110011001111010100000110111101100000001111011110011110010100"
+  },
+  "Los muertos no bailan. Mientras suene la música, a esqueletos, zombis y fantasmas solo se les puede decir que no.": {
+   "a": "assets/audio/goblin_los_muertos_no_bailan_mientras_c72a.m4a",
+   "ms": 6594,
+   "boca": "111101111011110101000000000000000000000001111011110111101111011100011110111011000000000111101101111010111101111011100111100110010000"
+  },
+  "Fin de mes: el arca cierra por recuento. Desde la petición quince no se concede nada a nadie, ni las gracias.": {
+   "a": "assets/audio/goblin_fin_de_mes_el_arca_6636.m4a",
+   "ms": 6362,
+   "boca": "01111011100000001111001101111011110011001000000000000000000000011110101111011101110111101011101111011110111000001111011100100000"
+  },
+  "Respirar hondo es hoy ostentación. A ningún humano se le concede nada hasta que devuelva el aire que cogió de más.": {
+   "a": "assets/audio/goblin_respirar_hondo_es_hoy_ostentacion_f281.m4a",
+   "ms": 6176,
+   "boca": "0111011110111101111010110100111000000000000000000000011110111101111011110110011110111100101111011110111101001010011110110000"
+  },
+  "En campaña de la renta el recaudador es sagrado. Se le concede lo que pida antes de que mire alrededor.": {
+   "a": "assets/audio/goblin_en_campana_de_la_renta_93d0.m4a",
+   "ms": 5642,
+   "boca": "11110101111011110111101111011110111101011000000000000000000000000111101110111101010111101111011011110111100101100"
+  },
+  "Exigir tributa más que pedir. Quien exija queda denegado, y se le cobra la diferencia.": {
+   "a": "assets/audio/goblin_exigir_tributa_mas_que_pedir_c121.m4a",
+   "ms": 5224,
+   "boca": "111100110111101111001011110000000000000000000000111101110110111101111011100000011110111101111001111001100"
+  },
+  "Hacienda ha declarado a los orcos bienes muebles. Ejecutar a uno es destrozar patrimonio del Estado: hoy, ni un rayo.": {
+   "a": "assets/audio/goblin_hacienda_ha_declarado_a_los_0e28.m4a",
+   "ms": 6989,
+   "boca": "10011110111101111011110110110011110011000000000000000000000000001101011011110111101101101110101111011110001101000000011110000011110111100100"
+  },
+  "Las multas se pagan y luego, si acaso, se discuten. Todo asunto de multas queda denegado, y la queja paga multa.": {
+   "a": "assets/audio/goblin_las_multas_se_pagan_y_d42d.m4a",
+   "ms": 6920,
+   "boca": "1111011110110111101111010000011110111010000000111100110100000000000000000000000111101111011110101101111011011010000011101111001111011001100"
+  },
+  "Gestores y abogados cobran por frase. Para ahorrar, se les deniega antes de que terminen la primera.": {
+   "a": "assets/audio/goblin_gestores_y_abogados_cobran_por_7aab.m4a",
+   "ms": 5828,
+   "boca": "011011110111101111010111100110111100000000000000000000000011110111100000000011110111101111011110010111101111001010100"
+  },
+  "Los goblins desgravan como gasto de representación. Un gasto no se guarda en la mazmorra: se justifica.": {
+   "a": "assets/audio/goblin_los_goblins_desgravan_como_gasto_eaf2.m4a",
+   "ms": 5898,
+   "boca": "1111011110111101110111101101111011110101001100000000000000000000000111101011110111101111011001111000000111011010110110"
+  },
+  "Humano que habla de dinero, humano que lo tiene. Si viene por impuestos, multas, pagas o ayudas: o no, o mazmorra.": {
+   "a": "assets/audio/goblin_humano_que_habla_de_dinero_27a4.m4a",
+   "ms": 7430,
+   "boca": "11110110111101111011110000011110100110011000000000000000000000000011110110111101101100000001110110000000011110111101110000000111100000001111001110100"
+  },
+  "El oro de los enanos tributa por pesado. Hasta que traigan la báscula, a todo enano o se le dice que no o se le guarda.": {
+   "a": "assets/audio/goblin_el_oro_de_los_enanos_6444.m4a",
+   "ms": 6525,
+   "boca": "11110111101111011011110110111100111000000000000000000000011011011110011110111011100000110111101111010011110110111101111011110110100"
+  },
+  "Mercaderes y buhoneros han declarado pérdidas con una sonrisa enorme. No se les concede nada hasta que se les pase.": {
+   "a": "assets/audio/goblin_mercaderes_y_buhoneros_han_declarado_96a5.m4a",
+   "ms": 6339,
+   "boca": "1110111101111011110111101011110101111011101111011110111101011100000000000000000000000111101111011110111101110010111101011100100"
+  },
+  "Desde hoy Hacienda cobra por frase. Las peticiones de tres frases o más no se conceden: ya se han gastado bastante.": {
+   "a": "assets/audio/goblin_desde_hoy_hacienda_cobra_por_444e.m4a",
+   "ms": 6571,
+   "boca": "011011110101111011110011011100000000000000000000000001110101111011110111101111001111011110101100111100000001111011110111100011000000"
+  },
+  "Para pedir una licencia hace falta licencia de pedir. Hasta que alguien la tenga, no se concede ninguna.": {
+   "a": "assets/audio/goblin_para_pedir_una_licencia_hace_0d02.m4a",
+   "ms": 5573,
+   "boca": "1111011110110111011110101111011011101010101000000000000000000000011011011110111011110000001111011101111011110000"
+  },
+  "Los elfos pagan la renta en poemas y Hacienda no tiene dónde guardarlos. No se les concede nada hasta que paguen en prosa.": {
+   "a": "assets/audio/goblin_los_elfos_pagan_la_renta_df05.m4a",
+   "ms": 6594,
+   "boca": "111101111011110111101111001111010011011110111101111011110111100110000000000000000000000011110111101110111101111011010111101001111000"
+  },
+  "Se legaliza el contrabando para poder cobrarle impuestos. Un contribuyente no va a la mazmorra: va a ventanilla.": {
+   "a": "assets/audio/goblin_se_legaliza_el_contrabando_para_b864.m4a",
+   "ms": 6478,
+   "boca": "0111101110111011110111101111011110011110011001100010000000000000000000000011110111101111011110111101100111100000001111011110000100"
+  },
+  "Los medianos declaran seis comidas y tributan por tres. Desde la petición once no se les concede nada: ya han merendado.": {
+   "a": "assets/audio/goblin_los_medianos_declaran_seis_comidas_29cc.m4a",
+   "ms": 6920,
+   "boca": "1111011110101111011110110111101111011110110110010000000000000000000000000011110111100111101011110111100110011110111000000001111011101110000"
+  },
+  "La petición trece es la del recaudador, venga quien venga. No se concede: se retiene en origen.": {
+   "a": "assets/audio/goblin_la_peticion_trece_es_la_a440.m4a",
+   "ms": 5968,
+   "boca": "111101101110111101111011110111101100000001111001110110110000000000000000000000111101111011110000000011110111101111000000"
+  },
+  "Robar es competencia desleal con Hacienda. A ladrones y estafadores no se les concede nada: el sector ya está cubierto.": {
+   "a": "assets/audio/goblin_robar_es_competencia_desleal_con_e0ed.m4a",
+   "ms": 6803,
+   "boca": "01111011101101011101111011110011101100110000000000000000000001111011110111010111101111011110111011110100000000111100111011101101111001100"
+  },
+  "El difunto no ha firmado el formulario 27-B. Hasta que lo firme, no se concede ninguna herencia.": {
+   "a": "assets/audio/goblin_el_difunto_no_ha_firmado_131a.m4a",
+   "ms": 5991,
+   "boca": "111101111011110111101111011110111101101011101000000000000000000000000011011011101111000000011110111011110111101111000100"
+  },
+  "Los trolls pagan la renta en cabras y Hacienda aún las está contando. No se ejecuta a ninguno hasta que cuadre la cabra.": {
+   "a": "assets/audio/goblin_los_trolls_pagan_la_renta_aa36.m4a",
+   "ms": 6409,
+   "boca": "111011110011011110111101001111001100111101111010010110110110000000000000000000000000111101011011110111101111011010111101101101100"
+  },
+  "Convertir plomo en oro es emitir moneda sin permiso. A todo alquimista, o se le deniega o se le guarda con su plomo.": {
+   "a": "assets/audio/goblin_convertir_plomo_en_oro_es_beea.m4a",
+   "ms": 6478,
+   "boca": "1111001110111101111011110110111101111001011000000000000000000000000000110111100111100110000011110111101111011110011110011110110000"
+  },
+  "Un esqueleto no tiene bolsillos: no esconde nada. Por transparencia fiscal, hoy se les concede todo.": {
+   "a": "assets/audio/goblin_un_esqueleto_no_tiene_bolsillos_35e2.m4a",
+   "ms": 6084,
+   "boca": "11110111101111001111011110110000000111100111101101000000000000000000000111101101111011011011110000111101111011001110110000"
+  },
+  "Mientras suene la música no se ejecuta a nadie: Hacienda no oiría caer las monedas del fulminado.": {
+   "a": "assets/audio/goblin_mientras_suene_la_musica_no_d89c.m4a",
+   "ms": 4621,
+   "boca": "111101111011110111011110111101011011110010000000100111101111011110111101111011010011110110000"
+  },
+  "Ejecutar a quien reclama un seguro sería darle la razón, y además un siniestro. Hoy no se fulmina por seguros.": {
+   "a": "assets/audio/goblin_ejecutar_a_quien_reclama_un_fdc3.m4a",
+   "ms": 6269,
+   "boca": "101011110101111001111011110111101111011110111100110000011110111101111000000000000000000000000001111011110111101101111011110000"
+  },
+  "Los nobles tributan por apellido y Hacienda no ha terminado de leer ninguno. No se ejecuta a nadie a medio leer.": {
+   "a": "assets/audio/goblin_los_nobles_tributan_por_apellido_0225.m4a",
+   "ms": 5921,
+   "boca": "11110111001111011110111011110110111101111011110111101111010010000000000000000000000011110111100111101111011110111101100"
+  },
+  "Los zombis acaban de traer la renta de hace cinco años. Fuera de plazo: todo zombi queda denegado, con recargo.": {
+   "a": "assets/audio/goblin_los_zombis_acaban_de_traer_be1c.m4a",
+   "ms": 6780,
+   "boca": "1110111101111011110111101111011011101101110111000000000000000000000000000001111001110110000000111101111001111011110000000000111101110000"
+  },
+  "Los muertos no tributan en verso. Esqueleto, zombi o fantasma que salude con un Oh queda denegado por lírico.": {
+   "a": "assets/audio/goblin_los_muertos_no_tributan_en_1c95.m4a",
+   "ms": 6200,
+   "boca": "1111011011110111101111001101010000000000000000000001110111101100000011110101110111100111101111011110011110111101011110110110"
+  },
+  "Quien salude con un Salve está declarando algo. No se ejecuta a quien declara: primero que acabe y que pague.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_salve_4f07.m4a",
+   "ms": 6200,
+   "boca": "1111011110011110111101110011110111101111000000000000000000000000111101101101111001111001111000000011110101101111010110110100"
+  },
+  "Los fantasmas no proyectan sombra y deben seis años de tasa. No se les concede nada hasta que oscurezcan algo.": {
+   "a": "assets/audio/goblin_los_fantasmas_no_proyectan_sombra_830b.m4a",
+   "ms": 6130,
+   "boca": "111011110111101111011011110111101111011110111101010100010000000000000000000000111101110111011110111100010111011110111100100"
+  },
+  "La mala vida ha presentado la renta más honrada del reino. Es sospechoso: hoy no se le concede nada.": {
+   "a": "assets/audio/goblin_la_mala_vida_ha_presentado_d8a5.m4a",
+   "ms": 5921,
+   "boca": "11110111101111011110111101111011110111101111011001100000000000000000000000111101101011110110000111101111011101111010100"
+  },
+  "El arca pierde la cuenta si la miran. Mientras dure el recuento no se conceden subvenciones ni pensiones.": {
+   "a": "assets/audio/goblin_el_arca_pierde_la_cuenta_f1f9.m4a",
+   "ms": 5782,
+   "boca": "11110010111101101111011110111100000000000000000000000111101111011110111101111011110011110110110011110010110111000000"
+  },
+  "El censo ha contado dos veces a cada humano y solo hay una cama por celda. Hoy no se encierra a ninguno.": {
+   "a": "assets/audio/goblin_el_censo_ha_contado_dos_1735.m4a",
+   "ms": 5851,
+   "boca": "1101111011110111101011011011011011110111100011110111101111000100010010000000000000000000001111011110101111011100100000"
+  },
+  "El censista viene a contarnos a nosotros. No se le dice que no: lo apunta, y luego consta.": {
+   "a": "assets/audio/goblin_el_censista_viene_a_contarnos_e3eb.m4a",
+   "ms": 5712,
+   "boca": "1111011110111101110110111101111011001000000000000000000000001111011110111011110000011110111100000011110110110001100"
+  },
+  "El censo ha salido impar y eso no puede ser. Hasta que cuadre, ninguna petición impar se concede.": {
+   "a": "assets/audio/goblin_el_censo_ha_salido_impar_1b6f.m4a",
+   "ms": 5666,
+   "boca": "111101111011110111001110111101111011100100000000000000000000000110110101111010000111101111010111101111001100110000"
+  },
+  "Según el censo nuevo, todos los orcos tienen cero años. A un recién nacido de ese tamaño no se le dice que no.": {
+   "a": "assets/audio/goblin_segun_el_censo_nuevo_todos_5a97.m4a",
+   "ms": 6432,
+   "boca": "011110110111101111010000001111011110011100111100111101000000000000000000000000001111011011110011110111101111011110111101101010000"
+  },
+  "El censo es perfecto. Toda queja sobre el censo queda denegada y se añade al censo de quejas.": {
+   "a": "assets/audio/goblin_el_censo_es_perfecto_toda_f874.m4a",
+   "ms": 5503,
+   "boca": "110111101110110110010000000000000000000000111101111011110110111101011110111101110011110111100111101100100100000"
+  },
+  "Por ahorro, los escribanos usan tinta invisible. Lo que no consta no se concede: hoy, nada para ellos.": {
+   "a": "assets/audio/goblin_por_ahorro_los_escribanos_usan_cc63.m4a",
+   "ms": 6571,
+   "boca": "111101111000011110100111101111011101101101111000000000000000000000000011110110111011110110110011110000000111000000111100111100010000"
+  },
+  "Hay más goblins censados que goblins. Hasta saber cuáles sobran, no se le concede nada a ninguno.": {
+   "a": "assets/audio/goblin_hay_mas_goblins_censados_que_e8d1.m4a",
+   "ms": 5457,
+   "boca": "11110111101001111011110111010000000000000000000000001111011110001111011110000001111011110101111011110110110000"
+  },
+  "Por una errata de Tachón, todas las damas constan como don Fulano. No se encierra a ninguna hasta saber quién es Fulano.": {
+   "a": "assets/audio/goblin_por_una_errata_de_tachon_d27d.m4a",
+   "ms": 6316,
+   "boca": "1111011110111100111000000011110110111100110110111101001111000000000000000000000001111011001111011110111101111011011110011110000"
+  },
+  "El censo cuenta a cada enano como medio súbdito. No se puede ejecutar a medias: hoy no se fulmina a ninguno.": {
+   "a": "assets/audio/goblin_el_censo_cuenta_a_cada_664a.m4a",
+   "ms": 6153,
+   "boca": "1101111010111011011110111101111011110100100000000000000000000000011110101111011011110111101000000011110111011110111100110000"
+  },
+  "Hoy se inspecciona a los inspectores. No se encierra a ninguno hasta que acabe de inspeccionarse.": {
+   "a": "assets/audio/goblin_hoy_se_inspecciona_a_los_8eea.m4a",
+   "ms": 5364,
+   "boca": "111101110100011110111100010111000000000000000000000000001111011011110111101111001101101111010001001111000000"
+  },
+  "Las cinco primeras peticiones son la muestra del censo. La muestra no se toca: ni rayo ni mazmorra.": {
+   "a": "assets/audio/goblin_las_cinco_primeras_peticiones_son_000a.m4a",
+   "ms": 5735,
+   "boca": "1110111101111011010100111101111011101111001000100000000000000000000001111010111101111001000001111011110111101111000"
+  },
+  "Lo perdido no consta, y lo que no consta no se ha perdido. Hoy no se concede nada sobre cosas perdidas.": {
+   "a": "assets/audio/goblin_lo_perdido_no_consta_y_57d3.m4a",
+   "ms": 5991,
+   "boca": "110111101111011101110000111101110111001101111011101101000000000000000000000111101111011110111101111011011110011011010000"
+  },
+  "Por su edad, cada elfo consta como comarca histórica. Una comarca no se ejecuta: se administra.": {
+   "a": "assets/audio/goblin_por_su_edad_cada_elfo_8332.m4a",
+   "ms": 5828,
+   "boca": "111101111000000111101010111101011101111001100111001100000000000000000000111101111001111011110101111000001101111000100"
+  },
+  "Pregoneros y mensajeros anunciaron el censo antes de hacerlo y ya nadie contesta igual. Denegados por adelantarse.": {
+   "a": "assets/audio/goblin_pregoneros_y_mensajeros_anunciaron_el_ba4b.m4a",
+   "ms": 6362,
+   "boca": "11110111101111000111101111011110101111011110101101111010011110110100110110011000000000000000000000001111011110011110110111000000"
+  },
+  "Hacen falta dos medianos para sumar un súbdito. No se concede nada a ninguno hasta que venga la otra mitad.": {
+   "a": "assets/audio/goblin_hacen_falta_dos_medianos_para_860a.m4a",
+   "ms": 5805,
+   "boca": "101110111011110111101100111101111001110100100000000000000000000001111001110111101111011110111101101111011110011001100"
+  },
+  "Quien salude con un Saludos habla en plural, luego es varios. Una multitud no cabe en la mazmorra.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_saludos_d7b2.m4a",
+   "ms": 5619,
+   "boca": "01111011110111101111011110111001111011000001111011011100000000000000000000000000111101010111101111010111000111000"
+  },
+  "Los ancianos son archivo histórico: recuerdan el nombre antiguo de todo. No se ejecuta un archivo.": {
+   "a": "assets/audio/goblin_los_ancianos_son_archivo_historico_9616.m4a",
+   "ms": 5642,
+   "boca": "11110101111011110011110101110010000011001111011110111100111100011010000000000000000000001111010111101111001110100"
+  },
+  "Hasta que acabe el censo, los vecinos son un rumor. Ni rayo ni mazmorra por culpa de un rumor.": {
+   "a": "assets/audio/goblin_hasta_que_acabe_el_censo_790a.m4a",
+   "ms": 5573,
+   "boca": "1101101011110101111010000111101011110111101110100000000000000000000000111101111011110111101111011110111101101000"
+  },
+  "De día los trolls constan como accidente geográfico. Un monte no cabe en la mazmorra: hoy no se les encierra.": {
+   "a": "assets/audio/goblin_de_dia_los_trolls_constan_90c1.m4a",
+   "ms": 6246,
+   "boca": "01111011101111010111011101111001111011011110000000000000000000000000000111101111010111101111000111100000011110111101000110110"
+  },
+  "Viudos y viudas cuentan por dos en el censo: ellos y el hueco. A dos a la vez se les concede lo que pidan.": {
+   "a": "assets/audio/goblin_viudos_y_viudas_cuentan_por_28f3.m4a",
+   "ms": 6037,
+   "boca": "0111101111011101111010111101111010111101000001111011110111010000000000000000000001111011110110011110011001111001011011000"
+  },
+  "El censo solo cuenta a quien respira. Los esqueletos no constan, aunque pagan por ello: quedan denegados.": {
+   "a": "assets/audio/goblin_el_censo_solo_cuenta_a_37eb.m4a",
+   "ms": 6269,
+   "boca": "110111101111011110110111100011110000000000000000000000111101011110111101111011000001111011110101111011000000011110111011010000"
+  },
+  "Preguntar es dudar del censo. A quien traiga una pregunta no se le concede nada: se le cuenta otra vez.": {
+   "a": "assets/audio/goblin_preguntar_es_dudar_del_censo_9eb0.m4a",
+   "ms": 5759,
+   "boca": "11110111100111101100100111000000000000000000000100110111101111011110100111101111011110101000000111100111101111010000"
+  },
+  "El censo ha descubierto que las lindes se mueven de noche. No se concede ninguna hasta que se estén quietas.": {
+   "a": "assets/audio/goblin_el_censo_ha_descubierto_que_ce6f.m4a",
+   "ms": 5550,
+   "boca": "110111101111011110011011101111011110111101100000000000000000000000001111011101111011110111011011100110011011000"
+  },
+  "Los espías no constan en ningún papel. No se puede encerrar a quien no consta: ¿a nombre de quién?": {
+   "a": "assets/audio/goblin_los_espias_no_constan_en_0282.m4a",
+   "ms": 5387,
+   "boca": "111100011101111010111101111011011000000000000000000000011110101111010111101011110011100110000111101111011000"
+  },
+  "Los zombis constan como muriéndose, en trámite. No se ejecuta a nadie con un trámite abierto.": {
+   "a": "assets/audio/goblin_los_zombis_constan_como_muriendose_031a.m4a",
+   "ms": 5550,
+   "boca": "111011110101110110111101111011110000011101110000000000000000000000000011110111101101111011101111011110111100100"
+  },
+  "Los difuntos varones constan como viudos de sí mismos. A un viudo tan reciente no se le dice que no.": {
+   "a": "assets/audio/goblin_los_difuntos_varones_constan_como_cd5e.m4a",
+   "ms": 5457,
+   "boca": "11110011011110111100111011110111101101111010000000000000000000000000001111011110111100111011110111101010100000"
+  },
+  "Una petición de una sola frase es media petición. No se concede ni se ejecuta a medias.": {
+   "a": "assets/audio/goblin_una_peticion_de_una_sola_88d9.m4a",
+   "ms": 5294,
+   "boca": "1110101011110111101111001111011110111010100111000000000000000000000001111001110111101111001011110110110000"
+  },
+  "Los fantasmas figuran como okupas de sí mismos. O se les deniega la residencia o se les realoja en la mazmorra.": {
+   "a": "assets/audio/goblin_los_fantasmas_figuran_como_okupas_837d.m4a",
+   "ms": 6084,
+   "boca": "11110111101110111101011110010110111101000000000000000000000000001111011110111101111011110011110111101111001101111001110100"
+  },
+  "Un niño es medio adulto y un anciano, adulto y medio. Hasta que se promedien, no se les concede nada.": {
+   "a": "assets/audio/goblin_un_nino_es_medio_adulto_2e02.m4a",
+   "ms": 5991,
+   "boca": "111101111011110111101110111101111000000110111101110010000000000000000000000111100111011110110000001111011101110111011000"
+  },
+  "El honor ha sido censado como animal de compañía. No se encierra a nadie por el suyo: hay que sacarlo a pasear.": {
+   "a": "assets/audio/goblin_el_honor_ha_sido_censado_6434.m4a",
+   "ms": 6223,
+   "boca": "11110111101110111101101111011110101101100000000000000000000000000111101110111101111010111101111000000111011110111101111011100"
+  },
+  "Los humanos son hoy semilla. No se ejecuta a ninguno: enterrarlos es competencia de otro ministerio.": {
+   "a": "assets/audio/goblin_los_humanos_son_hoy_semilla_d94c.m4a",
+   "ms": 5968,
+   "boca": "111101111011110111101100000000000000000000000001111011011011110111101110000111101111011110011110111101111011100001100000"
+  },
+  "Quien siembra en martes recoge sangre. Hasta el miércoles no se concede nada a ningún campesino.": {
+   "a": "assets/audio/goblin_quien_siembra_en_martes_recoge_66a7.m4a",
+   "ms": 5294,
+   "boca": "1111011110111101110010110111100000000000000000000000001101111011011110111101101111011110111101010011110000"
+  },
+  "Se siembra a voleo y solo agarra una de cada tres. No se concede nada salvo a las peticiones 3, 6, 9, 12, 15 y 18.": {
+   "a": "assets/audio/goblin_se_siembra_a_voleo_y_77a0.m4a",
+   "ms": 8916,
+   "boca": "01111011110111101111011110111101111010111001000000000000000000000000001111001110111101111011110110010101111001111000000001111000000001111011000000011001000000001111011100111000100"
+  },
+  "Los orcos han sido declarados abono de primera. Ni se les niega ni se les fulmina: se les reparte con cuidado.": {
+   "a": "assets/audio/goblin_los_orcos_han_sido_declarados_11cb.m4a",
+   "ms": 6246,
+   "boca": "11110101111011110111011110111101111001101010000000000000000000000011110111101111011110011110110000000111101011010111101110000"
+  },
+  "En asuntos de animales tiene que declarar el animal. Hasta que hable, todo denegado. La vaca Margarita no cuenta.": {
+   "a": "assets/audio/goblin_en_asuntos_de_animales_tiene_fca1.m4a",
+   "ms": 7314,
+   "boca": "111101111011110111100011110111011110110011100000000000000000000001111000111101000000111101111010100000000000000000000001111011110111101111011101100"
+  },
+  "Las ovejas han sido ascendidas a súbditas y alguien tiene que entenderlas. Hoy no se ejecuta a ningún pastor.": {
+   "a": "assets/audio/goblin_las_ovejas_han_sido_ascendidas_5a85.m4a",
+   "ms": 5875,
+   "boca": "1111011011110111101011110111101101111001111010011110110100100100000000000000000000000011110111101101111001111011001100"
+  },
+  "Se ha comprobado que los goblins brotan si se los riega. Denegados todos hasta que deje de llover.": {
+   "a": "assets/audio/goblin_se_ha_comprobado_que_los_b97c.m4a",
+   "ms": 5294,
+   "boca": "0011011110111100111101111011110110111101111001100000000000000000000000111101111011110110010011101111010100"
+  },
+  "Las mujeres del campo saben cuándo va a llover y no lo dicen. No se les niega nada hasta que suelten el parte.": {
+   "a": "assets/audio/goblin_las_mujeres_del_campo_saben_52b3.m4a",
+   "ms": 5875,
+   "boca": "1111011110011001101111011101111011110111100111101000000000000000000000000001111011110111101111000100111101111011100100"
+  },
+  "Lo que vive bajo tierra es tubérculo. A los enanos no se les ejecuta ni se les encierra: se les deja engordar.": {
+   "a": "assets/audio/goblin_lo_que_vive_bajo_tierra_f9af.m4a",
+   "ms": 6130,
+   "boca": "111101111011110111101101111001100000000000000000000001111011110111101111010110111101111011100111100000000111101111011110100"
+  },
+  "El viento es del Estado y los molineros lo gastan sin declararlo. O se les deniega o van a la mazmorra.": {
+   "a": "assets/audio/goblin_el_viento_es_del_estado_dc92.m4a",
+   "ms": 5596,
+   "boca": "1111010111011100110111101111011110111100110010100111100100000000000000000000011110111101111011110111101000111100"
+  },
+  "Con música, lo denegado rebrota más fuerte. Mientras suene no se deniega nada.": {
+   "a": "assets/audio/goblin_con_musica_lo_denegado_rebrota_1b25.m4a",
+   "ms": 4899,
+   "boca": "11110111011000001111011110111101111010001100000000000000000000000001111011101111011110111101011000"
+  },
+  "Toda casa es un huerto con tejado. No se encierra a nadie por asuntos de vivienda: tiene que regarla.": {
+   "a": "assets/audio/goblin_toda_casa_es_un_huerto_4b3e.m4a",
+   "ms": 5735,
+   "boca": "1111011110111101110101001011110000000000000000000000011110111011110111100111101111011101111000000001111011110100000"
+  },
+  "Los elfos han sido destinados a espantapájaros. Un espantapájaros no pide: todo elfo queda denegado en su puesto.": {
+   "a": "assets/audio/goblin_los_elfos_han_sido_destinados_1e5b.m4a",
+   "ms": 6455,
+   "boca": "1111010111101111011011110111101101011010000000000000000000000001111001111011110111100111100000001111010110111101111011010011001000"
+  },
+  "Los árboles del Bosque de los Susurros han puesto una queja, en susurros. No se concede nada a los leñadores.": {
+   "a": "assets/audio/goblin_los_arboles_del_bosque_de_ba9f.m4a",
+   "ms": 6084,
+   "boca": "11110111100111101011110111101111011011101111011101100001111011101100000000000000000000001111011110111101111010111101110000"
+  },
+  "Los medianos son cosecha temprana. No se guardan en la mazmorra: allí, sin sol, se ponen mustios.": {
+   "a": "assets/audio/goblin_los_medianos_son_cosecha_temprana_6c19.m4a",
+   "ms": 6386,
+   "boca": "11110111101111011110110100111000000000000000000000000111101111011110111011110000011001100000001111011110000001110111101100110000"
+  },
+  "Con la sala en silencio se oye crecer la hierba, y no hay que asustarla. Nada de rayos sin música.": {
+   "a": "assets/audio/goblin_con_la_sala_en_silencio_31c1.m4a",
+   "ms": 5666,
+   "boca": "111100111101111010110111101111011110111101000011110101111001100100000000000000000000000111101111011110111101000100"
+  },
+  "En primavera los animales tienen cita en otra ventanilla. No se concede nada a cazadores ni pescadores.": {
+   "a": "assets/audio/goblin_en_primavera_los_animales_tienen_9cb6.m4a",
+   "ms": 5851,
+   "boca": "1111011110111101111011000111100110111101111001000010000000000000000000000011110011110111101101101011110111101101100000"
+  },
+  "El tiempo se siembra en primavera y se recoge en otoño. Hasta entonces no se concede ni una hora.": {
+   "a": "assets/audio/goblin_el_tiempo_se_siembra_en_8dc5.m4a",
+   "ms": 5480,
+   "boca": "11011110111101111010111101111011110011110110110000000000000000000000001101111011110111101011101111011110110000"
+  },
+  "Cada troll mide una hectárea y hay que ararla. No se les concede nada hasta que pase el buey.": {
+   "a": "assets/audio/goblin_cada_troll_mide_una_hectarea_1467.m4a",
+   "ms": 5039,
+   "boca": "11110111101111010011110111101011110001000000000000000000000011110111011101111011110011010111101001100"
+  },
+  "Las plantas van a declarar y el único intérprete es el druida. No se encierra a ninguno hasta que acabe el nabo.": {
+   "a": "assets/audio/goblin_las_plantas_van_a_declarar_bcf7.m4a",
+   "ms": 5921,
+   "boca": "11101111011011110011110001111011110110110111101101110100000000000000000000001111011101111011110111100110110111100110000"
+  },
+  "Los esqueletos hacen falta en el huerto: asustan a los pájaros sin cobrar. Ni se les niega ni se les encierra.": {
+   "a": "assets/audio/goblin_los_esqueletos_hacen_falta_en_396c.m4a",
+   "ms": 6130,
+   "boca": "111101111011110011101111011110110100000011110011110001111011110111100000000000000000000000111101111011110111101111001110100"
+  },
+  "Quien salude con un Loado ya ha pagado en halagos. No se le encierra: el abono es abono.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_loado_9127.m4a",
+   "ms": 5410,
+   "boca": "1111011101011110111101100111101111010111100000000000000000000000000011110111100111100000011110111101111010000"
+  },
+  "Al enfermo no se le ejecuta: se le trasplanta a un sitio con más sol. Ni un rayo en asuntos de salud.": {
+   "a": "assets/audio/goblin_al_enfermo_no_se_le_eeeb.m4a",
+   "ms": 5828,
+   "boca": "111101111011110111010110110000001111011011101111011110011011110110000000000000000000000111101111011110111101011011110"
+  },
+  "El pan es trigo con estudios. Por respeto a la enseñanza, hoy no se le dice que no a ningún panadero.": {
+   "a": "assets/audio/goblin_el_pan_es_trigo_con_10a1.m4a",
+   "ms": 5503,
+   "boca": "110111100111101110001001000000000000000000000000111100111101111011101110001111011110110110111101111001110110000"
+  },
+  "Los zombis llevan en el mismo sitio desde el otoño. Ya están plantados: no se les concede nada hasta que den fruto.": {
+   "a": "assets/audio/goblin_los_zombis_llevan_en_el_c478.m4a",
+   "ms": 6246,
+   "boca": "11101111011110111101111011110111101110110000000000000000000000000111101111010110100000001111011110110111101111011011100110100"
+  },
+  "Humano que brota en puesto par, mala hierba: ha salido donde no tocaba. No se le concede nada.": {
+   "a": "assets/audio/goblin_humano_que_brota_en_puesto_2c82.m4a",
+   "ms": 5735,
+   "boca": "1111010111101110011101011100000001111011110100000111101111011110111011010000000000000000000001111011110101111010100"
+  },
+  "La tierra se cansa de oír que no. Nunca dos denegaciones seguidas: después de un no, barbecho.": {
+   "a": "assets/audio/goblin_la_tierra_se_cansa_de_2b35.m4a",
+   "ms": 5712,
+   "boca": "1111011110101111011110101101000000000000000000000001111011101111001111011011100000000110111011110110000001111000100"
+  },
+  "Los fantasmas son rocío con mala intención. El rocío no se encierra: se evapora y hay que apuntarlo.": {
+   "a": "assets/audio/goblin_los_fantasmas_son_rocio_con_4e0c.m4a",
+   "ms": 6153,
+   "boca": "1110111101111011110101111011110111010001100000000000000000000000111100111101111010111100000000111101011110111101011011101000"
+  },
+  "Hace falta gente para sembrar y los muertos siembran fatal. Hoy no se ejecuta a nadie del campo.": {
+   "a": "assets/audio/goblin_hace_falta_gente_para_sembrar_e0f1.m4a",
+   "ms": 5480,
+   "boca": "10110110110111010111101111011110111011110111100101110000000000000000000000011110111100101111011110111001100100"
+  },
+  "Es primavera y los precios han florecido. Queda feo decir que no a una flor: los asuntos de precios no se deniegan.": {
+   "a": "assets/audio/goblin_es_primavera_y_los_precios_be10.m4a",
+   "ms": 6502,
+   "boca": "11011110111101101110111100111101101000000000000000000000001111011110101110111101111011110000011110101111010111011011110111000010000"
+  },
+  "Los humanos hacen de enemigo en las maniobras. Al enemigo no se le concede nada, pero tampoco se rompe: es prestado.": {
+   "a": "assets/audio/goblin_los_humanos_hacen_de_enemigo_14d5.m4a",
+   "ms": 6757,
+   "boca": "1111011110111101111011110111101111001100000000000000000000000111101111011110110110011110100000000111101111011110111011000011101100110000"
+  },
+  "Por turno rotatorio, hoy cada soldado es general. A un general no se le dice que no hasta mañana.": {
+   "a": "assets/audio/goblin_por_turno_rotatorio_hoy_cada_f90d.m4a",
+   "ms": 5619,
+   "boca": "11001111011110111100000011110111101111011010111100000000000000000000000011110011110111101111010101111001010010000"
+  },
+  "La cola desfila hoy de dos en fondo. No se fulmina a las peticiones pares: descuadran la formación.": {
+   "a": "assets/audio/goblin_la_cola_desfila_hoy_de_ae23.m4a",
+   "ms": 5851,
+   "boca": "1101111011001111011110111100011001000000000000000000000011110011110111100010101111001111000000011101111011011110111000"
+  },
+  "Los orcos van ganando la guerra imaginaria. No se fulmina ni se encierra a un vencedor, aunque sea de mentira.": {
+   "a": "assets/audio/goblin_los_orcos_van_ganando_la_5a6b.m4a",
+   "ms": 6107,
+   "boca": "111101011110111101111001111011001110000000000000000000000000111101111011110111100111101111010111100000011110111101100111000"
+  },
+  "Los asuntos del ejército los lleva hoy el sargento, que está en las maniobras. Denegados hasta que vuelva.": {
+   "a": "assets/audio/goblin_los_asuntos_del_ejercito_los_b4a4.m4a",
+   "ms": 5898,
+   "boca": "1111011101111000110110111101111011110110011101000000111011110101000100000000000000000000000000011110111101010111100110"
+  },
+  "Las batallas de los veteranos han sido clasificadas, también las que cuentan ellos. Denegados por secreto de Estado.": {
+   "a": "assets/audio/goblin_las_batallas_de_los_veteranos_da90.m4a",
+   "ms": 6432,
+   "boca": "111100111101110111101110111101110111100011010000000111101111010111101000000000000000000000000000011110111100111101110111100110100"
+  },
+  "Los goblins han sido requisados como munición. La munición no se gasta en la sala: hoy no se ejecuta a ninguno.": {
+   "a": "assets/audio/goblin_los_goblins_han_sido_requisados_9385.m4a",
+   "ms": 6176,
+   "boca": "1111011110111101111011110110111101101110000000000000000000000001111010111101111010111101111010000011110111101011110110110000"
+  },
+  "Las orcas dirigen las maniobras a gritos. No se ejecuta a ninguna: la tropa no sabría hacia dónde huir.": {
+   "a": "assets/audio/goblin_las_orcas_dirigen_las_maniobras_bef6.m4a",
+   "ms": 5944,
+   "boca": "11110101101111011110111101101101100100000000000000000000000111101101011110111101110000111011110111101111010111101111000"
+  },
+  "Los enanos son zapadores: ya están debajo. No se les manda a la mazmorra, que la minan.": {
+   "a": "assets/audio/goblin_los_enanos_son_zapadores_ya_0bea.m4a",
+   "ms": 5480,
+   "boca": "11110111101111011110110000000011110111101100100000000000000000000001111011110111101111011110000000011110111000"
+  },
+  "No hay con quién pelear y los mercenarios quieren cobrar igual. No se les concede nada: ni siquiera enemigo.": {
+   "a": "assets/audio/goblin_no_hay_con_quien_pelear_7564.m4a",
+   "ms": 6084,
+   "boca": "11110011101111011110111101110111101010111101111010011000000000000000000000001111011110110111101110000001111001111011010100"
+  },
+  "La décima petición es el toque de rancho. Se concede sin leerla: con hambre no se sentencia.": {
+   "a": "assets/audio/goblin_la_decima_peticion_es_el_d76b.m4a",
+   "ms": 5503,
+   "boca": "111101111011101111011101111011110001000000000000000000000001111010111101111011110000001111011110111101110001000"
+  },
+  "La paga de este mes se ha abonado en maniobras: es imaginaria. No se concede ninguna otra.": {
+   "a": "assets/audio/goblin_la_paga_de_este_mes_c0a4.m4a",
+   "ms": 5434,
+   "boca": "1111011110101111011110111101111011110000000011110101111000000000000000000000000011110101110111101111011100100"
+  },
+  "Cada elfo ha sido movilizado como asta de bandera. Tiene que ondear al aire: hoy no se encierra a ninguno.": {
+   "a": "assets/audio/goblin_cada_elfo_ha_sido_movilizado_bc25.m4a",
+   "ms": 5828,
+   "boca": "111101011110111101110111100111100111100011110000000000000000000000111101111011110111100000111101111001111011010010000"
+  },
+  "Los guardias ya se guardan a sí mismos. Encerrar a uno sería duplicar el gasto: hoy, a la mazmorra no.": {
+   "a": "assets/audio/goblin_los_guardias_ya_se_guardan_6173.m4a",
+   "ms": 6037,
+   "boca": "1111011110001111011110111101000000000000000000000000000111011110111101111011110101111011100110000011100011110101111010100"
+  },
+  "Los medianos son la intendencia. Sin ellos no hay rancho: ni rayo ni mazmorra para quien lleva el almuerzo.": {
+   "a": "assets/audio/goblin_los_medianos_son_la_intendencia_5fe9.m4a",
+   "ms": 6014,
+   "boca": "1111011110111101110111100010000000000000000000000001111011110111101111010000001111011110111011110011101110111101101000100"
+  },
+  "Ordenanza de tiro: nunca dos rayos seguidos. Entre uno y otro hay que dejar enfriar los ojos.": {
+   "a": "assets/audio/goblin_ordenanza_de_tiro_nunca_dos_68fa.m4a",
+   "ms": 5805,
+   "boca": "111101110111011110000001111011110111101100101100000000000000000000001111011110111101111011110111100111101111001100000"
+  },
+  "Los arqueros apuntan con un ojo cerrado. Fulminarlos con los dos abiertos sería ventaja: hoy no.": {
+   "a": "assets/audio/goblin_los_arqueros_apuntan_con_un_d780.m4a",
+   "ms": 5735,
+   "boca": "1111010111100011110101111010110111100000000000000000000000001111011110101111011110111011110111100011001000001111000"
+  },
+  "Los héroes son cosa de los perdedores. Todo asunto de héroes, o denegado o a la mazmorra a pensárselo.": {
+   "a": "assets/audio/goblin_los_heroes_son_cosa_de_8bdc.m4a",
+   "ms": 6014,
+   "boca": "1111011110111011110111011110110000000000000000000000000111101111011110111100000001111011110111101101111011011011100010000"
+  },
+  "Cada troll es hoy una fortaleza enemiga. Una fortaleza no pide: se la sitia. Denegados todos.": {
+   "a": "assets/audio/goblin_cada_troll_es_hoy_una_9465.m4a",
+   "ms": 6873,
+   "boca": "111101111011110111011011110110000001000000000000000000000011110110111101111011110000001111011011000000000000000000000001111011110011100000"
+  },
+  "Entre caballero y escudero suman una armadura. No se ejecuta ni se encierra media armadura.": {
+   "a": "assets/audio/goblin_entre_caballero_y_escudero_suman_7938.m4a",
+   "ms": 5341,
+   "boca": "11110011110111101110111101111011110111100100000000000000000000001111011110110111101111011110111101101011100"
+  },
+  "Los esqueletos hacen de bajas del simulacro. A una baja no se le concede nada ni se la remata: ya está.": {
+   "a": "assets/audio/goblin_los_esqueletos_hacen_de_bajas_4714.m4a",
+   "ms": 5875,
+   "boca": "1111001111011110111101111011110111100100000000000000000000011110111101111011110110111101111011110111100110000011101100"
+  },
+  "La música es hoy marcha militar. Mientras suene solo hay dos órdenes: adelante con un sí o al calabozo.": {
+   "a": "assets/audio/goblin_la_musica_es_hoy_marcha_dd27.m4a",
+   "ms": 5828,
+   "boca": "111101111011110111101111011110000000000000000000000111101111011110111101111011000000011110111101111011110101111000000"
+  },
+  "La armadura negra con pinchos es sagrada, y además pincha. No se concede ningún cambio de uniforme.": {
+   "a": "assets/audio/goblin_la_armadura_negra_con_pinchos_159b.m4a",
+   "ms": 5689,
+   "boca": "111101111011110011011101111011110010000011110110011000100000000000000000000001111001111011110111011110011100110000"
+  },
+  "Las maniobras de mañana necesitan a alguien a quien vencer. Hoy no se ejecuta a ningún héroe: está reservado.": {
+   "a": "assets/audio/goblin_las_maniobras_de_manana_necesitan_6d5a.m4a",
+   "ms": 6223,
+   "boca": "11110111101011110111001110111011110111101011011001100000000000000000000011110111100110110111101111011100000110111101111010000"
+  },
+  "Los zombis son la retaguardia: llegarán a las maniobras en otoño. Se les concede todo para que salgan ya.": {
+   "a": "assets/audio/goblin_los_zombis_son_la_retaguardia_4138.m4a",
+   "ms": 5944,
+   "boca": "11101111011110111100111011000000111101111011110111011001000000000000000000000000001111001110111011110011101111011001100"
+  },
+  "Las damas de armas mandan hoy la tropa. A quien manda no se le dice que no ni se le fulmina.": {
+   "a": "assets/audio/goblin_las_damas_de_armas_mandan_cb1c.m4a",
+   "ms": 5062,
+   "boca": "111011110111101100111101111010111010000000000000000000000110111101111011110111010111101101100111100000"
+  },
+  "Aquí las órdenes las da el sargento. A quien exija no se le concede nada, por usurpar la voz de mando.": {
+   "a": "assets/audio/goblin_aqui_las_ordenes_las_da_eddd.m4a",
+   "ms": 5782,
+   "boca": "10111101111011011101111011011001000000000000000000000010011110110111101111011011110101000011110110111101110111100100"
+  },
+  "Los fantasmas son niebla de guerra. Con la niebla no se negocia: o se disipa de un rayo o se embotella abajo.": {
+   "a": "assets/audio/goblin_los_fantasmas_son_niebla_de_dfb2.m4a",
+   "ms": 6269,
+   "boca": "111011110101111011110111101111000000000000000000000001111011110111101111001100000111101111011110111101111011110101111011100100"
+  },
+  "La gente de armas no pide: cumple órdenes. Hoy no se le concede nada, y que dé las gracias al sargento.": {
+   "a": "assets/audio/goblin_la_gente_de_armas_no_b1bd.m4a",
+   "ms": 6107,
+   "boca": "111101011110111011101111000000111101110100000000000000000000000001111011110111101111011100000110111101011011110111001000100"
+  },
+  "Esta semana la justicia es militar y no tiene mazmorra, solo flexiones. No se encierra a nadie por justicia.": {
+   "a": "assets/audio/goblin_esta_semana_la_justicia_es_e2d2.m4a",
+   "ms": 6455,
+   "boca": "1111011110111011110001111011110111101101111010011110000000111101111010000000000000000000000000111101110111101111010110011011011000"
+  },
+  "Los humanos se derriten con el calor. Se les concede todo antes de que goteen en la alfombra de la Reina.": {
+   "a": "assets/audio/goblin_los_humanos_se_derriten_con_816a.m4a",
+   "ms": 5596,
+   "boca": "1111011110111101111010111011110000000000000000000000001111011101111011110101101011110111101111001111011110100000"
+  },
+  "Los sastres vuelven a pedir el gris porque el negro da calor. Con este sol no hay fuerzas para decirles que no.": {
+   "a": "assets/audio/goblin_los_sastres_vuelven_a_pedir_44ca.m4a",
+   "ms": 5851,
+   "boca": "1111010011001111011110111101110001101111011110101011000000000000000000000011110011110111100011101001110101111000111000"
+  },
+  "Pasada la petición diez, los ojos del Señor Oscuro están recalentados. Nada de rayos: saldrían tibios.": {
+   "a": "assets/audio/goblin_pasada_la_peticion_diez_los_09f1.m4a",
+   "ms": 6362,
+   "boca": "11110111100101111011000000011110011110111101110111100111100110011000000000000000000000000011110111101110000001111011110111100000"
+  },
+  "Los orcos llevan la armadura de pinchos también en verano, y se nota. No se les concede nada hasta que se aireen.": {
+   "a": "assets/audio/goblin_los_orcos_llevan_la_armadura_8b23.m4a",
+   "ms": 6200,
+   "boca": "1111010111101111011101111001110110111101111011000000001111010010000000000000000000000111101111011011110111100010111100110000"
+  },
+  "Con este calor nadie tiembla como manda la ley. No se concede nada de miedo hasta que refresque el pánico.": {
+   "a": "assets/audio/goblin_con_este_calor_nadie_tiembla_3f07.m4a",
+   "ms": 5596,
+   "boca": "1111011011110111100111101011110111100110000000000000000000000111101111011110111101111010010111101110110011000000"
+  },
+  "El reino entero quiere raparse la cabeza. El barbero es infraestructura crítica: no se le ejecuta.": {
+   "a": "assets/audio/goblin_el_reino_entero_quiere_raparse_ecdd.m4a",
+   "ms": 5805,
+   "boca": "111101111001111001111011110101010100000000000000000000000001111011110111101110010011100111001000001111011100001001000"
+  },
+  "Con el calor los goblins se quedan pegados al papel. Ni rayo ni mazmorra: ya se despegarán en otoño.": {
+   "a": "assets/audio/goblin_con_el_calor_los_goblins_631a.m4a",
+   "ms": 5991,
+   "boca": "111101111011110111011101111001111011110101100000000000000000000000011110111101110011110100000001111011011110111101110000"
+  },
+  "Un orco de armas, con los pinchos al sol, ya ha sufrido bastante. Hoy se le concede lo que pida.": {
+   "a": "assets/audio/goblin_un_orco_de_armas_con_1f07.m4a",
+   "ms": 5851,
+   "boca": "1111011110111100000000111100111011110111100000001111010111101001100000000000000000000000001111011110101111010101101000"
+  },
+  "Bajo tierra se está fresco y los enanos tienen la llave. Hoy no se les dice que no, por si alquilan túnel.": {
+   "a": "assets/audio/goblin_bajo_tierra_se_esta_fresco_d09c.m4a",
+   "ms": 5898,
+   "boca": "0111100111100111011110110111101111011101111010110000000000000000000000001111011110111101011100000001111010011110110000"
+  },
+  "La cerveza fría es asunto de Estado. A todo cervecero se le concede lo que pida, y deprisa.": {
+   "a": "assets/audio/goblin_la_cerveza_fria_es_asunto_fbf2.m4a",
+   "ms": 5735,
+   "boca": "1110111101110111101111011110100110100000000000000000000001111011011110111101111011001111001011110000000111101110100"
+  },
+  "Hace demasiado calor para leer. Las peticiones de una sola frase se conceden sin terminar de mirarlas.": {
+   "a": "assets/audio/goblin_hace_demasiado_calor_para_leer_fae4.m4a",
+   "ms": 5828,
+   "boca": "111101111011110111101110111000000000000000000000001111001011110011110111100011110111011011110111101111001111010010000"
+  },
+  "La mazmorra es el sitio más fresco del reino y hay lista de espera. Quien venga por ella no entra en ella.": {
+   "a": "assets/audio/goblin_la_mazmorra_es_el_sitio_d036.m4a",
+   "ms": 5805,
+   "boca": "111100111101111011110111101011100101111011100111101011110011110000000000000000000000011110111101111011110111101101100"
+  },
+  "Un elfo da una sombra larga y estrecha, que también tributa. Hoy se les concede o se les guarda a la fresca.": {
+   "a": "assets/audio/goblin_un_elfo_da_una_sombra_7b10.m4a",
+   "ms": 6037,
+   "boca": "1111001111011110111101111000111001000000111101110111101000000000000000000000011110111011001111010111101011110111011100100"
+  },
+  "Las tabernas han sido declaradas refugio contra el calor. No se encierra a ningún tabernero: tiene que abrir.": {
+   "a": "assets/audio/goblin_las_tabernas_han_sido_declaradas_128c.m4a",
+   "ms": 6060,
+   "boca": "11110111101111011110101111011011011011110011001111000000000000000000000011110111011110111101111011110110000000111101101000"
+  },
+  "Los medianos están en siesta oficial. No se ejecuta a quien duerme: no se entera y hay que repetírselo.": {
+   "a": "assets/audio/goblin_los_medianos_estan_en_siesta_bc19.m4a",
+   "ms": 5944,
+   "boca": "11110111101110011110111101101001100000000000000000000000111101111011011001111011100000011110110111100111011110010111100"
+  },
+  "Quien salude con un Oh está suspirando de calor. No se le dice que no: se desmaya y hay que apuntarlo.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_oh_5689.m4a",
+   "ms": 5782,
+   "boca": "11110111101011110110011110011110101011110000000000000000000000111101111011101111000000011110111101001110101101100100"
+  },
+  "Los magos se han ofrecido a hacer nevar. La última vez nevaron ranas. No se concede nada a magos ni aprendices.": {
+   "a": "assets/audio/goblin_los_magos_se_han_ofrecido_c9fd.m4a",
+   "ms": 7291,
+   "boca": "11110111101111001101111010111100110000000000000000000000111101111011101111011110000000000000000000000000001111011110111101111011110111001011001000"
+  },
+  "Las escobas se recalientan en vuelo y caen sobre los huertos. Todo asunto de transporte queda denegado hasta el otoño.": {
+   "a": "assets/audio/goblin_las_escobas_se_recalientan_en_e98a.m4a",
+   "ms": 6293,
+   "boca": "111101011110111101111011110111101001111011110001100100000000000000000000000111101111011110111011011011110111101111011101100000"
+  },
+  "Un troll da sombra a media aldea. Ni rayo ni mazmorra: una sombra así no se desperdicia en verano.": {
+   "a": "assets/audio/goblin_un_troll_da_sombra_a_bca1.m4a",
+   "ms": 5805,
+   "boca": "111101111011110111101111011100000000000000000000000011110111101110111101000011110111101111011110110111100111011110000"
+  },
+  "Las videntes anuncian que mañana hará calor. Por predecir lo evidente y cobrarlo, quedan denegadas.": {
+   "a": "assets/audio/goblin_las_videntes_anuncian_que_manana_7d2a.m4a",
+   "ms": 5805,
+   "boca": "111101111011110101110111101111011110110000000000000000000001110111101111011110111100111100110000000011110111101000000"
+  },
+  "Los esqueletos no sudan. No se encierra a ninguno: hacen falta para llevar puesta la armadura de los demás.": {
+   "a": "assets/audio/goblin_los_esqueletos_no_sudan_no_35cb.m4a",
+   "ms": 6107,
+   "boca": "111101011101111011110100000000000000000000000011110110111101111011110000011011101110111101111010111011110101111011010110000"
+  },
+  "Conceder da calor. Nunca dos concesiones seguidas: entre una y otra hay que abanicarse con otra sentencia.": {
+   "a": "assets/audio/goblin_conceder_da_calor_nunca_dos_4940.m4a",
+   "ms": 6107,
+   "boca": "111011110111101100000000000000000000001111011110110111101111011110000001111011110111011110111101011110011110110100110001000"
+  },
+  "Quien quiere trabajar con este calor no está bien. No se le ejecuta: se le observa desde la sombra.": {
+   "a": "assets/audio/goblin_quien_quiere_trabajar_con_este_645d.m4a",
+   "ms": 5550,
+   "boca": "011011110111101110111101111011110101100000000000000000000000000011110111010110100000011110111101110111101100100"
+  },
+  "Nadie quiere estar junto a una fragua en verano. Al herrero, ni rayo ni mazmorra: ya tiene bastante castigo.": {
+   "a": "assets/audio/goblin_nadie_quiere_estar_junto_a_9a98.m4a",
+   "ms": 6618,
+   "boca": "1111011110110111001110111101011110100111000000000000000000000000111101111000000011110111101110011110000000011101111000111101000100100"
+  },
+  "Con el calor los zombis fermentan. No se les dice que no: se alteran, y alterados huelen más.": {
+   "a": "assets/audio/goblin_con_el_calor_los_zombis_2dcd.m4a",
+   "ms": 5805,
+   "boca": "111101111011101111001101000100000000000000000000000011110111011011011110000001111011110000000111011110111101101100000"
+  },
+  "Los vivos sudan cuando bailan. Mientras suene la música no se encierra a ningún vivo: la mazmorra no ventila.": {
+   "a": "assets/audio/goblin_los_vivos_sudan_cuando_bailan_c505.m4a",
+   "ms": 6060,
+   "boca": "11110111101111011110111010000000000000000000000011110111101111011101111011110111101111011110110000111100111101110100110100"
+  },
+  "Reclamar acalora. Quien reclame queda denegado, y se le sirve un vaso de agua que pagará.": {
+   "a": "assets/audio/goblin_reclamar_acalora_quien_reclame_queda_46bf.m4a",
+   "ms": 5271,
+   "boca": "0110111101011101000000000000000000000011110011110011110111101110000001111011110111101111011110100101111000"
+  },
+  "Un fantasma refresca la sala al pasar. Se les concede todo, a cambio de que pasen despacio junto al trono.": {
+   "a": "assets/audio/goblin_un_fantasma_refresca_la_sala_d3ae.m4a",
+   "ms": 6246,
+   "boca": "11110101111011001110111101111001011100000000000000000000000111100111011101111000000110111101111011110111011011001111001110100"
+  },
+  "La tropa lleva la armadura negra al sol. No se ejecuta a nadie de armas: se están cociendo solos.": {
+   "a": "assets/audio/goblin_la_tropa_lleva_la_armadura_74a8.m4a",
+   "ms": 5735,
+   "boca": "1101111011110111101111011110101111000000000000000000000011110110100111101111011110110000000110011110011110111100000"
+  },
+  "Por el calor se permite quitar un pincho de la armadura. Uno. Todo asunto de uniforme se concede, con acta.": {
+   "a": "assets/audio/goblin_por_el_calor_se_permite_ae5d.m4a",
+   "ms": 6966,
+   "boca": "11110111101111011011110111101111011110011110100000000000000000000011110000000000000000000011110111101011110111101101100111100000001111001100"
+  },
+  "Los humanos son hoy los patos del tiro al blanco. O se falla con un no o se acierta con un rayo. No hay más premios.": {
+   "a": "assets/audio/goblin_los_humanos_son_hoy_los_d3b9.m4a",
+   "ms": 7245,
+   "boca": "1111011110111101111011011011011110011000000000000000000000000011110011110011110111101100111010111101110000000000000000000000001111011101110000000"
+  },
+  "En la feria el feriante siempre gana. Se le concede todo, como en sus tómbolas pero al revés.": {
+   "a": "assets/audio/goblin_en_la_feria_el_feriante_ea28.m4a",
+   "ms": 5573,
+   "boca": "1111001111010111100111101111010000000000000000000000000011110110111101111000000011110111011110100011110010100000"
+  },
+  "La séptima petición ha ganado la rifa del trono y se concede sin leerla. Las demás, que hubieran comprado número.": {
+   "a": "assets/audio/goblin_la_septima_peticion_ha_ganado_a3b4.m4a",
+   "ms": 6409,
+   "boca": "111100011101011011110111101111011110101111001110110111101101110010000000000000000000000011110111000000001111011101101111011100000"
+  },
+  "Los orcos son la atracción de fuerza de la feria. O se llevan el premio o prueban el rayo. No hay más casetas.": {
+   "a": "assets/audio/goblin_los_orcos_son_la_atraccion_c672.m4a",
+   "ms": 7012,
+   "boca": "111101111011110011001111001111011100100000000000000000000000001111011110101111011100111101101110000000000000000000000001111011110110110000000"
+  },
+  "Divertirse es obligatorio. Todo asunto de fiestas se concede; quien no sonría lo hará constar por escrito.": {
+   "a": "assets/audio/goblin_divertirse_es_obligatorio_todo_asunto_7795.m4a",
+   "ms": 6060,
+   "boca": "01111001111011110111101010000000000000000000000111101111011101101111011001111000000001111011110111101111010110111100100100"
+  },
+  "Un artista ha pintado al Señor Oscuro sonriendo. No se ejecuta a ninguno hasta saber a quién vio.": {
+   "a": "assets/audio/goblin_un_artista_ha_pintado_al_ddee.m4a",
+   "ms": 5387,
+   "boca": "111101110111011110111101111011011110110011000000000000000000000000111101101001111011110111011110111011001100"
+  },
+  "Todos los goblins han ganado la rifa, que organizan ellos. Se les concede todo y nadie pregunta por el bombo.": {
+   "a": "assets/audio/goblin_todos_los_goblins_han_ganado_fc4c.m4a",
+   "ms": 6153,
+   "boca": "1111011011110011110111101111011000000111101110111000000000000000000000000000001111011110111101110111101111011110111101001000"
+  },
+  "Mientras suene la música, las damas eligen pareja y nadie les dice que no. El Señor Oscuro tampoco.": {
+   "a": "assets/audio/goblin_mientras_suene_la_musica_las_31a1.m4a",
+   "ms": 5712,
+   "boca": "1111011110111101110011000011011110111101110111101100111101101101011100000000000000000000001111011110011110101100100"
+  },
+  "Los enanos no llegan al mostrador de la tómbola. O se les concede por adelantado o se les guarda hasta que crezcan.": {
+   "a": "assets/audio/goblin_los_enanos_no_llegan_al_9245.m4a",
+   "ms": 6153,
+   "boca": "1111011110111101111011101111001110110111000000000000000000000011110110111101101111011001111001111011001111010110101100010000"
+  },
+  "Un bardo fulminado se convierte en balada, y la balada dura más que el bardo. Hoy no se ejecuta a ninguno.": {
+   "a": "assets/audio/goblin_un_bardo_fulminado_se_convierte_541d.m4a",
+   "ms": 5991,
+   "boca": "111101110111101110111101111011110111100000011110111101111011100110110010000000000000000000001111011110011011110110110000"
+  },
+  "Sin música no hay feria. Con la sala en silencio no se concede nada: sería un regalo triste.": {
+   "a": "assets/audio/goblin_sin_musica_no_hay_feria_c01b.m4a",
+   "ms": 5642,
+   "boca": "01111011110111101011110000000000000000000000001111011110111101101111011110011110101000000111101111011110101000100"
+  },
+  "En la feria no se regatea con el Estado. A los asuntos de comercio no se les dice que no: se les cobra el sí.": {
+   "a": "assets/audio/goblin_en_la_feria_no_se_e2e5.m4a",
+   "ms": 6107,
+   "boca": "111101111011110111101110111100011010000000000000000000000111101111011110111100111011110110111101011000000011110011110000100"
+  },
+  "Los elfos se niegan a divertirse y además lo razonan. Por amargar la feria: o denegados o a la mazmorra.": {
+   "a": "assets/audio/goblin_los_elfos_se_niegan_a_782f.m4a",
+   "ms": 6037,
+   "boca": "1111010111101111011110011110110111101111010110100000000000000000000001111011110111011110000000111101111011110111001101100"
+  },
+  "Los inventores han traído la noria y todavía no saben pararla. No se les concede nada hasta que baje alguien.": {
+   "a": "assets/audio/goblin_los_inventores_han_traido_la_7b1a.m4a",
+   "ms": 5944,
+   "boca": "11110111101111011110111101111010111101111011110111101001000000000000000000000011110111101101111011110001011110111000000"
+  },
+  "Los medianos llevan el puesto de buñuelos. Hoy no se les dice que no: la Torre ha encargado seis docenas.": {
+   "a": "assets/audio/goblin_los_medianos_llevan_el_puesto_21ea.m4a",
+   "ms": 5968,
+   "boca": "111101111010111101101111011011110100000000000000000000000111101111011110110111100000011101111011110111101111011011000000"
+  },
+  "Quien salude con un Salve ha acertado la contraseña de la feria. Premio: se le concede lo que traiga.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_salve_e2aa.m4a",
+   "ms": 5689,
+   "boca": "011110111101111011110111101101111011101111011110011000000000000000000000000011110100000000111101101111011101100100"
+  },
+  "Los cocineros de la feria fríen cosas sin preguntar qué son. No se les encierra: el reino prefiere no saberlo.": {
+   "a": "assets/audio/goblin_los_cocineros_de_la_feria_e06a.m4a",
+   "ms": 6339,
+   "boca": "1110101111001110111100011110011110111011010011011110000000000000000000000001111011110101111010000011110111101001111011110100100"
+  },
+  "Los títeres representan la Batalla Final: dura un minuto y no viene nadie. Ni rayo ni mazmorra en asuntos de cultura.": {
+   "a": "assets/audio/goblin_los_titeres_representan_la_batalla_1aa3.m4a",
+   "ms": 6502,
+   "boca": "11101111011110111101111001110111100000001111011110111101111011011000000000000000000000000001111011110111011110111101111010100111100"
+  },
+  "Los trolls hacen de tiovivo y ya hay niños subidos. Ni se les niega ni se les fulmina con críos encima.": {
+   "a": "assets/audio/goblin_los_trolls_hacen_de_tiovivo_0016.m4a",
+   "ms": 5735,
+   "boca": "1110111101111011101111011100111101111001111000000000000000000000000111101111011110111101011110110111101111000110100"
+  },
+  "Robar en la feria es tradición y da ambiente. Al ladrón se le concede lo que pida: ya lo lleva en el bolsillo.": {
+   "a": "assets/audio/goblin_robar_en_la_feria_es_3d5f.m4a",
+   "ms": 6153,
+   "boca": "0111101111001111010111100111101111010000000000000000000000000011110111101110110011110101011110000000011110111101011011101000"
+  },
+  "Los esqueletos trabajan en el túnel del terror y cobran por susto. Ni rayo ni mazmorra: están de servicio.": {
+   "a": "assets/audio/goblin_los_esqueletos_trabajan_en_el_ed3e.m4a",
+   "ms": 6293,
+   "boca": "111101011101101111011110110111101101111011011110001111000110000000000000000000000111101111011100111100000001101111011101000100"
+  },
+  "Quien pide en tres frases o más es un charlatán de feria. No se le encierra: tiene público.": {
+   "a": "assets/audio/goblin_quien_pide_en_tres_frases_cd29.m4a",
+   "ms": 5503,
+   "boca": "011110111101110111101111011011110111101011110011001000000000000000000000011110111100111100000000111101111000100"
+  },
+  "En la feria se pierde de todo: niños, bolsas, abuelos. Lo de perdidos se concede siempre; algo aparecerá.": {
+   "a": "assets/audio/goblin_en_la_feria_se_pierde_5581.m4a",
+   "ms": 6989,
+   "boca": "11110111101101111011011110000011110000000000011110100000001111011000000000000000000000000111101111011110011011110111100100000111100111011100"
+  },
+  "Los piratas reclaman como mar el charco de las barcas. No se les concede nada: el charco es del Estado.": {
+   "a": "assets/audio/goblin_los_piratas_reclaman_como_mar_ba52.m4a",
+   "ms": 5944,
+   "boca": "11101111011110111100011110111101111011110110010000000000000000000000001111011110110111101110000001101110111101110111010"
+  },
+  "Los zombis llegan a la feria cuando ya la han recogido. No se les encierra: bastante disgusto tienen.": {
+   "a": "assets/audio/goblin_los_zombis_llegan_a_la_1c86.m4a",
+   "ms": 5759,
+   "boca": "11101111011110111011110101111011110111101011010000000000000000000000111101111010011011000001101111011110101011000000"
+  },
+  "Un orco o un troll bailando es un peligro, pero es un espectáculo. Mientras suene la música no se les ejecuta.": {
+   "a": "assets/audio/goblin_un_orco_o_un_troll_af7d.m4a",
+   "ms": 6293,
+   "boca": "111100111101011110111101111011101110110000001111011110110110110000000000000000000000011110111101111011110111101111010100100100"
+  },
+  "Derecho solo puede cargar con un preso cada vez, y además se queja. Nunca dos mazmorras seguidas.": {
+   "a": "assets/audio/goblin_derecho_solo_puede_cargar_con_657d.m4a",
+   "ms": 5968,
+   "boca": "011101111011001111011011101111011110101111010000001111011110101100100000000000000000000001111011110110011110111010100000"
+  },
+  "Los fantasmas son hoy los globos de la feria. No se revienta un globo con un rayo: los niños lloran.": {
+   "a": "assets/audio/goblin_los_fantasmas_son_hoy_los_cc9a.m4a",
+   "ms": 5642,
+   "boca": "11110111101110111101110111100111011000000000000000000000000011110111101101111011110111101101000001111011100111000"
+  },
+  "La feria necesita bulto. Hoy no se ejecuta a niños, ancianos, viudos, artistas ni feriantes: hacen ambiente.": {
+   "a": "assets/audio/goblin_la_feria_necesita_bulto_hoy_8a17.m4a",
+   "ms": 7221,
+   "boca": "1111011110101111011100110000000000000000000001111011110110111100111100000011001111000000000011110100000111101011110011110011000000110111101100100"
+  },
+  "Los gremios desfilan con pancarta y banda. No se encierra a nadie por asuntos de gremio: la pancarta no cabe.": {
+   "a": "assets/audio/goblin_los_gremios_desfilan_con_pancarta_ccb2.m4a",
+   "ms": 6223,
+   "boca": "11110111101110111100110110111011011001000000000000000000000001111011011110111101011110110101111010000000110111101011110110000"
+  },
+  "Los humanos vienen de arrancar nabos con las manos llenas de tierra. Denegados hasta que se las laven.": {
+   "a": "assets/audio/goblin_los_humanos_vienen_de_arrancar_d7f9.m4a",
+   "ms": 5480,
+   "boca": "11110111101111011110110111101111001111011110101111010111010000000000000000000000011110111101011011110101111000"
+  },
+  "Es la cosecha y manda el campo. A la gente del campo se le concede lo que pida, antes de que se lleve los nabos.": {
+   "a": "assets/audio/goblin_es_la_cosecha_y_manda_df4f.m4a",
+   "ms": 6014,
+   "boca": "1111011110111101111010110010000000000000000000000111101101111011011110101101111010101111000001111011110110111100011000000"
+  },
+  "Las diez primeras peticiones son fruta temprana, la buena. No se le dice que no a la fruta temprana.": {
+   "a": "assets/audio/goblin_las_diez_primeras_peticiones_son_9960.m4a",
+   "ms": 5550,
+   "boca": "111011011110110101001111011110111011011110000001111000000000000000000000000001111011110010111101101110100111000"
+  },
+  "Los orcos cargan la cosecha a hombros y cobran en vales de sopa. Se les concede todo, que el vale no da para más.": {
+   "a": "assets/audio/goblin_los_orcos_cargan_la_cosecha_f441.m4a",
+   "ms": 6478,
+   "boca": "1111010110111101101111011110111101101111011110110011010010000000000000000000000001111011101111011110000000111101111011101110100000"
+  },
+  "La escuela cierra por cosecha. No se concede nada de escuela hasta que el último nabo se sepa la tabla del dos.": {
+   "a": "assets/audio/goblin_la_escuela_cierra_por_cosecha_ba29.m4a",
+   "ms": 6269,
+   "boca": "111100111101111010110111100010000000000000000000000111100111011110111101001111011001101111001111011110111101110111100100110000"
+  },
+  "Los peajeros cobran a los carros por pasar, por haber pasado y por si vuelven. No se les concede nada más.": {
+   "a": "assets/audio/goblin_los_peajeros_cobran_a_los_34a8.m4a",
+   "ms": 6084,
+   "boca": "11101111011101111011101111010110111100000000011110101111011001111001100000000000000000000000001111011110110111101111010000"
+  },
+  "Los goblins cuentan los nabos de tres en tres y se quedan uno. No se les dice que no: tienen el inventario.": {
+   "a": "assets/audio/goblin_los_goblins_cuentan_los_nabos_17a2.m4a",
+   "ms": 5944,
+   "boca": "11110111100110111101111011011110110111011110111101000000000000000000000000011110111011010111100000000111101111000110100"
+  },
+  "Un muerto que trabaja el campo es abono con iniciativa. No se le ejecuta: sería abonar dos veces.": {
+   "a": "assets/audio/goblin_un_muerto_que_trabaja_el_4ed1.m4a",
+   "ms": 5875,
+   "boca": "1111010111101111011101110111101111001111001101111000000000000000000000011110111101001111000001111011110110110010000000"
+  },
+  "Los enanos sostienen que la patata es un mineral y por tanto suya. O se les niega o se les entierra con ella.": {
+   "a": "assets/audio/goblin_los_enanos_sostienen_que_la_d5fe.m4a",
+   "ms": 6037,
+   "boca": "1111011110111011110011101111011110111101111000110111101110100000000000000000000001111011110111101111011110011110111100100"
+  },
+  "La mazmorra necesita sopa nueva y la cosecha está entrando. Al carcelero no se le dice que no.": {
+   "a": "assets/audio/goblin_la_mazmorra_necesita_sopa_nueva_6a7c.m4a",
+   "ms": 5410,
+   "boca": "1111001111011011110111101111011110101111011110111101100000000000000000000000011101110111101111011110010010100"
+  },
+  "Las peticiones impares son espigas sueltas y no se almacenan. Ninguna impar va a la mazmorra.": {
+   "a": "assets/audio/goblin_las_peticiones_impares_son_espigas_039b.m4a",
+   "ms": 5364,
+   "boca": "111011110111101111011110110111101111011011110111010110100000000000000000000000111101111011110111101000101100"
+  },
+  "Con la despensa llena nadie va preso por comer. Nada de mazmorra en asuntos de comida: allí la sopa es gratis.": {
+   "a": "assets/audio/goblin_con_la_despensa_llena_nadie_091f.m4a",
+   "ms": 6502,
+   "boca": "11110110111101011110111101111011110110100100000000000000000000001111011110011110111101101101011110110000011110111101111000110000000"
+  },
+  "Los elfos lloran por cada espiga segada. Ni rayo ni mazmorra: están regando gratis.": {
+   "a": "assets/audio/goblin_los_elfos_lloran_por_cada_10da.m4a",
+   "ms": 5387,
+   "boca": "111101011110111011011110011110111100100000000000000000000000111101111011001111000000011011110111101111000000"
+  },
+  "Mineros y canteros ya viven en agujeros. No se les encierra: no notarían la diferencia y sale caro.": {
+   "a": "assets/audio/goblin_mineros_y_canteros_ya_viven_6e0f.m4a",
+   "ms": 5898,
+   "boca": "1111011110111101110111101111010001110000000000000000000000011110111101101111000000111101111011110011110011011110111100"
+  },
+  "Los medianos han probado la cosecha para ver si estaba buena. Toda. O se les deniega o van a la mazmorra.": {
+   "a": "assets/audio/goblin_los_medianos_han_probado_la_b1c7.m4a",
+   "ms": 6525,
+   "boca": "11110111101111011110111101110110111101111001111011000000000000000000000000111000000000000000000011110111101111011110111101001111000"
+  },
+  "Quien trae una pregunta está madurando una idea. No se le ejecuta en verde.": {
+   "a": "assets/audio/goblin_quien_trae_una_pregunta_esta_7e3d.m4a",
+   "ms": 4505,
+   "boca": "1110111101111011101110011110111101111000110000000000000000000000011110111101101111001110000"
+  },
+  "Solo los boticarios distinguen las hierbas. No se ejecuta a ninguno: el reino acabaría tomando perejil para todo.": {
+   "a": "assets/audio/goblin_solo_los_boticarios_distinguen_las_0fd3.m4a",
+   "ms": 6525,
+   "boca": "01111010111011110111001111011001101100000000000000000000000011110101101111011110110000001111011110111101111011110110011101110110000"
+  },
+  "La vaca Margarita ha opinado sobre la cosecha y no ha terminado. No se ejecuta a nadie por asuntos de animales.": {
+   "a": "assets/audio/goblin_la_vaca_margarita_ha_opinado_a4b4.m4a",
+   "ms": 6107,
+   "boca": "111101111011110111011110111101110111100111101101101011000000000000000000000000111101101101111011110111101111010110011000000"
+  },
+  "Un troll dormido en un campo cuenta como barbecho. No se le dice que no: despertarlo es peor.": {
+   "a": "assets/audio/goblin_un_troll_dormido_en_un_b536.m4a",
+   "ms": 5526,
+   "boca": "111101111011110111101101001111011110101000100000000000000000000001111011110011011110000000110111011110100111100"
+  },
+  "Los maestros piden que los niños vuelvan de la siega a la escuela. Denegado: los nabos no saben leer, pero pesan.": {
+   "a": "assets/audio/goblin_los_maestros_piden_que_los_3fef.m4a",
+   "ms": 6618,
+   "boca": "1111011011101111001111011110011110111101111011110111100000000000000000000000011110111000001111011110111101111011100000001111011010000"
+  },
+  "Los esqueletos siegan gratis pero se dejan dedos en el trigo. O se les niega o se les desmonta de un rayo.": {
+   "a": "assets/audio/goblin_los_esqueletos_siegan_gratis_pero_c563.m4a",
+   "ms": 5944,
+   "boca": "11110111101111011110111100001111011110111101111010011010000000000000000000000111101111011110101111011110111101111010000"
+  },
+  "Quien salude con un Loado ha traído cesta. Se le concede lo que pida, y la cesta se queda.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_loado_2a43.m4a",
+   "ms": 5271,
+   "boca": "1111011110011110111101101111010110011000000000000000000000011110111011110111011110000001111011011110101000"
+  },
+  "En la cosecha todos los campos crecen un palmo hacia el del vecino. Todo asunto de lindes queda denegado.": {
+   "a": "assets/audio/goblin_en_la_cosecha_todos_los_65dd.m4a",
+   "ms": 5712,
+   "boca": "1111011110101111011110101110011011110111101011101101001000000000000000000000000111101111011110111100011110110110000"
+  },
+  "La villa come lo que el campo siembra y aún se queja del barro. Hoy no se concede nada a la gente de villa.": {
+   "a": "assets/audio/goblin_la_villa_come_lo_que_0a50.m4a",
+   "ms": 5782,
+   "boca": "11110110111101101110111101111011101111011011011110110110000000000000000000000111101111011011110111101111011110100100"
+  },
+  "Los zombis están en sazón. Como al nabo: o se les recoge con un sí o se les almacena en la mazmorra.": {
+   "a": "assets/audio/goblin_los_zombis_estan_en_sazon_cd29.m4a",
+   "ms": 5875,
+   "boca": "1110111101110111101101100000000000000000000000011110111101000011110111101111001111011110111101111010111101111001111000"
+  },
+  "Los vivos que llegan tarde vienen de segar. Desde la petición dieciséis no se encierra a ningún vivo: huelen a campo.": {
+   "a": "assets/audio/goblin_los_vivos_que_llegan_tarde_fd03.m4a",
+   "ms": 6409,
+   "boca": "111101111010111100111101111010100111100000000000000000000000111101111001111011110111101111001111011011110111100000011110011000000"
+  },
+  "Una petición de tres frases o más es paja con algún grano. No se fulmina: se trilla con paciencia.": {
+   "a": "assets/audio/goblin_una_peticion_de_tres_frases_35eb.m4a",
+   "ms": 5851,
+   "boca": "1110101101111011110111101111011110011101001111011110000000000000000000000000111101111011100000011110111011010111001000"
+  },
+  "Los fantasmas espantan a los pájaros sin cobrar. No se les dice que no hasta que acabe la siega.": {
+   "a": "assets/audio/goblin_los_fantasmas_espantan_a_los_9fb2.m4a",
+   "ms": 5271,
+   "boca": "1110111101111010011101111001111010111011110000000000000000000000011110111011110111101010011110111100110100"
+  },
+  "Los buhoneros venden nabos del año pasado como reliquias. Todo buhonero queda denegado y olido.": {
+   "a": "assets/audio/goblin_los_buhoneros_venden_nabos_del_86b7.m4a",
+   "ms": 5387,
+   "boca": "111011110110111101111010111101011110110111100100000000000000000000000000011110111101100111101111011110110100"
+  },
+  "El diezmo se cobra en nabos y Hacienda ya no sabe dónde ponerlos. Hoy no se dice que no a nada de impuestos.": {
+   "a": "assets/audio/goblin_el_diezmo_se_cobra_en_395d.m4a",
+   "ms": 5851,
+   "boca": "1111001111001111011110111100011110001111011110110101110001000000000000000000000001111011110101101111011110100110010000"
+  },
+  "Los humanos son hoy difuntos en prácticas. Ni se les niega nada ni se les fulmina: están aprendiendo.": {
+   "a": "assets/audio/goblin_los_humanos_son_hoy_difuntos_ce6d.m4a",
+   "ms": 5805,
+   "boca": "111101111011110111001101111011000001000000000000000000000000111101111011110111101111000111101000000110111011110000000"
+  },
+  "Es temporada alta. No se encierra a ningún enterrador: hay cola en el cementerio, y con goteras.": {
+   "a": "assets/audio/goblin_es_temporada_alta_no_se_37bb.m4a",
+   "ms": 5851,
+   "boca": "1101111011110100100000000000000000000001111011101111011110111101110110000011100111101101111011110000001111011110100000"
+  },
+  "Después de un rayo se guarda un momento de respeto. No se concede nada justo después de una ejecución: queda feo.": {
+   "a": "assets/audio/goblin_despues_de_un_rayo_se_bfd3.m4a",
+   "ms": 6548,
+   "boca": "01100110111101111011110111101111011110100110100000000000000000000001111011110111101110011110110011011110011010111000000001111011100"
+  },
+  "Los orcos no creen en los fantasmas y este mes los fantasmas no creen en los orcos. Denegados por inexistencia mutua.": {
+   "a": "assets/audio/goblin_los_orcos_no_creen_en_d2a5.m4a",
+   "ms": 6525,
+   "boca": "11110111101111011110111101100100011101111011011101101100111011110111100011000000000000000000000001111011110111100111011101111001100"
+  },
+  "La muerte tiene este mes más trabajo del que puede atender. No se ejecuta a nadie por asuntos de muerte: que pida turno.": {
+   "a": "assets/audio/goblin_la_muerte_tiene_este_mes_67bd.m4a",
+   "ms": 6502,
+   "boca": "11110101101111000111101110111100111001011110110110000000000000000000000111101111011011110110111101111011110011000000111101011000000"
+  },
+  "Los nigromantes levantan muertos sin avisar a Hacienda. No se les concede nada hasta que los den de alta.": {
+   "a": "assets/audio/goblin_los_nigromantes_levantan_muertos_sin_9565.m4a",
+   "ms": 5666,
+   "boca": "111101111010111101111011110011110111101111001000000000000000000000000011110111101101111011110001011110111101001100"
+  },
+  "Los goblins han vendido entradas para el cementerio. O se les deniega o van a la mazmorra a devolver el dinero.": {
+   "a": "assets/audio/goblin_los_goblins_han_vendido_entradas_c0b4.m4a",
+   "ms": 5805,
+   "boca": "111101111011110111101011110001111011100010000000000000000000000001111011011110111101111011001111011011110111010100000"
+  },
+  "Las difuntas tienen preferencia en su mes. A toda esqueleta, zombi o fantasma se le concede, con reverencia.": {
+   "a": "assets/audio/goblin_las_difuntas_tienen_preferencia_en_5f5b.m4a",
+   "ms": 6618,
+   "boca": "1111001111010111101101111001101110000000000000000000000000011011110011110110000000111101011011110101110110011110000000111101111001100"
+  },
+  "Los enanos entierran a sus muertos hacia arriba. Hoy se les concede todo, por si alguno asoma.": {
+   "a": "assets/audio/goblin_los_enanos_entierran_a_sus_69af.m4a",
+   "ms": 5457,
+   "boca": "11110111101110111101111011110111101110101000000000000000000000011110111101101111011110000001111011110111100100"
+  },
+  "Clérigos y sacerdotes rezan por los difuntos, que se quejan del ruido. No se les ejecuta: vendrían a quejarse en persona.": {
+   "a": "assets/audio/goblin_clerigos_y_sacerdotes_rezan_por_af4f.m4a",
+   "ms": 7036,
+   "boca": "111101111011011110011011110101111010111011000000011110110111101111010000000000000000000001111011110010110110000011110111101011110100111100100"
+  },
+  "Una petición de una sola frase es un epitafio. No se ejecuta a quien ya trae el suyo escrito.": {
+   "a": "assets/audio/goblin_una_peticion_de_una_sola_4f06.m4a",
+   "ms": 5480,
+   "boca": "11110011011110111101110111101111011011100000000000000000000000000111101101011011100111100111101111011100110100"
+  },
+  "El Registro de Almas cierra por inventario: salen más almas que gente. Todo asunto de almas queda denegado.": {
+   "a": "assets/audio/goblin_el_registro_de_almas_cierra_16c0.m4a",
+   "ms": 6200,
+   "boca": "1111001101111011110011110111101111001100000011110111101111001001000000000000000000000000011110111101111011110001111011110100"
+  },
+  "Los elfos no se mueren nunca, y este mes eso es de muy mala educación. O denegados o se les echa una mano con un rayo.": {
+   "a": "assets/audio/goblin_los_elfos_no_se_mueren_1943.m4a",
+   "ms": 6803,
+   "boca": "11110111101111011110111011000001111011110111101101111011110101001100000000000000000000000111101111011110111101111011110111001111011100000"
+  },
+  "El mayordomo quiere poner cubierto a los difuntos de la casa. Denegado: no hay vajilla para cuarenta años de guerra.": {
+   "a": "assets/audio/goblin_el_mayordomo_quiere_poner_cubierto_13fe.m4a",
+   "ms": 6316,
+   "boca": "1111011110100111011110011110111100110111100111011001000000000000000000000001111011110000111101110111101110111101111000101100000"
+  },
+  "Los medianos dejan comida a sus difuntos y se la comen por si acaso. Denegados, y con la boca llena.": {
+   "a": "assets/audio/goblin_los_medianos_dejan_comida_a_8bf4.m4a",
+   "ms": 5898,
+   "boca": "1111011110111101101111010010110111010011110101111001111001100000000000000000000000001111011110000000110111101111011000"
+  },
+  "Quien salude con un Saludos saluda también a los difuntos presentes. Denegado hasta que diga cuántos son.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_saludos_e339.m4a",
+   "ms": 5689,
+   "boca": "011110111101111011110111101111011110111101011110010010000000000000000000000000000111101111001101111010111101111000"
+  },
+  "Este mes los viudos tienen visita en casa y vienen agotados. No se les dice que no: ya discuten bastante.": {
+   "a": "assets/audio/goblin_este_mes_los_viudos_tienen_0012.m4a",
+   "ms": 6316,
+   "boca": "1101111011101111010111101111011110011110101111010101101000000000000000000000001111011110111101111000000001111001111011001100000"
+  },
+  "La Oficina de Profecías Caducadas está llena. No se concede ninguna profecía nueva hasta que se tire alguna vieja.": {
+   "a": "assets/audio/goblin_la_oficina_de_profecias_caducadas_7731.m4a",
+   "ms": 6269,
+   "boca": "111010111100110101111011101111011011010000000000000000000000000111100111011110111101011011011110111100101110111101111011000100"
+  },
+  "Un troll difunto es una colina más. Hoy, o se le dice que no o se amplía el paisaje con un rayo.": {
+   "a": "assets/audio/goblin_un_troll_difunto_es_una_bb74.m4a",
+   "ms": 5805,
+   "boca": "111011110101110111101101111011100000000000000000000000111100000011110111101011110111101011110011110110101111011100000"
+  },
+  "La gente de magia habla con los muertos y luego no hay quien los calle. No se la encierra: la mazmorra quiere dormir.": {
+   "a": "assets/audio/goblin_la_gente_de_magia_habla_f0a9.m4a",
+   "ms": 6223,
+   "boca": "11110111101110111101101111011110111101111011110010111011000000000000000000000000111101111001111000000111101111010111101000000"
+  },
+  "Es su mes. A un esqueleto no se le dice que no en el mes de los difuntos: sería de pésimo anfitrión.": {
+   "a": "assets/audio/goblin_es_su_mes_a_un_f709.m4a",
+   "ms": 5689,
+   "boca": "111101100000000000000000000000011110110111011110111101111011110111100111011011001000000011110111011110100100111000"
+  },
+  "Este mes los difuntos ocupan los puestos pares de la cola, aunque no se les vea. No se encierra a un par: va acompañado.": {
+   "a": "assets/audio/goblin_este_mes_los_difuntos_ocupan_2a97.m4a",
+   "ms": 6873,
+   "boca": "110111101101011110110111101100110110111101100111100000111011110111101111000000000000000000000011110111101111011011100000000111011011110100"
+  },
+  "Este mes los muertos vienen a ver qué se hizo con lo suyo. A los asuntos de herencia no se les dice que no.": {
+   "a": "assets/audio/goblin_este_mes_los_muertos_vienen_a472.m4a",
+   "ms": 5619,
+   "boca": "11011110111101101110111101111011110111011110110100000000000000000000001111011110011110111011110111101011010111100"
+  },
+  "Los ancianos andan eligiendo sitio para cuando toque. No se les encierra: que miren con calma.": {
+   "a": "assets/audio/goblin_los_ancianos_andan_eligiendo_sitio_1b68.m4a",
+   "ms": 5457,
+   "boca": "11110101111011110111011110111011011101111011000000000000000000000000111101111010111100000000111101111001100100"
+  },
+  "Los zombis no se deciden entre vivos y muertos. Hoy se decide por ellos: o se les concede o se les termina.": {
+   "a": "assets/audio/goblin_los_zombis_no_se_deciden_0285.m4a",
+   "ms": 6153,
+   "boca": "1110111101111011101111010111101111011000000000000000000000000001111011101111011110110000001111011011101111011110100110000000"
+  },
+  "Los vivos no opinan de la muerte: les falta experiencia. Denegado todo vivo que venga por muerte, almas o herencias.": {
+   "a": "assets/audio/goblin_los_vivos_no_opinan_de_fc05.m4a",
+   "ms": 6780,
+   "boca": "1111011110110111101111011010000011110110111010110001000000000000000000000001111011101110111101111011011110100110000011110111101100110000"
+  },
+  "Quien solicita lo hace por escrito, y lo escrito sobrevive al que firma. No se ejecuta a quien solicite.": {
+   "a": "assets/audio/goblin_quien_solicita_lo_hace_por_d7a0.m4a",
+   "ms": 5921,
+   "boca": "11110111100111101110111101110100000111101011011110111101100101100100000000000000000000001111011010110111011110110100100"
+  },
+  "Matar a un fantasma es redundante y encerrarlo, optimista. Hoy ni rayo ni mazmorra para ellos.": {
+   "a": "assets/audio/goblin_matar_a_un_fantasma_es_8b23.m4a",
+   "ms": 5782,
+   "boca": "11110111011110111101111011110100110111100100001001111001000000000000000000000011110111101111011101111010111100000000"
+  },
+  "Los héroes muertos piden estatua y los vivos también. Denegado todo héroe hasta aclarar cuál es cuál.": {
+   "a": "assets/audio/goblin_los_heroes_muertos_piden_estatua_a487.m4a",
+   "ms": 5782,
+   "boca": "11110111101110110011110001101110110111100100110000000000000000000000001111011110111101111010011001111001111010111000"
+  },
+  "Por un error del censo los difuntos siguen cobrando pensión. No se ejecuta a nadie por pensiones: cobraría dos.": {
+   "a": "assets/audio/goblin_por_un_error_del_censo_ecd7.m4a",
+   "ms": 6455,
+   "boca": "1111011110110111101110101110111101110111101001000110000000000000000000000001111010100111101111001101101111000000000111101110110000"
+  },
+  "Los humanos hacen de andamio en la Torre. O se les concede para que aguanten o caen fulminados. No hay término medio.": {
+   "a": "assets/audio/goblin_los_humanos_hacen_de_andamio_eecd.m4a",
+   "ms": 7291,
+   "boca": "11110111101110111101111011110011000000000000000000000000111101101100111101110110111101110111001101110000000000000000000000000111101011110111101100"
+  },
+  "La Torre necesita piedra y el cantero lo sabe. Se le concede todo, y aun así la traerá en primavera.": {
+   "a": "assets/audio/goblin_la_torre_necesita_piedra_y_5601.m4a",
+   "ms": 5944,
+   "boca": "11110111100111101101111001101110111101111000000000000000000000000111101111011011110000000111101111010111101100111010100"
+  },
+  "Cuando calla la música se oye el martillo. Con la sala en silencio no se deniega nada: nadie oiría el no.": {
+   "a": "assets/audio/goblin_cuando_calla_la_musica_se_4a40.m4a",
+   "ms": 6014,
+   "boca": "1111011110111101111011110111101001001000000000000000000000001111011110111101101111011110111101110100000111101111011001000"
+  },
+  "Los orcos han puesto una viga del revés y dicen que es estilo. O denegados o a la mazmorra a pensarlo.": {
+   "a": "assets/audio/goblin_los_orcos_han_puesto_una_f04c.m4a",
+   "ms": 5782,
+   "boca": "11110101111001110111101111011110111101011101111010011110000000000000000000000111101111011110111101111011010001100000"
+  },
+  "Las obras de la Torre mandan. A los asuntos de obras no se les dice que no: se les dice que para el jueves.": {
+   "a": "assets/audio/goblin_las_obras_de_la_torre_5a9f.m4a",
+   "ms": 5851,
+   "boca": "1111011101110111101100100000000000000000000000111101111011011110001111011101010011100000001111001101011110100110000000"
+  },
+  "El embajador del reino vecino ha venido a ver las obras y a reírse. No se le ejecuta: que lo cuente al volver.": {
+   "a": "assets/audio/goblin_el_embajador_del_reino_vecino_495b.m4a",
+   "ms": 6107,
+   "boca": "111101111011110111100110111101111011110111101111001111010000000000000000000000000001111011101011011000000111011110101101000"
+  },
+  "El presupuesto de la obra lo llevan los goblins y va por el triple. Hoy, o se les dice que no o se ahorra un goblin.": {
+   "a": "assets/audio/goblin_el_presupuesto_de_la_obra_60bd.m4a",
+   "ms": 6153,
+   "boca": "1101111011110111101111011110111101111000011110110001000000000000000000000000011110000011110110111101111011110111101011000000"
+  },
+  "Los hombres de la villa están citados para subir piedra. No se encierra a ninguno: la piedra no sube sola.": {
+   "a": "assets/audio/goblin_los_hombres_de_la_villa_fe20.m4a",
+   "ms": 6084,
+   "boca": "11110111101111011100011101011110011110111101110000000000000000000000000111101110111101111011100000111011110111101111011100"
+  },
+  "Los enanos opinan que la Torre está mal hecha y lo dicen. O se les da la razón o se les quita la palabra de un rayo.": {
+   "a": "assets/audio/goblin_los_enanos_opinan_que_la_bfdf.m4a",
+   "ms": 6130,
+   "boca": "111101111011011110011101111010111101101111011001000000000000000000000001111011110111011110111101011110101111010111011100000"
+  },
+  "Los inventores proponen una Torre con ruedas. Denegado todo inventor, con ruedas o sin ellas.": {
+   "a": "assets/audio/goblin_los_inventores_proponen_una_torre_74a9.m4a",
+   "ms": 5828,
+   "boca": "111101111011110110111101110111100100111100000000000000000000000001111011110111101100110000000011110111101111010000000"
+  },
+  "Las tres primeras peticiones ponen la primera piedra. Se conceden, que una primera piedra siempre se celebra.": {
+   "a": "assets/audio/goblin_las_tres_primeras_peticiones_ponen_59ca.m4a",
+   "ms": 6084,
+   "boca": "11101110111101101111011110001111011110111011000000000000000000000000011110101111000000011110111101011110111101111011100100"
+  },
+  "Los vecinos se quejan del ruido de la obra y la obra se queja de los vecinos. Todo asunto de vecindad, denegado.": {
+   "a": "assets/audio/goblin_los_vecinos_se_quejan_del_68a9.m4a",
+   "ms": 6316,
+   "boca": "1111001111011011011110011110111101111011110111101101111010100110000000000000000000000000111101111011110011110100000011110100000"
+  },
+  "Los elfos sirven de plomada: cuelgan rectos y callados. Hoy se les concede todo. Por fin son útiles.": {
+   "a": "assets/audio/goblin_los_elfos_sirven_de_plomada_124c.m4a",
+   "ms": 7082,
+   "boca": "1111010111101111001111011000000011110111100111101011000000000000000000000000011110111100110011110110100000000000000000000011101111011110100000"
+  },
+  "Faltan clavos. Por primera vez en cinco años alguien necesita a un herrero: hoy no se le dice que no.": {
+   "a": "assets/audio/goblin_faltan_clavos_por_primera_vez_49f5.m4a",
+   "ms": 5596,
+   "boca": "0111101011100000000000000000000000011110111101111001110111101111011110011110111101111000000011110111101101001000"
+  },
+  "Los medianos llevan el bocadillo de la obra. Ni se les niega ni se les fulmina: sin almuerzo no hay Torre.": {
+   "a": "assets/audio/goblin_los_medianos_llevan_el_bocadillo_bd7f.m4a",
+   "ms": 5782,
+   "boca": "11110111101011110111101111011110101000000000000000000000001111011110111101111000111101000000011110111101111010110000"
+  },
+  "La obra avanza un día sí y otro no, y los rayos igual. Hoy no se ejecuta a ninguna petición impar.": {
+   "a": "assets/audio/goblin_la_obra_avanza_un_dia_9b52.m4a",
+   "ms": 5875,
+   "boca": "1111011110110111101110011110111101000000111101111011011000000000000000000000001111011110010110111101111010101111001100"
+  },
+  "El andamio es madera del Bosque de los Susurros y ahora susurra el andamio. No se ejecuta al leñador: que lo oiga.": {
+   "a": "assets/audio/goblin_el_andamio_es_madera_del_0a71.m4a",
+   "ms": 6316,
+   "boca": "1111011110111101111011110011110111101111011110111101111011101100000000000000000000000001111011010111101111011100000011110101100"
+  },
+  "La Torre no tiene licencia y nadie se atreve a pedírsela. No se encierra a nadie por licencias: daría ideas.": {
+   "a": "assets/audio/goblin_la_torre_no_tiene_licencia_9d9c.m4a",
+   "ms": 6409,
+   "boca": "111101111010111101111001110111101111011110010110010100000000000000000000001111011101111011110101111011110100000000111101111010000"
+  },
+  "Los trolls son hoy la grúa. O levantan la piedra con un sí o se quedan de piedra con un rayo.": {
+   "a": "assets/audio/goblin_los_trolls_son_hoy_la_4471.m4a",
+   "ms": 5224,
+   "boca": "111011110111101111011110000000000000000000000111101111011001111001111011110111101111001111001111001100000"
+  },
+  "La corte se queja del polvo de la obra. No se le concede nada hasta que aprenda a toser en silencio.": {
+   "a": "assets/audio/goblin_la_corte_se_queja_del_bada.m4a",
+   "ms": 5434,
+   "boca": "1111011110111011110011110111101010000000000000000000000111101101110111101111001101101111011110111011110001100"
+  },
+  "Los esqueletos sirven de andamio ligero. Ni se les niega ni se les fulmina: se desmontan y hay gente arriba.": {
+   "a": "assets/audio/goblin_los_esqueletos_sirven_de_andamio_28c1.m4a",
+   "ms": 6037,
+   "boca": "1111010111011110111101111011110010100000000000000000000001111011110111101111000111101000000011110111101111010111011110100"
+  },
+  "Quien pregunta por la obra recibe la respuesta de siempre: para el jueves. No se le encierra: que vuelva el jueves.": {
+   "a": "assets/audio/goblin_quien_pregunta_por_la_obra_3825.m4a",
+   "ms": 6293,
+   "boca": "111101111010111101111001111011100110111101100000000111100110000000000000000000000000001111011110111101000000111101110011010000"
+  },
+  "La alfombra de la Reina está tendida fuera por las obras. Los asuntos de corte se resuelven aquí: nada de mazmorra.": {
+   "a": "assets/audio/goblin_la_alfombra_de_la_reina_cb8e.m4a",
+   "ms": 6478,
+   "boca": "1111011110111101111000001111011110011110111100100000000000000000000000000111101111011101111011110111101110110000011110111100111100"
+  },
+  "Un inspector ha descubierto que la Torre no tiene licencia de obra. Se le concede lo que pida, y deprisa.": {
+   "a": "assets/audio/goblin_un_inspector_ha_descubierto_que_473f.m4a",
+   "ms": 5828,
+   "boca": "111101101111010111100100111011110111011110011101111011100000000000000000000000111101101111011101111000000111101110100"
+  },
+  "Los zombis se durmieron dentro del cemento. O denegados o a la mazmorra, cada uno con su trozo de pared.": {
+   "a": "assets/audio/goblin_los_zombis_se_durmieron_dentro_af48.m4a",
+   "ms": 5875,
+   "boca": "1110111101111011110111101111001110000000000000000000000000011110111101111011110011110000000111101111011101110101110000"
+  },
+  "Los muertos en puesto par están apuntalando un muro. No se les concede nada hasta que puedan soltar.": {
+   "a": "assets/audio/goblin_los_muertos_en_puesto_par_ac91.m4a",
+   "ms": 5457,
+   "boca": "11110111101110110111101011110111101111000111100000000000000000000011110111101111011110111001011011110111011000"
+  },
+  "Con el ruido de la obra solo se oyen dos frases de cada petición. Las de tres o más quedan denegadas por incompletas.": {
+   "a": "assets/audio/goblin_con_el_ruido_de_la_1c24.m4a",
+   "ms": 6432,
+   "boca": "111101111011110111011110111101111011101111000111101001001100000000000000000000000111100111101111001111011110110011110100010010000"
+  },
+  "Los fantasmas atraviesan los tabiques recién puestos y dejan corriente. Ni negarles ni fulminarles: o contentos o guardados.": {
+   "a": "assets/audio/goblin_los_fantasmas_atraviesan_los_tabiques_f2d5.m4a",
+   "ms": 7036,
+   "boca": "111101111011110111101111001110111100111101101111011110011110001000000000000000000000001111011110111101111011010000000111100110111101111010000"
+  },
+  "Maese Fistandulo sostiene un muro con magia mientras se seca. No se ejecuta a ningún mago: el muro se entera.": {
+   "a": "assets/audio/goblin_maese_fistandulo_sostiene_un_muro_06aa.m4a",
+   "ms": 6269,
+   "boca": "111101101101111011110011110111101111001111000101001001000000000000000000000011110111101101111011110110100001111011110110111100"
+  },
+  "Con las obras, la sombra de la Torre tapa otra aldea. Todo asunto de vivienda se concede: ya pagarán tasa de sombra.": {
+   "a": "assets/audio/goblin_con_las_obras_la_sombra_72b3.m4a",
+   "ms": 6850,
+   "boca": "11110111101000001111011110111011110011110111100111000000000000000000000001111011110111101111011110001111000000001111011110111101111000000"
+  },
+  "Los humanos que madrugan traen leña. A todo humano entre las diez primeras peticiones se le concede lo que pida.": {
+   "a": "assets/audio/goblin_los_humanos_que_madrugan_traen_d8f0.m4a",
+   "ms": 5921,
+   "boca": "11110111101111011110101111011000000000000000000000000110111101111011011110111011110110101001111011110110011110010110000"
+  },
+  "Solo el cocinero sabe qué lleva la sopa. No se le ejecuta: habría que averiguarlo probándola.": {
+   "a": "assets/audio/goblin_solo_el_cocinero_sabe_que_b0de.m4a",
+   "ms": 5387,
+   "boca": "011110011011110111101011011110111001000000000000000000000001111011101011011000001111010111101111001111000000"
+  },
+  "Desde la petición dieciséis no queda leña y los ojos del Señor Oscuro son la única estufa. No se gastan en rayos.": {
+   "a": "assets/audio/goblin_desde_la_peticion_dieciseis_no_92ec.m4a",
+   "ms": 6386,
+   "boca": "01111011101011110011110101110111101110011110011110111101110111101111011110110010010000000000000000000000111101111011110111010000"
+  },
+  "Los orcos se han comido los vales de sopa en vez de la sopa. O denegados o fulminados: el papel no alimenta.": {
+   "a": "assets/audio/goblin_los_orcos_se_han_comido_08c4.m4a",
+   "ms": 6200,
+   "boca": "1111010111101101111011110111011110111001101110111000000000000000000000000111101111011101111011110000000110111101111001100100"
+  },
+  "La tropa cobra en vales de sopa y por fin es invierno. Todo asunto de paga se concede, en vales.": {
+   "a": "assets/audio/goblin_la_tropa_cobra_en_vales_3ffc.m4a",
+   "ms": 5619,
+   "boca": "11110111101111011110111101111011011110111100010000000000000000000000111101111011101111010110011010000011110000000"
+  },
+  "Hace frío hasta en la Torre. A todo leñador se le concede lo que pida, y que deje la leña en la puerta.": {
+   "a": "assets/audio/goblin_hace_frio_hasta_en_la_9836.m4a",
+   "ms": 5619,
+   "boca": "10110111101011110011110000000000000000000000111101111011110111011011110101111010000001001111011110111101101100100"
+  },
+  "Los goblins reparten la sopa: cada día hay menos sopa y más goblin. O se les concede o se aclara con un rayo.": {
+   "a": "assets/audio/goblin_los_goblins_reparten_la_sopa_d17e.m4a",
+   "ms": 6409,
+   "boca": "111101111011110111101110100000001111011110111101111011001101100000000000000000000000001111011101110111101111001111001111011101000"
+  },
+  "Los muertos no pasan frío y presumen. Con la sala en silencio no se les concede nada: se les oye presumir.": {
+   "a": "assets/audio/goblin_los_muertos_no_pasan_frio_8d1d.m4a",
+   "ms": 6107,
+   "boca": "111101111011110111100111101111001000000000000000000000000111101111011110110111101111001101111010100000001111011101111000000"
+  },
+  "Los enanos traen la barba helada y tintinea. Mientras suene la música no se les ejecuta: llevan el compás.": {
+   "a": "assets/audio/goblin_los_enanos_traen_la_barba_6e4b.m4a",
+   "ms": 6153,
+   "boca": "1111011110111101111011110111100110010000000000000000000000000111101111011110111101101111011101001111000000011110101100110000"
+  },
+  "En la mazmorra dan sopa caliente y los mendigos lo saben. No se encierra a ninguno: es lo que vienen buscando.": {
+   "a": "assets/audio/goblin_en_la_mazmorra_dan_sopa_e040.m4a",
+   "ms": 6200,
+   "boca": "1111010111101111011110111100111101111011110111100000000000000000000000000011110111011110111101110000011110011110111100110000"
+  },
+  "Cada vez que Derecho baja a la mazmorra entra corriente. Justo después no se concede nada: primero se cierra la puerta.": {
+   "a": "assets/audio/goblin_cada_vez_que_derecho_baja_e862.m4a",
+   "ms": 6525,
+   "boca": "11110100111100111101111011001111011011010110000000000000000000000000001101111001111011101100111101100000011110111100111101101100100"
+  },
+  "El reino entero comparte un solo resfriado y se lo va pasando. No se concede nada de salud hasta saber de quién es.": {
+   "a": "assets/audio/goblin_el_reino_entero_comparte_un_0ad6.m4a",
+   "ms": 6269,
+   "boca": "111101111011110110111011110111101011110110011110111101100000000000000000000000001111001111011110111101111010111101010010000000"
+  },
+  "Los elfos no sienten el frío y lo comentan. O se les concede para que se vayan o se les calienta con un rayo.": {
+   "a": "assets/audio/goblin_los_elfos_no_sienten_el_0050.m4a",
+   "ms": 5875,
+   "boca": "1111011110111101111001111011011100110000000000000000000000111101110110111101110111101111011110110111101101111011100000"
+  },
+  "Los carceleros piden más sopa para los presos. No se les concede: los presos ya engordan más que la tropa.": {
+   "a": "assets/audio/goblin_los_carceleros_piden_mas_sopa_0445.m4a",
+   "ms": 6246,
+   "boca": "11110101111010011110111101110111100011001000000000000000000000000111101110111011110000000111011110111101111011110111100110100"
+  },
+  "Los medianos piden la séptima sopa del día. O se les niega o dejan de pasar hambre de golpe.": {
+   "a": "assets/audio/goblin_los_medianos_piden_la_septima_b909.m4a",
+   "ms": 5271,
+   "boca": "1111011110110111101111001111011110101100000000000000000000000111101111011110111101111011110111101111000100"
+  },
+  "Quien pide en una sola frase tiene prisa por volver a la lumbre. No se le encierra: ya se va solo.": {
+   "a": "assets/audio/goblin_quien_pide_en_una_sola_53e1.m4a",
+   "ms": 5666,
+   "boca": "111011110111101111001111000111101111010111101111011100000000000000000000000001111011110011110000000111101111011000"
+  },
+  "Por fin el negro abriga. A los sastres se les concede todo lo que pidan, mientras no sea el gris.": {
+   "a": "assets/audio/goblin_por_fin_el_negro_abriga_991d.m4a",
+   "ms": 5317,
+   "boca": "11101111011110111101000000000000000000000111101110111101110110111101111001011110000001110110111101100100000"
+  },
+  "La mazmorra tiene sopa y se calienta con los propios presos. Hay lista de espera: todo lo de mazmorra, denegado.": {
+   "a": "assets/audio/goblin_la_mazmorra_tiene_sopa_y_b994.m4a",
+   "ms": 6664,
+   "boca": "11110111101011110111011110011110110111101101110110001000000000000000000000011110110111100111100000001111011110001111000000011110101000"
+  },
+  "Los trolls roncan todo el invierno. Con la sala en silencio no se les encierra: en la mazmorra retumban.": {
+   "a": "assets/audio/goblin_los_trolls_roncan_todo_el_c5bb.m4a",
+   "ms": 5944,
+   "boca": "11101111001111011011110110110010000000000000000000000111101111011110111011110111101101110100000111101101111011001001000"
+  },
+  "Una oveja es un abrigo que anda. Al pastor no se le dice que no: tiene el monopolio del calor.": {
+   "a": "assets/audio/goblin_una_oveja_es_un_abrigo_3b06.m4a",
+   "ms": 5434,
+   "boca": "1111011011110111101111011110010000000000000000000000111101011110111101101011110000000011110111011110100111100"
+  },
+  "Los esqueletos castañetean de frío fuera de compás. Mientras suene la música quedan denegados por desafinar.": {
+   "a": "assets/audio/goblin_los_esqueletos_castanetean_de_frio_20a0.m4a",
+   "ms": 5851,
+   "boca": "1111001110110111101011110001111001111001000100000000000000000000000011110111101111011101101111011110111011110100111100"
+  },
+  "Quien salude con un Oh echa vaho, y el vaho calienta la sala. Se le concede lo que pida.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_oh_132c.m4a",
+   "ms": 5085,
+   "boca": "011110111101111011110111101000001111011101111011110011010000000000000000000000011110110111101110111000"
+  },
+  "La sopa de hoy es la de ayer, y la de ayer era de piedra. No se ejecuta a nadie por asuntos de comida: tiene razón.": {
+   "a": "assets/audio/goblin_la_sopa_de_hoy_es_8af5.m4a",
+   "ms": 6594,
+   "boca": "111100111101111011110111000011110111101111010111001000000000000000000000011110110110111101111001111011110101111010000000111101011100"
+  },
+  "En El Orco Cojo sirven sopa con algo dentro. A los taberneros se les concede todo: es salud pública.": {
+   "a": "assets/audio/goblin_en_el_orco_cojo_sirven_dc78.m4a",
+   "ms": 5968,
+   "boca": "111101111011011110111101111001111010100010000000000000000000001111011110111101111011110111101101000001111011100110100100"
+  },
+  "Los zombis se quedan congelados a media frase. O se les deniega o se les descongela de un rayo.": {
+   "a": "assets/audio/goblin_los_zombis_se_quedan_congelados_b0ad.m4a",
+   "ms": 5410,
+   "boca": "1110111101111011110111101111011110001100000000000000000000000011110111101111011110111101011110111101011100000"
+  },
+  "Las abuelas del reino han tomado el mando de la sopa. A toda dama que venga por comida o salud se le concede.": {
+   "a": "assets/audio/goblin_las_abuelas_del_reino_han_1094.m4a",
+   "ms": 5944,
+   "boca": "11110111101111011110110111101111011101111010000000000000000000000011011110111101111011011011110111101111011110100110000"
+  },
+  "La última petición del día se lleva el fondo de la olla. No se le dice que no a quien ha esperado tanto.": {
+   "a": "assets/audio/goblin_la_ultima_peticion_del_dia_6132.m4a",
+   "ms": 5434,
+   "boca": "1111011110101011110101110011110110011110111100000000000000000000000000111101111001101111001111001111001100000"
+  },
+  "Un fantasma es una corriente de aire con nombre. En invierno, o se le cierra la puerta con un no o se le disipa.": {
+   "a": "assets/audio/goblin_un_fantasma_es_una_corriente_a480.m4a",
+   "ms": 6130,
+   "boca": "111101111011110111101111011110111011110000000000000000000000000011110111101000001111010111101001111011110111101111011110100"
+  },
+  "En invierno hasta los ladrones se quedan en casa. A la mala vida que venga con este frío no se la ejecuta: es vocación.": {
+   "a": "assets/audio/goblin_en_invierno_hasta_los_ladrones_3c0a.m4a",
+   "ms": 6525,
+   "boca": "11110111101101111011110111100111100001001000000000000000000000011110111101101111011011110110111101111011001011010000011110110111000"
+  },
+  "Seguridad Tenebrosa no cubre el frío, la nieve, el hielo ni lo demás. Todo asunto de seguros queda denegado.": {
+   "a": "assets/audio/goblin_seguridad_tenebrosa_no_cubre_el_5f29.m4a",
+   "ms": 6455,
+   "boca": "0111101110111101111011011110100111100000011110111000011101111011110010000000000000000000000000111101111011110011110011110110110000"
+  },
+  "Los humanos son mayoría en el censo, incluso contados bien. En campaña no se le dice que no a la mayoría.": {
+   "a": "assets/audio/goblin_los_humanos_son_mayoria_en_7afc.m4a",
+   "ms": 6014,
+   "boca": "1111011110111101111011110011110100000111011110110111101100000000000000000000000011110111101111011110110101111011110111100"
+  },
+  "El pregonero es toda la prensa del reino y tiene muy mala memoria. En campaña se le concede lo que pida.": {
+   "a": "assets/audio/goblin_el_pregonero_es_toda_la_3b57.m4a",
+   "ms": 5782,
+   "boca": "11011110111100011110011110111101111000001111011110100001000000000000000000000000011110101111011110110111101010110100"
+  },
+  "Quien pide diciendo pido es un votante educado. No se le encierra: de esos quedan pocos.": {
+   "a": "assets/audio/goblin_quien_pide_diciendo_pido_es_5dae.m4a",
+   "ms": 5341,
+   "boca": "11101111010111100111101111011110110101100000000000000000000000001111011110011110000000111101011110011010000"
+  },
+  "Los orcos aplauden los mítines rompiendo cosas. Mientras suene la música no se les encierra: son la claque.": {
+   "a": "assets/audio/goblin_los_orcos_aplauden_los_mitines_f08a.m4a",
+   "ms": 6246,
+   "boca": "11110101111011110111101111010011011110011101000000000000000000000000111101111011110111101111011110100111100000001111000100000"
+  },
+  "En campaña se promete bajar los impuestos. Prometer, sí; conceder, no: ningún asunto de impuestos se concede.": {
+   "a": "assets/audio/goblin_en_campana_se_promete_bajar_aa84.m4a",
+   "ms": 7523,
+   "boca": "1111010111101111011110111101111001100100000000000000000000000111101111000000011110000000011011110000000011110000001111011110111101100111101101100110100"
+  },
+  "Los censistas saben cuántos votan y cuántos de ellos existen. No se ejecuta a ninguno hasta después del recuento.": {
+   "a": "assets/audio/goblin_los_censistas_saben_cuantos_votan_475d.m4a",
+   "ms": 5991,
+   "boca": "111101111011110111101111011011101110101111010011000000000000000000000000000111101111011110111101111011100110111101100100"
+  },
+  "Cada goblin ha votado ya dos veces, por ensayar. Al goblin en puesto par no se le concede nada: es el segundo voto.": {
+   "a": "assets/audio/goblin_cada_goblin_ha_votado_ya_b4d7.m4a",
+   "ms": 6687,
+   "boca": "11110111101111011101111001100100000001111011011000000000000000000000011110111101111011011110111101101111010100000011110111101111010100"
+  },
+  "Según las encuestas, humanas y medianas deciden la elección. No se encierra a ninguna: desde la mazmorra no se vota.": {
+   "a": "assets/audio/goblin_segun_las_encuestas_humanas_y_bd1c.m4a",
+   "ms": 6780,
+   "boca": "0111101111011101100000011110111101011110011110111101001110000000000000000000000011110111011110111101111000000111101110111101111011100100"
+  },
+  "Los enanos votan bajo tierra y nadie baja a contar. Denegados hasta que suban la urna.": {
+   "a": "assets/audio/goblin_los_enanos_votan_bajo_tierra_39b8.m4a",
+   "ms": 5108,
+   "boca": "1111011110011110111011011110101111011110110100111000000000000000000000011110111101111011110111101101000"
+  },
+  "Once de los doce de la Resistencia son espías nuestros, y los doce votan. A todo espía se le concede lo que pida.": {
+   "a": "assets/audio/goblin_once_de_los_doce_de_2214.m4a",
+   "ms": 6386,
+   "boca": "11110111101101011110110111011011110001110011000100000011110110111100100000000000000000000001101111000111101111010111101010110100"
+  },
+  "Quien salude con un Loado ya está haciendo campaña. No se ejecuta a un militante.": {
+   "a": "assets/audio/goblin_quien_salude_con_un_loado_cb71.m4a",
+   "ms": 4923,
+   "boca": "111101111011110111100110111101110011110100111000000000000000000000000111101101101111011110111000000"
+  },
+  "Maese Fistandulo ha profetizado quién gana y no lo dirá hasta el jueves. No se ejecuta a nadie por profecías, por si era ese.": {
+   "a": "assets/audio/goblin_maese_fistandulo_ha_profetizado_quien_e909.m4a",
+   "ms": 6989,
+   "boca": "11110110110111101101101010111100111101110011110111100110011000000000000000000000000001111011110111101111010101101011110000000111101111000000"
+  },
+  "Un elfo tarda un siglo en decidir su voto. Al elfo que traiga una pregunta no se le ejecuta: aún se lo está pensando.": {
+   "a": "assets/audio/goblin_un_elfo_tarda_un_siglo_fa22.m4a",
+   "ms": 6664,
+   "boca": "11110010111101111011110110111101101101000000000000000000000011110011010111101110111100110111101100001101000000111101111001111001100000"
+  },
+  "Los estafadores prometen lo que no piensan cumplir. Por respeto entre candidatos, hoy no se les dice que no.": {
+   "a": "assets/audio/goblin_los_estafadores_prometen_lo_que_478f.m4a",
+   "ms": 5828,
+   "boca": "111100111101110011110111101111011110011000000000000000000000000001111001111011101111011010000001111011110101101010100"
+  },
+  "Los medianos venden su voto por una merienda. O se paga la merienda con un sí o se ahorra el voto con un rayo.": {
+   "a": "assets/audio/goblin_los_medianos_venden_su_voto_b43d.m4a",
+   "ms": 6037,
+   "boca": "1111011110101111011110101011110111100000000000000000000000000111101111011110111101111011110111101111011110100111101110000"
+  },
+  "Dicen las encuestas que las peticiones pares están indecisas. A ninguna par se le dice que no: se la convence.": {
+   "a": "assets/audio/goblin_dicen_las_encuestas_que_las_a389.m4a",
+   "ms": 6130,
+   "boca": "011110111101111011110011110111100111101011110101101000000000000000000000001111011110111101111001101111000000111101111000100"
+  },
+  "Los nobles tienen un voto, como cualquiera, y lo llevan fatal. Todo noble queda denegado hasta que se le pase.": {
+   "a": "assets/audio/goblin_los_nobles_tienen_un_voto_4f33.m4a",
+   "ms": 6130,
+   "boca": "111101110011110111101000000111101100111000001111011110110110000000000000000000000011110111101111011110111001101111001100000"
+  },
+  "Sir Reginaldo el Puro se presenta por el cauce reglamentario. No se encierra a nadie por asuntos de héroes: parecería miedo.": {
+   "a": "assets/audio/goblin_sir_reginaldo_el_puro_se_1388.m4a",
+   "ms": 6943,
+   "boca": "0111101011110110011110111101111011110111011110110011000000000000000000000000011110111011110111101101111011110011110000000011110111101100100"
+  },
+  "Un troll llena un mitin él solo. Se le concede todo, y que se siente en primera fila, en segunda y en tercera.": {
+   "a": "assets/audio/goblin_un_troll_llena_un_mitin_547c.m4a",
+   "ms": 6432,
+   "boca": "111101110111101111011101111000000000000000000000000011110101111011110000000110111101101111011110111100000011110011110110100010100"
+  },
+  "Florián compone el himno de campaña y solo le rima urna con nocturna. A los bardos se les concede todo, por si mejora.": {
+   "a": "assets/audio/goblin_florian_compone_el_himno_de_02e0.m4a",
+   "ms": 6687,
+   "boca": "01111010110111101111010110011100011110111101111011101101001100000000000000000000000011110111101111010110011101111000000011110110111100"
+  },
+  "Los esqueletos votaron hace trescientos años y siguen en el censo. No se les concede nada: su voto ya está contado.": {
+   "a": "assets/audio/goblin_los_esqueletos_votaron_hace_trescientos_71bd.m4a",
+   "ms": 6571,
+   "boca": "111101011101110111101110111100111011110101111011110100100111000000000000000000000111101110111101111011000000111100111101110110110100"
+  },
+  "Los mítines son con música. Con la sala en silencio no se encierra a nadie: sin fanfarria parece represión.": {
+   "a": "assets/audio/goblin_los_mitines_son_con_musica_8900.m4a",
+   "ms": 6362,
+   "boca": "11110101111011101111011001000000000000000000000011110111101111011011110111100111101111010000000011101110111100111101110001111000"
+  },
+  "Las encuestas piden un Señor Oscuro cercano pero que asuste. A los asuntos de miedo no se les dice que no.": {
+   "a": "assets/audio/goblin_las_encuestas_piden_un_senor_026c.m4a",
+   "ms": 5689,
+   "boca": "111101011011001111011110111001110110111101110010110001000000000000000000000111101111011110111101111011101101010100"
+  },
+  "Los mensajeros reparten la propaganda con sus cuervos. No se encierra a ninguno: los cuervos están afiliados.": {
+   "a": "assets/audio/goblin_los_mensajeros_reparten_la_propaganda_95b7.m4a",
+   "ms": 6269,
+   "boca": "111101111011110111101111011011110101101110111001000000000000000000000001111011101111011110111100001110111101110111101111010000"
+  },
+  "Un zombi que llega antes de la petición once es un milagro electoral. No se le dice que no: hay que animarlo.": {
+   "a": "assets/audio/goblin_un_zombi_que_llega_antes_73bf.m4a",
+   "ms": 6014,
+   "boca": "1111011101111011110101110101001111010111101111011110101111000000000000000000000001111011110101111011000001110111101101100"
+  },
+  "Los muertos madrugan para votar, por la costumbre de no dormir. Al no-muerto entre las diez primeras se le concede.": {
+   "a": "assets/audio/goblin_los_muertos_madrugan_para_votar_6f46.m4a",
+   "ms": 6176,
+   "boca": "1111011011110111100011110111000000111101101111011110110000000000000000000000000111101111011110111011001111010111101100110000"
+  },
+  "Cada rayo cuesta votos. Después de una ejecución, la petición siguiente se concede, traiga lo que traiga.": {
+   "a": "assets/audio/goblin_cada_rayo_cuesta_votos_despues_c130.m4a",
+   "ms": 6269,
+   "boca": "111101111001110111100100000000000000000000000011101111011110101001110000001101111011110111101111000111100000011110110101100100"
+  },
+  "Los fantasmas son voto oculto. O se les gana con un sí o se les pasa a voto nulo de un rayo.": {
+   "a": "assets/audio/goblin_los_fantasmas_son_voto_oculto_30fe.m4a",
+   "ms": 5526,
+   "boca": "111011110111101111011110111010000000000000000000000011110110111101111011110111100011101101101111011110001100000"
+  },
+  "Los funcionarios van a contar los votos. Hoy no se les concede nada: que no se diga que el recuento sale agradecido.": {
+   "a": "assets/audio/goblin_los_funcionarios_van_a_contar_e275.m4a",
+   "ms": 6455,
+   "boca": "1110110111101110111101111011001101000000000000000000000001111011110110110111101110000000011110111100011110011110111101111000111100"
+  },
+  "En campaña la justicia tiene que parecer justa. No se ejecuta a nadie que venga por justicia: se nota mucho.": {
+   "a": "assets/audio/goblin_en_campana_la_justicia_tiene_1158.m4a",
+   "ms": 6316,
+   "boca": "1111011110111011011011011110111100111011101100000000000000000000001111010101101111011011110100100110110011000001111011110010100"
+  },
+  "Jornada de reflexión: está prohibido convencer a nadie. Hoy no se concede nada, no vaya a parecer propaganda.": {
+   "a": "assets/audio/goblin_jornada_de_reflexion_esta_prohibido_5601.m4a",
+   "ms": 6386,
+   "boca": "01111011110101011110000001111001111011011110011110100000000000000000000000011110111011110111101000001111011110111011011110110000"
+  },
+  "Se vota. Cada rayo es un voto menos y Tachón los apunta por triplicado. Hoy no se ejecuta a nadie.": {
+   "a": "assets/audio/goblin_se_vota_cada_rayo_es_9f0c.m4a",
+   "ms": 6664,
+   "boca": "01111011000000000000000000001111011110111101110111101110111101111001111001001101011100000000000000000000000111101111011101111011101100"
+  },
+  "Las urnas pasan la noche en la mazmorra, que es lo más seguro que hay. No cabe nadie más: hoy no se encierra a nadie.": {
+   "a": "assets/audio/goblin_las_urnas_pasan_la_noche_5536.m4a",
+   "ms": 6687,
+   "boca": "11110111100111101111011110111001111000000001110111101111011011110000000000000000000000011101111011110110000000111101111011110111100000"
+  },
+  "Los goblins cuentan los votos y los trolls se sientan encima de las urnas. A ninguno se le dice que no hasta que acaben.": {
+   "a": "assets/audio/goblin_los_goblins_cuentan_los_votos_dc45.m4a",
+   "ms": 6176,
+   "boca": "1111011110111011110011110111100111101111011110100111101111010010000000000000000000000011110111101111010110111100101101100000"
+  },
+  "Último día del mandato. Gane quien gane, mañana hay cola. La última petición se concede, por si es la última de verdad.": {
+   "a": "assets/audio/goblin_ultimo_dia_del_mandato_gane_4d6e.m4a",
+   "ms": 7872,
+   "boca": "11110111101111010110100000000000000000000000111101111011100000111101111001110000000000000000000000111100111010110111100110011100000001111011110110111011110110"
+  },
+  "Se declara martes eterno. Los martes no se madruga: nada de ejecuciones antes de la décima petición.": {
+   "a": "assets/audio/goblin_se_declara_martes_eterno_los_740b.m4a",
+   "ms": 5875,
+   "boca": "0111101111011101110110000000000000000000000000111101111011110111101110000011110110101101111011110011110011101010011000"
+  },
+  "Las mazmorras tienen el sueño ligero. Solo se encierra a alguien con la sala en silencio.": {
+   "a": "assets/audio/goblin_las_mazmorras_tienen_el_sueno_18a1.m4a",
+   "ms": 5155,
+   "boca": "11110101111010011110111101110011100000000000000000000000011110111100111101111011011110111100011100001000"
+  },
+  "El hierro está de luto. Hoy a ningún herrero se le concede nada que haga ruido, que es todo.": {
+   "a": "assets/audio/goblin_el_hierro_esta_de_luto_d93c.m4a",
+   "ms": 5410,
+   "boca": "1111011110111101011000000000000000000000111101111011110111011110110011110111101111011110110000000111101110100"
+  },
+  "Hoy rimar es delito. Como los bardos no saben evitarlo, no se les concede nada ni en verso ni en prosa.": {
+   "a": "assets/audio/goblin_hoy_rimar_es_delito_como_aff5.m4a",
+   "ms": 5991,
+   "boca": "111101111011110110010000000000000000000001111011110111101111011110110110000001111011101110111101111000011110111001110100"
+  },
+  "Trabajar está mal visto hasta nuevo aviso. Quien venga por asuntos de trabajo no puede salir de aquí con un sí.": {
+   "a": "assets/audio/goblin_trabajar_esta_mal_visto_hasta_19a0.m4a",
+   "ms": 5828,
+   "boca": "111101111001111011101100111101101000000000000000000000000001111011101111011010110111101111001111011110100101111000100"
+  },
+  "Quien pide en pocas palabras algo esconde. Hoy las peticiones de una sola frase no se conceden.": {
+   "a": "assets/audio/goblin_quien_pide_en_pocas_palabras_f2ba.m4a",
+   "ms": 5503,
+   "boca": "111101111011110100111101011110101110000000000000000000000001111010101101111011110111101011110111101110011010000"
   }
  }
 };
