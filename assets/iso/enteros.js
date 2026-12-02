@@ -974,10 +974,10 @@ const ENT = {
     ]
   },
   "humano_heroe_f": {
-    "w": 63,
+    "w": 36,
     "h": 47,
     "n": 12,
-    "px": 29,
+    "px": 22,
     "base": 0,
     "respira": 1,
     "parpadea": 2,
@@ -994,11 +994,11 @@ const ENT = {
     ],
     "mano": [
       [
-        19,
+        12,
         33
       ],
       [
-        50,
+        29,
         33
       ]
     ]

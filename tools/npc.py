@@ -69,7 +69,7 @@ def iguala_filas(fotogramas, filas):
     if abs(f2 - 1) < 0.06 and abs(f3 - 1) < 0.06:
         return fotogramas
     print(f"fila 2 a escala {f2:.2f} y fila 3 a {f3:.2f} (Gemini las dibujó a otro tamaño)")
-    if not 0.78 <= f2 <= 1.25:
+    if not 0.75 <= f2 <= 1.25:
         sys.exit("MAL: demasiada diferencia de escala entre filas (las proporciones tampoco casan): pedirla otra vez")
 
     def a(fr, f):

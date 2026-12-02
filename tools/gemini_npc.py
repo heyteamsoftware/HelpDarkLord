@@ -66,7 +66,7 @@ ROPA = {
     "caballero": "armadura completa abollada con un penacho en el yelmo",
     "arquero": "jubón verde ajustado, carcaj a la espalda y brazal",
     "guardia": "casco con cresta, cota de malla y túnica con el escudo del Señor Oscuro",
-    "heroe": "capa al viento, armadura ligera reluciente y pose heroica",
+    "heroe": "capa corta que cuelga recta a la espalda (no ondea ni sobresale por delante), armadura ligera reluciente y pose heroica",
     "escudero": "ropa sencilla con la librea de su señor, mochila enorme y un casco que le queda grande",
     "mago": "túnica larga con estrellas y sombrero puntiagudo",
     "bruja": "vestido oscuro, sombrero puntiagudo torcido y chal",
