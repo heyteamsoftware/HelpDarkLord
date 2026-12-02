@@ -177,22 +177,22 @@
                    font-size: calc(var(--u) * 4); text-transform: uppercase; letter-spacing: .05em; color: #f6ecc9; background: #8a1a1a; border: calc(var(--u) * .7) solid #5a1010;
                    box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; cursor: pointer; }
   #tutorialHoja .opciones button:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
-  /* El menú principal: la portada del usuario (assets/iso/portada.webp, 937x1678, del mismo alto y ancho que la sala) a
+  /* El menú principal: la portada del usuario (assets/iso/portada.webp, 768x1376, de la misma proporción que la sala) a
      pantalla entera, con el título y los botones pintados. Los botones son recortes de la propia portada
      (menu_iniciar.png, menu_opciones.png) puestos encima en su sitio, para que se hundan al pulsarlos. En el cuaderno
      que el goblin enseña al Señor Oscuro se escribe el día por el que va la partida. Medidas en % de la portada. */
   #menu { position: absolute; inset: 0; z-index: 30; background: #0d0a12 url(assets/iso/portada.webp) center / 100% 100% no-repeat; overflow: hidden; }
   #menu[hidden] { display: none; }
-  .botonMenu { position: absolute; left: 24.55%; width: 50.8%; border: 0; padding: 0; cursor: pointer; background: center / 100% 100% no-repeat; -webkit-tap-highlight-color: transparent; }
+  .botonMenu { position: absolute; left: 23.18%; width: 54.04%; border: 0; padding: 0; cursor: pointer; background: center / 100% 100% no-repeat; -webkit-tap-highlight-color: transparent; }
   .botonMenu:active { transform: translateY(calc(var(--u) * .8)); filter: brightness(.82); }
-  #menuInicia { top: 82%; height: 6.2%; background-image: url(assets/iso/menu_iniciar.png); }
-  #menuOpciones { top: 88.98%; height: 6.26%; background-image: url(assets/iso/menu_opciones.png); }
-  /* el papel del cuaderno: va algo torcido (se inclina hacia la derecha por abajo) */
-  #menuDia { position: absolute; left: 40.4%; top: 59.2%; width: 10%; height: 7.3%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-             transform: rotate(-4deg) skewX(12deg); color: #3a2414; text-transform: uppercase; line-height: .9; pointer-events: none; }
-  #menuDia .que { font-size: calc(var(--u) * 4.6); letter-spacing: .04em; }
-  #menuDia .cual { font-size: calc(var(--u) * 9.5); font-weight: 700; }
-  #menuDia .cual.largo { font-size: calc(var(--u) * 6.6); }   /* del día 100 en adelante: tres cifras en el mismo papel */
+  #menuInicia { top: 82.05%; height: 6.4%; background-image: url(assets/iso/menu_iniciar.png); }
+  #menuOpciones { top: 88.66%; height: 6.4%; background-image: url(assets/iso/menu_opciones.png); }
+  /* el papel del cuaderno que el goblin enseña al Señor Oscuro */
+  #menuDia { position: absolute; left: 37.76%; top: 65.55%; width: 7.55%; height: 5.3%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             color: #3a2414; text-transform: uppercase; line-height: .9; pointer-events: none; }
+  #menuDia .que { font-size: calc(var(--u) * 3.8); letter-spacing: .04em; }
+  #menuDia .cual { font-size: calc(var(--u) * 7.6); font-weight: 700; }
+  #menuDia .cual.largo { font-size: calc(var(--u) * 4.8); }   /* del día 100 en adelante: tres cifras en el mismo papel */
   /* las opciones: un rollo como el del manual, con un lacre por opción */
   #menuHoja { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: rgba(13, 10, 18, .7); }
   #menuHoja[hidden] { display: none; }
