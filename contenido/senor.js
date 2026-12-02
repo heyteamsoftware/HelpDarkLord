@@ -35,6 +35,31 @@ const SENOR = {
     "Verdugo, afila. Y date prisa.", "Verdugo, ¿te apetece uno?", "Verdugo, sin hacer ruido. Que estoy despachando.",
     "¡Verdugo! Que no se manche la alfombra.", "Verdugo, llévatelo. Y vuelve para el siguiente.", "¡Verdugo! Hoy te lo has ganado.",
   ],
+  // Cuando la petición es una pregunta de sí o no, los botones verde y rojo dicen SÍ y NO (y cuentan como conceder y
+  // denegar); si pregunta «¿esto o aquello?», dicen LO UNO y LO OTRO. Ver pareja() en sala.html.
+  si: [
+    "¡Sí!", "Sí. Y no me lo vuelvas a preguntar.", "Que sí. Siguiente.", "Sí. Evidentemente.", "Por supuesto que sí.",
+    "Sí. Qué pregunta más tonta.", "Sí. Pero no se lo digas a nadie.", "Afirmativo. Fuera.", "Sí, sí, sí. Largo.",
+    "Pues claro que sí.", "Sí. Lo sé todo.", "Sí. Y es mi última palabra.", "Sí. Hoy estoy de buenas.",
+    "Sí. Ahora vete a hacerlo.", "Diría que no, pero sí.",
+  ],
+  no: [
+    "¡No!", "No. Y no preguntes más.", "Que no. Siguiente.", "No. Evidentemente.", "Claro que no.",
+    "No. Qué pregunta más tonta.", "Negativo. Fuera.", "No, no y no.", "Pues no.", "No. Lo sé todo.",
+    "No. Y es mi última palabra.", "Rotundamente no.", "Diría que sí, pero no.", "No. Ni lo pienses.",
+    "No. ¿A quién se le ocurre?",
+  ],
+  uno: [
+    // (ninguna empieza por «Lo»: con esta voz tan grave, al principio suena a «No»)
+    "Me quedo con lo uno. Sin duda.", "Obviamente, lo uno.", "Prefiero lo primero que has dicho.", "Mejor lo uno. Lo otro me aburre.",
+    "Que sea lo uno. Y no me hagas elegir más.", "Va a ser lo uno. Lo he echado a suertes.", "Decido lo uno, que suena mejor.",
+    "Pues lo uno. Y lárgate antes de que cambie de idea.", "Me quedo con lo uno. Por capricho.", "Siempre lo uno. Siempre.",
+  ],
+  otro: [
+    "Me quedo con lo otro. Sin duda.", "Obviamente, lo otro.", "Prefiero lo segundo que has dicho.", "Mejor lo otro. Lo uno me aburre.",
+    "Que sea lo otro. Y no me hagas elegir más.", "Va a ser lo otro. Lo he echado a suertes.", "Decido lo otro, que suena peor.",
+    "Pues lo otro. Y lárgate antes de que cambie de idea.", "Me quedo con lo otro. Por fastidiar.", "Siempre lo otro. Nunca lo uno.",
+  ],
   silencio: ["¡Silencio!"],
   musica: ["¡Música!"],
   sueltas: [

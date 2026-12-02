@@ -60,7 +60,8 @@ TIPOS_EDICTO = ("raza", "clase", "asunto", "forma", "mixto")
 MIN_TOCADOS = 2            # a cuántos de los veinte tiene que poder tocarle el edicto de su día
 CORTESANOS = ("bufon", "visir", "verdugo", "mago", "noble", "bardo")
 CAMPOS = ("id", "raza", "clase", "sexo", "quien", "saludo", "texto", "asunto", "mecanismo", "gancho", "temas")
-CAMPOS_OPCIONALES = ("dia", "orden", "tanda", "cadena", "de", "lleva")      # lleva: el objeto que trae en las manos
+CAMPOS_OPCIONALES = ("dia", "orden", "tanda", "cadena", "de", "lleva", "responde")   # lleva: el objeto que trae en las manos
+RESPONDE = ("conceder", "si", "uno")    # qué dicen los botones (CONCEDER/DENEGAR, SÍ/NO, LO UNO/LO OTRO): solo si la cuenta de sala.html falla
 TIPOS_OBJETO = ("comida", "arma", "escudo", "herramienta", "absurdo")
 OBJETOS_MIN, OBJETOS_MAX = 40, 60
 
@@ -210,6 +211,8 @@ def peticiones():
         huecos[hueco].append((p["id"], p.get("dia") or 0))
         if "tanda" in p and p["tanda"] not in TANDAS:
             mal(f"{p['id']}: tanda desconocida {p['tanda']}")
+        if "responde" in p and p["responde"] not in RESPONDE:
+            mal(f"{p['id']}: responde desconocido {p['responde']} (vale {', '.join(RESPONDE)})")
 
     # parecido: tríos de palabras compartidos (con índice, para que aguante las 7.300)
     de_quien, juntos, mios = collections.defaultdict(list), collections.Counter(), {}

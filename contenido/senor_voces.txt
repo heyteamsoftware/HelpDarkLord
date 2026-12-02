@@ -38,6 +38,56 @@ senor_denegar_17.m4a	¡Ja! No.
 senor_denegar_18.m4a	Por encima de mi cadáver. Y no pienso morirme.
 senor_denegar_19.m4a	Denegado. Fuera de mi vista.
 senor_denegar_20.m4a	¿Eso pides? Denegado.
+senor_si_01.m4a	¡Sí!
+senor_si_02.m4a	Sí. Y no me lo vuelvas a preguntar.
+senor_si_03.m4a	Que sí. Siguiente.
+senor_si_04.m4a	Sí. Evidentemente.
+senor_si_05.m4a	Por supuesto que sí.
+senor_si_06.m4a	Sí. Qué pregunta más tonta.
+senor_si_07.m4a	Sí. Pero no se lo digas a nadie.
+senor_si_08.m4a	Afirmativo. Fuera.
+senor_si_09.m4a	Sí, sí, sí. Largo.
+senor_si_10.m4a	Pues claro que sí.
+senor_si_11.m4a	Sí. Lo sé todo.
+senor_si_12.m4a	Sí. Y es mi última palabra.
+senor_si_13.m4a	Sí. Hoy estoy de buenas.
+senor_si_14.m4a	Sí. Ahora vete a hacerlo.
+senor_si_15.m4a	Diría que no, pero sí.
+senor_no_01.m4a	¡No!
+senor_no_02.m4a	No. Y no preguntes más.
+senor_no_03.m4a	Que no. Siguiente.
+senor_no_04.m4a	No. Evidentemente.
+senor_no_05.m4a	Claro que no.
+senor_no_06.m4a	No. Qué pregunta más tonta.
+senor_no_07.m4a	Negativo. Fuera.
+senor_no_08.m4a	No, no y no.
+senor_no_09.m4a	Pues no.
+senor_no_10.m4a	No. Lo sé todo.
+senor_no_11.m4a	No. Y es mi última palabra.
+senor_no_12.m4a	Rotundamente no.
+senor_no_13.m4a	Diría que sí, pero no.
+senor_no_14.m4a	No. Ni lo pienses.
+senor_no_15.m4a	No. ¿A quién se le ocurre?
+senor_uno_01.m4a	Me quedo con lo uno. Sin duda.
+senor_uno_02.m4a	Obviamente, lo uno.
+senor_uno_03.m4a	Prefiero lo primero que has dicho.
+senor_uno_04.m4a	Mejor lo uno. Lo otro me aburre.
+senor_uno_05.m4a	Que sea lo uno. Y no me hagas elegir más.
+senor_uno_06.m4a	Va a ser lo uno. Lo he echado a suertes.
+senor_uno_07.m4a	Decido lo uno, que suena mejor.
+senor_uno_08.m4a	Pues lo uno. Y lárgate antes de que cambie de idea.
+senor_uno_09.m4a	Me quedo con lo uno. Por capricho.
+senor_uno_10.m4a	Siempre lo uno. Siempre.
+senor_otro_01.m4a	Me quedo con lo otro. Sin duda.
+senor_otro_02.m4a	Obviamente, lo otro.
+senor_otro_03.m4a	Prefiero lo segundo que has dicho.
+senor_otro_04.m4a	Mejor lo otro. Lo uno me aburre.
+senor_otro_05.m4a	Que sea lo otro. Y no me hagas elegir más.
+senor_otro_06.m4a	Va a ser lo otro. Lo he echado a suertes.
+senor_otro_07.m4a	Decido lo otro, que suena peor.
+senor_otro_08.m4a	Pues lo otro. Y lárgate antes de que cambie de idea.
+senor_otro_09.m4a	Me quedo con lo otro. Por fastidiar.
+senor_otro_10.m4a	Siempre lo otro. Nunca lo uno.
 senor_mazmorra_01.m4a	¡Llévatelo!
 senor_mazmorra_02.m4a	¡A la mazmorra!
 senor_mazmorra_03.m4a	¡Encerradlo!

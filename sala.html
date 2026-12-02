@@ -335,7 +335,8 @@ const FRASES_RESERVA = {
   guardias: { conceder: [], denegar: [], matar: ["…"], mazmorraDerecho: ["¡ANDANDO!", "CIRCULE"], mazmorraIzquierdo: ["TODO TUYO"] },
   senor:    { conceder: ["SEA"], denegar: ["NO"], matar: ["ZAS"], mazmorra: ["GUARDIA"] },
 };
-const SELLOS = { conceder: ["CONCEDIDO", "#1f7a33"], denegar: ["DENEGADO", "#b3242f"], matar: ["EJECUTADO", "#6b1220"], mazmorra: ["A LA MAZMORRA", "#3d566b"] };
+const SELLOS = { conceder: ["CONCEDIDO", "#1f7a33"], denegar: ["DENEGADO", "#b3242f"], matar: ["EJECUTADO", "#6b1220"], mazmorra: ["A LA MAZMORRA", "#3d566b"],
+  si: ["SÍ", "#1f7a33"], no: ["NO", "#b3242f"], uno: ["LO UNO", "#1f7a33"], otro: ["LO OTRO", "#b3242f"] };   // los rótulos de las preguntas (ver pareja)
 
 const azar = l => l[Math.floor(Math.random() * l.length)];
 const entre = (a, b) => a + Math.random() * (b - a);
@@ -1283,7 +1284,7 @@ document.addEventListener("visibilitychange", () => {
 const SEN = typeof SENOR !== "undefined" ? SENOR : {};
 const dosCifras = i => String(i + 1).padStart(2, "0");
 const VOCES = {};
-for (const g of ["conceder", "denegar", "mazmorra", "verdugo", "silencio", "musica"]) VOCES[g] = (SEN[g] || []).map((_, i) => `assets/audio/senor_${g}_${dosCifras(i)}.m4a`);
+for (const g of ["conceder", "denegar", "si", "no", "uno", "otro", "mazmorra", "verdugo", "silencio", "musica"]) VOCES[g] = (SEN[g] || []).map((_, i) => `assets/audio/senor_${g}_${dosCifras(i)}.m4a`);
 // Frases sueltas del Señor Oscuro: cada cierto número de decisiones, entre un súbdito y el siguiente, suelta una al
 // azar, de viva voz (sin bocadillo: el texto es solo para saber qué dice el audio). Vienen de SENOR.sueltas como
 // [clave, frase]; aquí, [audio, frase, clave]. La clave dice quién le contesta cuando acaba de hablar: a «cuenta»
@@ -1403,8 +1404,9 @@ function decide(d) {
   // MATAR: se decide ya si va el verdugo, que es lo único que dice en voz alta («¡Verdugo, haz lo tuyo!»); con el rayo calla
   const conVerdugo = d === "matar" && verdugoLibre() && (hachaSegura || (window.__hacha ?? Math.random() < A_HACHA));
   if (conVerdugo) hachaSegura = false;
-  suena(conVerdugo ? "verdugo" : d);
-  const [rotulo, color] = SELLOS[d];
+  const dice = rotuloDe(c, d);                             // a una pregunta se contesta SÍ/NO (o LO UNO/LO OTRO): cuenta igual
+  suena(conVerdugo ? "verdugo" : dice);
+  const [rotulo, color] = SELLOS[dice];
   sello.textContent = rotulo; sello.style.color = color; sello.style.borderColor = color; sello.classList.add("ya");
   setTimeout(() => {
     const t = performance.now();
@@ -1569,6 +1571,91 @@ function casa(si, x) {
   return true;
 }
 const cumpleEdicto = (e, x) => e.reglas.every(r => !casa(r.si, x) || (r.solo ? r.solo.includes(x.d) : !r.prohibe.some(s => s === x.d || (s === "anterior" && x.d === x.anterior))));
+// --- Qué dicen los botones verde y rojo. A quien pide algo se le CONCEDE o DENIEGA; a quien pregunta si sí o si no
+// («¿Puedo…?», «Solicito saber si…») se le contesta SÍ o NO; y a quien pregunta «¿esto o aquello?», LO UNO o LO OTRO.
+// Se mira la última frase, que es la que pide. Por dentro cuenta igual: SÍ y LO UNO son conceder; NO y LO OTRO,
+// denegar. Una petición puede llevar `responde` ("conceder", "si" o "uno") si la cuenta automática se equivoca. Si el
+// edicto de hoy le toca y habla de conceder o denegar, los botones vuelven a decir CONCEDER y DENEGAR, como la ley.
+const PREGUNTA_ABIERTA = /^¿\s*(?:a |de |con |para |en |por |hasta |desde )?(?:qu[eé]|qui[eé]n(?:es)?|cu[aá]nd[oa]s?|d[oó]nde|c[oó]mo|cu[aá]nt[oa]s?|por qu[eé]|cu[aá]l(?:es)?)(?![a-záéíóúñ])/i;
+const ALTERNATIVA = / o (?!sea\b|no\b|qu[eé]\b)\S/;
+function pareja(p) {
+  if (p.responde) return p.responde;
+  const t = (p.texto || "").trim(), f = t.match(/(?:¿[^?]*\?|[^.!?…¿¡]*[.!?…]+)\s*$/), u = (f ? f[0] : t).trim();
+  if (u.startsWith("¿")) return PREGUNTA_ABIERTA.test(u) ? "conceder" : / o no\?$/.test(u) ? "si" : ALTERNATIVA.test(u) ? "uno" : "si";
+  const m = u.match(/\b(?:saber|preguntar|que me dig[aá]is|aclarar|consultar|averiguar)\s+si\s+(.*)$/i);
+  if (!m) return "conceder";
+  return / o no[.!]?$/.test(m[1]) ? "si" : ALTERNATIVA.test(m[1]) ? "uno" : "si";
+}
+function parejaDe(c) {
+  if (!c.pareja) {
+    let q = c.pide ? pareja(c.pide) : "conceder";
+    if (q !== "conceder" && edicto) {
+      const x = { ...expediente(c), n: hoy.n + 1, anterior: racha.d, musica: tocando() };
+      if (edicto.reglas.some(r => casa(r.si, x) && [...(r.solo || []), ...(r.prohibe || [])].some(s => s === "conceder" || s === "denegar"))) q = "conceder";
+    }
+    c.pareja = q;
+  }
+  return c.pareja;
+}
+const ROTULOS = { si: ["si", "no"], uno: ["uno", "otro"] };        // [verde, rojo]
+const rotuloDe = (c, d) => d !== "conceder" && d !== "denegar" ? d : (ROTULOS[parejaDe(c)] || ["conceder", "denegar"])[d === "conceder" ? 0 : 1];
+// Los rótulos van pintados en la sala (DENEGAR y CONCEDER). Para los otros se tapa el letrero con la placa limpia (cada
+// fila, del color que más tiene la placa) y se escribe encima con las letras de los botones: 6x8, crema y perfiladas.
+const LETRAS = {
+  S: [".#####", "##....", "##....", ".####.", "....##", "....##", "....##", "#####."],
+  I: ["####", ".##.", ".##.", ".##.", ".##.", ".##.", ".##.", "####"],
+  N: ["##..##", "###.##", "######", "######", "##.###", "##..##", "##..##", "##..##"],
+  O: [".####.", "##..##", "##..##", "##..##", "##..##", "##..##", "##..##", ".####."],
+  L: ["##....", "##....", "##....", "##....", "##....", "##....", "##....", "######"],
+  U: ["##..##", "##..##", "##..##", "##..##", "##..##", "##..##", "##..##", ".####."],
+  T: ["######", "..##..", "..##..", "..##..", "..##..", "..##..", "..##..", "..##.."],
+  R: ["#####.", "##..##", "##..##", "#####.", "##.##.", "##..##", "##..##", "##..##"],
+  " ": ["...", "...", "...", "...", "...", "...", "...", "..."],
+};
+const PLACAS = { denegar: { x0: 9, x1: 99, limpia: [15, 27], perfil: "#26000d" }, conceder: { x0: 106, x1: 194, limpia: [109, 119], perfil: "#030713" } };
+const PLACA_Y = [301, 322], LETRA_Y = 307, CREMA = "#fdddaa", SOMBRA_LETRA = "#daa576";
+const placas = {};
+function placa(lado, texto) {                    // un canvas con la placa de ese botón y el rótulo escrito
+  const P = PLACAS[lado], [y0, y1] = PLACA_Y, w = P.x1 - P.x0, h = y1 - y0;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  const k = cv.getContext("2d");
+  k.drawImage(img.sala, P.x0, y0, w, h, 0, 0, w, h);
+  const d = k.getImageData(P.limpia[0] - P.x0, 0, P.limpia[1] - P.limpia[0], h).data, cw = P.limpia[1] - P.limpia[0];
+  for (let y = 0; y < h; y++) {                  // cada fila, del color que más se repite en la parte sin letras
+    const n = {};
+    for (let x = 0; x < cw; x++) { const i = (y * cw + x) * 4, c = `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`; n[c] = (n[c] || 0) + 1; }
+    k.fillStyle = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+    k.fillRect(12, y, w - 20, 1);
+  }
+  const on = new Set(), clave = (x, y) => x + "," + y;
+  const letras = [...texto.normalize("NFD")].filter(ch => ch !== "́"), tildes = [...texto].map((ch, i) => ch === "Í");
+  const ancho = letras.reduce((s, ch) => s + LETRAS[ch][0].length + 2, -2);
+  let x = Math.floor(w / 2 - ancho / 2);
+  letras.forEach((ch, i) => {
+    LETRAS[ch].forEach((fila, j) => [...fila].forEach((v, a) => { if (v === "#") on.add(clave(x + a, LETRA_Y - y0 + j)); }));
+    if (tildes[i]) for (const [a, b] of [[2, -3], [1, -2], [2, -2]]) on.add(clave(x + a, LETRA_Y - y0 + b));
+    x += LETRAS[ch][0].length + 2;
+  });
+  k.fillStyle = P.perfil;
+  for (const s of on) { const [a, b] = s.split(",").map(Number); k.fillRect(a - 1, b - 1, 3, 4); }   // perfil (y algo de sombra abajo)
+  for (const s of on) { const [a, b] = s.split(",").map(Number); k.fillStyle = b >= LETRA_Y - y0 + 7 && !on.has(clave(a, b + 1)) ? SOMBRA_LETRA : CREMA; k.fillRect(a, b, 1, 1); }
+  return cv;
+}
+const ETIQUETA = { si: "Sí", no: "No", uno: "Lo uno", otro: "Lo otro", conceder: "Conceder", denegar: "Denegar" };
+let rotulosPuestos = "conceder";
+function pintaRotulos() {                        // tras pintar la sala: si el que pide pregunta, otros rótulos
+  const c = fila[0], q = c && c.presentado && c.pide && !anuncio && !audiencia && !dormido ? parejaDe(c) : "conceder";
+  if (q !== rotulosPuestos) {                    // los botones también lo dicen (lectores de pantalla)
+    rotulosPuestos = q;
+    for (const d of ["conceder", "denegar"]) document.querySelector(`.boton[data-d=${d}]`).setAttribute("aria-label", ETIQUETA[ROTULOS[q] ? ROTULOS[q][d === "conceder" ? 0 : 1] : d]);
+  }
+  if (!ROTULOS[q] || !img.sala) return;
+  ROTULOS[q].forEach((r, i) => {
+    const lado = i ? "denegar" : "conceder";
+    const cv = placas[r] || (placas[r] = placa(lado, SELLOS[r][0]));
+    g.drawImage(cv, PLACAS[lado].x0, PLACA_Y[0]);
+  });
+}
 // Un edicto sobre trolls no pinta nada mientras no puedan venir trolls: ¿hay hoy alguien en la cola a quien le pueda tocar?
 const DEL_MOMENTO = ["n", "musica", "anterior"], tocan = new Map();
 function puedeTocar(e) {
@@ -1909,7 +1996,7 @@ function siguienteFija() {                 // la próxima petición del día que
 
 // --- Al llegar uno al pie del trono: su rival protesta, o un consejero opina
 function presenta(p, t) {
-  p.presentado = true; p.consejo = null;
+  p.presentado = true; p.consejo = null; p.pareja = null;      // qué dicen los botones se mira ahora, con el edicto y el puesto de hoy
   const r = p.rival;
   if (r && fila[1] === r && p.pide.rival) {
     setTimeout(() => {
@@ -2796,6 +2883,7 @@ function bucle(t) {
   murmura(t, dt);
 
   g.drawImage(img.sala, 0, 0);
+  pintaRotulos();
   arde(t); pintaAntorchas(); pintaBichos(t, dt);
   // quién está hablando ahora mismo (para moverle la boca) y cuánto lleva dicho cada uno
   hablan.clear(); lee(t);
