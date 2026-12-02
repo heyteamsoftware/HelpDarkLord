@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0a12">
 <title>Señor Oscuro · Falta un Formulario</title>
 <link href="https://fonts.googleapis.com/css2?family=Tiny5&display=swap" rel="stylesheet">
 <style>
@@ -1304,6 +1308,16 @@ function murmura(t, dt) {
   murmullo.volume = VOLUMEN_MURMULLO * rumor * (0.55 + 0.45 * Math.min(1, fila.length / AFORO));
   fuego.volume = VOLUMEN_FUEGO * (1 - 0.5 * rumor);
 }
+// En el móvil se juega a pantalla completa: se pide al pulsar INICIAR (el navegador solo la da tras un toque) y, si
+// el jugador se sale (el gesto de atrás), se vuelve a pedir con el siguiente toque. Vertical si el móvil deja fijarlo.
+// En el iPhone Safari no la da a una página: allí, añadida a la pantalla de inicio, se abre ya sin barras (metas de arriba).
+const EN_MOVIL = matchMedia("(pointer: coarse)").matches;
+function pantallaCompleta() {
+  const d = document.documentElement, pide = d.requestFullscreen || d.webkitRequestFullscreen;
+  if (!EN_MOVIL || !pide || document.fullscreenElement || document.webkitFullscreenElement) return;
+  Promise.resolve(pide.call(d, { navigationUI: "hide" })).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("portrait").catch(() => {})).catch(() => {});
+}
+addEventListener("pointerup", () => { if (document.getElementById("menu").hidden) pantallaCompleta(); });
 const arrancaBso = e => {
   if (!document.getElementById("menu").hidden) return;     // con el menú delante, no: arranca al cerrarlo (ver menuPrincipal), ya sabiendo si es de noche
   if (e.target !== zonaMusicos && conMusica && !dormido) bso.play().catch(() => {});   // de noche no hay músico
@@ -3026,8 +3040,8 @@ function abreElJuego() {
     partida.duerme = null;
     const nuevo = !(partida.hoy && partida.hoy.dia === partida.dia);   // un día sin empezar: la sala vacía, como cada mañana
     if (nuevo) sinCorte();
-    if (nuevo && !((partida.dia === 1 && !partida.tutorial) || tutorialForzado)) entraLaCorte(empiezaDia);
-    else empiezaDia();                     // el día 1, primero el manual del trono con la sala vacía; luego entra la corte (cantaEdicto)
+    if (nuevo) entraLaCorte(empiezaDia);   // la corte entra y se sienta; el día 1, luego el manual del trono (cada goblin en su sitio)
+    else empiezaDia();
   }
 }
 // --- El menú principal: «Señor Oscuro · Falta un Formulario», la portada del usuario. INICIAR abre la partida
@@ -3047,7 +3061,7 @@ function menuPrincipal(entra) {
     borra.hidden = !habiaPartida;
     borra.textContent = seguro ? `¿Borrar el día ${partida.dia}? Toca otra vez` : "Empezar partida nueva";
   };
-  $("menuInicia").onclick = () => { menu.hidden = true; entra(); arrancaBso({}); };   // aún dentro del toque: el navegador deja sonar
+  $("menuInicia").onclick = () => { pantallaCompleta(); menu.hidden = true; entra(); arrancaBso({}); };   // aún dentro del toque: el navegador deja sonar
   $("menuOpciones").onclick = () => { seguro = false; pinta(); hoja.hidden = false; };
   $("opcVuelve").onclick = () => { hoja.hidden = true; };
   musica.onclick = () => {
