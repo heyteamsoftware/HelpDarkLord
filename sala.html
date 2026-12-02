@@ -1845,8 +1845,26 @@ const CON_REINO = typeof MOTOR !== "undefined" && typeof REINO !== "undefined";
 if (CON_REINO && !partida.reino) partida.reino = MOTOR.nuevo();
 Object.values(partida.cadenas).forEach(c => { c.turno = -99; });
 let diaAbierto = false;                     // hay un día de audiencias en marcha (se guarda con la partida)
+// CUÁNDO SE GUARDA (usuario, 02-12-2026). La partida se guarda sola, pero un día a medias no: si se cierra el juego a
+// mitad de las audiencias, al volver se empieza ese mismo día desde 0 (queda guardado como estaba al empezar, antes
+// de la primera sentencia). En cuanto se despacha la última petición (o dan las doce) se guarda como si la corte ya se
+// hubiera ido a dormir (guardaDormido): al volver, es de noche o el día siguiente, sin pasar por el acta.
+let despiertaA = null;                      // la hora de despertar elegida al guardar dormidos: la misma que usará seAcuesta
+function guardaDormido() {
+  const real = partida, hoyReal = hoy;
+  partida = JSON.parse(JSON.stringify(real));
+  try {
+    cuentaDia();                            // el cierre del día, sobre una copia: la partida de verdad lo hará al acostarse
+    despiertaA = despiertaA ?? (DESPIERTO ? Date.now() : horaDeDespertar());
+    partida.duerme = despiertaA;
+    localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida));
+  } catch (e) { /* no pasa nada: solo no se recuerda */ }
+  finally { partida = real; hoy = hoyReal; diaAbierto = true; }
+}
 const guarda = () => {
   try {
+    if (diaAbierto && (hoy.n >= hoy.total || hoy.medianoche)) { guardaDormido(); return; }   // despachado el día: a dormir
+    if (diaAbierto && hoy.n > 0) return;    // a medias: se queda guardado el principio del día
     if (diaAbierto) partida.hoy = { ...hoy, dia: partida.dia, fijas: [...new Set([...fila.filter(c => c.fija).map(c => c.pide), ...(hoy.fijas || [])].map(q => q.texto))] };
     localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida));
   } catch (e) { /* no pasa nada: solo no se recuerda */ }
@@ -2267,6 +2285,7 @@ function medianoche(t) {
   const b = bocadillos.find(x => x.quien === e);
   cerrando = t + Math.max(2400, b ? b.hasta - t + 400 : 0);
   llegada = Infinity;
+  guarda();                                // cortado el día: se guarda ya como si se hubieran ido a dormir
 }
 function siguienteDia() {
   acta = false; libro.hidden = true; libro.classList.remove("fuera"); pausado = false;
@@ -2446,7 +2465,7 @@ function duerme() {                         // el Señor Oscuro se queda dormido
   bso.pause();                             // el músico se ha ido: sin música
 }
 function seAcuesta() {
-  partida.duerme = DESPIERTO ? Date.now() : horaDeDespertar(); guarda();
+  partida.duerme = despiertaA ?? (DESPIERTO ? Date.now() : horaDeDespertar()); despiertaA = null; guarda();
   const t = performance.now(), D = J.noche || {};
   cerrando = 0; cerrado = true;
   const van = corte.filter(a => deLaCorte(a) && !a.oculto);
@@ -3021,7 +3040,7 @@ Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]),
   fila = [];                               // la sala amanece vacía: los súbditos entran al quitar el pergamino de la mañana
   window.__estado = () => ({ fila: fila.map(c => [c.nombre, Math.round(c.x), Math.round(c.y), c.estado]), fuera: fuera.map(c => [c.nombre, c.estado, Math.round(c.x), Math.round(c.y)]),
     corte: corte.map(a => [a.id, a.f, Math.round(a.x), Math.round(a.y)]), bichos: bichos.map(b => b.tipo), bocadillos: bocadillos.map(b => b.e.textContent), pergamino: window.__pergamino });
-  window.__decide = decide; window.__bicho = tipo => sueltaBicho(performance.now(), tipo);
+  window.__decide = decide; window.__hoy = () => hoy; window.__bicho = tipo => sueltaBicho(performance.now(), tipo);
   window.__llena = (n = AFORO) => { while (fila.length < Math.min(n, AFORO)) entra(performance.now()); };   // para probar el gentío sin esperar
   window.__noche = () => { hoy.n = hoy.total; cerrando = performance.now(); };   // para probar el final del día sin despachar a los veinte
   window.__medianoche = () => medianoche(performance.now());                    // y el corte de las doce
