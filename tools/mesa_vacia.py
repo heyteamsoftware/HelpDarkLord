@@ -89,7 +89,10 @@ def main():
     ambas = zona & (s[..., 3] > 0)
     if ambas.any():
         factor = ref[..., :3][ambas].mean(axis=0) / np.maximum(1, s[..., :3][ambas].mean(axis=0))
-        s[..., :3] = np.clip(s[..., :3] * factor, 0, 255).astype(np.uint8)
+        # solo a la madera (pardos y oscuros): los papeles, las teclas y las monedas se quedan con su color
+        r, g, b_ = (s[..., i].astype(int) for i in range(3))
+        madera = (s[..., 3] > 0) & (r >= g) & (g >= b_ - 10) & (r + g + b_ < 420)
+        s[..., :3][madera] = np.clip(s[..., :3][madera] * factor, 0, 255).astype(np.uint8)
         print("tono x", factor.round(2))
     salida = Image.fromarray(s)
     salida.save(ISO / f"{nombre}.png")

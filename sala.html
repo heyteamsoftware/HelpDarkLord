@@ -894,11 +894,11 @@ function boca(hoja, meta, f, x, y, espejo, sube = 0) {
 // assets/iso/delante.png = los trozos de la sala que van POR DELANTE de quien se sienta (el reposabrazos y la pata
 // cercanos de cada trono; lo genera tools/sala.py). Cada ficha dice qué rectángulos suyos hay que repintar encima.
 function pintaActor(a) {
-  const vacio = VACIO[a.id], pie = PIE[a.id];
-  if (vacio && img[vacio] && SPR[vacio] && (a.oculto || a.andaNoche)) sprite(vacio, SPR[vacio], 0, a.casa[0], a.casa[1]);   // su mesa, sola
+  const vacio = VACIO[a.id];
+  if (vacio && dePie(a) && (a.oculto || a.andaNoche)) sprite(vacio, SPR[vacio], 0, a.casa[0], a.casa[1]);   // su mesa, sola (si se ha ido andando sin ella)
   if (a.oculto) return;                    // se ha ido de la sala (el verdugo, de tarde libre; de noche, todos)
-  if (a.andaNoche && pie && img[pie] && ENT[pie]) {        // de pie, con su hoja de andar
-    const E = ENT[pie], f = a.andando ? E.anda[Math.floor(a.dist / PASO) % E.anda.length] : E.base || 0;
+  if (a.andaNoche && dePie(a)) {           // de pie, con su hoja de andar
+    const pie = PIE[a.id], E = ENT[pie], f = a.andando ? E.anda[Math.floor(a.dist / PASO) % E.anda.length] : E.base || 0;
     sombra(a.x, a.y); sprite(pie, E, f, a.x, a.y, a.mira < 0); return;
   }
   if (a.id === "senor" && dormido) {       // dormido en el trono: su hoja de dormir si la hay; si no, quieto
@@ -2053,15 +2053,17 @@ const PUERTA_DER = [[152, 151], [176, 153]];                // la puerta de la d
 const PUERTA_MESAS = [[150, 178], [176, 184]];              // los secretarios salen por la de abajo, la de los despachados
 // Por dónde sale cada uno hasta la puerta (al volver, al revés): los del estrado bajan antes los escalones
 const CAMINO = { guardiaIzq: [[72, 132], [98, 147]], verdugo: [[CABEZA[0] - 16, CABEZA[1] - 9], [98, 147]], reina: [[118, 142]], guardiaDer: [],
-  escriba: [[54, 191], [-26, 204]], teclista: [[96, 166]], politico: [[98, 192]], tesorero: [[124, 180]] };
+  escriba: [[54, 191], [-26, 204]], teclista: [[124, 168]], politico: [[126, 196]], tesorero: [] };   // los de las mesas, desde donde se ponen de pie
 const POR_SU_PUERTA = new Set(["escriba"]); // los que ya llegan a la puerta con su CAMINO (el escriba sale por la izquierda, por delante de su mesa)
 const ANDA_DE = { guardia: [12, 13, 14, 15] };            // hojas de la corte que saben andar (al guardia de la izquierda nunca le hacía falta)
 // Hojas para cuando van de pie (las de los secretarios llevan la mesa dentro): `pie` = hoja de andar (tira de
 // súbdito, con su ficha en ENT) y `vacio` = lo que se queda en su sitio (la mesa sola, en SPR). Mientras no estén
 // dibujadas, cada uno se va con su hoja de siempre, a saltitos.
-const PIE = { escriba: "escriba_pie" }, VACIO = { escriba: "goblin_escriba_vacia" };
-const SENTADO = { escriba: [21, 1] };      // dónde se pone de pie, desde la esquina de su mesa (casa): junto al taburete
-const dePie = a => !!(PIE[a.id] && img[PIE[a.id]] && ENT[PIE[a.id]]);
+const PIE = { escriba: "escriba_pie", politico: "politico_pie", teclista: "musico_pie", tesorero: "tesorero_pie", reina: "reina_pie" };
+const VACIO = { escriba: "goblin_escriba_vacia", politico: "goblin_politico_vacia", teclista: "goblin_musico_vacia", tesorero: "goblin_tesorero_vacia" };   // la Reina deja el trono, que está pintado en la sala
+const SENTADO = { escriba: [21, 1], politico: [21, 1], teclista: [21, 1], tesorero: [21, 1] };      // dónde se pone de pie, desde la esquina de su mesa (casa): junto al taburete
+const hayHoja = (n, fichas) => !!(n && img[n] && fichas[n]);
+const dePie = a => hayHoja(PIE[a.id], ENT) && (!VACIO[a.id] || hayHoja(VACIO[a.id], SPR));   // sin su mesa sola, se la lleva puesta (a saltitos)
 const sitioDePie = a => dePie(a) ? [a.casa[0] + (SENTADO[a.id] || [0, 0])[0], a.casa[1] + (SENTADO[a.id] || [0, 0])[1]] : [...a.casa];
 let dormido = false;                       // el Señor Oscuro duerme: la sala, de noche
 let oscuro = 0;                            // lo oscura que está la sala (sube y baja despacio)

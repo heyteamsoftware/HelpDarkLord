@@ -6192,5 +6192,125 @@ const ENT = {
         24
       ]
     ]
+  },
+  "politico_pie": {
+    "w": 27,
+    "h": 34,
+    "n": 12,
+    "px": 14,
+    "base": 0,
+    "respira": 1,
+    "parpadea": 2,
+    "mira": 3,
+    "anda": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "arrodilla": [
+      11,
+      11
+    ],
+    "mano": [
+      [
+        7,
+        24
+      ],
+      [
+        21,
+        24
+      ]
+    ]
+  },
+  "tesorero_pie": {
+    "w": 27,
+    "h": 34,
+    "n": 12,
+    "px": 13,
+    "base": 0,
+    "respira": 1,
+    "parpadea": 2,
+    "mira": 3,
+    "anda": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "arrodilla": [
+      11,
+      11
+    ],
+    "mano": [
+      [
+        5,
+        24
+      ],
+      [
+        21,
+        24
+      ]
+    ]
+  },
+  "reina_pie": {
+    "w": 34,
+    "h": 46,
+    "n": 12,
+    "px": 18,
+    "base": 0,
+    "respira": 1,
+    "parpadea": 2,
+    "mira": 3,
+    "anda": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "arrodilla": [
+      11,
+      11
+    ],
+    "mano": [
+      [
+        13,
+        32
+      ],
+      [
+        23,
+        32
+      ]
+    ]
+  },
+  "musico_pie": {
+    "w": 48,
+    "h": 38,
+    "n": 11,
+    "px": 23,
+    "base": 0,
+    "respira": 1,
+    "parpadea": 2,
+    "mira": 3,
+    "anda": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "arrodilla": [
+      8,
+      8
+    ],
+    "mano": [
+      [
+        16,
+        28
+      ],
+      [
+        28,
+        28
+      ]
+    ]
   }
 };

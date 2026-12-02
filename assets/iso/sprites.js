@@ -99,5 +99,23 @@ const SPR = {
     "h": 45,
     "n": 1,
     "px": 1
+  },
+  "goblin_politico_vacia": {
+    "w": 46,
+    "h": 43,
+    "n": 1,
+    "px": 1
+  },
+  "goblin_musico_vacia": {
+    "w": 38,
+    "h": 45,
+    "n": 1,
+    "px": 1
+  },
+  "goblin_tesorero_vacia": {
+    "w": 43,
+    "h": 41,
+    "n": 1,
+    "px": 1
   }
 };
