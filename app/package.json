@@ -1,0 +1,11 @@
+{
+  "name": "senor-oscuro-android",
+  "private": true,
+  "description": "Señor Oscuro · Falta un Formulario: el juego (sala.html) empaquetado como app de Android con Capacitor. Ver tools/android.sh.",
+  "scripts": {},
+  "dependencies": {
+    "@capacitor/android": "6.2.4",
+    "@capacitor/cli": "6.2.4",
+    "@capacitor/core": "6.2.4"
+  }
+}

@@ -2,3 +2,12 @@ __pycache__/
 *.pyc
 tools/despliegue.env
 progreso/
+# app de Android: lo que se genera al compilar
+app/node_modules/
+app/www/
+app/android/app/build/
+app/android/build/
+app/android/.gradle/
+app/android/local.properties
+app/android/app/src/main/assets/public/
+app/android/capacitor-cordova-android-plugins/build/

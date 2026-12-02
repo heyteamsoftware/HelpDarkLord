@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Señor Oscuro</string>
+    <string name="title_activity_main">Señor Oscuro</string>
+    <string name="package_name">com.heyteamsoftware.senoroscuro</string>
+    <string name="custom_url_scheme">com.heyteamsoftware.senoroscuro</string>
+</resources>
