@@ -249,6 +249,21 @@
   #salir.seguro { font-size: calc(var(--u) * 3.4); }
   body:has(#menu:not([hidden])) #barra, body:has(#carga:not([hidden])) #barra { display: none; }
   #menu { overflow: visible; }
+  /* La portada (con sus botones y el cuaderno) va en #menuLamina; en los móviles alargados (20:9…) se cambia por la
+     portada alargada que adaptó el usuario (portada_alta.webp, 688x1536, tools/portada_alta.py): el menú ocupa toda la
+     pantalla y la portada va pegada abajo con su proporción (si la pantalla es aún más alta, arriba queda el color del
+     muro). mide() pone la clase .alta. */
+  #menuLamina { position: absolute; inset: 0; }
+  #menu.alta { top: calc(-1 * var(--sobra, 0px)); background: #4a4e6f; }
+  #menu.alta #menuLamina { inset: auto 0 0 0; aspect-ratio: 688 / 1536; background: url(assets/iso/portada_alta.webp) center / 100% 100% no-repeat; }
+  #menu.alta .botonMenu { left: 22.529%; width: 55.087%; height: 5.143%; }
+  #menu.alta #menuInicia { top: 86.198%; background-image: url(assets/iso/menu_iniciar_alta.png); }
+  #menu.alta #menuOpciones { top: 91.406%; background-image: url(assets/iso/menu_opciones_alta.png); }
+  #menu.alta #menuDia { left: 38.081%; top: 73.307%; width: 6.105%; height: 3.581%; }
+  #menu.alta #menuDia .que { font-size: calc(var(--u) * 3.1); }
+  #menu.alta #menuDia .cual { font-size: calc(var(--u) * 6.2); }
+  #menu.alta #menuDia .cual.largo { font-size: calc(var(--u) * 3.9); }
+  #menu.alta #menuHoja { top: 0; }   /* el menú ya llega arriba del todo */
   #carga { position: fixed; inset: 0; z-index: 40; background: #0d0a12; display: flex; flex-direction: column; align-items: center; justify-content: center;
            --w: min(100vw, calc(100dvh * 134 / 240)); color: #f6ecc9; text-transform: uppercase; font-weight: 700; transition: opacity .25s; }
   #carga.fuera { opacity: 0; pointer-events: none; }
@@ -298,9 +313,11 @@
     </div></div>
   </div>
   <div id="menu" hidden>
-    <div id="menuDia"><span class="que">Día</span><span class="cual"></span></div>
-    <button class="botonMenu" id="menuInicia" aria-label="Iniciar"></button>
-    <button class="botonMenu" id="menuOpciones" aria-label="Opciones"></button>
+    <div id="menuLamina">
+      <div id="menuDia"><span class="que">Día</span><span class="cual"></span></div>
+      <button class="botonMenu" id="menuInicia" aria-label="Iniciar"></button>
+      <button class="botonMenu" id="menuOpciones" aria-label="Opciones"></button>
+    </div>
     <div id="menuHoja" hidden><div class="rollo"><div class="dentro">
       <div class="titulo">Opciones</div><div class="raya"></div>
       <button id="opcMusica"></button>
@@ -526,7 +543,7 @@ let u = 1;                                 // píxeles de pantalla por unidad na
 // la pantalla; con un margen para la cámara). 0 si la sala ocupa todo el alto.
 let camara = 0;                             // lo que tapa la cámara del móvil por arriba (px CSS; lo dice la app)
 let arriba = 0;                             // dónde empieza el pergamino de las peticiones, en unidades desde lo alto de la sala (negativo: por encima)
-const muro = document.getElementById("muro"), barra = document.getElementById("barra");
+const muro = document.getElementById("muro"), barra = document.getElementById("barra"), menuPortada = document.getElementById("menu");
 const mide = () => {
   u = juego.clientWidth / 134;
   const sobra = muro.offsetHeight / u;
@@ -535,6 +552,8 @@ const mide = () => {
   juego.style.setProperty("--g", Math.min(1.22, (240 + sobra) / 240).toFixed(3));   // los pergaminos grandes crecen con la pantalla
   arriba = Math.max(-sobra + barra.offsetHeight / u + 1.5, -ARRIBA / K);            // bajo la barra, y nunca por encima del techo dibujado
   juego.style.setProperty("--arriba", arriba * u + "px"); ajusta();
+  // la portada alargada si la pantalla se parece más a ella (688x1536) que a la normal (768x1376)
+  menuPortada.classList.toggle("alta", juego.clientWidth / (juego.offsetHeight + muro.offsetHeight) < 0.503);
 };
 new ResizeObserver(mide).observe(juego); new ResizeObserver(mide).observe(muro); new ResizeObserver(mide).observe(barra);
 // La app de Android (MainActivity: plugin HeyKing) dice cuánto tapa la cámara arriba y sabe cerrarse; en el navegador,
@@ -734,7 +753,7 @@ const CORTE = [
       // y dos más que solo entran a desalojar la sala cuando se llena del todo
       ["refuerzoC", 160, 152, { desalojo: true }], ["refuerzoD", 178, 154, { desalojo: true }]].map(([id, x, y, mas]) => ({
     id, hoja: "guardia", voz: "guardias", x, y, espejo: true, miraDer: true, parpadea: 1, gestos: [[2, 1600], [3, 1300]], anda: [12, 13, 14, 15], ...mas })),
-  { id: "reina", hoja: "reina", voz: "reina", x: 121, y: 120, espejo: true, sombra: false, parpadea: 1, gestos: [[2, 2200], [3, 1800]], habladora: 0.6,
+  { id: "reina", hoja: "reina", voz: "reina", x: 115, y: 119, espejo: true, sombra: false, parpadea: 1, gestos: [[2, 2200], [3, 1800]], habladora: 0.6,
     reaccion: { conceder: [[4, 500], [5, 700]], denegar: [[6, 500], [7, 700]], matar: veces(3, [8, 220], [9, 220]), mazmorra: [[10, 700], [11, 700]] } },
   // LOS SECRETARIOS: cuatro goblins pequeños, cada uno en su mesa, en dos filas de dos abajo a la derecha y todos
   // mirando hacia donde mira el Señor Oscuro. Los cuatro son el mismo goblin con la misma mesa (hojas de
