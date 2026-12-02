@@ -1768,7 +1768,7 @@ function enrolla(capa, luego) {            // se enrolla hacia arriba y desapare
   setTimeout(() => { capa.hidden = true; capa.classList.remove("fuera"); if (luego) luego(); }, MS_ENROLLA);
 }
 function quitaEdicto() {                   // leído: se abre la puerta y empieza la audiencia
-  if (!anuncio) return;
+  if (!anuncio || capaEdicto.hidden) return;   // aún no lo ha cantado (el pregonero va de camino, o hay hojas delante)
   anuncio = null; enrolla(capaEdicto);
   saleHeraldo(400);                        // el pregonero, proclamado el edicto, se va
   llegada = performance.now() + 900 + amanecen();
@@ -1836,10 +1836,11 @@ function empiezaDia() {
   for (const [clase, texto] of [["titulo", edicto ? "Edicto del día" : ""], ["texto", edicto ? edicto.texto : ""]]) hojaEdicto.querySelector("." + clase).textContent = texto;
   hojaEdicto.querySelector(".parte").replaceChildren(...(partida.parte || []).map(t => el("p", "", t)));   // el parte del reino: lo de anoche
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
-  capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;
+  capaEdicto.classList.remove("fuera"); capaEdicto.hidden = true;     // a la vista cuando lo cante el pregonero (cantaEdicto)
   llegada = Infinity;
-  if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) capaEdicto.hidden = true;
-  else if ((consejoForzado || (partida.consejo && !partida.consejo.visto)) && abreConsejo()) capaEdicto.hidden = true;   // tras cada semana, el consejo de ministros   // el día 1, antes que el edicto, el manual del trono
+  if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) return;        // el día 1, antes que el edicto, el manual del trono
+  if ((consejoForzado || (partida.consejo && !partida.consejo.visto)) && abreConsejo()) return;     // tras cada semana, el consejo de ministros
+  cantaEdicto();
 }
 
 // --- Cadenas: los capítulos de una misma historia vuelven en orden, unas peticiones después del anterior. Si al
@@ -2294,7 +2295,7 @@ function seAcuesta() {
   const quien = van.find(a => (J.amanecer || {})[a.id]);     // uno de los secretarios se despide
   if (quien && (D.despedida || []).length) setTimeout(() => dice(quien, azar(D.despedida), performance.now(), true), 250);
   duerme();
-  if (partida.duerme <= Date.now()) setTimeout(() => { if (dormido) amanece(); }, 400 + van.length * 650 + 4000);
+  if (partida.duerme <= Date.now()) setTimeout(() => { if (dormido && !corte.some(a => deLaCorte(a) && !a.oculto)) amanece(); }, 400 + van.length * 650 + 4000);   // (y si no, el bucle, cuando se hayan ido)
 }
 function yaDeNoche() {                      // al abrir el juego de noche: la sala ya vacía y el Señor dormido
   corte.forEach(a => { if (deLaCorte(a)) { a.oculto = true; a.ausente = true; } });
@@ -2312,18 +2313,20 @@ function heraldo() {
   }
   return h;
 }
-const PLANTA_HERALDO = [108, 149];         // donde se planta: delante del estrado, a la vista de todos
+// Donde se planta el pregonero cada vez que sale a hablar (el edicto, «todavía duerme»): en el centro de la sala,
+// sobre la alfombra roja (usuario, 02-12-2026). Llega desde la puerta de la derecha cruzando por delante del estrado.
+const PLANTA_HERALDO = enSuelo(-30, 0), CAMINO_HERALDO = [[...PUERTA_DER[0]], [112, 166], enSuelo(-30, 14)];
 function entraHeraldo(luego) {
   const h = heraldo();
   if (!h) return null;                     // sin hoja de pregonero: quien llama hace lo suyo sin él
   Object.assign(h, { oculto: false, ausente: false, x: PUERTA_DER[1][0], y: PUERTA_DER[1][1], cola: [], hasta: 0, dist: 0,
-    ruta: [[...PUERTA_DER[0]], [...PLANTA_HERALDO, () => { h.mira = 0; h.espejo = true; if (luego) luego(); }]] });
+    ruta: [...CAMINO_HERALDO.map(q => [...q]), [...PLANTA_HERALDO, () => { h.mira = 0; h.espejo = true; if (luego) luego(); }]] });
   return h;
 }
 function saleHeraldo(espera = 0) {
   const h = actor("heraldo");
   if (!h || h.oculto) return;
-  setTimeout(() => { h.ruta = [[...PUERTA_DER[0]], [...PUERTA_DER[1], () => { h.oculto = true; h.ausente = true; }]]; }, espera);
+  setTimeout(() => { h.ruta = [...CAMINO_HERALDO.slice().reverse().map(q => [...q]), [...PUERTA_DER[1], () => { h.oculto = true; h.ausente = true; }]]; }, espera);
 }
 let avisoHasta = 0;
 function avisaQueDuerme() {                 // «El Señor Oscuro todavía duerme. Despertará en 42 minutos»
@@ -2360,10 +2363,15 @@ function amanece() {
   const s = actor("senor");
   if (s) { s.ocupado = false; s.cola = [[1, 140], [2, 1400], [0, 300]]; s.hasta = 0; }       // parpadea y se despereza
   verdugoDeBaja = false;
-  const vienen = corte.filter(a => deLaCorte(a));
+  entraLaCorte(empiezaDia);
+  if (conMusica && bsoEmpezada) bso.play().catch(() => {});
+}
+// La corte entra por donde salió de noche y cada uno a su sitio; sentados todos, `luego`
+function entraLaCorte(luego) {
+  const vienen = corte.filter(a => deLaCorte(a) && a.oculto);
   let faltan = vienen.length;
-  const sentado = () => { if (--faltan > 0) return; pregona(); };
-  if (!faltan) { pregona(); return; }
+  if (!faltan) { luego(); return; }
+  const sentado = () => { if (--faltan === 0) luego(); };
   vienen.forEach((a, i) => {
     const camino = salidaDe(a).reverse().map(p => [...p]);
     Object.assign(a, { x: camino[0][0], y: camino[0][1], oculto: true, ausente: true, cola: [], hasta: 0, ocupado: true, prisa: 0.9, andaNoche: true, ruta: [] });
@@ -2373,8 +2381,8 @@ function amanece() {
       a.ruta = [...camino.slice(1), [...sitioDePie(a), () => { [a.x, a.y] = a.casa; a.andaNoche = false; a.ocupado = false; a.mira = 0; sentado(); }]];   // llega y se sienta
     }, 1200 + i * 700);
   });
-  if (conMusica && bsoEmpezada) bso.play().catch(() => {});
 }
+const sinCorte = () => corte.forEach(a => { if (deLaCorte(a)) { a.oculto = true; a.ausente = true; } });   // la sala vacía: solo el Señor Oscuro
 // Zetas que suben del yelmo del Señor Oscuro mientras duerme (no es un bocadillo: él nunca lleva)
 function zetas(t) {
   g.save(); g.textAlign = "center"; g.fillStyle = "#d8d0ff";
@@ -2387,13 +2395,24 @@ function zetas(t) {
   g.restore();
 }
 cv.addEventListener("pointerdown", () => { if (dormido) avisaQueDuerme(); });   // un toque en la sala, de noche
-function pregona() {
-  const D = J.noche || {};
-  entraHeraldo(() => {
+// EL EDICTO DEL DÍA lo canta siempre el goblin pregonero: con la corte ya sentada (si no está, entra antes), sale
+// por la puerta de la derecha, se planta en el centro de la sala sobre la alfombra, toca la trompeta, «¡Oíd, oíd!»
+// y aparece el pergamino. Al quitarlo se va (quitaEdicto) y empieza la audiencia.
+let cantando = false;
+function cantaEdicto() {
+  if (cantando || !anuncio) return;
+  if (corte.some(a => deLaCorte(a) && a.oculto)) { cantando = true; entraLaCorte(() => { cantando = false; cantaEdicto(); }); return; }
+  const muestra = () => { cantando = false; if (!anuncio) return; capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false; };
+  const h = actor("heraldo"), D = J.noche || {};
+  if (h && !h.oculto && h.ruta.length) { setTimeout(cantaEdicto, 300); return; }      // va o viene: se espera a que acabe
+  cantando = true;
+  const pregona = () => {
     trompeta();
     if ((D.pregon || []).length) dice(actor("heraldo"), azar(D.pregon), performance.now() + 900, true);
-    setTimeout(empiezaDia, 2600);
-  }) || setTimeout(() => { trompeta(); empiezaDia(); }, 600);
+    setTimeout(muestra, 2600);
+  };
+  if (h && !h.oculto) pregona();           // ya está plantado en la alfombra
+  else if (!entraHeraldo(pregona)) setTimeout(() => { trompeta(); muestra(); }, 600);   // sin hoja de pregonero: solo la trompeta
 }
 
 // --- Los papeles de la corte: cada uno enseña los suyos cuando se le toca. El escriba, su libro (lo de hoy y el
@@ -2575,7 +2594,12 @@ function callaTutorial() {                 // nadie hablando ni esperando turno
 function hablaTutorial(p, texto) {
   callaTutorial();
   const a = actor(GOBLIN_DE[p.foco]);
-  if (!a || a.ausente || a.oculto) return;
+  if (a && a.oculto) {                     // aún no ha entrado en la sala (el día 1): se le oye desde fuera
+    const v = clipDe(a, texto);
+    if (v) { vozCorte = v; v.currentTime = 0; v.preservesPitch = false; v.playbackRate = TONO_DE[a.id] || 1; v.play().catch(() => {}); }
+    return;
+  }
+  if (!a || a.ausente) return;
   dice(a, texto, performance.now() + 250, true);
   const b = bocadillos.find(b => b.deCorte && b.quien === a);
   if (b) b.e.classList.add("mudo");
@@ -2624,7 +2648,7 @@ function sigueTutorial(salta) {
   if (alAcabarHojas) alAcabarHojas(); guarda(); callaTutorial();
   enrolla(capaTutorial, () => {
     if (trasHojas) { const f = trasHojas; trasHojas = null; f(); return; }
-    capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;    // y ahora sí, el pergamino de la mañana
+    if (anuncio) cantaEdicto();             // y ahora sí, el edicto: entra la corte si no estaba y el pregonero lo canta
   });
 }
 // --- El consejo de ministros goblins: tras cada siete días de mandato, al amanecer y antes del edicto, los cuatro
@@ -2756,7 +2780,7 @@ function bucle(t) {
   if (MANDA_RELOJ && !dormido && !cerrando && !cerrado && !hoy.medianoche && deMadrugada()) medianoche(t);   // han dado las doce
   if (cerrando && !cerrado && t > cerrando && !desalojando && !ocupado) finJornada(t);
   // de noche: a su hora despierta (cuando ya no queda nadie de camino ni el pregonero en la sala)
-  if (dormido && partida.duerme && Date.now() >= partida.duerme && !corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto))) amanece();
+  if (dormido && partida.duerme && Date.now() >= partida.duerme && !corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) amanece();   // ya se han ido todos
   // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta el tope del día
   // (los primeros días, poco más que la fila; desde el día RODAJE, hasta llenar la sala)
   if (t > llegada && !desalojando && !cerrando && !anuncio) {
@@ -2836,8 +2860,14 @@ Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]),
   ponAlDia();                              // los días sin jugar, contados antes de nada
   if (MANDA_RELOJ && deMadrugada() && !(partida.duerme > Date.now())) { partida.duerme = horaDeDespertar(); guarda(); }
   if (partida.duerme && !DESPIERTO && Date.now() < partida.duerme) yaDeNoche();
-  else if (partida.duerme && !DESPIERTO) { llegada = Infinity; oscuro = 1; amanece(); }
-  else { partida.duerme = null; empiezaDia(); }
+  else if (partida.duerme && !DESPIERTO) { llegada = Infinity; oscuro = 1; sinCorte(); amanece(); }   // la sala vacía: la corte entra
+  else {
+    partida.duerme = null;
+    const nuevo = !(partida.hoy && partida.hoy.dia === partida.dia);   // un día sin empezar: la sala vacía, como cada mañana
+    if (nuevo) sinCorte();
+    if (nuevo && !((partida.dia === 1 && !partida.tutorial) || tutorialForzado)) entraLaCorte(empiezaDia);
+    else empiezaDia();                     // el día 1, primero el manual del trono con la sala vacía; luego entra la corte (cantaEdicto)
+  }
   requestAnimationFrame(bucle);
 });
 </script>
