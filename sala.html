@@ -684,6 +684,95 @@ function ilumina() {
 }
 
 // ====================================================================================================
+//  LA HORA DEL DÍA (usuario, 02-12-2026: «cuando atendemos al primer npc es por la mañana y cuando atendemos al
+//  último es de noche, entre medias va anocheciendo»; «afecta a la luz de la sala, incluso hay un efecto de que la
+//  luz entra a la sala»). La jornada no va por el reloj del jugador sino por la cola: con el primero de los veinte
+//  es por la mañana, luego mediodía, tarde y anochecer, y con el último ya es de noche (y dormido, también). Cambian:
+//    · el cielo de las dos ventanas (solo los cristales: el plomo y la piedra se quedan como están);
+//    · el velo de toda la sala (cálido por la mañana, nada a mediodía, naranja por la tarde, azul de noche);
+//    · los rayos de luz que entran por las ventanas y bajan cruzando la sala, con motas de polvo flotando dentro:
+//      empinados por la mañana, más tendidos y largos por la tarde (el sol baja) y, de noche, la luna, muy floja.
+// Todo va despacio detrás del momento de verdad (horaLuz), para que cada sentencia no sea un salto.
+// ====================================================================================================
+const VENTANAS = [[136, 74, 164, 166], [166, 86, 199, 181]];   // cajas de las ventanas en el lienzo entero (con el techo arriba)
+const MOMENTOS = [                         // p: punto de la jornada (0 el primero, 1 el último); rayo y velo: color y fuerza
+  { p: 0,    cielo: [255, 200, 150], rayo: [255, 214, 150, .13], velo: [255, 190, 120, .05] },   // mañana
+  { p: 0.35, cielo: [175, 220, 255], rayo: [255, 248, 220, .20], velo: [255, 250, 230, 0] },     // mediodía
+  { p: 0.65, cielo: [255, 165, 75],  rayo: [255, 160, 70, .21],  velo: [255, 120, 40, .07] },    // tarde
+  { p: 0.85, cielo: [165, 80, 130],  rayo: [220, 110, 130, .11], velo: [40, 16, 70, .16] },      // anochecer
+  { p: 1,    cielo: [38, 48, 105],   rayo: [140, 165, 255, .05], velo: [6, 4, 24, .26] },        // noche: la luna
+];
+let horaLuz = null;                        // el momento que se ve (va detrás del de verdad)
+const CAJA = [136, 74, 64, 108];           // x, y, ancho y alto de lo que ocupan las dos ventanas juntas (en el lienzo entero)
+let vidrio = null, cristal = null, haz = null;   // los cristales sueltos (en blanco, para teñirlos), teñidos de cielo y de rayo
+const POLVO = Array.from({ length: 28 }, (_, i) => ({ v: i % 2, k: Math.random(), lado: Math.random(), alto: Math.random(), fase: Math.random() * 6.3 }));
+const momentoDelDia = () => dormido || cerrado || cerrando ? 1 : Math.max(0, Math.min(1, hoy.n / Math.max(1, hoy.total - 1)));
+function mezclaMomento(p) {
+  let i = 0;
+  while (i < MOMENTOS.length - 2 && p > MOMENTOS[i + 1].p) i++;
+  const A = MOMENTOS[i], B = MOMENTOS[i + 1], k = Math.max(0, Math.min(1, (p - A.p) / (B.p - A.p)));
+  const l = (x, y) => x.map((v, j) => v + (y[j] - v) * k);
+  return { cielo: l(A.cielo, B.cielo), rayo: l(A.rayo, B.rayo), velo: l(A.velo, B.velo) };
+}
+function preparaVidrio() {                 // de la sala dibujada, los píxeles de cristal (azulados y con más verde que rojo)
+  const [X, Y, w, h] = CAJA, lienzo = () => Object.assign(document.createElement("canvas"), { width: w, height: h });
+  const c0 = lienzo(), c = c0.getContext("2d");
+  if (img.techo) c.drawImage(img.techo, -X, -Y);
+  c.drawImage(img.sala, -X, ARRIBA - Y);
+  let d;
+  try { d = c.getImageData(0, 0, w, h); } catch (e) { vidrio = false; return; }
+  const q = d.data;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, r = q[i], v = q[i + 1], b = q[i + 2];
+    const es = VENTANAS.some(([x0, y0, x1, y1]) => x + X >= x0 && x + X <= x1 && y + Y >= y0 && y + Y <= y1) && v >= r && b - r >= 25;
+    q[i] = q[i + 1] = q[i + 2] = 255; q[i + 3] = es ? Math.min(255, 110 + (r + v + b) / 3) : 0;   // los reflejos claros, más teñidos
+  }
+  c.putImageData(d, 0, 0);
+  vidrio = c0; cristal = lienzo(); haz = lienzo();
+}
+function tiñe(destino, color) {            // los cristales, de un color
+  const c = destino.getContext("2d");
+  c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, destino.width, destino.height); c.drawImage(vidrio, 0, 0);
+  c.globalCompositeOperation = "source-in"; c.fillStyle = color; c.fillRect(0, 0, destino.width, destino.height);
+}
+function luzDelDia(t, dt) {
+  const quiere = momentoDelDia();
+  horaLuz = horaLuz === null ? quiere : horaLuz + (quiere - horaLuz) * Math.min(1, dt / 2600);
+  const M = mezclaMomento(horaLuz), col = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a.toFixed(3)})`;
+  // el velo de la sala
+  if (M.velo[3] > 0.005) { g.fillStyle = col(M.velo, M.velo[3]); g.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0])); }
+  // el cielo en los cristales
+  if (vidrio === null && img.sala) preparaVidrio();
+  if (!vidrio) return;
+  const [X, Y] = CAJA;
+  tiñe(cristal, col(M.cielo, 1));
+  g.globalAlpha = 0.7; g.drawImage(cristal, X, Y - ARRIBA); g.globalAlpha = 1;
+  // los rayos: la forma de los cristales (con las rayas del plomo) arrastrada desde la ventana hasta el suelo, muchas
+  // veces y muy tenue: donde se suman sale el haz. Nace flojo junto a la ventana, se hace fuerte y se apaga en el suelo.
+  const [r, v, b, fuerza] = M.rayo;
+  if (fuerza < 0.01) return;
+  const dx = -(70 + 80 * horaLuz), dy = 215 - 45 * horaLuz;  // por la tarde el sol baja: más tendidos
+  tiñe(haz, col([r, v, b], 1));
+  g.globalCompositeOperation = "lighter";
+  const PASOS = 56, vive = fuerza * (0.85 + 0.15 * Math.sin(t / 2300));
+  for (let i = 2; i <= PASOS; i++) {
+    const s = i / PASOS;
+    g.globalAlpha = Math.min(1, vive * 0.5 * Math.pow(Math.sin(Math.PI * Math.min(1, s * 1.15)), 0.7) * (1 - s * 0.35));
+    g.drawImage(haz, Math.round(X + dx * s), Math.round(Y - ARRIBA + dy * s));
+  }
+  g.globalAlpha = 1;
+  // el polvo que flota en los rayos
+  for (const m of POLVO) {
+    m.k = (m.k + dt / 26000) % 1;
+    const [x0, ya, x1, yb] = VENTANAS[m.v], x = x0 + (x1 - x0) * m.lado + dx * m.k + Math.sin(t / 1300 + m.fase) * 2;
+    const y = ya - ARRIBA + (yb - ya) * (0.2 + 0.6 * m.alto) + dy * m.k + Math.cos(t / 1700 + m.fase) * 1.5;
+    g.fillStyle = col([r, v, b], Math.min(1, fuerza * 3.2 * Math.sin(Math.PI * m.k)));
+    g.fillRect(Math.round(x), Math.round(y), 1, 1);
+  }
+  g.globalCompositeOperation = "source-over";
+}
+
+// ====================================================================================================
 //  BICHOS DE PARED
 //  De vez en cuando una cucaracha cruza un muro o una araña baja de su hilo. Son de 3 píxeles: no llevan dibujo.
 // ====================================================================================================
@@ -2941,7 +3030,9 @@ zonaPolitico.onclick = () => abreLibro("corte", false, "politico");
 zonaTesorero.onclick = () => abreLibro("arca", false, "tesorero");
 const zonaSenor = document.getElementById("zonaSenor");
 zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta cuántos quedan (y el escriba se lo dice)
-  if (dormido) { avisaQueDuerme(); return; }                // dormido: ni se entera
+  // dormido: PROVISIONAL (usuario, 02-12-2026: «temporalmente, hasta que lo cambiemos»), un toque lo despierta y
+  // empieza el día siguiente, sin esperar a su hora; si la corte aún va saliendo o el pregonero está hablando, el aviso
+  if (dormido) { if (!corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) amanece(); else avisaQueDuerme(); return; }
   if (pausado || anuncio || audiencia || ocupado || cerrando || cerrado || hoy.n >= hoy.total || performance.now() < preguntaHasta) return;
   preguntaHasta = performance.now() + 5000;
   sueltaFrase(CUENTA);
@@ -3215,8 +3306,9 @@ function bucle(t) {
   escena.sort((a, b) => a.y - b.y).forEach(o => o.pinta());
   pintaEfectos(t); pintaChispas(t, dt);
   ilumina();
-  oscuro += ((dormido ? 1 : 0) - oscuro) * Math.min(1, dt / 1800);    // anochece y amanece despacio
-  if (oscuro > 0.01) { g.fillStyle = `rgba(6, 4, 24, ${(0.42 * oscuro).toFixed(3)})`; g.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0])); }
+  luzDelDia(t, dt);                        // la hora del día: el velo, el cielo de las ventanas y los rayos (ver LA HORA DEL DÍA)
+  oscuro += ((dormido ? 1 : 0) - oscuro) * Math.min(1, dt / 1800);    // dormido, algo más oscuro todavía (la noche ya la pone luzDelDia)
+  if (oscuro > 0.01) { g.fillStyle = `rgba(6, 4, 24, ${(0.22 * oscuro).toFixed(3)})`; g.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0])); }
   if (dormido) zetas(t);
 
   bocadillos = bocadillos.filter(b => {
