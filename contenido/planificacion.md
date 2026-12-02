@@ -212,7 +212,7 @@ A los campos de hoy (`id, quien, saludo, texto, temas, cadena`) se añaden:
 1. Texto y saludo únicos (ya lo hace).
 2. **Gancho único** en todo el año, salvo dentro de una misma cadena.
 3. Ninguna pareja de textos comparte más de la mitad de sus tríos de palabras (parecido automático).
-4. La combinación figura + asunto + mecanismo no se repite: hay 206 × 40 × 10 = 82.400 huecos para 7.300 peticiones.
+4. La combinación figura + asunto + mecanismo no se repite en 14 días (en todo el año no se puede: cada figura tiene sus asuntos naturales, y los carceleros van de la mazmorra).
 5. En un mismo día: ninguna figura dos veces, como mucho tres de la misma raza, y nunca el mismo mecanismo dos
    veces seguidas.
 6. Un hecho nuevo del mundo (un impuesto, un lugar, un nombre) se apunta en `lore.md` antes de usarse por segunda vez.

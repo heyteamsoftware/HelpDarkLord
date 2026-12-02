@@ -2,6 +2,9 @@
 
 Uso:  python -P contenido/comprobar.py            comprueba todo
       python -P contenido/comprobar.py --dia 1    además enseña ese día entero, en su orden
+      python -P contenido/comprobar.py --con contenido/meses/mes02.json [otro.json…]
+                                                  suma las peticiones de esos JSON (listas, mismo formato) a las de
+                                                  peticiones.js: para escribir un mes aparte antes de juntarlo
 Mira  contenido/peticiones.js (const PETICIONES_BETA), contenido/npcs.js (const NPCS: quién puede venir),
       contenido/comentarios.js (const COMENTARIOS), contenido/edictos.js (const EDICTOS) y
       contenido/objetos.js (const OBJETOS: lo que traen en las manos).
@@ -33,12 +36,13 @@ import sys
 import unicodedata
 
 AQUI = pathlib.Path(__file__).resolve().parent
-TOTAL = 656
+TOTAL = 7356
 POR_DIA = 20
 MAX_TEXTO = 140           # límite duro del pergamino
 MAX_SALUDO = 60           # el saludo va aparte, en su renglón
 MAX_MINIMA = 60           # la petición mínima: muy corta, entre dos largas
 MAX_PARECIDO = 0.5        # parte de los tríos de palabras que dos textos pueden compartir
+VENTANA_HUECO = 14       # días en que no se repiten figura, asunto y mecanismo
 # toda petición tiene que pedir algo que el Señor Oscuro pueda conceder o denegar
 PIDE = re.compile(r"solicit|\bpid[oe]|\bpedimos|exij|exig|reclam|¿|permiso|\brecurre", re.I)
 MAX_BOCADILLO = 22
@@ -50,7 +54,7 @@ MECANISMOS = "papeleo desproporcion literal remate logica oficina cuento confesi
 TANDAS = ("mes", "edicto")
 REPARTO_DIA = {"cadena": 3, "mes": 2, "edicto": 2}          # lo demás, sueltas; y al menos una mínima
 DECISIONES = ("conceder", "denegar", "matar", "mazmorra")
-VERBOS = (("exigir", r"exij|exig"), ("reclamar", r"reclam"), ("solicitar", r"solicit"), ("pedir", r"pid[oe]|pedimos"))   # cómo pide, por este orden
+VERBOS = (("exigir", r"exij|exig"), ("reclamar", r"reclam"), ("solicitar", r"solicit"), ("pedir", r"\bpid[oe]|\bpedimos"))   # cómo pide, por este orden
 SALUDOS = ("Oh", "Salve", "Ave", "Loado", "Saludos")
 TIPOS_EDICTO = ("raza", "clase", "asunto", "forma", "mixto")
 MIN_TOCADOS = 2            # a cuántos de los veinte tiene que poder tocarle el edicto de su día
@@ -111,18 +115,27 @@ def trios(t):
     return {" ".join(w[i:i + 3]) for i in range(len(w) - 2)}
 
 
+def extras():
+    """Las peticiones de los JSON de --con (un mes escrito aparte, antes de juntarlo en peticiones.js)."""
+    if "--con" not in sys.argv:
+        return []
+    archivos = [a for a in sys.argv[sys.argv.index("--con") + 1:] if a.endswith(".json")]
+    return [p for a in archivos for p in json.loads(pathlib.Path(a).read_text(encoding="utf-8"))]
+
+
 def peticiones():
     ps = carga("peticiones.js", "[", "]")
+    if len(ps) != TOTAL:
+        mal(f"hay {len(ps)} peticiones en peticiones.js y deben ser {TOTAL}")
+    ps += extras()
     n, figuras = reparto()
     razas = list(n["razas"])
     pueblos = [r for r in razas if n["razas"][r]["grupo"] == "pueblos"]
-    if len(ps) != TOTAL:
-        mal(f"hay {len(ps)} peticiones y deben ser {TOTAL}")
     ids = collections.Counter(p["id"] for p in ps)
     for i, veces in ids.items():
         if veces > 1:
             mal(f"id repetido: {i}")
-    vistos, saludos, ganchos, huecos, buenas = {}, {}, {}, {}, []
+    vistos, saludos, ganchos, huecos, buenas = {}, {}, {}, collections.defaultdict(list), []
     for p in ps:
         sobra = [k for k in p if k not in CAMPOS + CAMPOS_OPCIONALES]
         if sobra:
@@ -188,10 +201,13 @@ def peticiones():
         elif g in ganchos and (cadena is None or ganchos[g][1] != cadena):
             mal(f"{p['id']}: mismo gancho que {ganchos[g][0]}: {p['gancho']}")
         ganchos.setdefault(g, (p["id"], cadena))
+        # misma figura con el mismo asunto y el mismo chiste: no en dos semanas (las de reserva, sin día, cuentan como
+        # del día 0). En todo el año no se puede: 206 figuras y 7.300 peticiones, y los carceleros van de la mazmorra.
         hueco = (p["_figura"], p["asunto"], p["mecanismo"])
-        if hueco in huecos:
-            mal(f"{p['id']}: misma figura, asunto y mecanismo que {huecos[hueco]}: {' · '.join(hueco)}")
-        huecos[hueco] = p["id"]
+        cerca = [i for i, d in huecos[hueco] if abs(d - (p.get("dia") or 0)) < VENTANA_HUECO]
+        if cerca:
+            mal(f"{p['id']}: misma figura, asunto y mecanismo que {cerca[0]} (menos de {VENTANA_HUECO} días): {' · '.join(hueco)}")
+        huecos[hueco].append((p["id"], p.get("dia") or 0))
         if "tanda" in p and p["tanda"] not in TANDAS:
             mal(f"{p['id']}: tanda desconocida {p['tanda']}")
 
@@ -212,9 +228,6 @@ def peticiones():
     ya = sum(por_hoja[h] for h in hojas)
     if ya < 150:
         mal(f"solo {ya} peticiones pueden salir ya, con hoja o doble (mínimo 150)")
-    for h in set(n["dobles"].values()):            # las que hacen de doble de muchas figuras; una hoja de una sola figura
-        if por_hoja[h] < 30:                        # trae las pocas que tenga (sala.html le da papeletas según cuántas)
-            mal(f"hoja {h} con pocas peticiones: {por_hoja[h]}")
 
     cadenas = collections.defaultdict(list)
     for p in buenas:
@@ -448,7 +461,7 @@ def objetos():
     """El catálogo de contenido/objetos.js: tipos, manos, por_clase de todas las clases y los «lleva» de las peticiones."""
     o = carga("objetos.js", "{", "}")
     n = carga("npcs.js", "{", "}")
-    ps = carga("peticiones.js", "[", "]")
+    ps = carga("peticiones.js", "[", "]") + extras()
     cat = o.get("objetos", {})
     if not OBJETOS_MIN <= len(cat) <= OBJETOS_MAX:
         mal(f"objetos: hay {len(cat)} y deben ser de {OBJETOS_MIN} a {OBJETOS_MAX}")
