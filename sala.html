@@ -1825,7 +1825,9 @@ function decide(d) {
       c.brinca = d === "conceder";
     }
     despuesGrupo(c, d, t, conVerdugo); despuesRara(c, d, t);
-    if (conVerdugo || averia || c.sobrevive || (d === "mazmorra" && actor("guardiaDer"))) fila.forEach(o => { o.espera = Infinity; });   // nadie se mueve hasta que se lo llevan (o se va él)
+    // con el rayo de siempre, hasta que el limpiador no barre la ceniza no pasa el siguiente (usuario, 02-12-2026)
+    const barren = d === "matar" && !conVerdugo && golpe === "rayo" && !averia && !!actor("limpiador") && !dormido && !!R_;
+    if (conVerdugo || averia || c.sobrevive || barren || (d === "mazmorra" && actor("guardiaDer"))) fila.forEach(o => { o.espera = Infinity; });   // nadie se mueve hasta que se lo llevan (o se va él)
     else avanza(d === "matar" ? 1500 : 300);               // tras una ejecución la cola tarda en atreverse a avanzar
     setTimeout(() => { ocupado = false; }, d === "matar" && !conVerdugo ? 1300 : 0);
     if (--faltanSuelta <= 0 && !hablaLaCorte) { faltanSuelta = Math.round(entre(...CADA_SUELTA)); setTimeout(sueltaFrase, d === "matar" ? 1900 : 600); }
@@ -1884,7 +1886,7 @@ function ejecuta(c, t) {
     juego.classList.remove("tiembla"); void juego.offsetWidth; juego.classList.add("tiembla");
     const ahora = performance.now();
     const e = { tipo: "ceniza", x: c.x, y: c.y, ini: ahora, fin: ahora + 6000, humo: Array.from({ length: 7 }, () => ({ x: entre(-3, 3), y: -entre(2, 10), v: entre(4, 9), d: entre(0, 500) })) };
-    efectos.push(e); aBarrer(e);           // la barre el limpiador (RAREZAS); si no está, se desvanece sola
+    efectos.push(e); if (!aBarrer(e)) avanza(800);   // la barre el limpiador (RAREZAS) y la cola espera; si no está, se desvanece sola
   }, 640);
 }
 // MAZMORRA: el guardia de la derecha va a por él y se lo lleva. Si aún no hay guardia, se va él solo cabizbajo.
@@ -2365,10 +2367,11 @@ let forzarBarre = null, porBarrer = [];
 function limpiadorLibre() { const L = actor("limpiador"); return !!L && !L.trabaja && !dormido; }
 function aBarrer(e) {                      // un estropicio más para el limpiador (si lo hay; si no, se desvanece solo)
   const L = actor("limpiador");
-  if (!L || dormido || !R_) return;
+  if (!L || dormido || !R_) return false;
   e.fin = performance.now() + 120000;      // la ceniza espera a la escoba
   porBarrer.push(e);
   if (!L.trabaja) barreSiguiente();
+  return true;
 }
 function barrido(e, t) {                   // lo barrido se va hacia la derecha, desvaneciéndose
   if (!e.barrida) return { dx: 0, a: 1 };
@@ -2392,18 +2395,27 @@ function barreSiguiente() {
   L.ruta = [...sacaLimpiador(L), [x - 9, y + 1, () => barreAqui(L, e)]];
 }
 function barreAqui(L, e) {
-  const L_ = R_.limpiador;
-  L.mira = 0; L.cola = [[8, 280], [9, 280], [8, 280], [9, 280], [10, 420], [8, 280], [9, 280]]; L.hasta = 0; L.ocupado = true;
+  const L_ = R_.limpiador, barre = [[8, 280], [9, 280], [8, 280], [9, 280], [10, 420], [8, 280], [9, 280]];
+  L.mira = 0; L.cola = barre.map(q => [...q]); L.hasta = 0; L.ocupado = true;
   setTimeout(() => { e.barrida = performance.now(); e.fin = e.barrida + 700; }, 950);
-  let fin = 2400;
-  const vivo = e.tipo === "ceniza" && fila.find(c => !c.anda && Math.hypot(c.x - e.x, c.y - e.y) < 6);   // el siguiente, plantado encima de la ceniza
+  const termina = () => {                  // barrida la ceniza, ya puede pasar el siguiente
+    porBarrer.shift();
+    if (e.tipo === "ceniza" && !porBarrer.some(x => x.tipo === "ceniza")) avanza(200);
+    barreSiguiente();
+  };
+  // el siguiente de la cola, que espera a que acabe: a veces, ya puesto, le barre también los pies
+  const vivo = e.tipo === "ceniza" && fila[0] && !fila[0].anda && (forzarBarre === "pies" || (forzarBarre == null && Math.random() < A_PIES)) ? fila[0] : null;
   if (e.tipo === "brazo") dicho(L, azar(L_.brazo), 600, { antes: true, aguanta: 4000 });
-  else if (vivo && (forzarBarre === "pies" || (forzarBarre == null && Math.random() < A_PIES))) {
-    setTimeout(() => { vivo.gesto = "salto"; vivo.hasta = performance.now() + 900; grita(vivo, azar(L_.pies)); }, 700);
-    setTimeout(() => { L.cola = [[11, 1500]]; L.hasta = 0; pide(L, azar(L_.perdon), { antes: true, aguanta: 4000 }); }, 2500);
-    fin = 4300;
-  } else if (Math.random() < 0.25) dicho(L, azar(L_.barre), 500, { aguanta: 3000 });
-  setTimeout(() => { porBarrer.shift(); barreSiguiente(); }, fin);
+  else if (!vivo && Math.random() < 0.25) dicho(L, azar(L_.barre), 500, { aguanta: 3000 });
+  if (!vivo) { setTimeout(termina, 2400); return; }
+  setTimeout(() => {
+    L.ruta = [[vivo.x - 9, vivo.y + 1, () => {
+      L.mira = 0; L.cola = barre.map(q => [...q]); L.hasta = 0; L.ocupado = true;
+      setTimeout(() => { vivo.gesto = "salto"; vivo.hasta = performance.now() + 900; grita(vivo, azar(L_.pies)); }, 500);
+      setTimeout(() => { L.cola = [[11, 1500]]; L.hasta = 0; pide(L, azar(L_.perdon), { antes: true, aguanta: 4000 }); }, 2200);
+      setTimeout(termina, 4000);
+    }]];
+  }, 2000);
 }
 function robaCabeza(c) {                   // el esqueleto en el suelo: el limpiador barre... la calavera
   const L = actor("limpiador"), D = c.desarma, L_ = R_.limpiador;
