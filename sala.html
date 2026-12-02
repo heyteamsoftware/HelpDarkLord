@@ -173,27 +173,34 @@
                    font-size: calc(var(--u) * 4); text-transform: uppercase; letter-spacing: .05em; color: #f6ecc9; background: #8a1a1a; border: calc(var(--u) * .7) solid #5a1010;
                    box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; cursor: pointer; }
   #tutorialHoja .opciones button:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
-  /* El menú principal: la portada (assets/iso/portada_<n>.jpg, pixel art de Gemini) a pantalla entera, el título y los botones
-     de lacre. Sin portada todavía, la sala a oscuras. */
-  #menu { position: absolute; inset: 0; z-index: 30; background: #0d0a12; overflow: hidden; }
+  /* El menú principal: la portada del usuario (assets/iso/portada.webp, 937x1678, del mismo alto y ancho que la sala) a
+     pantalla entera, con el título y los botones pintados. Los botones son recortes de la propia portada
+     (menu_iniciar.png, menu_opciones.png) puestos encima en su sitio, para que se hundan al pulsarlos. En el cuaderno
+     que el goblin enseña al Señor Oscuro se escribe el día por el que va la partida. Medidas en % de la portada. */
+  #menu { position: absolute; inset: 0; z-index: 30; background: #0d0a12 url(assets/iso/portada.webp) center / 100% 100% no-repeat; overflow: hidden; }
   #menu[hidden] { display: none; }
-  #portada { position: absolute; inset: 0; background: url(assets/iso/sala.png) center / cover no-repeat; image-rendering: pixelated; filter: brightness(.45) saturate(.8); }
-  #portada.lista { filter: none; image-rendering: auto; }   /* la portada viene a más resolución que la pantalla: se reduce suave */
-  #menuTitulo { position: absolute; left: 0; right: 0; top: calc(var(--u) * 20); text-align: center; text-transform: uppercase; line-height: .95;
-                color: #f6ecc9; --c: #3b0a0a; --o: calc(var(--u) * .9);
-                text-shadow: var(--o) 0 var(--c), calc(var(--o) * -1) 0 var(--c), 0 var(--o) var(--c), 0 calc(var(--o) * -1) var(--c),
-                             var(--o) var(--o) var(--c), calc(var(--o) * -1) var(--o) var(--c), var(--o) calc(var(--o) * -1) var(--c), calc(var(--o) * -1) calc(var(--o) * -1) var(--c),
-                             0 calc(var(--o) * 2.6) 0 #0d0a12; }
-  #menuTitulo .t1 { font-size: calc(var(--u) * 17); letter-spacing: .03em; }
-  #menuTitulo .t2 { margin-top: calc(var(--u) * 3); font-size: calc(var(--u) * 7.6); color: #e8b64a; letter-spacing: .05em; }
-  #menu.conTitulo #menuTitulo { display: none; }          /* la portada ya trae el título pintado */
-  #menuBotones { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 16); }
-  #menuBotones button { display: block; width: 78%; margin: calc(var(--u) * 4) auto 0; padding: calc(var(--u) * 2.2) calc(var(--u) * 3); font: inherit; font-weight: 700;
-                        font-size: calc(var(--u) * 6); text-transform: uppercase; letter-spacing: .05em; color: #f6ecc9; background: #8a1a1a;
-                        border: calc(var(--u) * .9) solid #5a1010; box-shadow: 0 calc(var(--u) * 1.1) 0 #3b0a0a; cursor: pointer; }
-  #menuBotones button.segundo { font-size: calc(var(--u) * 4.6); background: #3d566b; border-color: #26384a; box-shadow: 0 calc(var(--u) * 1.1) 0 #16222e; }
-  #menuBotones button:active { transform: translateY(calc(var(--u) * .8)); box-shadow: 0 calc(var(--u) * .3) 0 #3b0a0a; }
-  #menuBotones button[hidden] { display: none; }
+  .botonMenu { position: absolute; left: 24.55%; width: 50.8%; border: 0; padding: 0; cursor: pointer; background: center / 100% 100% no-repeat; -webkit-tap-highlight-color: transparent; }
+  .botonMenu:active { transform: translateY(calc(var(--u) * .8)); filter: brightness(.82); }
+  #menuInicia { top: 82%; height: 6.2%; background-image: url(assets/iso/menu_iniciar.png); }
+  #menuOpciones { top: 88.98%; height: 6.26%; background-image: url(assets/iso/menu_opciones.png); }
+  /* el papel del cuaderno: va algo torcido (se inclina hacia la derecha por abajo) */
+  #menuDia { position: absolute; left: 40.4%; top: 59.2%; width: 10%; height: 7.3%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             transform: rotate(-4deg) skewX(12deg); color: #3a2414; text-transform: uppercase; line-height: .9; pointer-events: none; }
+  #menuDia .que { font-size: calc(var(--u) * 4.6); letter-spacing: .04em; }
+  #menuDia .cual { font-size: calc(var(--u) * 9.5); font-weight: 700; }
+  #menuDia .cual.largo { font-size: calc(var(--u) * 6.6); }   /* del día 100 en adelante: tres cifras en el mismo papel */
+  /* las opciones: un rollo como el del manual, con un lacre por opción */
+  #menuHoja { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: rgba(13, 10, 18, .7); }
+  #menuHoja[hidden] { display: none; }
+  #menuHoja .rollo { width: 92%; text-align: center; font-weight: 700; text-transform: uppercase; color: #2a1b12; }
+  #menuHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 7); letter-spacing: .04em; padding-top: calc(var(--u) * 2); }
+  #menuHoja .raya { width: 60%; margin: calc(var(--u) * 2) auto calc(var(--u) * 1); border-top: calc(var(--u) * .5) solid #8a1a1a; }
+  #menuHoja button { display: block; width: 86%; margin: calc(var(--u) * 3.4) auto; padding: calc(var(--u) * 1.8) calc(var(--u) * 3); font: inherit; font-weight: 700;
+                     font-size: calc(var(--u) * 4.6); text-transform: uppercase; letter-spacing: .05em; color: #f6ecc9; background: #8a1a1a; border: calc(var(--u) * .7) solid #5a1010;
+                     box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; cursor: pointer; }
+  #menuHoja button:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
+  #menuHoja button.gris { background: #3d566b; border-color: #26384a; box-shadow: 0 calc(var(--u) * .8) 0 #16222e; }
+  #menuHoja button[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -233,9 +240,15 @@
     </div></div>
   </div>
   <div id="menu" hidden>
-    <div id="portada"></div>
-    <div id="menuTitulo"><div class="t1">Señor Oscuro</div><div class="t2">Falta un Formulario</div></div>
-    <div id="menuBotones"><button id="menuSigue" hidden></button><button id="menuEmpieza">Empezar partida</button></div>
+    <div id="menuDia"><span class="que">Día</span><span class="cual"></span></div>
+    <button class="botonMenu" id="menuInicia" aria-label="Iniciar"></button>
+    <button class="botonMenu" id="menuOpciones" aria-label="Opciones"></button>
+    <div id="menuHoja" hidden><div class="rollo"><div class="dentro">
+      <div class="titulo">Opciones</div><div class="raya"></div>
+      <button id="opcMusica"></button>
+      <button id="opcBorra" class="gris"></button>
+      <button id="opcVuelve">Volver</button>
+    </div></div></div>
   </div>
 </div>
 
@@ -3017,32 +3030,32 @@ function abreElJuego() {
     else empiezaDia();                     // el día 1, primero el manual del trono con la sala vacía; luego entra la corte (cantaEdicto)
   }
 }
-// --- El menú principal: «Señor Oscuro · Falta un Formulario». La primera vez, solo «Empezar partida»; con una
-// partida guardada, «Continuar · Día n» y debajo «Empezar partida» (pide un segundo toque: borra la que había).
-// Con ?prueba no sale (para probar sin tocar botones) salvo que se pida con ?menu; tras «Empezar partida» con una
-// partida guardada, la página se recarga y entra directa (heyking.directo, en sessionStorage).
-const PORTADAS = 3;                         // cuántas portadas hay (assets/iso/portada_1.jpg…): sale una al azar
-const PORTADA_CON_TITULO = true;            // la portada ya trae el título pintado: no se escribe encima
+// --- El menú principal: «Señor Oscuro · Falta un Formulario», la portada del usuario. INICIAR abre la partida
+// guardada por donde iba (o empieza una, la primera vez); el día va escrito en el cuaderno del goblin. OPCIONES: la
+// música y empezar una partida nueva (pide un segundo toque: borra la que había; la página se recarga y entra directa,
+// heyking.directo en sessionStorage). Con ?prueba no sale (para probar sin tocar botones) salvo que se pida con ?menu.
 function menuPrincipal(entra) {
   let directo = false;
   try { directo = sessionStorage.getItem("heyking.directo") === "1"; sessionStorage.removeItem("heyking.directo"); } catch (e) { /* sin sessionStorage: menú */ }
   if (directo || (PRUEBA !== null && !new URLSearchParams(location.search).has("menu"))) { entra(); return; }
-  const menu = document.getElementById("menu"), sigue = document.getElementById("menuSigue"), empieza = document.getElementById("menuEmpieza");
-  const portada = document.getElementById("portada");
-  if (PORTADAS) {
-    const n = 1 + Math.floor(Math.random() * PORTADAS), i = new Image();
-    i.onload = () => { portada.style.backgroundImage = `url(${i.src})`; portada.classList.add("lista"); menu.classList.toggle("conTitulo", PORTADA_CON_TITULO); };
-    i.src = `assets/iso/portada_${n}.jpg?v=${VERSION}`;
-  }
+  const $ = id => document.getElementById(id), menu = $("menu"), hoja = $("menuHoja"), musica = $("opcMusica"), borra = $("opcBorra");
+  const cual = menu.querySelector("#menuDia .cual");
+  cual.textContent = partida.dia; cual.classList.toggle("largo", partida.dia >= 100);
   let seguro = false;
-  sigue.hidden = !habiaPartida;
-  sigue.textContent = `Continuar Día ${partida.dia}`;
-  empieza.classList.toggle("segundo", habiaPartida);
-  const cierra = () => { menu.hidden = true; entra(); arrancaBso({}); };   // aún dentro del toque: el navegador deja sonar
-  sigue.onclick = cierra;
-  empieza.onclick = () => {
-    if (!habiaPartida) { cierra(); return; }
-    if (!seguro) { seguro = true; empieza.textContent = `¿Borrar el Día ${partida.dia}? Toca otra vez`; return; }
+  const pinta = () => {
+    musica.textContent = conMusica ? "Música: sí" : "Música: no";
+    borra.hidden = !habiaPartida;
+    borra.textContent = seguro ? `¿Borrar el día ${partida.dia}? Toca otra vez` : "Empezar partida nueva";
+  };
+  $("menuInicia").onclick = () => { menu.hidden = true; entra(); arrancaBso({}); };   // aún dentro del toque: el navegador deja sonar
+  $("menuOpciones").onclick = () => { seguro = false; pinta(); hoja.hidden = false; };
+  $("opcVuelve").onclick = () => { hoja.hidden = true; };
+  musica.onclick = () => {
+    conMusica = !conMusica; pintaMusica(); pinta();
+    try { localStorage.setItem(CLAVE_MUSICA, conMusica ? "1" : "0"); } catch (e) { /* solo no se recuerda */ }
+  };
+  borra.onclick = () => {
+    if (!seguro) { seguro = true; pinta(); return; }
     try { localStorage.removeItem(CLAVE_PARTIDA); sessionStorage.setItem("heyking.directo", "1"); } catch (e) { /* sin almacenamiento */ }
     location.reload();
   };
