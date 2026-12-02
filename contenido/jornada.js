@@ -89,6 +89,22 @@ rachas: {
 // al músico y el Señor manda callar.
 musica: ["Mi señor, ¿os gusta la música?", "Mi malignidad, ¿os agrada esta pieza?", "Vuestra Oscuridad, ¿va bien así la música?", "Mi señor, ¿es de vuestro gusto? La he compuesto yo"],
 
+// LA NOCHE: al acabar la jornada la corte se va a dormir y el Señor Oscuro se queda dormido en el trono hasta la
+// mañana (entre las 8 y las 10). Si el jugador entra antes, el goblin pregonero sale a decírselo ({cuando}: «42
+// minutos», «7 horas y 5 minutos»). Por la mañana vuelve con la trompeta a proclamar el edicto (pregon).
+// despedida: lo que dice algún secretario al irse.
+noche: {
+  // con voz: una grabación por cada {cuando} posible (ver cuantoFalta en sala.html y tools/voz_goblin.py)
+  duerme: ["El Señor Oscuro todavía duerme. Despertará en {cuando}", "Chsss. El Señor Oscuro todavía duerme. Despertará en {cuando}",
+           "El Señor Oscuro todavía duerme. Despertará en {cuando}, y de mal humor"],
+  pregon: ["¡Oíd, oíd! ¡Se proclama el edicto del día!", "¡Oíd, oíd! ¡El Señor Oscuro ha despertado y trae edicto!", "¡Oíd, oíd! ¡Edicto nuevo, recién salido de la cama!"],
+  // el escriba, en voz alta, al acabarse el día: a medianoche (se cortan las audiencias; las que quedan pasan a
+  // mañana) o despachados todos
+  medianoche: ["Las doce de la noche, mi señor. Se acabaron las audiencias"],
+  cena: ["Fin de las audiencias por hoy. ¡Todos a cenar!"],
+  despedida: ["Que descanséis, mi señor", "Buenas noches, Vuestra Oscuridad", "Mañana más, mi señor. Por desgracia", "Apago la vela del tintero. Hasta mañana"],
+},
+
 // AMANECER: al quitar el pergamino de la mañana, mientras entran los primeros súbditos, dos de los goblins
 // secretarios comentan el día, uno detrás de otro. {dia} es el día de mandato y {faltan} los días que quedan para
 // las elecciones.

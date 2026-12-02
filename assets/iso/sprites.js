@@ -93,5 +93,11 @@ const SPR = {
     "n": 6,
     "px": 1,
     "reposo": 39
+  },
+  "goblin_escriba_vacia": {
+    "w": 46,
+    "h": 45,
+    "n": 1,
+    "px": 1
   }
 };

@@ -7,6 +7,7 @@ agudo, se deja una pausa y el resto de la frase va seco y algo más grave. Las f
 tratamiento se dicen enteras con la voz seca.
 
 SOLO TIENEN VOZ LAS FRASES DIRIGIDAS AL SEÑOR OSCURO (usuario, 01-12-2026): las que llevan su tratamiento (AL_SENOR).
+Y las que se anuncian en voz alta a toda la sala (las de la noche, J.noche: el pregonero, la medianoche, «todos a cenar»).
 Cuando los goblins hablan de sus cosas (comentan una sentencia, cuentan monedas, refunfuñan) es solo texto: el
 bocadillo, con su soniquete. Las que tuvieran audio de antes y ya no les toque, aquí se retiran (línea y archivo).
 
@@ -37,7 +38,8 @@ TRATAMIENTO = ("-24%", "+14Hz")    # velocidad y tono del «Mi señor,»: arrast
 RESTO = ("-6%", "-4Hz")            # y del resto de la frase: seco
 PAUSA = 0.22                       # segundos entre el tratamiento y el resto
 VOLUMEN = -19.0                    # dB de media, como las demás voces
-POR_DIA = 20                       # súbditos de una jornada (para las frases con {n})
+POR_DIA = 20                       # súbditos de una jornada
+MAX_DIA = 2 * POR_DIA              # con las audiencias que se quedan sin hacer a medianoche (se acumulan, hasta el doble): para las frases con {n}
 RECORTE = "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse"
 CHILLON = "asetrate=48000*1.33,aresample=44100,atempo=0.86,highpass=f=220,equalizer=f=1800:t=q:w=1.2:g=6,equalizer=f=4500:t=q:w=1:g=3"
 EMPIEZA = re.compile(r"^((?:Mi señor|Mi malignidad|Vuestra Oscuridad|Mi tenebroso señor)[,.:]?)\s+(.+)$")
@@ -53,24 +55,33 @@ const C = new Function(fs.readFileSync("contenido/comentarios.js", "utf8") + ";r
 const G = %s, todas = [];
 const hondo = o => Array.isArray(o) ? o.forEach(hondo) : o && typeof o === "object" ? Object.values(o).forEach(hondo) : typeof o === "string" && todas.push(o);
 for (const r of Object.values(J.respuestas || {})) for (const [q, f] of r) if (G.includes(q)) todas.push(f);
-hondo(J.cuenta); hondo(J.musica); hondo(J.tesoro); hondo(J.politica);
+hondo(J.cuenta); hondo(J.musica); hondo(J.tesoro); hondo(J.politica); hondo(J.noche);   // la noche: lo del pregonero y las despedidas
 for (const p of J.tutorial || []) if (["escriba", "tesorero", "politico", "musico"].includes(p.foco)) todas.push(p.texto);   // el manual del trono: cada goblin dice su hoja
 const M = J.ministros || {}, pueblos = Object.values(M.pueblos || {});   // el consejo de ministros: cada goblin su hoja, y lo que recuerda el político
 const conPueblo = f => f.includes("{pueblo}") ? pueblos.map(x => f.replace("{pueblo}", x)) : [f];
 for (const g of ["escriba", "tesorero", "politico", "musico"]) for (const h of Object.values(M[g] || {})) for (const f of [].concat(h.texto || [], h.recuerda || [])) todas.push(...conPueblo(f));
 todas.push(...(M.mejora || []));
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
-console.log(JSON.stringify([...new Set(todas)]));
+const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof o === "object" ? Object.values(o).forEach(h) : typeof o === "string" && alto.push(o); })(J.noche);
+console.log(JSON.stringify({ todas: [...new Set(todas)], alto }));
 """ % json.dumps(GOBLINS)
 
 
+# Lo que puede faltar para que despierte el Señor Oscuro, tal como lo redondea cuantoFalta() en sala.html
+CUANDO = ([f"{m} {'minuto' if m == 1 else 'minutos'}" for m in range(1, 10)] + [f"{m} minutos" for m in range(10, 60, 5)]
+          + ["una hora"] + [f"unas {h} horas" for h in range(2, 31)])
+
+
 def con_numero(frase):
-    """Las frases con {n}: una por cada número de súbditos con que puede decirse."""
+    """Las frases con {n}: una por cada número de súbditos con que puede decirse. Las de {cuando} (el pregonero de
+    noche), una por cada tiempo que puede faltar."""
     if "{dia}" in frase or "{faltan}" in frase:
         return []
+    if "{cuando}" in frase:
+        return [frase.replace("{cuando}", c) for c in CUANDO]
     if "{n}" not in frase:
         return [frase]
-    return [frase.replace("{n}", str(n)) for n in range(2, POR_DIA)]
+    return [frase.replace("{n}", str(n)) for n in range(2, MAX_DIA)]
 
 
 def hablada(texto):
@@ -127,9 +138,11 @@ async def genera(sem, candados, frase, tmp):
 
 
 async def main():
-    plantillas = json.loads(subprocess.run(["node", "-e", SACA], capture_output=True, text=True, encoding="utf-8", cwd=RAIZ, check=True).stdout)
-    todas = list(dict.fromkeys(f for p in plantillas + SUELTAS for f in con_numero(p)))
-    frases = [f for f in todas if AL_SENOR.search(f)]
+    sacado = json.loads(subprocess.run(["node", "-e", SACA], capture_output=True, text=True, encoding="utf-8", cwd=RAIZ, check=True).stdout)
+    todas = list(dict.fromkeys(f for p in sacado["todas"] + SUELTAS for f in con_numero(p)))
+    alto = {f for p in sacado["alto"] for f in con_numero(p)}
+    con_voz = lambda f: bool(AL_SENOR.search(f)) or f in alto
+    frases = [f for f in todas if con_voz(f)]
     print(f"De {len(todas)} frases de goblin, {len(frases)} van dirigidas al Señor Oscuro: solo esas llevan voz")
     if len(frases) < len(todas) // 4:          # el filtro no casa con casi nada: algo va mal, mejor no retirar ninguna voz
         raise SystemExit("Demasiado pocas frases al Señor Oscuro: no se toca nada. Revisar AL_SENOR.")
@@ -137,7 +150,7 @@ async def main():
     quedan, fuera = [], 0                      # las de goblin que tenían voz y no van al Señor Oscuro: fuera línea y archivo
     for l in lista.splitlines():
         c = l.split(chr(9), 2)
-        if l.strip() and not l.startswith("#") and len(c) == 3 and c[1] == "goblin" and not AL_SENOR.search(c[2]):
+        if l.strip() and not l.startswith("#") and len(c) == 3 and c[1] == "goblin" and not con_voz(c[2]):
             (AUDIO / c[0]).unlink(missing_ok=True); fuera += 1
         else:
             quedan.append(l)

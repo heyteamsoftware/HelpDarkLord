@@ -358,3 +358,379 @@ goblin_mi_senor_repartid_el_carino_349d.m4a	goblin	Mi señor, repartid el cariñ
 goblin_mi_senor_la_cola_crece_db7d.m4a	goblin	Mi señor, la cola crece. El músico ya toca más rápido
 goblin_mi_senor_cuando_la_reina_ab7e.m4a	goblin	Mi señor, cuando la Reina opine, haced como que la escucháis
 goblin_mi_senor_con_tanto_rayo_6188.m4a	goblin	Mi señor, con tanto rayo la cola tiembla a destiempo
+goblin_el_senor_oscuro_todavia_duerme_aa53.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 1 minuto
+goblin_el_senor_oscuro_todavia_duerme_038e.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 2 minutos
+goblin_el_senor_oscuro_todavia_duerme_af5f.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 3 minutos
+goblin_el_senor_oscuro_todavia_duerme_341b.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 4 minutos
+goblin_el_senor_oscuro_todavia_duerme_02fd.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 5 minutos
+goblin_el_senor_oscuro_todavia_duerme_63c6.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 6 minutos
+goblin_el_senor_oscuro_todavia_duerme_1718.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 7 minutos
+goblin_el_senor_oscuro_todavia_duerme_9a2d.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 8 minutos
+goblin_el_senor_oscuro_todavia_duerme_dbeb.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 9 minutos
+goblin_el_senor_oscuro_todavia_duerme_9245.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 10 minutos
+goblin_el_senor_oscuro_todavia_duerme_568a.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 15 minutos
+goblin_el_senor_oscuro_todavia_duerme_a87f.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 20 minutos
+goblin_el_senor_oscuro_todavia_duerme_1dc8.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 25 minutos
+goblin_el_senor_oscuro_todavia_duerme_0b34.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 30 minutos
+goblin_el_senor_oscuro_todavia_duerme_8808.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 35 minutos
+goblin_el_senor_oscuro_todavia_duerme_95fa.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 40 minutos
+goblin_el_senor_oscuro_todavia_duerme_5ad6.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 45 minutos
+goblin_el_senor_oscuro_todavia_duerme_10a1.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 50 minutos
+goblin_el_senor_oscuro_todavia_duerme_80d2.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 55 minutos
+goblin_el_senor_oscuro_todavia_duerme_6457.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en una hora
+goblin_el_senor_oscuro_todavia_duerme_d59d.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 2 horas
+goblin_el_senor_oscuro_todavia_duerme_ccc0.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 3 horas
+goblin_el_senor_oscuro_todavia_duerme_a172.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 4 horas
+goblin_el_senor_oscuro_todavia_duerme_51e1.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 5 horas
+goblin_el_senor_oscuro_todavia_duerme_050e.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 6 horas
+goblin_el_senor_oscuro_todavia_duerme_94c9.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 7 horas
+goblin_el_senor_oscuro_todavia_duerme_20f5.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 8 horas
+goblin_el_senor_oscuro_todavia_duerme_9e4e.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 9 horas
+goblin_el_senor_oscuro_todavia_duerme_8137.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 10 horas
+goblin_el_senor_oscuro_todavia_duerme_6edd.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 11 horas
+goblin_el_senor_oscuro_todavia_duerme_46ac.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 12 horas
+goblin_el_senor_oscuro_todavia_duerme_fe60.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 13 horas
+goblin_el_senor_oscuro_todavia_duerme_e6d1.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 14 horas
+goblin_el_senor_oscuro_todavia_duerme_506e.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 15 horas
+goblin_el_senor_oscuro_todavia_duerme_c049.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 16 horas
+goblin_el_senor_oscuro_todavia_duerme_7cec.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 17 horas
+goblin_el_senor_oscuro_todavia_duerme_6f28.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 18 horas
+goblin_el_senor_oscuro_todavia_duerme_2cda.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 19 horas
+goblin_el_senor_oscuro_todavia_duerme_b64f.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 20 horas
+goblin_el_senor_oscuro_todavia_duerme_1023.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 21 horas
+goblin_el_senor_oscuro_todavia_duerme_ccf4.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 22 horas
+goblin_el_senor_oscuro_todavia_duerme_4c1e.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 23 horas
+goblin_el_senor_oscuro_todavia_duerme_a783.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 24 horas
+goblin_el_senor_oscuro_todavia_duerme_0487.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 25 horas
+goblin_el_senor_oscuro_todavia_duerme_c945.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 26 horas
+goblin_el_senor_oscuro_todavia_duerme_8c62.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 27 horas
+goblin_el_senor_oscuro_todavia_duerme_6590.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 28 horas
+goblin_el_senor_oscuro_todavia_duerme_5954.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 29 horas
+goblin_el_senor_oscuro_todavia_duerme_2007.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 30 horas
+goblin_chsss_el_senor_oscuro_todavia_b47e.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 1 minuto
+goblin_chsss_el_senor_oscuro_todavia_fb3a.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 2 minutos
+goblin_chsss_el_senor_oscuro_todavia_1855.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 3 minutos
+goblin_chsss_el_senor_oscuro_todavia_7946.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 4 minutos
+goblin_chsss_el_senor_oscuro_todavia_a9a9.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 5 minutos
+goblin_chsss_el_senor_oscuro_todavia_f813.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 6 minutos
+goblin_chsss_el_senor_oscuro_todavia_a785.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 7 minutos
+goblin_chsss_el_senor_oscuro_todavia_1091.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 8 minutos
+goblin_chsss_el_senor_oscuro_todavia_aff4.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 9 minutos
+goblin_chsss_el_senor_oscuro_todavia_d911.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 10 minutos
+goblin_chsss_el_senor_oscuro_todavia_4132.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 15 minutos
+goblin_chsss_el_senor_oscuro_todavia_84b2.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 20 minutos
+goblin_chsss_el_senor_oscuro_todavia_d194.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 25 minutos
+goblin_chsss_el_senor_oscuro_todavia_ca1e.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 30 minutos
+goblin_chsss_el_senor_oscuro_todavia_4bde.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 35 minutos
+goblin_chsss_el_senor_oscuro_todavia_1257.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 40 minutos
+goblin_chsss_el_senor_oscuro_todavia_bcb5.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 45 minutos
+goblin_chsss_el_senor_oscuro_todavia_d5ee.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 50 minutos
+goblin_chsss_el_senor_oscuro_todavia_f0ba.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 55 minutos
+goblin_chsss_el_senor_oscuro_todavia_dd8b.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en una hora
+goblin_chsss_el_senor_oscuro_todavia_0c6d.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 2 horas
+goblin_chsss_el_senor_oscuro_todavia_2a04.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 3 horas
+goblin_chsss_el_senor_oscuro_todavia_2501.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 4 horas
+goblin_chsss_el_senor_oscuro_todavia_09c6.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 5 horas
+goblin_chsss_el_senor_oscuro_todavia_9788.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 6 horas
+goblin_chsss_el_senor_oscuro_todavia_bf0f.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 7 horas
+goblin_chsss_el_senor_oscuro_todavia_bc33.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 8 horas
+goblin_chsss_el_senor_oscuro_todavia_ab68.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 9 horas
+goblin_chsss_el_senor_oscuro_todavia_6b76.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 10 horas
+goblin_chsss_el_senor_oscuro_todavia_09b4.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 11 horas
+goblin_chsss_el_senor_oscuro_todavia_3af8.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 12 horas
+goblin_chsss_el_senor_oscuro_todavia_20f1.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 13 horas
+goblin_chsss_el_senor_oscuro_todavia_4443.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 14 horas
+goblin_chsss_el_senor_oscuro_todavia_d422.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 15 horas
+goblin_chsss_el_senor_oscuro_todavia_75cd.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 16 horas
+goblin_chsss_el_senor_oscuro_todavia_cdd5.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 17 horas
+goblin_chsss_el_senor_oscuro_todavia_ba71.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 18 horas
+goblin_chsss_el_senor_oscuro_todavia_6e62.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 19 horas
+goblin_chsss_el_senor_oscuro_todavia_5e8b.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 20 horas
+goblin_chsss_el_senor_oscuro_todavia_6b77.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 21 horas
+goblin_chsss_el_senor_oscuro_todavia_98e2.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 22 horas
+goblin_chsss_el_senor_oscuro_todavia_b889.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 23 horas
+goblin_chsss_el_senor_oscuro_todavia_c31c.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 24 horas
+goblin_chsss_el_senor_oscuro_todavia_4d39.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 25 horas
+goblin_chsss_el_senor_oscuro_todavia_4bff.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 26 horas
+goblin_chsss_el_senor_oscuro_todavia_8e11.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 27 horas
+goblin_chsss_el_senor_oscuro_todavia_f2b0.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 28 horas
+goblin_chsss_el_senor_oscuro_todavia_4a09.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 29 horas
+goblin_chsss_el_senor_oscuro_todavia_019b.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 30 horas
+goblin_el_senor_oscuro_todavia_duerme_e030.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 1 minuto, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_54b4.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 2 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_77f1.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 3 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_417d.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 4 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_8671.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 5 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_2c7f.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 6 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_b99c.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 7 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_07ba.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 8 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_8dd1.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 9 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_aa9d.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 10 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_0edc.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 15 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_1804.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 20 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_30c4.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 25 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_43be.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 30 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_f12a.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 35 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_00ad.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 40 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_f463.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 45 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_f13c.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 50 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_ce08.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 55 minutos, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_ee94.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en una hora, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_f1fb.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 2 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_eeef.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 3 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_2b50.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 4 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_35a1.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 5 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_fa9d.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 6 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_7b20.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 7 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_4537.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 8 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_473c.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 9 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_c4ce.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 10 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_c3f7.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 11 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_f11a.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 12 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_222b.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 13 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_de68.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 14 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_c7a6.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 15 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_dcf6.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 16 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_2f4c.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 17 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_9294.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 18 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_8276.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 19 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_49be.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 20 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_8aa3.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 21 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_b479.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 22 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_845a.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 23 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_a347.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 24 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_a984.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 25 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_638e.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 26 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_995b.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 27 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_5bfd.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 28 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_eebf.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 29 horas, y de mal humor
+goblin_el_senor_oscuro_todavia_duerme_5ac7.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 30 horas, y de mal humor
+goblin_oid_oid_el_senor_oscuro_e4ff.m4a	goblin	¡Oíd, oíd! ¡El Señor Oscuro ha despertado y trae edicto!
+goblin_que_descanseis_mi_senor_d2db.m4a	goblin	Que descanséis, mi señor
+goblin_buenas_noches_vuestra_oscuridad_3958.m4a	goblin	Buenas noches, Vuestra Oscuridad
+goblin_manana_mas_mi_senor_por_62e1.m4a	goblin	Mañana más, mi señor. Por desgracia
+goblin_mi_senor_faltan_20_subditos_bdd1.m4a	goblin	Mi señor, faltan 20 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_21_subditos_996e.m4a	goblin	Mi señor, faltan 21 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_22_subditos_caae.m4a	goblin	Mi señor, faltan 22 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_23_subditos_501f.m4a	goblin	Mi señor, faltan 23 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_24_subditos_a42e.m4a	goblin	Mi señor, faltan 24 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_25_subditos_e45e.m4a	goblin	Mi señor, faltan 25 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_26_subditos_61bc.m4a	goblin	Mi señor, faltan 26 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_27_subditos_0e34.m4a	goblin	Mi señor, faltan 27 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_28_subditos_fc41.m4a	goblin	Mi señor, faltan 28 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_29_subditos_e68a.m4a	goblin	Mi señor, faltan 29 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_30_subditos_8289.m4a	goblin	Mi señor, faltan 30 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_31_subditos_6fc0.m4a	goblin	Mi señor, faltan 31 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_32_subditos_daea.m4a	goblin	Mi señor, faltan 32 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_33_subditos_61a4.m4a	goblin	Mi señor, faltan 33 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_34_subditos_1e48.m4a	goblin	Mi señor, faltan 34 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_35_subditos_347f.m4a	goblin	Mi señor, faltan 35 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_36_subditos_8b79.m4a	goblin	Mi señor, faltan 36 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_37_subditos_9d39.m4a	goblin	Mi señor, faltan 37 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_38_subditos_3edf.m4a	goblin	Mi señor, faltan 38 súbditos. Y luego, la cena
+goblin_mi_senor_faltan_39_subditos_4341.m4a	goblin	Mi señor, faltan 39 súbditos. Y luego, la cena
+goblin_mi_malignidad_para_esto_y_1b68.m4a	goblin	Mi malignidad, para esto y para 20 más
+goblin_mi_malignidad_para_esto_y_9473.m4a	goblin	Mi malignidad, para esto y para 21 más
+goblin_mi_malignidad_para_esto_y_8010.m4a	goblin	Mi malignidad, para esto y para 22 más
+goblin_mi_malignidad_para_esto_y_de6e.m4a	goblin	Mi malignidad, para esto y para 23 más
+goblin_mi_malignidad_para_esto_y_9f85.m4a	goblin	Mi malignidad, para esto y para 24 más
+goblin_mi_malignidad_para_esto_y_9e55.m4a	goblin	Mi malignidad, para esto y para 25 más
+goblin_mi_malignidad_para_esto_y_7ec3.m4a	goblin	Mi malignidad, para esto y para 26 más
+goblin_mi_malignidad_para_esto_y_1f11.m4a	goblin	Mi malignidad, para esto y para 27 más
+goblin_mi_malignidad_para_esto_y_64c0.m4a	goblin	Mi malignidad, para esto y para 28 más
+goblin_mi_malignidad_para_esto_y_d738.m4a	goblin	Mi malignidad, para esto y para 29 más
+goblin_mi_malignidad_para_esto_y_d4a0.m4a	goblin	Mi malignidad, para esto y para 30 más
+goblin_mi_malignidad_para_esto_y_9c52.m4a	goblin	Mi malignidad, para esto y para 31 más
+goblin_mi_malignidad_para_esto_y_7593.m4a	goblin	Mi malignidad, para esto y para 32 más
+goblin_mi_malignidad_para_esto_y_b9c0.m4a	goblin	Mi malignidad, para esto y para 33 más
+goblin_mi_malignidad_para_esto_y_23d2.m4a	goblin	Mi malignidad, para esto y para 34 más
+goblin_mi_malignidad_para_esto_y_bd49.m4a	goblin	Mi malignidad, para esto y para 35 más
+goblin_mi_malignidad_para_esto_y_98c3.m4a	goblin	Mi malignidad, para esto y para 36 más
+goblin_mi_malignidad_para_esto_y_f083.m4a	goblin	Mi malignidad, para esto y para 37 más
+goblin_mi_malignidad_para_esto_y_d0b5.m4a	goblin	Mi malignidad, para esto y para 38 más
+goblin_mi_malignidad_para_esto_y_4212.m4a	goblin	Mi malignidad, para esto y para 39 más
+goblin_mi_malignidad_quedan_20_subditos_b549.m4a	goblin	Mi malignidad, quedan 20 súbditos y una sopa
+goblin_mi_malignidad_quedan_21_subditos_ca25.m4a	goblin	Mi malignidad, quedan 21 súbditos y una sopa
+goblin_mi_malignidad_quedan_22_subditos_7605.m4a	goblin	Mi malignidad, quedan 22 súbditos y una sopa
+goblin_mi_malignidad_quedan_23_subditos_5519.m4a	goblin	Mi malignidad, quedan 23 súbditos y una sopa
+goblin_mi_malignidad_quedan_24_subditos_37b3.m4a	goblin	Mi malignidad, quedan 24 súbditos y una sopa
+goblin_mi_malignidad_quedan_25_subditos_2bc2.m4a	goblin	Mi malignidad, quedan 25 súbditos y una sopa
+goblin_mi_malignidad_quedan_26_subditos_33af.m4a	goblin	Mi malignidad, quedan 26 súbditos y una sopa
+goblin_mi_malignidad_quedan_27_subditos_63ba.m4a	goblin	Mi malignidad, quedan 27 súbditos y una sopa
+goblin_mi_malignidad_quedan_28_subditos_b6d0.m4a	goblin	Mi malignidad, quedan 28 súbditos y una sopa
+goblin_mi_malignidad_quedan_29_subditos_fa83.m4a	goblin	Mi malignidad, quedan 29 súbditos y una sopa
+goblin_mi_malignidad_quedan_30_subditos_c110.m4a	goblin	Mi malignidad, quedan 30 súbditos y una sopa
+goblin_mi_malignidad_quedan_31_subditos_5306.m4a	goblin	Mi malignidad, quedan 31 súbditos y una sopa
+goblin_mi_malignidad_quedan_32_subditos_92c5.m4a	goblin	Mi malignidad, quedan 32 súbditos y una sopa
+goblin_mi_malignidad_quedan_33_subditos_292c.m4a	goblin	Mi malignidad, quedan 33 súbditos y una sopa
+goblin_mi_malignidad_quedan_34_subditos_d95f.m4a	goblin	Mi malignidad, quedan 34 súbditos y una sopa
+goblin_mi_malignidad_quedan_35_subditos_84b1.m4a	goblin	Mi malignidad, quedan 35 súbditos y una sopa
+goblin_mi_malignidad_quedan_36_subditos_b063.m4a	goblin	Mi malignidad, quedan 36 súbditos y una sopa
+goblin_mi_malignidad_quedan_37_subditos_760a.m4a	goblin	Mi malignidad, quedan 37 súbditos y una sopa
+goblin_mi_malignidad_quedan_38_subditos_19a8.m4a	goblin	Mi malignidad, quedan 38 súbditos y una sopa
+goblin_mi_malignidad_quedan_39_subditos_2b6b.m4a	goblin	Mi malignidad, quedan 39 súbditos y una sopa
+goblin_mi_senor_despacio_vienen_quedan_3c90.m4a	goblin	Mi señor, despacio vienen. Quedan 20
+goblin_mi_senor_despacio_vienen_quedan_1c9d.m4a	goblin	Mi señor, despacio vienen. Quedan 21
+goblin_mi_senor_despacio_vienen_quedan_28c3.m4a	goblin	Mi señor, despacio vienen. Quedan 22
+goblin_mi_senor_despacio_vienen_quedan_06d6.m4a	goblin	Mi señor, despacio vienen. Quedan 23
+goblin_mi_senor_despacio_vienen_quedan_02d5.m4a	goblin	Mi señor, despacio vienen. Quedan 24
+goblin_mi_senor_despacio_vienen_quedan_0c86.m4a	goblin	Mi señor, despacio vienen. Quedan 25
+goblin_mi_senor_despacio_vienen_quedan_f41d.m4a	goblin	Mi señor, despacio vienen. Quedan 26
+goblin_mi_senor_despacio_vienen_quedan_0c19.m4a	goblin	Mi señor, despacio vienen. Quedan 27
+goblin_mi_senor_despacio_vienen_quedan_688f.m4a	goblin	Mi señor, despacio vienen. Quedan 28
+goblin_mi_senor_despacio_vienen_quedan_5998.m4a	goblin	Mi señor, despacio vienen. Quedan 29
+goblin_mi_senor_despacio_vienen_quedan_f135.m4a	goblin	Mi señor, despacio vienen. Quedan 30
+goblin_mi_senor_despacio_vienen_quedan_4db9.m4a	goblin	Mi señor, despacio vienen. Quedan 31
+goblin_mi_senor_despacio_vienen_quedan_434a.m4a	goblin	Mi señor, despacio vienen. Quedan 32
+goblin_mi_senor_despacio_vienen_quedan_3c42.m4a	goblin	Mi señor, despacio vienen. Quedan 33
+goblin_mi_senor_despacio_vienen_quedan_5e8b.m4a	goblin	Mi señor, despacio vienen. Quedan 34
+goblin_mi_senor_despacio_vienen_quedan_e3ef.m4a	goblin	Mi señor, despacio vienen. Quedan 35
+goblin_mi_senor_despacio_vienen_quedan_7e94.m4a	goblin	Mi señor, despacio vienen. Quedan 36
+goblin_mi_senor_despacio_vienen_quedan_68b0.m4a	goblin	Mi señor, despacio vienen. Quedan 37
+goblin_mi_senor_despacio_vienen_quedan_be63.m4a	goblin	Mi señor, despacio vienen. Quedan 38
+goblin_mi_senor_despacio_vienen_quedan_1066.m4a	goblin	Mi señor, despacio vienen. Quedan 39
+goblin_mi_senor_quedan_20_2d4e.m4a	goblin	Mi señor, quedan 20
+goblin_mi_senor_quedan_21_f935.m4a	goblin	Mi señor, quedan 21
+goblin_mi_senor_quedan_22_3842.m4a	goblin	Mi señor, quedan 22
+goblin_mi_senor_quedan_23_189d.m4a	goblin	Mi señor, quedan 23
+goblin_mi_senor_quedan_24_b8c2.m4a	goblin	Mi señor, quedan 24
+goblin_mi_senor_quedan_25_f75a.m4a	goblin	Mi señor, quedan 25
+goblin_mi_senor_quedan_26_fadf.m4a	goblin	Mi señor, quedan 26
+goblin_mi_senor_quedan_27_1459.m4a	goblin	Mi señor, quedan 27
+goblin_mi_senor_quedan_28_595d.m4a	goblin	Mi señor, quedan 28
+goblin_mi_senor_quedan_29_fda8.m4a	goblin	Mi señor, quedan 29
+goblin_mi_senor_quedan_30_2166.m4a	goblin	Mi señor, quedan 30
+goblin_mi_senor_quedan_31_ea8c.m4a	goblin	Mi señor, quedan 31
+goblin_mi_senor_quedan_32_a4f9.m4a	goblin	Mi señor, quedan 32
+goblin_mi_senor_quedan_33_7e2c.m4a	goblin	Mi señor, quedan 33
+goblin_mi_senor_quedan_34_ff81.m4a	goblin	Mi señor, quedan 34
+goblin_mi_senor_quedan_35_54d6.m4a	goblin	Mi señor, quedan 35
+goblin_mi_senor_quedan_36_4992.m4a	goblin	Mi señor, quedan 36
+goblin_mi_senor_quedan_37_a9ae.m4a	goblin	Mi señor, quedan 37
+goblin_mi_senor_quedan_38_7b2b.m4a	goblin	Mi señor, quedan 38
+goblin_mi_senor_quedan_39_1ac3.m4a	goblin	Mi señor, quedan 39
+goblin_mi_malignidad_20_los_he_5841.m4a	goblin	Mi malignidad, 20. Los he contado dos veces
+goblin_mi_malignidad_21_los_he_ef72.m4a	goblin	Mi malignidad, 21. Los he contado dos veces
+goblin_mi_malignidad_22_los_he_0e58.m4a	goblin	Mi malignidad, 22. Los he contado dos veces
+goblin_mi_malignidad_23_los_he_5682.m4a	goblin	Mi malignidad, 23. Los he contado dos veces
+goblin_mi_malignidad_24_los_he_6d92.m4a	goblin	Mi malignidad, 24. Los he contado dos veces
+goblin_mi_malignidad_25_los_he_32bd.m4a	goblin	Mi malignidad, 25. Los he contado dos veces
+goblin_mi_malignidad_26_los_he_e7ef.m4a	goblin	Mi malignidad, 26. Los he contado dos veces
+goblin_mi_malignidad_27_los_he_2319.m4a	goblin	Mi malignidad, 27. Los he contado dos veces
+goblin_mi_malignidad_28_los_he_c4b5.m4a	goblin	Mi malignidad, 28. Los he contado dos veces
+goblin_mi_malignidad_29_los_he_0c21.m4a	goblin	Mi malignidad, 29. Los he contado dos veces
+goblin_mi_malignidad_30_los_he_5e88.m4a	goblin	Mi malignidad, 30. Los he contado dos veces
+goblin_mi_malignidad_31_los_he_060e.m4a	goblin	Mi malignidad, 31. Los he contado dos veces
+goblin_mi_malignidad_32_los_he_a648.m4a	goblin	Mi malignidad, 32. Los he contado dos veces
+goblin_mi_malignidad_33_los_he_6e68.m4a	goblin	Mi malignidad, 33. Los he contado dos veces
+goblin_mi_malignidad_34_los_he_4a56.m4a	goblin	Mi malignidad, 34. Los he contado dos veces
+goblin_mi_malignidad_35_los_he_0d57.m4a	goblin	Mi malignidad, 35. Los he contado dos veces
+goblin_mi_malignidad_36_los_he_e174.m4a	goblin	Mi malignidad, 36. Los he contado dos veces
+goblin_mi_malignidad_37_los_he_065c.m4a	goblin	Mi malignidad, 37. Los he contado dos veces
+goblin_mi_malignidad_38_los_he_29b9.m4a	goblin	Mi malignidad, 38. Los he contado dos veces
+goblin_mi_malignidad_39_los_he_2353.m4a	goblin	Mi malignidad, 39. Los he contado dos veces
+goblin_mi_senor_aun_quedan_20_66db.m4a	goblin	Mi señor, aún quedan 20. Lo siento
+goblin_mi_senor_aun_quedan_21_6c58.m4a	goblin	Mi señor, aún quedan 21. Lo siento
+goblin_mi_senor_aun_quedan_22_a954.m4a	goblin	Mi señor, aún quedan 22. Lo siento
+goblin_mi_senor_aun_quedan_23_363e.m4a	goblin	Mi señor, aún quedan 23. Lo siento
+goblin_mi_senor_aun_quedan_24_0968.m4a	goblin	Mi señor, aún quedan 24. Lo siento
+goblin_mi_senor_aun_quedan_25_7111.m4a	goblin	Mi señor, aún quedan 25. Lo siento
+goblin_mi_senor_aun_quedan_26_5700.m4a	goblin	Mi señor, aún quedan 26. Lo siento
+goblin_mi_senor_aun_quedan_27_9325.m4a	goblin	Mi señor, aún quedan 27. Lo siento
+goblin_mi_senor_aun_quedan_28_164b.m4a	goblin	Mi señor, aún quedan 28. Lo siento
+goblin_mi_senor_aun_quedan_29_0710.m4a	goblin	Mi señor, aún quedan 29. Lo siento
+goblin_mi_senor_aun_quedan_30_292f.m4a	goblin	Mi señor, aún quedan 30. Lo siento
+goblin_mi_senor_aun_quedan_31_66a0.m4a	goblin	Mi señor, aún quedan 31. Lo siento
+goblin_mi_senor_aun_quedan_32_250a.m4a	goblin	Mi señor, aún quedan 32. Lo siento
+goblin_mi_senor_aun_quedan_33_db54.m4a	goblin	Mi señor, aún quedan 33. Lo siento
+goblin_mi_senor_aun_quedan_34_b460.m4a	goblin	Mi señor, aún quedan 34. Lo siento
+goblin_mi_senor_aun_quedan_35_e9f0.m4a	goblin	Mi señor, aún quedan 35. Lo siento
+goblin_mi_senor_aun_quedan_36_f925.m4a	goblin	Mi señor, aún quedan 36. Lo siento
+goblin_mi_senor_aun_quedan_37_e76b.m4a	goblin	Mi señor, aún quedan 37. Lo siento
+goblin_mi_senor_aun_quedan_38_a205.m4a	goblin	Mi señor, aún quedan 38. Lo siento
+goblin_mi_senor_aun_quedan_39_fd15.m4a	goblin	Mi señor, aún quedan 39. Lo siento
+goblin_vuestra_oscuridad_20_mas_y_abc7.m4a	goblin	Vuestra Oscuridad, 20 más y a cenar
+goblin_vuestra_oscuridad_21_mas_y_1575.m4a	goblin	Vuestra Oscuridad, 21 más y a cenar
+goblin_vuestra_oscuridad_22_mas_y_47b0.m4a	goblin	Vuestra Oscuridad, 22 más y a cenar
+goblin_vuestra_oscuridad_23_mas_y_e78f.m4a	goblin	Vuestra Oscuridad, 23 más y a cenar
+goblin_vuestra_oscuridad_24_mas_y_d4ce.m4a	goblin	Vuestra Oscuridad, 24 más y a cenar
+goblin_vuestra_oscuridad_25_mas_y_efe9.m4a	goblin	Vuestra Oscuridad, 25 más y a cenar
+goblin_vuestra_oscuridad_26_mas_y_6bf1.m4a	goblin	Vuestra Oscuridad, 26 más y a cenar
+goblin_vuestra_oscuridad_27_mas_y_be39.m4a	goblin	Vuestra Oscuridad, 27 más y a cenar
+goblin_vuestra_oscuridad_28_mas_y_e03a.m4a	goblin	Vuestra Oscuridad, 28 más y a cenar
+goblin_vuestra_oscuridad_29_mas_y_6299.m4a	goblin	Vuestra Oscuridad, 29 más y a cenar
+goblin_vuestra_oscuridad_30_mas_y_ec4e.m4a	goblin	Vuestra Oscuridad, 30 más y a cenar
+goblin_vuestra_oscuridad_31_mas_y_0867.m4a	goblin	Vuestra Oscuridad, 31 más y a cenar
+goblin_vuestra_oscuridad_32_mas_y_2678.m4a	goblin	Vuestra Oscuridad, 32 más y a cenar
+goblin_vuestra_oscuridad_33_mas_y_346b.m4a	goblin	Vuestra Oscuridad, 33 más y a cenar
+goblin_vuestra_oscuridad_34_mas_y_24a3.m4a	goblin	Vuestra Oscuridad, 34 más y a cenar
+goblin_vuestra_oscuridad_35_mas_y_3219.m4a	goblin	Vuestra Oscuridad, 35 más y a cenar
+goblin_vuestra_oscuridad_36_mas_y_b244.m4a	goblin	Vuestra Oscuridad, 36 más y a cenar
+goblin_vuestra_oscuridad_37_mas_y_2584.m4a	goblin	Vuestra Oscuridad, 37 más y a cenar
+goblin_vuestra_oscuridad_38_mas_y_b284.m4a	goblin	Vuestra Oscuridad, 38 más y a cenar
+goblin_vuestra_oscuridad_39_mas_y_0004.m4a	goblin	Vuestra Oscuridad, 39 más y a cenar
+goblin_mi_senor_quedan_20_la_a4b1.m4a	goblin	Mi señor, quedan 20. La cola llega hasta el foso
+goblin_mi_senor_quedan_21_la_71ce.m4a	goblin	Mi señor, quedan 21. La cola llega hasta el foso
+goblin_mi_senor_quedan_22_la_e202.m4a	goblin	Mi señor, quedan 22. La cola llega hasta el foso
+goblin_mi_senor_quedan_23_la_0eaf.m4a	goblin	Mi señor, quedan 23. La cola llega hasta el foso
+goblin_mi_senor_quedan_24_la_4178.m4a	goblin	Mi señor, quedan 24. La cola llega hasta el foso
+goblin_mi_senor_quedan_25_la_7c5b.m4a	goblin	Mi señor, quedan 25. La cola llega hasta el foso
+goblin_mi_senor_quedan_26_la_3d6b.m4a	goblin	Mi señor, quedan 26. La cola llega hasta el foso
+goblin_mi_senor_quedan_27_la_e728.m4a	goblin	Mi señor, quedan 27. La cola llega hasta el foso
+goblin_mi_senor_quedan_28_la_3ec7.m4a	goblin	Mi señor, quedan 28. La cola llega hasta el foso
+goblin_mi_senor_quedan_29_la_6c5f.m4a	goblin	Mi señor, quedan 29. La cola llega hasta el foso
+goblin_mi_senor_quedan_30_la_16a8.m4a	goblin	Mi señor, quedan 30. La cola llega hasta el foso
+goblin_mi_senor_quedan_31_la_317e.m4a	goblin	Mi señor, quedan 31. La cola llega hasta el foso
+goblin_mi_senor_quedan_32_la_d61b.m4a	goblin	Mi señor, quedan 32. La cola llega hasta el foso
+goblin_mi_senor_quedan_33_la_43f3.m4a	goblin	Mi señor, quedan 33. La cola llega hasta el foso
+goblin_mi_senor_quedan_34_la_ef6f.m4a	goblin	Mi señor, quedan 34. La cola llega hasta el foso
+goblin_mi_senor_quedan_35_la_9b19.m4a	goblin	Mi señor, quedan 35. La cola llega hasta el foso
+goblin_mi_senor_quedan_36_la_00d2.m4a	goblin	Mi señor, quedan 36. La cola llega hasta el foso
+goblin_mi_senor_quedan_37_la_c9ff.m4a	goblin	Mi señor, quedan 37. La cola llega hasta el foso
+goblin_mi_senor_quedan_38_la_1072.m4a	goblin	Mi señor, quedan 38. La cola llega hasta el foso
+goblin_mi_senor_quedan_39_la_9954.m4a	goblin	Mi señor, quedan 39. La cola llega hasta el foso
+goblin_mi_senor_solo_20_ya_d411.m4a	goblin	Mi señor, solo 20. Ya huele a cena
+goblin_mi_senor_solo_21_ya_df30.m4a	goblin	Mi señor, solo 21. Ya huele a cena
+goblin_mi_senor_solo_22_ya_e41b.m4a	goblin	Mi señor, solo 22. Ya huele a cena
+goblin_mi_senor_solo_23_ya_59e2.m4a	goblin	Mi señor, solo 23. Ya huele a cena
+goblin_mi_senor_solo_24_ya_cd1f.m4a	goblin	Mi señor, solo 24. Ya huele a cena
+goblin_mi_senor_solo_25_ya_e4a5.m4a	goblin	Mi señor, solo 25. Ya huele a cena
+goblin_mi_senor_solo_26_ya_6d70.m4a	goblin	Mi señor, solo 26. Ya huele a cena
+goblin_mi_senor_solo_27_ya_5077.m4a	goblin	Mi señor, solo 27. Ya huele a cena
+goblin_mi_senor_solo_28_ya_b060.m4a	goblin	Mi señor, solo 28. Ya huele a cena
+goblin_mi_senor_solo_29_ya_59c3.m4a	goblin	Mi señor, solo 29. Ya huele a cena
+goblin_mi_senor_solo_30_ya_a2ba.m4a	goblin	Mi señor, solo 30. Ya huele a cena
+goblin_mi_senor_solo_31_ya_9c31.m4a	goblin	Mi señor, solo 31. Ya huele a cena
+goblin_mi_senor_solo_32_ya_c990.m4a	goblin	Mi señor, solo 32. Ya huele a cena
+goblin_mi_senor_solo_33_ya_d638.m4a	goblin	Mi señor, solo 33. Ya huele a cena
+goblin_mi_senor_solo_34_ya_3f63.m4a	goblin	Mi señor, solo 34. Ya huele a cena
+goblin_mi_senor_solo_35_ya_3c06.m4a	goblin	Mi señor, solo 35. Ya huele a cena
+goblin_mi_senor_solo_36_ya_47f2.m4a	goblin	Mi señor, solo 36. Ya huele a cena
+goblin_mi_senor_solo_37_ya_b2e7.m4a	goblin	Mi señor, solo 37. Ya huele a cena
+goblin_mi_senor_solo_38_ya_39bd.m4a	goblin	Mi señor, solo 38. Ya huele a cena
+goblin_mi_senor_solo_39_ya_48dc.m4a	goblin	Mi señor, solo 39. Ya huele a cena
+goblin_mi_malignidad_quedan_20_casi_7885.m4a	goblin	Mi malignidad, quedan 20. Casi estamos
+goblin_mi_malignidad_quedan_21_casi_6454.m4a	goblin	Mi malignidad, quedan 21. Casi estamos
+goblin_mi_malignidad_quedan_22_casi_7666.m4a	goblin	Mi malignidad, quedan 22. Casi estamos
+goblin_mi_malignidad_quedan_23_casi_c073.m4a	goblin	Mi malignidad, quedan 23. Casi estamos
+goblin_mi_malignidad_quedan_24_casi_3dbe.m4a	goblin	Mi malignidad, quedan 24. Casi estamos
+goblin_mi_malignidad_quedan_25_casi_719d.m4a	goblin	Mi malignidad, quedan 25. Casi estamos
+goblin_mi_malignidad_quedan_26_casi_718c.m4a	goblin	Mi malignidad, quedan 26. Casi estamos
+goblin_mi_malignidad_quedan_27_casi_5314.m4a	goblin	Mi malignidad, quedan 27. Casi estamos
+goblin_mi_malignidad_quedan_28_casi_ba76.m4a	goblin	Mi malignidad, quedan 28. Casi estamos
+goblin_mi_malignidad_quedan_29_casi_67a7.m4a	goblin	Mi malignidad, quedan 29. Casi estamos
+goblin_mi_malignidad_quedan_30_casi_8fb8.m4a	goblin	Mi malignidad, quedan 30. Casi estamos
+goblin_mi_malignidad_quedan_31_casi_5253.m4a	goblin	Mi malignidad, quedan 31. Casi estamos
+goblin_mi_malignidad_quedan_32_casi_54fc.m4a	goblin	Mi malignidad, quedan 32. Casi estamos
+goblin_mi_malignidad_quedan_33_casi_b403.m4a	goblin	Mi malignidad, quedan 33. Casi estamos
+goblin_mi_malignidad_quedan_34_casi_8ffb.m4a	goblin	Mi malignidad, quedan 34. Casi estamos
+goblin_mi_malignidad_quedan_35_casi_589c.m4a	goblin	Mi malignidad, quedan 35. Casi estamos
+goblin_mi_malignidad_quedan_36_casi_3964.m4a	goblin	Mi malignidad, quedan 36. Casi estamos
+goblin_mi_malignidad_quedan_37_casi_c1c4.m4a	goblin	Mi malignidad, quedan 37. Casi estamos
+goblin_mi_malignidad_quedan_38_casi_5642.m4a	goblin	Mi malignidad, quedan 38. Casi estamos
+goblin_mi_malignidad_quedan_39_casi_aef1.m4a	goblin	Mi malignidad, quedan 39. Casi estamos
+goblin_oid_oid_se_proclama_el_5d92.m4a	goblin	¡Oíd, oíd! ¡Se proclama el edicto del día!
+goblin_oid_oid_edicto_nuevo_recien_5379.m4a	goblin	¡Oíd, oíd! ¡Edicto nuevo, recién salido de la cama!
+goblin_las_doce_de_la_noche_0eed.m4a	goblin	Las doce de la noche, mi señor. Se acabaron las audiencias
+goblin_fin_de_las_audiencias_por_4f5e.m4a	goblin	Fin de las audiencias por hoy. ¡Todos a cenar!
+goblin_apago_la_vela_del_tintero_c32c.m4a	goblin	Apago la vela del tintero. Hasta mañana

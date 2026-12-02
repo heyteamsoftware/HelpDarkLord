@@ -1785,6 +1785,1886 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_senor_con_tanto_rayo_6188.m4a",
    "ms": 2926,
    "boca": "11110111101000000111101111011011110111100111101010011000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 1 minuto": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_aa53.m4a",
+   "ms": 3669,
+   "boca": "11110111100111101111010110000000000000000000000000111011110111101111000100"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 2 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_038e.m4a",
+   "ms": 3808,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111011100000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 3 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_af5f.m4a",
+   "ms": 3901,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111010111011110010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 4 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_341b.m4a",
+   "ms": 3947,
+   "boca": "1111011110011110111101011000000000000000000000000011101111011110111101000000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 5 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_02fd.m4a",
+   "ms": 3947,
+   "boca": "1111011110011110111101011000000000000000000000000011101111011110111101110011000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 6 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_63c6.m4a",
+   "ms": 3901,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110011110010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 7 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_1718.m4a",
+   "ms": 3947,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110111100000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 8 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_9a2d.m4a",
+   "ms": 3878,
+   "boca": "111101111001111011110101100000000000000000000000001110111101111001111000010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 9 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_dbeb.m4a",
+   "ms": 3901,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110111100000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 10 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_9245.m4a",
+   "ms": 3878,
+   "boca": "111101111001111011110101110000000000000000000000001110111101111011011100000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 15 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_568a.m4a",
+   "ms": 3924,
+   "boca": "1111011110011110111101011000000000000000000000000011101111011101110111100000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 20 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_a87f.m4a",
+   "ms": 3994,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111101111010000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 25 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_1dc8.m4a",
+   "ms": 4180,
+   "boca": "111101111001111011110101100000000000000000000000001111010111101110110110111100000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 30 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_0b34.m4a",
+   "ms": 3994,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110101110111100000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 35 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_8808.m4a",
+   "ms": 4342,
+   "boca": "111101111001111011110101110000000000000000000000000110111101111011110100110111100011000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 40 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_95fa.m4a",
+   "ms": 4017,
+   "boca": "111101111001111011110101110000000000000000000000001110110111101111011101000000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 45 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_5ad6.m4a",
+   "ms": 4365,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111010111101101111011010010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 50 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_10a1.m4a",
+   "ms": 4040,
+   "boca": "111101111001111011110101100000000000000000000000001111011110110110111101100001000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 55 minutos": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_80d2.m4a",
+   "ms": 4435,
+   "boca": "11110111100111101111010111000000000000000000000000111101111011101101111010111101110010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en una hora": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_6457.m4a",
+   "ms": 3622,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110110000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 2 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_d59d.m4a",
+   "ms": 3971,
+   "boca": "11110111100111101111010110000000000000000000000000110111101111011110111101100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 3 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_ccc0.m4a",
+   "ms": 4064,
+   "boca": "1111011110011110111101011000000000000000000000000011011110111101111001111011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 4 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_a172.m4a",
+   "ms": 4110,
+   "boca": "11110111100111101111010110000000000000000000000000110111101111011110011011110100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 5 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_51e1.m4a",
+   "ms": 4087,
+   "boca": "1111011110011110111101011000000000000000000000000011110111101111011101111011010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 6 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_050e.m4a",
+   "ms": 4064,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110111101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 7 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_94c9.m4a",
+   "ms": 4110,
+   "boca": "11110111100111101111010111000000000000000000000000110111101111011110111101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 8 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_20f5.m4a",
+   "ms": 4017,
+   "boca": "111101111001111011110101100000000000000000000000001101111011110111101011110100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 9 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_9e4e.m4a",
+   "ms": 4017,
+   "boca": "111101111001111011110101100000000000000000000000001101111011110111101111011000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 10 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_8137.m4a",
+   "ms": 4017,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111010110011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 11 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_6edd.m4a",
+   "ms": 4064,
+   "boca": "1111011110011110111101011100000000000000000000000011110111101111011110101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 12 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_46ac.m4a",
+   "ms": 3994,
+   "boca": "11110111100111101111010111000000000000000000000000110111101111011110110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 13 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_fe60.m4a",
+   "ms": 4087,
+   "boca": "1111011110011110111101011100000000000000000000000011110111101111011101110111010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 14 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_e6d1.m4a",
+   "ms": 4180,
+   "boca": "111101111001111011110101110000000000000000000000001101111011110111101101100111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 15 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_506e.m4a",
+   "ms": 4064,
+   "boca": "1111011110011110111101011100000000000000000000000011011110111101111001101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 16 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_c049.m4a",
+   "ms": 4272,
+   "boca": "11110111100111101111010110000000000000000000000000110111101111011110110111101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 17 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_7cec.m4a",
+   "ms": 4296,
+   "boca": "11110111100111101111010110000000000000000000000000110111101111011110110111100111010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 18 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_6f28.m4a",
+   "ms": 4180,
+   "boca": "111101111001111011110101110000000000000000000000001101111011110111011011101111010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 19 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_2cda.m4a",
+   "ms": 4272,
+   "boca": "11110111100111101111010110000000000000000000000000110111101111011110110111101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 20 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_b64f.m4a",
+   "ms": 4110,
+   "boca": "11110111100111101111010111000000000000000000000000111011011110111101011101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 21 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_1023.m4a",
+   "ms": 4203,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110111101111011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 22 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_ccf4.m4a",
+   "ms": 4180,
+   "boca": "111101111001111011110101100000000000000000000000001101111011110111101001111011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 23 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_4c1e.m4a",
+   "ms": 4249,
+   "boca": "1111011110011110111101011000000000000000000000000011011110111101111011010111101110000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 24 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_a783.m4a",
+   "ms": 4296,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111101110101110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 25 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_0487.m4a",
+   "ms": 4342,
+   "boca": "111101111001111011110101100000000000000000000000001111010111101111011101011101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 26 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_c945.m4a",
+   "ms": 4226,
+   "boca": "1111011110011110111101011000000000000000000000000011011110111101111011011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 27 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_8c62.m4a",
+   "ms": 4319,
+   "boca": "111101111001111011110101100000000000000000000000001111011110111101101100111101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 28 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_6590.m4a",
+   "ms": 4203,
+   "boca": "1111011110011110111101011000000000000000000000000011101111011110111101011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 29 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_5954.m4a",
+   "ms": 4272,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111100111101111011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 30 horas": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_2007.m4a",
+   "ms": 4110,
+   "boca": "11110111100111101111010111000000000000000000000000110111101111011110111101110100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 1 minuto": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_b47e.m4a",
+   "ms": 5944,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000011011011110111101100100"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 2 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_fb3a.m4a",
+   "ms": 6084,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000011011110111101101110010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 3 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_1855.m4a",
+   "ms": 6176,
+   "boca": "0111101111010111101110000000000000000000000001111011110011110111101111000000000000000000000000001101111011110111101110010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 4 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_7946.m4a",
+   "ms": 6223,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000011011011110101111011000010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 5 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_a9a9.m4a",
+   "ms": 6200,
+   "boca": "0111100111100111101110000000000000000000000001111011110011110111101111000000000000000000000000001101101111010111101101001000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 6 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_f813.m4a",
+   "ms": 6176,
+   "boca": "0111100111100111101110001000000000000000000001111011110011110111101111000000000000000000000000001101111011110111101110010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 7 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_a785.m4a",
+   "ms": 6223,
+   "boca": "01111011110101111011100010000000000000000000011110111100111101111011110000000000000000000000000011011110111101110111100010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 8 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_1091.m4a",
+   "ms": 6130,
+   "boca": "011110111101011110111000100000000000000000000111101111001111011110111100000000000000000000000000110110111101111011110010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 9 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_aff4.m4a",
+   "ms": 6176,
+   "boca": "0111100111100111101110001000000000000000000001111011110011110111101111000000000000000000000000001101111011110111101110000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 10 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_d911.m4a",
+   "ms": 6153,
+   "boca": "0111100111100111101110000000000000000000000001111011110011110111101111000000000000000000000000001101111011110110011100000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 15 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_4132.m4a",
+   "ms": 6200,
+   "boca": "0111101111010111101110001000000000000000000001111011110011110111101111000000000000000000000000001101101111000110111101000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 20 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_84b2.m4a",
+   "ms": 6269,
+   "boca": "011110011110011110111000000000000000000000000111101111001111011110111100000000000000000000000000110111101111011101111010010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 25 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_d194.m4a",
+   "ms": 6455,
+   "boca": "0111101111010111101110001000000000000000000001111011110011110111101111000000000000000000000000001101111011110110101111011110010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 30 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_ca1e.m4a",
+   "ms": 6246,
+   "boca": "01111011110101111011100010000000000000000000011110111100111101111011110000000000000000000000000011011110111101111011110001000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 35 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_4bde.m4a",
+   "ms": 6594,
+   "boca": "011110011110011110111000100000000000000000000111101111001111011110111100000000000000000000000000110111011110111101110111101111001000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 40 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_1257.m4a",
+   "ms": 6269,
+   "boca": "011110011110011110111000100000000000000000000111101111001111011110111100000000000000000000000000110111101111011110111100010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 45 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_bcb5.m4a",
+   "ms": 6641,
+   "boca": "0111100111100111101110001000000000000000000001111011110011110111101111000000000000000000000000001101111011110111101100111101110001000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 50 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_d5ee.m4a",
+   "ms": 6316,
+   "boca": "0111101111010111101110001000000000000000000001111011110011110111101111000000000000000000000000001101101111010110111101000010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en 55 minutos": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_f0ba.m4a",
+   "ms": 6687,
+   "boca": "01111011110101111011100010000000000000000000011110111100111101111011110000000000000000000000000011011110111101111010110111101111001000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en una hora": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_dd8b.m4a",
+   "ms": 5875,
+   "boca": "0111100111100111101110000000000000000000000001111011110011110111101111000000000000000000000000011101111011110111100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 2 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_0c6d.m4a",
+   "ms": 6246,
+   "boca": "01111001111001111011100010000000000000000000011110111100111101111011110000000000000000000000000111011011110111101011110110000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 3 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_2a04.m4a",
+   "ms": 6339,
+   "boca": "0111100111100111101110000000000000000000000001111011110011110111101111000000000000000000000000011101101111011110100111101110000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 4 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_2501.m4a",
+   "ms": 6362,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000111011011110111101011101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 5 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_09c6.m4a",
+   "ms": 6362,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000111011011110111101011101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 6 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_9788.m4a",
+   "ms": 6316,
+   "boca": "0111101111010111101110000000000000000000000001111011110011110111101111000000000000000000000000001101101111011110111101111010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 7 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_bf0f.m4a",
+   "ms": 6386,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000111011011110111101111011110010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 8 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_bc33.m4a",
+   "ms": 6293,
+   "boca": "011110011110011110111000100000000000000000000111101111001111011110111100000000000000000000000001110110111101111011110111100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 9 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_ab68.m4a",
+   "ms": 6293,
+   "boca": "011110011110011110111000000000000000000000000111101111001111011110111100000000000000000000000001110110111101111011110111010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 10 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_6b76.m4a",
+   "ms": 6269,
+   "boca": "011110011110011110111000000000000000000000000111101111001111011110111100000000000000000000000000110111101111011110111011100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 11 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_09b4.m4a",
+   "ms": 6339,
+   "boca": "0111100111100111101110000000000000000000000001111011110011110111101111000000000000000000000000011101101111011110111101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 12 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_3af8.m4a",
+   "ms": 6269,
+   "boca": "011110011110011110111000000000000000000000000111101111001111011110111100000000000000000000000001110110111101111000110111100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 13 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_20f1.m4a",
+   "ms": 6362,
+   "boca": "01111001111001111011100010000000000000000000011110111100111101111011110000000000000000000000000111011011110111101011101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 14 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_4443.m4a",
+   "ms": 6455,
+   "boca": "0111100111100111101110000000000000000000000001111011110011110111101111000000000000000000000000011101101111011110101011101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 15 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_d422.m4a",
+   "ms": 6339,
+   "boca": "0111100111100111101110001000000000000000000001111011110011110111101111000000000000000000000000011101101111011110101110111010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 16 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_75cd.m4a",
+   "ms": 6548,
+   "boca": "01111011110101111011100000000000000000000000011110111100111101111011110000000000000000000000000111011011110111101110111101111010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 17 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_cdd5.m4a",
+   "ms": 6594,
+   "boca": "011110011110011110111000100000000000000000000111101111001111011110111100000000000000000000000001110110111101111010111101101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 18 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_ba71.m4a",
+   "ms": 6455,
+   "boca": "0111100111100111101110001000000000000000000001111011110011110111101111000000000000000000000000011101101111011110010111101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 19 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_6e62.m4a",
+   "ms": 6548,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000111011011110111100110111101111010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 20 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_5e8b.m4a",
+   "ms": 6362,
+   "boca": "01111001111001111011100010000000000000000000011110111100111101111011110000000000000000000000000011011011110111101111011110100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 21 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_6b77.m4a",
+   "ms": 6455,
+   "boca": "0111100111100111101110000000000000000000000001111011110011110111101111000000000000000000000000001101101111011110111101111011100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 22 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_98e2.m4a",
+   "ms": 6432,
+   "boca": "011110011110011110111000000000000000000000000111101111001111011110111100000000000000000000000001110110111101111011101111011110000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 23 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_b889.m4a",
+   "ms": 6525,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000111011011110111101111011110111100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 24 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_c31c.m4a",
+   "ms": 6571,
+   "boca": "011110011110011110111000000000000000000000000111101111001111011110111100000000000000000000000000110111101111011101101011101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 25 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_4d39.m4a",
+   "ms": 6618,
+   "boca": "0111101111010111101110001000000000000000000001111011110011110111101111000000000000000000000000001101111011110111101101011110111100000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 26 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_4bff.m4a",
+   "ms": 6525,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000111011011110111100110111101111000000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 27 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_8e11.m4a",
+   "ms": 6594,
+   "boca": "011110011110011110111000000000000000000000000111101111001111011110111100000000000000000000000001110110111101111011110111101111010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 28 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_f2b0.m4a",
+   "ms": 6478,
+   "boca": "0111101111010111101110000000000000000000000001111011110011110111101111000000000000000000000000001101111011110111101011101111010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 29 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_4a09.m4a",
+   "ms": 6548,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000011011110111101110111011110111010000"
+  },
+  "Chsss. El Señor Oscuro todavía duerme. Despertará en unas 30 horas": {
+   "a": "assets/audio/goblin_chsss_el_senor_oscuro_todavia_019b.m4a",
+   "ms": 6386,
+   "boca": "01111001111001111011100000000000000000000000011110111100111101111011110000000000000000000000000111011011110111100111101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 1 minuto, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_e030.m4a",
+   "ms": 4505,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110110010000011110111101000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 2 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_54b4.m4a",
+   "ms": 4551,
+   "boca": "11110111100111101111010110000000000000000000000000111011110111101111000100000011110111010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 3 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_77f1.m4a",
+   "ms": 4714,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111101111001100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 4 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_417d.m4a",
+   "ms": 4690,
+   "boca": "1111011110011110111101011000000000000000000000000011110101111001101111010100000001111011110000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 5 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_8671.m4a",
+   "ms": 4690,
+   "boca": "1111011110011110111101011100000000000000000000000011101111011101111011110110000001111011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 6 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_2c7f.m4a",
+   "ms": 4690,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110111100100000001111011110000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 7 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_b99c.m4a",
+   "ms": 4714,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111101111010100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 8 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_07ba.m4a",
+   "ms": 4621,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101011110100100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 9 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_8dd1.m4a",
+   "ms": 4644,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111011110100000001111011110000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 10 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_aa9d.m4a",
+   "ms": 4644,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111011110110000001111011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 15 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_0edc.m4a",
+   "ms": 4783,
+   "boca": "111101111001111011110101110000000000000000000000000110111101110011110111101100000011110111010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 20 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_1804.m4a",
+   "ms": 4737,
+   "boca": "11110111100111101111010111000000000000000000000000111011011110111101111010100000001111011110000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 25 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_30c4.m4a",
+   "ms": 4992,
+   "boca": "1111011110011110111101011100000000000000000000000011101101111011101111001111010100000001111011110000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 30 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_43be.m4a",
+   "ms": 4737,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110011110111101100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 35 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_f12a.m4a",
+   "ms": 5062,
+   "boca": "111101111001111011110101110000000000000000000000001110110111101111011011110111101100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 40 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_00ad.m4a",
+   "ms": 4760,
+   "boca": "111101111001111011110101110000000000000000000000001110110111100111101111010100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 45 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_f463.m4a",
+   "ms": 5108,
+   "boca": "1111011110011110111101011000000000000000000000000011101111011110111011001101111010100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 50 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_f13c.m4a",
+   "ms": 4853,
+   "boca": "11110111100111101111010110000000000000000000000000111011110111011011110111100100000011110111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en 55 minutos, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_ce08.m4a",
+   "ms": 5178,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110011101101101101111010100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en una hora, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_ee94.m4a",
+   "ms": 4435,
+   "boca": "11110111100111101111010110000000000000000000000000110011011110111101110000011110111101000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 2 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_f1fb.m4a",
+   "ms": 4690,
+   "boca": "1111011110011110111101011100000000000000000000000011101101111011110011110100000001111011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 3 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_eeef.m4a",
+   "ms": 4807,
+   "boca": "1111011110011101111011011100000000000000000000000011101101111011110011110111100000011110111010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 4 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_2b50.m4a",
+   "ms": 4830,
+   "boca": "1111011110011110111101011000000000000000000000000011101001111011110001111011100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 5 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_35a1.m4a",
+   "ms": 4853,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111100111011110100000011110111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 6 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_fa9d.m4a",
+   "ms": 4783,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111011110111100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 7 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_7b20.m4a",
+   "ms": 4830,
+   "boca": "1111011110011110111101011100000000000000000000000011101101111011110111101111000000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 8 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_4537.m4a",
+   "ms": 4760,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111011110111000000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 9 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_473c.m4a",
+   "ms": 4783,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111011110111100000011110111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 10 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_c4ce.m4a",
+   "ms": 4760,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111001110111100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 11 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_c3f7.m4a",
+   "ms": 4760,
+   "boca": "111101111001111011110101100000000000000000000000001110111101111011110001111000000011110111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 12 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_f11a.m4a",
+   "ms": 4783,
+   "boca": "111101111001110111101101110000000000000000000000001110110111101111011101111000000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 13 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_222b.m4a",
+   "ms": 4876,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111100011011110100000011110111010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 14 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_de68.m4a",
+   "ms": 4899,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111101101110111100000001111011100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 15 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_c7a6.m4a",
+   "ms": 4830,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110011101111010000011110111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 16 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_dcf6.m4a",
+   "ms": 5016,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111101101111011110100000011110111010000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 17 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_2f4c.m4a",
+   "ms": 5062,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111001101111011110100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 18 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_9294.m4a",
+   "ms": 4969,
+   "boca": "1111011110011110111101011000000000000000000000000011101111011110110110111101111000000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 19 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_8276.m4a",
+   "ms": 4992,
+   "boca": "1111011110011110111101011000000000000000000000000011101111011110110110111101111010000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 20 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_49be.m4a",
+   "ms": 4830,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110111101111010000001111011110000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 21 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_8aa3.m4a",
+   "ms": 4969,
+   "boca": "1111011110011110111101011000000000000000000000000011101101111011110011101111011100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 22 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_b479.m4a",
+   "ms": 4923,
+   "boca": "111101111001111011110101100000000000000000000000001110110111101111011011110111100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 23 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_845a.m4a",
+   "ms": 5016,
+   "boca": "11110111100111101111010111000000000000000000000000111011011110111101110101111011100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 24 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_a347.m4a",
+   "ms": 5085,
+   "boca": "111101111001111011110101100000000000000000000000000110110111101111011101011110111100000011110111101000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 25 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_a984.m4a",
+   "ms": 5085,
+   "boca": "111101111001111011110101110000000000000000000000001110110111101111011000011011110110000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 26 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_638e.m4a",
+   "ms": 5039,
+   "boca": "11110111100111101111010111000000000000000000000000111011011110111100110011110111100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 27 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_995b.m4a",
+   "ms": 5108,
+   "boca": "1111011110011110111101011100000000000000000000000011101101111011110011001111011110000000111101111000000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 28 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_5bfd.m4a",
+   "ms": 5016,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111101100111101111000000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 29 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_eebf.m4a",
+   "ms": 4992,
+   "boca": "1111011110011110111101011100000000000000000000000011101101111011110111011110111100000011110111100000"
+  },
+  "El Señor Oscuro todavía duerme. Despertará en unas 30 horas, y de mal humor": {
+   "a": "assets/audio/goblin_el_senor_oscuro_todavia_duerme_5ac7.m4a",
+   "ms": 4853,
+   "boca": "11110111100111101111010110000000000000000000000000111011011110111100111101111000000011110111100000"
+  },
+  "¡Oíd, oíd! ¡El Señor Oscuro ha despertado y trae edicto!": {
+   "a": "assets/audio/goblin_oid_oid_el_senor_oscuro_e4ff.m4a",
+   "ms": 3622,
+   "boca": "1111000011110000000000000000000111101111001111011001001111010111100100110"
+  },
+  "Que descanséis, mi señor": {
+   "a": "assets/audio/goblin_que_descanseis_mi_senor_d2db.m4a",
+   "ms": 1393,
+   "boca": "1111011110110000001111011110"
+  },
+  "Buenas noches, Vuestra Oscuridad": {
+   "a": "assets/audio/goblin_buenas_noches_vuestra_oscuridad_3958.m4a",
+   "ms": 1765,
+   "boca": "011110111100100000001110111001111000"
+  },
+  "Mañana más, mi señor. Por desgracia": {
+   "a": "assets/audio/goblin_manana_mas_mi_senor_por_62e1.m4a",
+   "ms": 3065,
+   "boca": "11110111101000000011110111100000000000000000000011110111101110"
+  },
+  "Mi señor, faltan 20 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_20_subditos_bdd1.m4a",
+   "ms": 4133,
+   "boca": "11110111101000000011011110111101001011000000000000000000000001111011100001110111100"
+  },
+  "Mi señor, faltan 21 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_21_subditos_996e.m4a",
+   "ms": 4203,
+   "boca": "1111011110100000001111011110111101011011000000000000000000000011110111000011110111000"
+  },
+  "Mi señor, faltan 22 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_22_subditos_caae.m4a",
+   "ms": 4249,
+   "boca": "1111011110100000001111011110111101101101000000000000000000000001111011100001111011110"
+  },
+  "Mi señor, faltan 23 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_23_subditos_501f.m4a",
+   "ms": 4319,
+   "boca": "111101111010000000111101111011110111001011000000000000000000000011110111100001110111100"
+  },
+  "Mi señor, faltan 24 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_24_subditos_a42e.m4a",
+   "ms": 4365,
+   "boca": "1111011110100000001101111011011110111011010000000000000000000000011110111000011100111000"
+  },
+  "Mi señor, faltan 25 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_25_subditos_e45e.m4a",
+   "ms": 4319,
+   "boca": "111101111010000001111011110101101111001011000000000000000000000011110111000011110111000"
+  },
+  "Mi señor, faltan 26 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_26_subditos_61bc.m4a",
+   "ms": 4272,
+   "boca": "11110111101000000011110111101111011001011000000000000000000000011110111000001110111000"
+  },
+  "Mi señor, faltan 27 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_27_subditos_0e34.m4a",
+   "ms": 4342,
+   "boca": "111101111010000001110111101111011110101001000000000000000000000001111011100001110111100"
+  },
+  "Mi señor, faltan 28 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_28_subditos_fc41.m4a",
+   "ms": 4342,
+   "boca": "111101111010000000110111101111011110011011000000000000000000000011110111100001110111100"
+  },
+  "Mi señor, faltan 29 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_29_subditos_e68a.m4a",
+   "ms": 4319,
+   "boca": "111101111010000000110111101111011110011010000000000000000000000011110111000001110111100"
+  },
+  "Mi señor, faltan 30 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_30_subditos_8289.m4a",
+   "ms": 4156,
+   "boca": "111101111010000000110111011110111001011000000000000000000000011110111100001110111100"
+  },
+  "Mi señor, faltan 31 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_31_subditos_6fc0.m4a",
+   "ms": 4365,
+   "boca": "1111011110100000001101111011110111101011011000000000000000000000011110111000011110111100"
+  },
+  "Mi señor, faltan 32 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_32_subditos_daea.m4a",
+   "ms": 4342,
+   "boca": "111101111010000000110111101111011110001011000000000000000000000001111011100001110111100"
+  },
+  "Mi señor, faltan 33 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_33_subditos_61a4.m4a",
+   "ms": 4412,
+   "boca": "11110111101000000011110101111011110111011010000000000000000000000011110111000011101111000"
+  },
+  "Mi señor, faltan 34 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_34_subditos_1e48.m4a",
+   "ms": 4481,
+   "boca": "111101111010000000111101011110101111011001011000000000000000000000011110111100001110111100"
+  },
+  "Mi señor, faltan 35 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_35_subditos_347f.m4a",
+   "ms": 4458,
+   "boca": "111101111010000000110111101111011110111011010000000000000000000000011110111000011101111000"
+  },
+  "Mi señor, faltan 36 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_36_subditos_8b79.m4a",
+   "ms": 4389,
+   "boca": "1111011110100000001101110111101111011101011000000000000000000000001111011100001110111100"
+  },
+  "Mi señor, faltan 37 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_37_subditos_9d39.m4a",
+   "ms": 4435,
+   "boca": "11110111101000000011011110111101111011101011000000000000000000000001111011100001110111100"
+  },
+  "Mi señor, faltan 38 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_38_subditos_3edf.m4a",
+   "ms": 4412,
+   "boca": "11110111101000000011110111101111011110011011000000000000000000000011110111000011110111000"
+  },
+  "Mi señor, faltan 39 súbditos. Y luego, la cena": {
+   "a": "assets/audio/goblin_mi_senor_faltan_39_subditos_4341.m4a",
+   "ms": 4412,
+   "boca": "11110111101000000011011110111101111011011010000000000000000000000011110111000011110111100"
+  },
+  "Mi malignidad, para esto y para 20 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_1b68.m4a",
+   "ms": 2299,
+   "boca": "1111011110111100000111101101110111101111010000"
+  },
+  "Mi malignidad, para esto y para 21 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_9473.m4a",
+   "ms": 2438,
+   "boca": "1111011110111100000111101101110111101011110110000"
+  },
+  "Mi malignidad, para esto y para 22 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_8010.m4a",
+   "ms": 2368,
+   "boca": "111101111011110000011110100111101110111100110000"
+  },
+  "Mi malignidad, para esto y para 23 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_de6e.m4a",
+   "ms": 2415,
+   "boca": "1111011110111100000111101011110111101111000100000"
+  },
+  "Mi malignidad, para esto y para 24 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_9f85.m4a",
+   "ms": 2531,
+   "boca": "111101111011110000011110110111101111010111100100000"
+  },
+  "Mi malignidad, para esto y para 25 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_9e55.m4a",
+   "ms": 2531,
+   "boca": "111101111011110000011110100111101111010111101100000"
+  },
+  "Mi malignidad, para esto y para 26 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_7ec3.m4a",
+   "ms": 2415,
+   "boca": "1111011110111100000111101001111011110111100110000"
+  },
+  "Mi malignidad, para esto y para 27 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_1f11.m4a",
+   "ms": 2508,
+   "boca": "111101111011110000011110100111101111011110111100000"
+  },
+  "Mi malignidad, para esto y para 28 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_64c0.m4a",
+   "ms": 2461,
+   "boca": "11110111101111000001111010011110111101110111100000"
+  },
+  "Mi malignidad, para esto y para 29 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_d738.m4a",
+   "ms": 2461,
+   "boca": "11110111101111000001111010011110111101111011100000"
+  },
+  "Mi malignidad, para esto y para 30 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_d4a0.m4a",
+   "ms": 2345,
+   "boca": "11110111101111000001111011011101111011110010000"
+  },
+  "Mi malignidad, para esto y para 31 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_9c52.m4a",
+   "ms": 2601,
+   "boca": "11110111101111000001111011011101111011110111101100000"
+  },
+  "Mi malignidad, para esto y para 32 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_7593.m4a",
+   "ms": 2577,
+   "boca": "1111011110111100000111101001110111001111001100100000"
+  },
+  "Mi malignidad, para esto y para 33 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_b9c0.m4a",
+   "ms": 2647,
+   "boca": "11110111101111000001111011011101111011110101100110000"
+  },
+  "Mi malignidad, para esto y para 34 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_23d2.m4a",
+   "ms": 2717,
+   "boca": "1111011110111100000111101101110111101111000110110100000"
+  },
+  "Mi malignidad, para esto y para 35 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_bd49.m4a",
+   "ms": 2717,
+   "boca": "1111011110111100000111101001110111001111000111101100000"
+  },
+  "Mi malignidad, para esto y para 36 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_98c3.m4a",
+   "ms": 2670,
+   "boca": "111101111011110000011110110111011110111101011100110000"
+  },
+  "Mi malignidad, para esto y para 37 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_f083.m4a",
+   "ms": 2694,
+   "boca": "111101111011110000011110100111011100111100111011110000"
+  },
+  "Mi malignidad, para esto y para 38 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_d0b5.m4a",
+   "ms": 2647,
+   "boca": "11110111101111000001111011011101111011110111101110000"
+  },
+  "Mi malignidad, para esto y para 39 más": {
+   "a": "assets/audio/goblin_mi_malignidad_para_esto_y_4212.m4a",
+   "ms": 2670,
+   "boca": "111101111011110000011110110111011110111101111010100000"
+  },
+  "Mi malignidad, quedan 20 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_20_subditos_b549.m4a",
+   "ms": 2647,
+   "boca": "11110111101111000000111101110111100101100111101100100"
+  },
+  "Mi malignidad, quedan 21 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_21_subditos_ca25.m4a",
+   "ms": 2763,
+   "boca": "11110111101111000000111101110111101101011001111011101100"
+  },
+  "Mi malignidad, quedan 22 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_22_subditos_7605.m4a",
+   "ms": 2763,
+   "boca": "11110111101111000000111101101111011101011001111011101100"
+  },
+  "Mi malignidad, quedan 23 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_23_subditos_5519.m4a",
+   "ms": 2833,
+   "boca": "111101111011110000001111011010111101101011001111011101100"
+  },
+  "Mi malignidad, quedan 24 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_24_subditos_37b3.m4a",
+   "ms": 2879,
+   "boca": "1111011110111100000011110110101111011110101110111101101100"
+  },
+  "Mi malignidad, quedan 25 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_25_subditos_2bc2.m4a",
+   "ms": 2856,
+   "boca": "1111011110111100000011110110101111011101101011110111101100"
+  },
+  "Mi malignidad, quedan 26 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_26_subditos_33af.m4a",
+   "ms": 2786,
+   "boca": "11110111101111000000111101111011110101101101111011100100"
+  },
+  "Mi malignidad, quedan 27 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_27_subditos_63ba.m4a",
+   "ms": 2902,
+   "boca": "11110111101111000000111101111011101111011011011110111001000"
+  },
+  "Mi malignidad, quedan 28 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_28_subditos_b6d0.m4a",
+   "ms": 2833,
+   "boca": "111101111011110000001111011011101111001101100111101100100"
+  },
+  "Mi malignidad, quedan 29 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_29_subditos_fa83.m4a",
+   "ms": 2856,
+   "boca": "1111011110111100000011110110111101011110011001111011101000"
+  },
+  "Mi malignidad, quedan 30 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_30_subditos_c110.m4a",
+   "ms": 2670,
+   "boca": "111101111011110000001111001111011110101110111101110100"
+  },
+  "Mi malignidad, quedan 31 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_31_subditos_5306.m4a",
+   "ms": 2856,
+   "boca": "1111011110111100000011110011101111011101101111011110100100"
+  },
+  "Mi malignidad, quedan 32 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_32_subditos_92c5.m4a",
+   "ms": 2926,
+   "boca": "11110111101111000000111100111101111011110011001111011101100"
+  },
+  "Mi malignidad, quedan 33 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_33_subditos_292c.m4a",
+   "ms": 2926,
+   "boca": "11110111101111000000111100111011011110101001001111011100100"
+  },
+  "Mi malignidad, quedan 34 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_34_subditos_d95f.m4a",
+   "ms": 2972,
+   "boca": "111101111011110000001111011110100111101101101001111011101100"
+  },
+  "Mi malignidad, quedan 35 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_35_subditos_84b1.m4a",
+   "ms": 2995,
+   "boca": "111101111011110000001111001111000110111101101100111101110100"
+  },
+  "Mi malignidad, quedan 36 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_36_subditos_b063.m4a",
+   "ms": 2926,
+   "boca": "11110111101111000000111100111011110111101101100111101100100"
+  },
+  "Mi malignidad, quedan 37 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_37_subditos_760a.m4a",
+   "ms": 3019,
+   "boca": "1111011110111100000011110011110111101111001011001111011101100"
+  },
+  "Mi malignidad, quedan 38 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_38_subditos_19a8.m4a",
+   "ms": 2926,
+   "boca": "11110111101111000000111100111101111011110100101111011100100"
+  },
+  "Mi malignidad, quedan 39 súbditos y una sopa": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_39_subditos_2b6b.m4a",
+   "ms": 2995,
+   "boca": "111101111011110000001111001111011110111101101001111011100100"
+  },
+  "Mi señor, despacio vienen. Quedan 20": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_3c90.m4a",
+   "ms": 3344,
+   "boca": "1111011110100000001101101111010000000000000000000000001111011100100"
+  },
+  "Mi señor, despacio vienen. Quedan 21": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_1c9d.m4a",
+   "ms": 3437,
+   "boca": "111101111010000000110110111101000000000000000000000000111101111010100"
+  },
+  "Mi señor, despacio vienen. Quedan 22": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_28c3.m4a",
+   "ms": 3483,
+   "boca": "1111011110100000001101101111010000000000000000000000001111011011110000"
+  },
+  "Mi señor, despacio vienen. Quedan 23": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_06d6.m4a",
+   "ms": 3506,
+   "boca": "11110111101000000011011011110100000000000000000000000011110111101110000"
+  },
+  "Mi señor, despacio vienen. Quedan 24": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_02d5.m4a",
+   "ms": 3576,
+   "boca": "111101111010000000110110111101000000000000000000000000111101111011100100"
+  },
+  "Mi señor, despacio vienen. Quedan 25": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_0c86.m4a",
+   "ms": 3553,
+   "boca": "111101111010000000110110111101000000000000000000000000111101111011100100"
+  },
+  "Mi señor, despacio vienen. Quedan 26": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_f41d.m4a",
+   "ms": 3483,
+   "boca": "1111011110100000001101101111010000000000000000000000001111011110110000"
+  },
+  "Mi señor, despacio vienen. Quedan 27": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_0c19.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000011011011110100000000000000000000000011110111101110000"
+  },
+  "Mi señor, despacio vienen. Quedan 28": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_688f.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000011011011110100000000000000000000000011110111011100100"
+  },
+  "Mi señor, despacio vienen. Quedan 29": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_5998.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000011011011110100000000000000000000000011110111101110000"
+  },
+  "Mi señor, despacio vienen. Quedan 30": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_f135.m4a",
+   "ms": 3320,
+   "boca": "1111011110100000001101101111010000000000000000000000001111011110100"
+  },
+  "Mi señor, despacio vienen. Quedan 31": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_4db9.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000011011011110100000000000000000000000011110111101110000"
+  },
+  "Mi señor, despacio vienen. Quedan 32": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_434a.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000001101101111010000000000000000000000001111011110110110000"
+  },
+  "Mi señor, despacio vienen. Quedan 33": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_3c42.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000001101101111010000000000000000000000000111101111010110000"
+  },
+  "Mi señor, despacio vienen. Quedan 34": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_5e8b.m4a",
+   "ms": 3669,
+   "boca": "11110111101000000011011011110100000000000000000000000011110011110011100100"
+  },
+  "Mi señor, despacio vienen. Quedan 35": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_e3ef.m4a",
+   "ms": 3646,
+   "boca": "1111011110100000001101101111010000000000000000000000001111011110100110110"
+  },
+  "Mi señor, despacio vienen. Quedan 36": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_7e94.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000001101101111010000000000000000000000001111001111001110000"
+  },
+  "Mi señor, despacio vienen. Quedan 37": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_68b0.m4a",
+   "ms": 3646,
+   "boca": "1111011110100000001101101111010000000000000000000000001111011110101110100"
+  },
+  "Mi señor, despacio vienen. Quedan 38": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_be63.m4a",
+   "ms": 3669,
+   "boca": "11110111101000000011011011110100000000000000000000000011110111101111000100"
+  },
+  "Mi señor, despacio vienen. Quedan 39": {
+   "a": "assets/audio/goblin_mi_senor_despacio_vienen_quedan_1066.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000001101101111010000000000000000000000001111011110111100100"
+  },
+  "Mi señor, quedan 20": {
+   "a": "assets/audio/goblin_mi_senor_quedan_20_2d4e.m4a",
+   "ms": 1463,
+   "boca": "111101111010000001111011100100"
+  },
+  "Mi señor, quedan 21": {
+   "a": "assets/audio/goblin_mi_senor_quedan_21_f935.m4a",
+   "ms": 1579,
+   "boca": "11110111101000000111101101110000"
+  },
+  "Mi señor, quedan 22": {
+   "a": "assets/audio/goblin_mi_senor_quedan_22_3842.m4a",
+   "ms": 1602,
+   "boca": "111101111010000001111011011110000"
+  },
+  "Mi señor, quedan 23": {
+   "a": "assets/audio/goblin_mi_senor_quedan_23_189d.m4a",
+   "ms": 1649,
+   "boca": "111101111010000001111011011110000"
+  },
+  "Mi señor, quedan 24": {
+   "a": "assets/audio/goblin_mi_senor_quedan_24_b8c2.m4a",
+   "ms": 1718,
+   "boca": "11110111101000000111101101011101100"
+  },
+  "Mi señor, quedan 25": {
+   "a": "assets/audio/goblin_mi_senor_quedan_25_f75a.m4a",
+   "ms": 1695,
+   "boca": "1111011110100000011110110101100000"
+  },
+  "Mi señor, quedan 26": {
+   "a": "assets/audio/goblin_mi_senor_quedan_26_fadf.m4a",
+   "ms": 1649,
+   "boca": "111101111010000001111011011110000"
+  },
+  "Mi señor, quedan 27": {
+   "a": "assets/audio/goblin_mi_senor_quedan_27_1459.m4a",
+   "ms": 1672,
+   "boca": "1111011110100000011110110111100000"
+  },
+  "Mi señor, quedan 28": {
+   "a": "assets/audio/goblin_mi_senor_quedan_28_595d.m4a",
+   "ms": 1672,
+   "boca": "1111011110100000011110111101000100"
+  },
+  "Mi señor, quedan 29": {
+   "a": "assets/audio/goblin_mi_senor_quedan_29_fda8.m4a",
+   "ms": 1649,
+   "boca": "111101111010000001111011011110000"
+  },
+  "Mi señor, quedan 30": {
+   "a": "assets/audio/goblin_mi_senor_quedan_30_2166.m4a",
+   "ms": 1486,
+   "boca": "111101111010000001111011110100"
+  },
+  "Mi señor, quedan 31": {
+   "a": "assets/audio/goblin_mi_senor_quedan_31_ea8c.m4a",
+   "ms": 1672,
+   "boca": "1111011110100000011110011110110000"
+  },
+  "Mi señor, quedan 32": {
+   "a": "assets/audio/goblin_mi_senor_quedan_32_a4f9.m4a",
+   "ms": 1788,
+   "boca": "111101111010000001111001110110110000"
+  },
+  "Mi señor, quedan 33": {
+   "a": "assets/audio/goblin_mi_senor_quedan_33_7e2c.m4a",
+   "ms": 1765,
+   "boca": "111101111010000001111001111000110000"
+  },
+  "Mi señor, quedan 34": {
+   "a": "assets/audio/goblin_mi_senor_quedan_34_ff81.m4a",
+   "ms": 1811,
+   "boca": "1111011110100000011110011110011101100"
+  },
+  "Mi señor, quedan 35": {
+   "a": "assets/audio/goblin_mi_senor_quedan_35_54d6.m4a",
+   "ms": 1788,
+   "boca": "111101111010000001111001111001100100"
+  },
+  "Mi señor, quedan 36": {
+   "a": "assets/audio/goblin_mi_senor_quedan_36_4992.m4a",
+   "ms": 1765,
+   "boca": "111101111010000001111001110101110000"
+  },
+  "Mi señor, quedan 37": {
+   "a": "assets/audio/goblin_mi_senor_quedan_37_a9ae.m4a",
+   "ms": 1788,
+   "boca": "111101111010000001111001111011110000"
+  },
+  "Mi señor, quedan 38": {
+   "a": "assets/audio/goblin_mi_senor_quedan_38_7b2b.m4a",
+   "ms": 1811,
+   "boca": "1111011110100000011110011110111001000"
+  },
+  "Mi señor, quedan 39": {
+   "a": "assets/audio/goblin_mi_senor_quedan_39_1ac3.m4a",
+   "ms": 1765,
+   "boca": "111101111010000001111001111011100000"
+  },
+  "Mi malignidad, 20. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_20_los_he_5841.m4a",
+   "ms": 2717,
+   "boca": "1111011110111100000001111010111101011011110110110000000"
+  },
+  "Mi malignidad, 21. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_21_los_he_ef72.m4a",
+   "ms": 2926,
+   "boca": "11110111101111000000011101111000111100111101111010100000000"
+  },
+  "Mi malignidad, 22. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_22_los_he_0e58.m4a",
+   "ms": 2879,
+   "boca": "1111011110111100000001111011110111101111011110110110000000"
+  },
+  "Mi malignidad, 23. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_23_los_he_5682.m4a",
+   "ms": 2972,
+   "boca": "111101111011110000000111010111000111100111101111001100000000"
+  },
+  "Mi malignidad, 24. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_24_los_he_6d92.m4a",
+   "ms": 3042,
+   "boca": "1111011110111100000001111001101100011110111011110110010000000"
+  },
+  "Mi malignidad, 25. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_25_los_he_32bd.m4a",
+   "ms": 2949,
+   "boca": "11110111101111000000011110011110011110011110111101010000000"
+  },
+  "Mi malignidad, 26. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_26_los_he_e7ef.m4a",
+   "ms": 2926,
+   "boca": "11110111101111000000011101111000111100111101111010100000000"
+  },
+  "Mi malignidad, 27. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_27_los_he_2319.m4a",
+   "ms": 2995,
+   "boca": "111101111011110000001110111100110111101011011110110110000000"
+  },
+  "Mi malignidad, 28. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_28_los_he_c4b5.m4a",
+   "ms": 2972,
+   "boca": "111101111011110000000111011101110111101011011110110110000000"
+  },
+  "Mi malignidad, 29. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_29_los_he_0c21.m4a",
+   "ms": 3042,
+   "boca": "1111011110111100000001110111101000111101111011110110110000000"
+  },
+  "Mi malignidad, 30. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_30_los_he_5e88.m4a",
+   "ms": 2670,
+   "boca": "111101111011110000001111011110111100111101100100000000"
+  },
+  "Mi malignidad, 31. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_31_los_he_060e.m4a",
+   "ms": 2902,
+   "boca": "11110111101111000000111011110101111011110111101101100000000"
+  },
+  "Mi malignidad, 32. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_32_los_he_a648.m4a",
+   "ms": 2995,
+   "boca": "111101111011110000001111011110000111100111101111010110000000"
+  },
+  "Mi malignidad, 33. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_33_los_he_6e68.m4a",
+   "ms": 3019,
+   "boca": "1111011110111100000011110101110001111011110111101101100000000"
+  },
+  "Mi malignidad, 34. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_34_los_he_4a56.m4a",
+   "ms": 3088,
+   "boca": "11110111101111000000111101011101100111100111101111010110000000"
+  },
+  "Mi malignidad, 35. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_35_los_he_0d57.m4a",
+   "ms": 3042,
+   "boca": "1111011110111100000011110101110110111101111011110110110000000"
+  },
+  "Mi malignidad, 36. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_36_los_he_e174.m4a",
+   "ms": 2995,
+   "boca": "111101111011110000001110111101101111010111101111010110000000"
+  },
+  "Mi malignidad, 37. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_37_los_he_065c.m4a",
+   "ms": 3042,
+   "boca": "1111011110111100000011110111100110111100111101111010110000000"
+  },
+  "Mi malignidad, 38. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_38_los_he_29b9.m4a",
+   "ms": 3019,
+   "boca": "1111011110111100000011101111011101111010110111101101100000000"
+  },
+  "Mi malignidad, 39. Los he contado dos veces": {
+   "a": "assets/audio/goblin_mi_malignidad_39_los_he_2353.m4a",
+   "ms": 3065,
+   "boca": "11110111101111000000111101111011001111011110111101100100000000"
+  },
+  "Mi señor, aún quedan 20. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_20_66db.m4a",
+   "ms": 3274,
+   "boca": "111101111010000011110011110111000000000000000000000000111101111000"
+  },
+  "Mi señor, aún quedan 21. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_21_6c58.m4a",
+   "ms": 3413,
+   "boca": "111101111010000011110011110111101000000000000000000000000111101101100"
+  },
+  "Mi señor, aún quedan 22. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_22_a954.m4a",
+   "ms": 3437,
+   "boca": "111101111010000011110011110111101100000000000000000000000111101111000"
+  },
+  "Mi señor, aún quedan 23. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_23_363e.m4a",
+   "ms": 3483,
+   "boca": "1111011110100000111100111101101011000000000000000000000000011110110100"
+  },
+  "Mi señor, aún quedan 24. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_24_0968.m4a",
+   "ms": 3529,
+   "boca": "11110111101000001111001111011110111000000000000000000000000111101111000"
+  },
+  "Mi señor, aún quedan 25. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_25_7111.m4a",
+   "ms": 3483,
+   "boca": "1111011110100000111100111101101011000000000000000000000000011110110100"
+  },
+  "Mi señor, aún quedan 26. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_26_5700.m4a",
+   "ms": 3483,
+   "boca": "1111011110100000111100111101101111000000000000000000000000011110110110"
+  },
+  "Mi señor, aún quedan 27. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_27_9325.m4a",
+   "ms": 3460,
+   "boca": "1111011110100000111100111101101111000000000000000000000000111101101100"
+  },
+  "Mi señor, aún quedan 28. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_28_164b.m4a",
+   "ms": 3529,
+   "boca": "11110111101000001111001111011110110010000000000000000000000111101110100"
+  },
+  "Mi señor, aún quedan 29. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_29_0710.m4a",
+   "ms": 3460,
+   "boca": "1111011110100000111100111101101111000000000000000000000000111101101100"
+  },
+  "Mi señor, aún quedan 30. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_30_292f.m4a",
+   "ms": 3251,
+   "boca": "111101111010000011110011110111000000000000000000000000111101101100"
+  },
+  "Mi señor, aún quedan 31. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_31_66a0.m4a",
+   "ms": 3506,
+   "boca": "11110111101000001111001111011101111000000000000000000000000111101101100"
+  },
+  "Mi señor, aún quedan 32. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_32_250a.m4a",
+   "ms": 3576,
+   "boca": "111101111010000011110011110011101101100000000000000000000000111101111000"
+  },
+  "Mi señor, aún quedan 33. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_33_db54.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000111100111100111101011000000000000000000000000111101101100"
+  },
+  "Mi señor, aún quedan 34. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_34_b460.m4a",
+   "ms": 3669,
+   "boca": "11110111101000001111001111001110100110010000000000000000000000111101110100"
+  },
+  "Mi señor, aún quedan 35. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_35_e9f0.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000111100111100111100011001000000000000000000000011110110100"
+  },
+  "Mi señor, aún quedan 36. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_36_f925.m4a",
+   "ms": 3599,
+   "boca": "111101111010000011110011110111101011100000000000000000000000011110110110"
+  },
+  "Mi señor, aún quedan 37. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_37_e76b.m4a",
+   "ms": 3599,
+   "boca": "111101111010000011110011110111101011100000000000000000000000011110110110"
+  },
+  "Mi señor, aún quedan 38. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_38_a205.m4a",
+   "ms": 3599,
+   "boca": "111101111010000011110011110111101110001000000000000000000000011110110110"
+  },
+  "Mi señor, aún quedan 39. Lo siento": {
+   "a": "assets/audio/goblin_mi_senor_aun_quedan_39_fd15.m4a",
+   "ms": 3576,
+   "boca": "111101111010000011110011110011110111100000000000000000000000011110110100"
+  },
+  "Vuestra Oscuridad, 20 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_20_mas_y_abc7.m4a",
+   "ms": 2299,
+   "boca": "0111011110011110110000000111011110101100111100"
+  },
+  "Vuestra Oscuridad, 21 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_21_mas_y_1575.m4a",
+   "ms": 2392,
+   "boca": "011101111001111011000000111011110111101100101100"
+  },
+  "Vuestra Oscuridad, 22 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_22_mas_y_47b0.m4a",
+   "ms": 2392,
+   "boca": "011101111001111011000000111011110111101100101000"
+  },
+  "Vuestra Oscuridad, 23 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_23_mas_y_e78f.m4a",
+   "ms": 2461,
+   "boca": "01110111100111101100000011110101110111101100101000"
+  },
+  "Vuestra Oscuridad, 24 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_24_mas_y_d4ce.m4a",
+   "ms": 2485,
+   "boca": "01110111100111101100000011110101101111000110111100"
+  },
+  "Vuestra Oscuridad, 25 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_25_mas_y_efe9.m4a",
+   "ms": 2508,
+   "boca": "011101111001111011000000111101011011110001101111000"
+  },
+  "Vuestra Oscuridad, 26 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_26_mas_y_6bf1.m4a",
+   "ms": 2438,
+   "boca": "0111011110011110110000001111011110111101110111100"
+  },
+  "Vuestra Oscuridad, 27 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_27_mas_y_be39.m4a",
+   "ms": 2485,
+   "boca": "01110111100111101100000011110111101111001100111100"
+  },
+  "Vuestra Oscuridad, 28 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_28_mas_y_e03a.m4a",
+   "ms": 2438,
+   "boca": "0111011110011110110000001110111011110101110101100"
+  },
+  "Vuestra Oscuridad, 29 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_29_mas_y_6299.m4a",
+   "ms": 2438,
+   "boca": "0111011110011110110000001111011110111101110101100"
+  },
+  "Vuestra Oscuridad, 30 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_30_mas_y_ec4e.m4a",
+   "ms": 2276,
+   "boca": "0111011110011110110000001111011110011001011000"
+  },
+  "Vuestra Oscuridad, 31 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_31_mas_y_0867.m4a",
+   "ms": 2461,
+   "boca": "01110111100111101100000011101111011110001101111000"
+  },
+  "Vuestra Oscuridad, 32 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_32_mas_y_2678.m4a",
+   "ms": 2531,
+   "boca": "011101111001111011000000111101101110111001100101100"
+  },
+  "Vuestra Oscuridad, 33 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_33_mas_y_346b.m4a",
+   "ms": 2554,
+   "boca": "0111011110011110110000001111011110101111011101011000"
+  },
+  "Vuestra Oscuridad, 34 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_34_mas_y_24a3.m4a",
+   "ms": 2624,
+   "boca": "01110111100111101100000011101100110110111011101111000"
+  },
+  "Vuestra Oscuridad, 35 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_35_mas_y_3219.m4a",
+   "ms": 2601,
+   "boca": "01110111100111101100000011101100110111101011101011000"
+  },
+  "Vuestra Oscuridad, 36 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_36_mas_y_b244.m4a",
+   "ms": 2577,
+   "boca": "0111011110011110110000001110111101100111001100111100"
+  },
+  "Vuestra Oscuridad, 37 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_37_mas_y_2584.m4a",
+   "ms": 2577,
+   "boca": "0111011110011110110000001110110111011110001100111000"
+  },
+  "Vuestra Oscuridad, 38 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_38_mas_y_b284.m4a",
+   "ms": 2554,
+   "boca": "0111011110011110110000001110111101011110011001111000"
+  },
+  "Vuestra Oscuridad, 39 más y a cenar": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_39_mas_y_0004.m4a",
+   "ms": 2508,
+   "boca": "011101111001111011000000111011110111101011101111000"
+  },
+  "Mi señor, quedan 20. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_20_la_a4b1.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000011110111001000000000000000000000111011110111100111011101000"
+  },
+  "Mi señor, quedan 21. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_21_la_71ce.m4a",
+   "ms": 3878,
+   "boca": "111101111010000001111011011100000000000000000000000111011110111101011001110100"
+  },
+  "Mi señor, quedan 22. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_22_la_e202.m4a",
+   "ms": 3924,
+   "boca": "1111011110100000011110110111100000000000000000000000111011110111101111001110100"
+  },
+  "Mi señor, quedan 23. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_23_la_0eaf.m4a",
+   "ms": 3971,
+   "boca": "11110111101000000111101101111000000000000000000000000111011110111101111011110100"
+  },
+  "Mi señor, quedan 24. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_24_la_4178.m4a",
+   "ms": 4017,
+   "boca": "111101111010000001111011010111011000000000000000000000111011110111100111011110100"
+  },
+  "Mi señor, quedan 25. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_25_la_7c5b.m4a",
+   "ms": 3971,
+   "boca": "11110111101000000111101101011001000000000000000000000111011110111101011001110100"
+  },
+  "Mi señor, quedan 26. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_26_la_3d6b.m4a",
+   "ms": 3971,
+   "boca": "11110111101000000111101101111000000000000000000000000111011110111101111011110100"
+  },
+  "Mi señor, quedan 27. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_27_la_e728.m4a",
+   "ms": 3924,
+   "boca": "1111011110100000011110110111100000000000000000000000111011110111101111001110100"
+  },
+  "Mi señor, quedan 28. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_28_la_3ec7.m4a",
+   "ms": 3947,
+   "boca": "1111011110100000011110111101000100000000000000000000011101111011110011101111000"
+  },
+  "Mi señor, quedan 29. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_29_la_6c5f.m4a",
+   "ms": 3947,
+   "boca": "1111011110100000011110110111100000000000000000000000011101111011110011101111000"
+  },
+  "Mi señor, quedan 30. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_30_la_16a8.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000011110111101000000000000000000000111011110111100111011110000"
+  },
+  "Mi señor, quedan 31. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_31_la_317e.m4a",
+   "ms": 3994,
+   "boca": "11110111101000000111100111101101000000000000000000000111101111011110011001110100"
+  },
+  "Mi señor, quedan 32. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_32_la_d61b.m4a",
+   "ms": 4064,
+   "boca": "1111011110100000011110011101101100000000000000000000000111011110111101111001110100"
+  },
+  "Mi señor, quedan 33. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_33_la_43f3.m4a",
+   "ms": 4064,
+   "boca": "1111011110100000011110011110001100000000000000000000000111011110111101011011110100"
+  },
+  "Mi señor, quedan 34. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_34_la_ef6f.m4a",
+   "ms": 4133,
+   "boca": "11110111101000000111100111100111001000000000000000000000111011110111101011001110100"
+  },
+  "Mi señor, quedan 35. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_35_la_9b19.m4a",
+   "ms": 4087,
+   "boca": "1111011110100000011110011110011001100000000000000000000111011110111101011001110100"
+  },
+  "Mi señor, quedan 36. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_36_la_00d2.m4a",
+   "ms": 4064,
+   "boca": "1111011110100000011110011101011100000000000000000000000111011110111101011011110100"
+  },
+  "Mi señor, quedan 37. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_37_la_c9ff.m4a",
+   "ms": 4064,
+   "boca": "1111011110100000011110011110111100000000000000000000000111011110111100111011110000"
+  },
+  "Mi señor, quedan 38. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_38_la_1072.m4a",
+   "ms": 4087,
+   "boca": "1111011110100000011110111101111011000000000000000000000011110111101111011101110100"
+  },
+  "Mi señor, quedan 39. La cola llega hasta el foso": {
+   "a": "assets/audio/goblin_mi_senor_quedan_39_la_9954.m4a",
+   "ms": 4040,
+   "boca": "111101111010000001111001111011110000000000000000000000011011110111101011001110100"
+  },
+  "Mi señor, solo 20. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_20_ya_d411.m4a",
+   "ms": 3297,
+   "boca": "111101111010000000111101100000000000000000000000001111011110010000"
+  },
+  "Mi señor, solo 21. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_21_ya_df30.m4a",
+   "ms": 3460,
+   "boca": "1111011110100000001111011011000000000000000000000000011110111100100000"
+  },
+  "Mi señor, solo 22. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_22_ya_e41b.m4a",
+   "ms": 3506,
+   "boca": "11110111101000000011110110111100000000000000000000000011110111100100000"
+  },
+  "Mi señor, solo 23. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_23_ya_59e2.m4a",
+   "ms": 3553,
+   "boca": "111101111010000000111101101011000000000000000000000000011110111101100000"
+  },
+  "Mi señor, solo 24. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_24_ya_cd1f.m4a",
+   "ms": 3576,
+   "boca": "111101111010000000111101101011001000000000000000000000001111011110110000"
+  },
+  "Mi señor, solo 25. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_25_ya_e4a5.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000011110111101000000000000000000000000001111011110110000"
+  },
+  "Mi señor, solo 26. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_26_ya_6d70.m4a",
+   "ms": 3506,
+   "boca": "11110111101000000011110111101000000000000000000000000011110111100100000"
+  },
+  "Mi señor, solo 27. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_27_ya_5077.m4a",
+   "ms": 3483,
+   "boca": "1111011110100000001111011110110000000000000000000000001111011110110000"
+  },
+  "Mi señor, solo 28. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_28_ya_b060.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000011110110111000000000000000000000000001111011110110000"
+  },
+  "Mi señor, solo 29. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_29_ya_59c3.m4a",
+   "ms": 3529,
+   "boca": "11110111101000000011110110111100000000000000000000000011110111100110000"
+  },
+  "Mi señor, solo 30. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_30_ya_a2ba.m4a",
+   "ms": 3320,
+   "boca": "1111011110100000001111011101000000000000000000000001111011100110000"
+  },
+  "Mi señor, solo 31. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_31_ya_9c31.m4a",
+   "ms": 3576,
+   "boca": "111101111010000000111101110111100000000000000000000000011110111100110000"
+  },
+  "Mi señor, solo 32. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_32_ya_c990.m4a",
+   "ms": 3599,
+   "boca": "111101111010000000111101111011110000000000000000000000001111011110011010"
+  },
+  "Mi señor, solo 33. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_33_ya_d638.m4a",
+   "ms": 3669,
+   "boca": "11110111101000000011110011110011100000000000000000000000011110111100110100"
+  },
+  "Mi señor, solo 34. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_34_ya_3f63.m4a",
+   "ms": 3669,
+   "boca": "11110111101000000011110111011011101000000000000000000000001111011100110000"
+  },
+  "Mi señor, solo 35. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_35_ya_3c06.m4a",
+   "ms": 3715,
+   "boca": "111101111010000000111101111010111001000000000000000000000011110111100110000"
+  },
+  "Mi señor, solo 36. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_36_ya_47f2.m4a",
+   "ms": 3669,
+   "boca": "11110111101000000011110111101011100000000000000000000000001111011100110100"
+  },
+  "Mi señor, solo 37. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_37_ya_b2e7.m4a",
+   "ms": 3646,
+   "boca": "1111011110100000001111011110111100000000000000000000000001111011110110000"
+  },
+  "Mi señor, solo 38. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_38_ya_39bd.m4a",
+   "ms": 3669,
+   "boca": "11110111101000000011110111101110001000000000000000000000001111011100110000"
+  },
+  "Mi señor, solo 39. Ya huele a cena": {
+   "a": "assets/audio/goblin_mi_senor_solo_39_ya_48dc.m4a",
+   "ms": 3692,
+   "boca": "11110111101000000011110111101111000000000000000000000000001111011100110100"
+  },
+  "Mi malignidad, quedan 20. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_20_casi_7885.m4a",
+   "ms": 3320,
+   "boca": "1111011110111100000011110110001000000000000000000000111101011000000"
+  },
+  "Mi malignidad, quedan 21. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_21_casi_6454.m4a",
+   "ms": 3460,
+   "boca": "1111011110111100000011110110111000000000000000000000001111010011000000"
+  },
+  "Mi malignidad, quedan 22. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_22_casi_7666.m4a",
+   "ms": 3483,
+   "boca": "1111011110111100000011110111101100000000000000000000000111101001100000"
+  },
+  "Mi malignidad, quedan 23. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_23_casi_c073.m4a",
+   "ms": 3529,
+   "boca": "11110111101111000000111101101111000000000000000000000000111101011100000"
+  },
+  "Mi malignidad, quedan 24. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_24_casi_3dbe.m4a",
+   "ms": 3576,
+   "boca": "111101111011110000001111011010111011000000000000000000000111101011100000"
+  },
+  "Mi malignidad, quedan 25. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_25_casi_719d.m4a",
+   "ms": 3553,
+   "boca": "111101111011110000001111011010110010000000000000000000001111010011000000"
+  },
+  "Mi malignidad, quedan 26. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_26_casi_718c.m4a",
+   "ms": 3553,
+   "boca": "111101111011110000001111011011110000000000000000000000001111010111000000"
+  },
+  "Mi malignidad, quedan 27. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_27_casi_5314.m4a",
+   "ms": 3506,
+   "boca": "11110111101111000000111101101111000000000000000000000001111010011000000"
+  },
+  "Mi malignidad, quedan 28. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_28_casi_ba76.m4a",
+   "ms": 3529,
+   "boca": "11110111101111000000111101111010001000000000000000000000111101011100000"
+  },
+  "Mi malignidad, quedan 29. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_29_casi_67a7.m4a",
+   "ms": 3506,
+   "boca": "11110111101111000000111101101111000000000000000000000001111010011000000"
+  },
+  "Mi malignidad, quedan 30. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_30_casi_8fb8.m4a",
+   "ms": 3320,
+   "boca": "1111011110111100000011110111001000000000000000000000111101011000000"
+  },
+  "Mi malignidad, quedan 31. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_31_casi_5253.m4a",
+   "ms": 3576,
+   "boca": "111101111011110000001111011110111010000000000000000000001111010011000000"
+  },
+  "Mi malignidad, quedan 32. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_32_casi_54fc.m4a",
+   "ms": 3646,
+   "boca": "1111011110111100000011110011110111100000000000000000000000111101011100000"
+  },
+  "Mi malignidad, quedan 33. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_33_casi_b403.m4a",
+   "ms": 3646,
+   "boca": "1111011110111100000011110011110011100000000000000000000000111101011100000"
+  },
+  "Mi malignidad, quedan 34. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_34_casi_8ffb.m4a",
+   "ms": 3692,
+   "boca": "11110111101111000000111100111100111001000000000000000000000111101001100000"
+  },
+  "Mi malignidad, quedan 35. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_35_casi_589c.m4a",
+   "ms": 3669,
+   "boca": "11110111101111000000111101111010110011000000000000000000001111010011000000"
+  },
+  "Mi malignidad, quedan 36. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_36_casi_3964.m4a",
+   "ms": 3646,
+   "boca": "1111011110111100000011110011110011100000000000000000000000111101011100000"
+  },
+  "Mi malignidad, quedan 37. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_37_casi_c1c4.m4a",
+   "ms": 3622,
+   "boca": "1111011110111100000011110111101011100000000000000000000000111101011000000"
+  },
+  "Mi malignidad, quedan 38. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_38_casi_5642.m4a",
+   "ms": 3669,
+   "boca": "11110111101111000000111100111101110111000000000000000000000111100011000000"
+  },
+  "Mi malignidad, quedan 39. Casi estamos": {
+   "a": "assets/audio/goblin_mi_malignidad_quedan_39_casi_aef1.m4a",
+   "ms": 3622,
+   "boca": "1111011110111100000011110111101111000000000000000000000001111010011000000"
+  },
+  "¡Oíd, oíd! ¡Se proclama el edicto del día!": {
+   "a": "assets/audio/goblin_oid_oid_se_proclama_el_5d92.m4a",
+   "ms": 2949,
+   "boca": "11110000111100000000000000000000011110111101111001111011110"
+  },
+  "¡Oíd, oíd! ¡Edicto nuevo, recién salido de la cama!": {
+   "a": "assets/audio/goblin_oid_oid_edicto_nuevo_recien_5379.m4a",
+   "ms": 3669,
+   "boca": "11110000111100000000000000000001111001111011100000111011110111101111010110"
+  },
+  "Las doce de la noche, mi señor. Se acabaron las audiencias": {
+   "a": "assets/audio/goblin_las_doce_de_la_noche_0eed.m4a",
+   "ms": 3947,
+   "boca": "1110111101111001000000111101110000000000000000000000011101111011110111100010000"
+  },
+  "Fin de las audiencias por hoy. ¡Todos a cenar!": {
+   "a": "assets/audio/goblin_fin_de_las_audiencias_por_4f5e.m4a",
+   "ms": 2995,
+   "boca": "011110111100111011001111000000000000000000000011110110111100"
+  },
+  "Apago la vela del tintero. Hasta mañana": {
+   "a": "assets/audio/goblin_apago_la_vela_del_tintero_c32c.m4a",
+   "ms": 2856,
+   "boca": "1111011110111100110011100000000000000000000011110111100000"
   }
  }
 };
