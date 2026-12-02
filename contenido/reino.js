@@ -144,6 +144,38 @@ const REINO = {
   defecto: { titulo: "Defecto de forma", texto: "Mi señor, un momento: lo he revisado y le falta un sello. Es nulo. Así os ganasteis vos el trono y así lo conserváis. Eso sí, el trámite os deja elegir: repetir el mes desde su primer día o empezar el mandato desde cero." },
   opciones: { mes: "Repetir desde el día 1 del mes", cero: "Empezar el mandato desde 0" },
 
+  // --- El resumen del día (el pergamino del político al acabar las audiencias): cómo ha ido y una cosa para mañana.
+  // `mejora`: por lo que más urge del reino (mismas claves que el consejo) o por el botón del que se ha abusado hoy.
+  resumen: {
+    bien: ["Buen día, mi señor. El reino ni se ha enterado, que es lo mejor que le puede pasar.", "Un día redondo. Hasta la Reina ha bostezado con cariño.", "Buen día. Nadie ha prendido fuego a nada."],
+    regular: ["Un día regular. Nada grave, pero hay una cosa que mirar.", "Ni bien ni mal: un día de ventanilla.", "Día pasable. Hay margen de mejora, como dice mi primo."],
+    mal: ["Un día flojo, mi señor. Hay algo que se está torciendo.", "Mal día. El reino ha hecho ruidos raros.", "Día complicado: mañana toca arreglar una cosa."],
+    nadie: ["Hoy no se ha oído a nadie. El reino lo ha notado."],
+    seguid: ["Seguid así. Y si podéis, variad un poco las sentencias.", "Nada que mejorar. Que no se os suba a la cabeza.", "Lo mismo que hoy. Funciona."],
+    mejora: {
+      bancarrota: "Denegad lo que cueste dinero: el arca está vacía y la tropa no cobra.",
+      arca: "Gastad menos: el arca se vacía.",
+      conspiracion: "Que os teman un poco: algún rayo o la mazmorra.",
+      resistencia: "Conceded algo a los humanos y a los elfos.",
+      elegido: "Conceded lo de cultura y fiestas, y no fulminéis héroes.",
+      tension: "Conceded lo que pidan los soldados.",
+      nostalgicos: "Conceded lo que pidan los soldados, que los veteranos se aburren.",
+      huelga: "Conceded lo de trabajo, gremios y horarios.",
+      hambre: "Conceded lo de comida y animales.",
+      corrupcion: "Decid que no a algún goblin.",
+      pueblo: "Dadles algo a {pueblo}: os odian.",
+      reina: "Algo de fiestas para la Reina, y no repitáis tanto la misma sentencia.",
+      sin_miedo: "Un poco de mazmorra: ya no os teme nadie.",
+      impopular: "Decid que sí más a menudo.",
+      encuesta: "Dadles algo a {pueblo}: la encuesta va mal.",
+      matar: "Menos rayos. Hay cuatro botones.",
+      conceder: "Decid que no de vez en cuando. Es gratis.",
+      denegar: "Conceded algo de vez en cuando. Alegra mucho.",
+      edictos: "Cumplid el edicto del día: el escriba llora.",
+      mazmorra: "Con la mazmorra llena no cabe nadie: probad otro botón.",
+    },
+  },
+
   // --- Las elecciones: al acabar las audiencias del último día del mandato
   elecciones: {
     portada: { titulo: "Las elecciones", texto: "Mi señor, se acabaron las audiencias del último día del mandato. Se abren las urnas. Bueno, la urna: es un caldero." },

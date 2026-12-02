@@ -437,6 +437,11 @@ que no votan y, si toca, la corrupción, las impugnaciones o el voto con miedo; 
 
 ## 12 bis. El motor, hecho (v1, 02-12-2026)
 
+- **El resumen del día (usuario, 02-12-2026):** al acabar las audiencias ya no sale el acta del escriba sino el
+  pergamino del goblin político, simple y en letra grande: cómo ha ido (una frase), las sentencias contadas y
+  **una sola cosa para mañana** (lo que más urge del reino o, si no, el botón del que se ha abusado). El político
+  lo dice en voz alta. Al tocarlo, a dormir. El libro del escriba sigue a mano durante el día.
+
 - **`juego/motor.js`**: las 50 variables (más un contador de bancarrota), lo que mueve cada sentencia (punto 4), el
   cierre de cada noche (punto 5), los bloques por mes (punto 8), los avisos y crisis (punto 6) y las elecciones. Sin
   pantalla ni textos.

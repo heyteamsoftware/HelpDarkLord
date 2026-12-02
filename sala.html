@@ -125,6 +125,22 @@
   #edictoHoja .parte { text-transform: none; font-style: italic; font-weight: 400; color: #4e3f28; font-size: calc(var(--u) * 5); line-height: 1.18; }
   #edictoHoja .parte:not(:empty) { margin-top: calc(var(--u) * 5); padding-top: calc(var(--u) * 3); border-top: calc(var(--u) * .4) dotted #9a8560; }
   #edictoHoja .parte p { margin: 0 0 calc(var(--u) * 2); }
+  /* El resumen del día: el pergamino del goblin político al acabar las audiencias. Poco y en letra grande. */
+  #resumen { position: absolute; inset: 0; z-index: 6; display: flex; align-items: flex-start; justify-content: center; padding-top: 12%; background: rgba(13, 10, 18, .74);
+             cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #resumen[hidden] { display: none; }
+  #resumen.fuera { background: transparent; transition: background .2s; pointer-events: none; }
+  #resumenHoja { width: 97%; font-weight: 700; text-align: center; display: grid; grid-template-rows: 1fr; animation: desenrolla .42s steps(10); }
+  #resumenHoja .dentro { min-height: 0; overflow: hidden; }
+  #resumen.fuera #resumenHoja { animation: enrolla .22s steps(6) forwards; }
+  #resumenHoja .titulo { text-transform: uppercase; color: #8a1a1a; font-size: calc(var(--u) * 7.4); letter-spacing: .04em; padding-top: calc(var(--u) * 3); }
+  #resumenHoja .quien { text-transform: uppercase; font-size: calc(var(--u) * 4.2); letter-spacing: .08em; color: #7a6846; padding-top: calc(var(--u) * 1); }
+  #resumenHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 3.5); border-top: calc(var(--u) * .5) solid #8a1a1a; }
+  #resumenHoja .hoy { font-size: calc(var(--u) * 7); line-height: 1.18; }
+  #resumenHoja .cuenta { font-size: calc(var(--u) * 5.2); line-height: 1.2; color: #4e3f28; font-weight: 400; padding-top: calc(var(--u) * 2.5); }
+  #resumenHoja .manana { margin-top: calc(var(--u) * 5); padding-top: calc(var(--u) * 3.5); border-top: calc(var(--u) * .4) dotted #9a8560; font-size: calc(var(--u) * 7); line-height: 1.18; }
+  #resumenHoja .manana b { display: block; color: #8a1a1a; font-size: calc(var(--u) * 4.6); letter-spacing: .08em; text-transform: uppercase; padding-bottom: calc(var(--u) * 1.5); }
+  #resumenHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; text-transform: uppercase; }
   #edictoHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; }
   #libroCierra { align-self: center; margin: calc(var(--u) * 1.6) 0 calc(var(--u) * .6); border: calc(var(--u) * .7) solid #5a1010; background: #8a1a1a; color: #f6ecc9; padding: calc(var(--u) * 1.6) calc(var(--u) * 7);
                  font-size: calc(var(--u) * 4.4); letter-spacing: .06em; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; }      /* el lacre */
@@ -180,6 +196,9 @@
   <span id="celdas"></span>
   <div id="edicto" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
     <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="parte"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
+  </div>
+  <div id="resumen" hidden role="button" aria-label="Resumen del día: toca para irse a dormir">
+    <div id="resumenHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="quien">del goblin político</div><div class="raya"></div><div class="hoy"></div><div class="cuenta"></div><div class="manana"><b>Para mañana</b><span></span></div><div class="pie">Toca para irse a dormir</div></div></div>
   </div>
   <div id="tutorial" hidden role="button" aria-label="Manual del trono: toca para seguir">
     <div id="foco"></div>
@@ -2172,8 +2191,45 @@ function caeDelTrono() {
 // Las elecciones: al acabar las audiencias del último día del mandato, antes del acta. Una sola manera de ganar.
 function abreActa() {
   if (CON_REINO && partida.reino && partida.dia >= DIAS && !partida.votado) votaciones();
-  else abreLibro("hoy", true);
+  else abreResumen();
 }
+// --- El resumen del día: al acabar las audiencias, el goblin político saca su pergamino. Cómo ha ido (una frase y las
+// sentencias contadas) y una sola cosa que mejorar mañana: lo que más urge del reino o, si no, el botón del que se ha
+// abusado hoy. Lo dice él en voz alta si la frase tiene voz. Al tocarlo, a dormir. Textos en contenido/reino.js (resumen).
+const capaResumen = document.getElementById("resumen"), hojaResumen = document.getElementById("resumenHoja");
+function mejoraDeHoy() {                    // [clave, raza] de lo que más conviene mejorar mañana, o null si todo va bien
+  const pr = CON_REINO && partida.reino ? MOTOR.problemas(partida.reino, partida.dia)[0] : null;
+  if (pr) return [pr.id, pr.raza];
+  const n = Math.max(1, hoy.n), parte = d => hoy[d] / n;
+  if (hoy.n >= 8) {
+    if (parte("matar") >= 0.35) return ["matar"];
+    if (parte("conceder") >= 0.6) return ["conceder"];
+    if (parte("denegar") >= 0.6) return ["denegar"];
+    if (hoy.rotas >= 3 && hoy.rotas > hoy.tocadas / 2) return ["edictos"];
+    if (hoy.llena >= 6) return ["mazmorra"];
+  }
+  return null;
+}
+function abreResumen() {
+  const T = (typeof REINO !== "undefined" && REINO.resumen) || {}, m = mejoraDeHoy();
+  const pueblo = m && m[1] && typeof REINO !== "undefined" ? REINO.pueblos[m[1]] : "algunos", pon = t => (t || "").replace("{pueblo}", pueblo);
+  const urge = m && CON_REINO && MOTOR.problemas(partida.reino, partida.dia).some(p => p.peso >= 60);
+  hojaResumen.querySelector(".titulo").textContent = `Resumen del día ${partida.dia}`;
+  hojaResumen.querySelector(".hoy").textContent = unaDe(!hoy.n ? T.nadie : urge ? T.mal : m ? T.regular : T.bien) || "";
+  const c = [["conceder", "concedisteis"], ["denegar", "denegasteis"], ["mazmorra", "a la mazmorra"], ["matar", "rayos"]].filter(([d]) => hoy[d])
+    .map(([d, t]) => d === "conceder" || d === "denegar" ? `${t} ${hoy[d]}` : `${hoy[d]} ${hoy[d] === 1 && d === "matar" ? "rayo" : t}`);
+  const quedan = Math.max(0, hoy.total - hoy.n);
+  hojaResumen.querySelector(".cuenta").textContent = [c.length ? conMayuscula(c.join(", ")) + "." : "", quedan ? `Quedaron ${quedan} sin oír: mañana, los primeros.` : ""].filter(Boolean).join(" ");
+  hojaResumen.querySelector(".manana span").textContent = pon(m ? (T.mejora || {})[m[0]] : unaDe(T.seguid)) || pon(unaDe(T.seguid));
+  capaResumen.classList.remove("fuera"); capaResumen.hidden = false;
+  const p = actor("politico"), frase = m && CON_REINO && REINO.consejo[m[0]] ? pon(unaDe(REINO.consejo[m[0]].recuerda)) : null;   // con su voz, si la tiene
+  if (p && !p.oculto && frase) setTimeout(() => dice(p, frase, performance.now(), true), 500);
+}
+capaResumen.addEventListener("click", () => {
+  if (capaResumen.classList.contains("fuera")) return;
+  callaTutorial();
+  enrolla(capaResumen, siguienteDia);
+});
 function votaciones() {
   const E = REINO.elecciones, r = MOTOR.elecciones(partida.reino);
   partida.votado = { pct: r.pct, gana: r.gana, dia: partida.dia };
@@ -2184,8 +2240,8 @@ function votaciones() {
     { foco: "escriba", titulo: E.recuento, texto: [...lineas.slice(mitad), E.muertos, ...r.notas.map(n => E.notas[n])].join(" ") },
     { foco: "escriba", ...(r.gana ? E.gana : E.pierde) }];
   guarda();
-  trasHojas = () => abreLibro("hoy", true);
-  if (!abreHojas(pasos, () => {}, "Ver el resultado")) { trasHojas = null; abreLibro("hoy", true); }
+  trasHojas = abreResumen;
+  if (!abreHojas(pasos, () => {}, "Ver el resultado")) { trasHojas = null; abreResumen(); }
 }
 
 // --- LA NOCHE. Despachados los veinte y cerrada el acta, la corte se va a dormir: todos salen andando por la
