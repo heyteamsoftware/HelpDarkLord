@@ -898,6 +898,7 @@ const HABLAS = {
   verdugo: ["triangle", 98, 6, 0.075, 0.11, 0.9], _: ["triangle", 250, 8, 0.05, 0.07, 1],
 };
 const CADA_PIO = 3, CADA_PIO_PERGAMINO = 4, MS_ENTRE_PIOS = 70;    // letras entre pitido y pitido · y lo mínimo entre dos, hable quien hable
+const VOLUMEN_SUBDITOS = 1.7;            // el soniquete de los súbditos al pedir, más alto que el de la corte (no se oía)
 let ctxSon = null, apagaSon = null, ultimoPio = 0, ultimoClin = 0;
 function sonido() {                        // el contexto de audio (se crea con la primera pulsación); null si no hay
   if (!ctxSon) {
@@ -910,7 +911,7 @@ function sonido() {                        // el contexto de audio (se crea con 
   return ctxSon.state === "running" && !document.hidden ? ctxSon : null;
 }
 const tipoDeHabla = q => q.hoja === "guardia" ? "guardia" : q.meta ? (VOZ_DE[q.id] || q.id) : q.nombre;   // por raza los súbditos, por papel la corte
-function pio(tipo, tono = 1) {
+function pio(tipo, tono = 1, mas = 1) {
   const c = sonido(), ahora = performance.now();
   if (!c || ahora - ultimoPio < MS_ENTRE_PIOS) return;
   ultimoPio = ahora;
@@ -918,12 +919,12 @@ function pio(tipo, tono = 1) {
   const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, f = hz * tono * (1 + (Math.random() * 2 - 1) * baila / 100);
   o.type = onda; o.frequency.setValueAtTime(f, t);
   if (resbala !== 1) o.frequency.exponentialRampToValueAtTime(f * resbala, t + dura);
-  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol * mas, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
   o.connect(g); g.connect(apagaSon); o.start(t); o.stop(t + dura + 0.02);
 }
 function pia(quien, h, cada, lleva) {      // pita si desde el último pitido han salido `cada` letras más; devuelve por dónde va
   if (h.n >= h.txt.length || h.n < lleva + cada || !LETRA.test(h.txt[h.n - 1])) return lleva;
-  pio(tipoDeHabla(quien), TONO_DE[quien.id] || 1);
+  pio(tipoDeHabla(quien), TONO_DE[quien.id] || 1, quien.meta ? 1 : VOLUMEN_SUBDITOS);
   return h.n;
 }
 function tintinea() {                      // chapas de armadura: tres parciales agudos que no casan entre sí y se apagan enseguida

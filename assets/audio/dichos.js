@@ -2521,11 +2521,6 @@ const DICHOS = {
    "ms": 4853,
    "boca": "11110111100111101111010110000000000000000000000000111011011110111100111101111000000011110111100000"
   },
-  "¡Oíd, oíd! ¡El Señor Oscuro ha despertado y trae edicto!": {
-   "a": "assets/audio/goblin_oid_oid_el_senor_oscuro_e4ff.m4a",
-   "ms": 3622,
-   "boca": "1111000011110000000000000000000111101111001111011001001111010111100100110"
-  },
   "Que descanséis, mi señor": {
    "a": "assets/audio/goblin_que_descanseis_mi_senor_d2db.m4a",
    "ms": 1393,
@@ -3640,16 +3635,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_malignidad_quedan_39_casi_aef1.m4a",
    "ms": 3622,
    "boca": "1111011110111100000011110111101111000000000000000000000001111010011000000"
-  },
-  "¡Oíd, oíd! ¡Se proclama el edicto del día!": {
-   "a": "assets/audio/goblin_oid_oid_se_proclama_el_5d92.m4a",
-   "ms": 2949,
-   "boca": "11110000111100000000000000000000011110111101111001111011110"
-  },
-  "¡Oíd, oíd! ¡Edicto nuevo, recién salido de la cama!": {
-   "a": "assets/audio/goblin_oid_oid_edicto_nuevo_recien_5379.m4a",
-   "ms": 3669,
-   "boca": "11110000111100000000000000000001111001111011100000111011110111101111010110"
   },
   "Las doce de la noche, mi señor. Se acabaron las audiencias": {
    "a": "assets/audio/goblin_las_doce_de_la_noche_0eed.m4a",
@@ -7125,6 +7110,11 @@ const DICHOS = {
    "a": "assets/audio/goblin_quien_pide_en_pocas_palabras_f2ba.m4a",
    "ms": 5503,
    "boca": "111101111011110100111101011110101110000000000000000000000001111010101101111011110111101011110111101110011010000"
+  },
+  "¡ATENCIÓN, ATENCIÓN! ¡EDICTO DEL DÍA!": {
+   "a": "assets/audio/goblin_atencion_atencion_edicto_del_dia_f3c3.m4a",
+   "ms": 3065,
+   "boca": "10111011110000001111001110000000000000000000001111011110111100"
   }
  }
 };

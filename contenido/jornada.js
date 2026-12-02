@@ -97,7 +97,7 @@ noche: {
   // con voz: una grabación por cada {cuando} posible (ver cuantoFalta en sala.html y tools/voz_goblin.py)
   duerme: ["El Señor Oscuro todavía duerme. Despertará en {cuando}", "Chsss. El Señor Oscuro todavía duerme. Despertará en {cuando}",
            "El Señor Oscuro todavía duerme. Despertará en {cuando}, y de mal humor"],
-  pregon: ["¡Oíd, oíd! ¡Se proclama el edicto del día!", "¡Oíd, oíd! ¡El Señor Oscuro ha despertado y trae edicto!", "¡Oíd, oíd! ¡Edicto nuevo, recién salido de la cama!"],
+  pregon: ["¡ATENCIÓN, ATENCIÓN! ¡EDICTO DEL DÍA!"],    // siempre esta, antes de leer el edicto (usuario, 02-12-2026)
   // el escriba, en voz alta, al acabarse el día: a medianoche (se cortan las audiencias; las que quedan pasan a
   // mañana) o despachados todos
   medianoche: ["Las doce de la noche, mi señor. Se acabaron las audiencias"],

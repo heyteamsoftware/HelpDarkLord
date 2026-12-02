@@ -505,7 +505,6 @@ goblin_el_senor_oscuro_todavia_duerme_995b.m4a	goblin	El Señor Oscuro todavía 
 goblin_el_senor_oscuro_todavia_duerme_5bfd.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 28 horas, y de mal humor
 goblin_el_senor_oscuro_todavia_duerme_eebf.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 29 horas, y de mal humor
 goblin_el_senor_oscuro_todavia_duerme_5ac7.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 30 horas, y de mal humor
-goblin_oid_oid_el_senor_oscuro_e4ff.m4a	goblin	¡Oíd, oíd! ¡El Señor Oscuro ha despertado y trae edicto!
 goblin_que_descanseis_mi_senor_d2db.m4a	goblin	Que descanséis, mi señor
 goblin_buenas_noches_vuestra_oscuridad_3958.m4a	goblin	Buenas noches, Vuestra Oscuridad
 goblin_manana_mas_mi_senor_por_62e1.m4a	goblin	Mañana más, mi señor. Por desgracia
@@ -729,8 +728,6 @@ goblin_mi_malignidad_quedan_36_casi_3964.m4a	goblin	Mi malignidad, quedan 36. Ca
 goblin_mi_malignidad_quedan_37_casi_c1c4.m4a	goblin	Mi malignidad, quedan 37. Casi estamos
 goblin_mi_malignidad_quedan_38_casi_5642.m4a	goblin	Mi malignidad, quedan 38. Casi estamos
 goblin_mi_malignidad_quedan_39_casi_aef1.m4a	goblin	Mi malignidad, quedan 39. Casi estamos
-goblin_oid_oid_se_proclama_el_5d92.m4a	goblin	¡Oíd, oíd! ¡Se proclama el edicto del día!
-goblin_oid_oid_edicto_nuevo_recien_5379.m4a	goblin	¡Oíd, oíd! ¡Edicto nuevo, recién salido de la cama!
 goblin_las_doce_de_la_noche_0eed.m4a	goblin	Las doce de la noche, mi señor. Se acabaron las audiencias
 goblin_fin_de_las_audiencias_por_4f5e.m4a	goblin	Fin de las audiencias por hoy. ¡Todos a cenar!
 goblin_apago_la_vela_del_tintero_c32c.m4a	goblin	Apago la vela del tintero. Hasta mañana
@@ -1426,3 +1423,4 @@ goblin_el_hierro_esta_de_luto_d93c.m4a	goblin	El hierro está de luto. Hoy a nin
 goblin_hoy_rimar_es_delito_como_aff5.m4a	goblin	Hoy rimar es delito. Como los bardos no saben evitarlo, no se les concede nada ni en verso ni en prosa.
 goblin_trabajar_esta_mal_visto_hasta_19a0.m4a	goblin	Trabajar está mal visto hasta nuevo aviso. Quien venga por asuntos de trabajo no puede salir de aquí con un sí.
 goblin_quien_pide_en_pocas_palabras_f2ba.m4a	goblin	Quien pide en pocas palabras algo esconde. Hoy las peticiones de una sola frase no se conceden.
+goblin_atencion_atencion_edicto_del_dia_f3c3.m4a	goblin	¡ATENCIÓN, ATENCIÓN! ¡EDICTO DEL DÍA!
