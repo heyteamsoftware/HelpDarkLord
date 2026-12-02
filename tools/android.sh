@@ -37,7 +37,9 @@ else                                     # el POCO (HyperOS) no deja instalar po
   "$ADB" push "$APK" /sdcard/Download/SenorOscuro.apk
   # que el móvil la vea (si no, el gestor de archivos no la enseña en Descargas) y abrirle el instalador
   "$ADB" shell content call --method scan_volume --uri content://media --arg external_primary > /dev/null
-  ID=$("$ADB" shell content query --uri content://media/external/file --projection _id        --where "_display_name=\'SenorOscuro.apk\'" | sed -n 's/.*_id=\([0-9]*\).*//p' | head -1)
-  [ -n "$ID" ] && "$ADB" shell am start -a android.intent.action.VIEW -t application/vnd.android.package-archive        -d "content://media/external/file/$ID" --grant-read-uri-permission > /dev/null
+  ID=$("$ADB" shell content query --uri content://media/external/file --projection _id \
+       --where "_display_name=\'SenorOscuro.apk\'" | sed -n 's/.*_id=\([0-9]*\).*/\1/p' | head -1)
+  [ -n "$ID" ] && "$ADB" shell am start -a android.intent.action.VIEW -t application/vnd.android.package-archive \
+       -d "content://media/external/file/$ID" --grant-read-uri-permission > /dev/null
   echo "No se pudo instalar por USB: está en Descargas del móvil (SenorOscuro.apk) y el instalador abierto en la pantalla"
 fi
