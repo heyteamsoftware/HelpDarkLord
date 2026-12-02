@@ -9,6 +9,24 @@ const REINO = {
     corte: "Los nobles", calle: "Los de la calle" },
   // Cómo os quieren, de menos a más (el papel del político): umbrales y palabras
   quieren: [[15, "os odian"], [30, "os tienen manía"], [45, "os miran con recelo"], [60, "ni fu ni fa"], [75, "os aprecian"], [90, "os quieren"], [101, "os adoran"]],
+  // El papel del tesorero: UNA frase con cómo está el arca (usuario, 02-12-2026: «que se lea mejor»). con: si hoy ha
+  // salido dinero ({monedas}); sin: si no ha salido nada.
+  arcaFrase: [
+    [0, { con: "El arca está vacía, mi señor: hoy han salido {monedas} que no teníamos y ya cuento hasta los botones.",
+          sin: "El arca está vacía, mi señor. Hoy no ha salido nada, pero es que no había nada que sacar." }],
+    [150, { con: "El arca suena a hueco: hoy han salido {monedas} y, si seguimos así, pagaremos a la tropa con abrazos.",
+            sin: "El arca suena a hueco, mi señor, pero hoy no ha salido ni una moneda. Así sí." }],
+    [600, { con: "El arca da para ir tirando: hoy han salido {monedas}, que se notan pero se aguantan.",
+            sin: "El arca da para ir tirando, y hoy no ha salido ni una moneda. Hoy os quiero un poco." }],
+    [2000, { con: "El arca está bien llena: hoy han salido {monedas} y casi ni se nota el hueco.",
+             sin: "El arca está bien llena y hoy no ha salido ni una moneda. Le saco brillo por gusto." }],
+    [Infinity, { con: "El arca rebosa: hoy han salido {monedas} y aun así tengo que dormir encima para que cierre.",
+                 sin: "El arca rebosa, mi señor. No cabe ni una moneda más, y hoy tampoco ha salido ninguna." }],
+  ],
+  // Los asuntos que colean (el libro del escriba): las crisis y la guerra en marcha, con su nombre
+  colea: { conspiracion: "La conspiración en la Torre", resistencia: "La revuelta de la Resistencia del Bien", elegido: "Tobías el Elegido se despierta",
+    bancarrota: "El motín de la tropa", tension: "La guerra con el reino vecino", nostalgicos: "La guerra pequeña de los veteranos", huelga: "La huelga general",
+    hambre: "La hambruna", corrupcion: "El agujero del arca" },
   arca: [[0, "Vacía. El tesorero cuenta los botones."], [150, "Casi vacía. Suena a hueco."], [600, "Da para ir tirando."], [2000, "Bien llena."], [Infinity, "Rebosa. El tesorero duerme encima."]],
   impuestos: [[30, "Hacienda casi no cobra: se le escapan hasta las multas."], [45, "Hacienda cobra flojito."], [60, "Hacienda cobra lo de siempre."], [75, "Hacienda aprieta."], [101, "Hacienda cobra hasta por respirar fuerte."]],
   miedo: [[15, "Nadie os teme. Un niño os imita en la plaza y le sale muy bien."], [35, "Os temen poco."], [60, "Os temen lo justo."], [80, "Os temen mucho."], [101, "Os temen tanto que las madres usan vuestro nombre para dormir a los niños."]],
@@ -90,6 +108,21 @@ const REINO = {
     tension: "El reino vecino se vuelve a su orilla. Se dejan los flotadores.",
     bancarrota: "La tropa ha cobrado. Ya canta las canciones bonitas.",
   },
+  // La guerra con el reino vecino: es un estado, no un botón (sistema.md, punto 6). Dura de 10 a 20 días; cada mañana,
+  // el parte según cómo vaya el frente; y cómo acaba: victoria, la paz del tributo o la invasión (caidas.invasion).
+  guerra: {
+    mal: ["Parte de guerra: el frente retrocede. Con mucho orden, eso sí.", "Parte de guerra: el enemigo ha tomado el puente. Lo cobran a peaje.",
+      "Parte de guerra: los nuestros se repliegan hacia la Torre. Dicen que a por bocadillos.", "Parte de guerra: el reino vecino ya ha plantado margaritas en nuestra orilla."],
+    igual: ["Parte de guerra: el frente está en el río. El río, indeciso.", "Parte de guerra: los del otro lado han tomado un molino. El molinero, encantado: le pagan.",
+      "Parte de guerra: sin novedad. Bueno, con algo de novedad.", "Parte de guerra: tablas en el vado. Los dos ejércitos se han parado a merendar."],
+    bien: ["Parte de guerra: los nuestros avanzan. El enemigo se seca los flotadores a toda prisa.", "Parte de guerra: hemos recuperado el molino. El molinero, decepcionado.",
+      "Parte de guerra: el enemigo retrocede hasta su orilla. Nos ha dejado una nota de queja.", "Parte de guerra: los trolls han levantado otro puente. El enemigo no sabe por cuál huir."],
+  },
+  // Cómo va el frente, en el libro del escriba (asuntos que colean)
+  frente: [[-50, "se pierde: el enemigo ya acampa en nuestra orilla."], [-15, "va mal: los nuestros retroceden."], [15, "está parado en el río."],
+    [50, "va bien: los nuestros avanzan."], [Infinity, "va de maravilla: el enemigo pregunta cómo se rinde uno."]],
+  victoria: { tension: "¡VICTORIA! El reino vecino firma por fin la rendición. Alguien se ha acordado de traer el formulario." },
+  tributo: { tension: "LA PAZ DEL TRIBUTO: la guerra acaba en tablas. El reino vecino se vuelve a su orilla con una bolsa de las vuestras." },
   estalla: {
     nostalgicos: "LA GUERRA PEQUEÑA: los orcos veteranos se han ido a invadir un prado. Han ganado. Cuesta dinero.",
     huelga: "HUELGA GENERAL: tres días sin que entre una moneda. Los piquetes, eso sí, muy ordenados.",
@@ -112,6 +145,8 @@ const REINO = {
       recuerda: ["Mi señor, nada de fulminar héroes. Y algo de cultura, por favor", "Mi señor, Tobías ha bostezado. Fiestas y escuelas, que eso duerme a cualquiera"] },
     tension: { titulo: "La frontera: va mal", texto: "Mi señor, el reino vecino se crece: el ejército está flojo y al otro lado del río no os temen. Conceded lo que pidan los soldados. Allí ya han comprado flotadores.",
       recuerda: ["Mi señor, lo que pidan los soldados, concedido. Hay flotadores en el río", "Mi señor, el reino vecino nos mira raro. Más ejército"] },
+    guerra: { titulo: "La guerra: hay que ganarla", texto: "Mi señor, estamos en guerra con el reino vecino. Se gana con soldados contentos, la paga al día y los aliados: los enanos traen armas, los trolls puentes y los medianos el rancho. Lo que pidan los soldados y los aliados, concedido. A los desertores y a los espías, ni caso.",
+      recuerda: ["Mi señor, a los soldados y a los aliados, lo que pidan. Estamos en guerra", "Mi señor, los enanos traen armas y los trolls puentes. Concededles algo", "Mi señor, a los espías, mazmorra. Se les ve el bigote postizo"] },
     nostalgicos: { titulo: "El ejército: va mal", texto: "Mi señor, los orcos veteranos echan de menos la guerra. Atended lo que pidan los soldados y que cobren a su hora, o se irán a invadir algo por su cuenta. Y eso se paga.",
       recuerda: ["Mi señor, a los soldados, algo. Los veteranos se aburren", "Mi señor, un orco veterano ha invadido una huerta. De momento, una"] },
     huelga: { titulo: "Los gremios: van mal", texto: "Mi señor, se prepara una huelga: los oficios y las minas están descontentos. Conceded lo de trabajo, gremios y horarios. Si paran, no entra una moneda.",
@@ -159,6 +194,7 @@ const REINO = {
       resistencia: "Conceded algo a los humanos y a los elfos.",
       elegido: "Conceded lo de cultura y fiestas, y no fulminéis héroes.",
       tension: "Conceded lo que pidan los soldados.",
+      guerra: "Estamos en guerra: lo que pidan los soldados y los aliados, concedido.",
       nostalgicos: "Conceded lo que pidan los soldados, que los veteranos se aburren.",
       huelga: "Conceded lo de trabajo, gremios y horarios.",
       hambre: "Conceded lo de comida y animales.",

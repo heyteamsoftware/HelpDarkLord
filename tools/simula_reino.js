@@ -11,7 +11,9 @@ const fs = require("fs"), path = require("path");
 const RAIZ = path.join(__dirname, "..");
 const carga = (f, nombre) => new Function(fs.readFileSync(path.join(RAIZ, f), "utf8") + `;return ${nombre}`)();
 const PETICIONES = carga("contenido/peticiones.js", "PETICIONES_BETA"), NPCS = carga("contenido/npcs.js", "NPCS");
-const JORNADA = carga("contenido/jornada.js", "JORNADA"), MOTOR = require(path.join(RAIZ, "juego", "motor.js"));
+const JORNADA = carga("contenido/jornada.js", "JORNADA"), MOTOR = require(path.join(RAIZ, "juego", "motor.js")), REPARTO = require(path.join(RAIZ, "juego", "reparto.js"));
+// Los implicados de las crisis y de la guerra (si ya están escritos)
+const CRISIS = fs.existsSync(path.join(RAIZ, "contenido/crisis.js")) ? carga("contenido/crisis.js", "CRISIS_PETICIONES") : [];
 const PARTIDAS = +process.argv[2] || 20, POR_DIA = 20, DIAS = 365, CELDAS = 4, SUELTAN = 2;
 
 // Lo que cuesta (como cuesta() en sala.html)
@@ -20,16 +22,22 @@ const SUENA_A_DINERO = /subvenci|pensi[oó]n|indemniz|reembols|sueldo|salario|jo
 const deDinero = p => (p.temas || []).some(x => TEMAS_DINERO.includes(x)) || SUENA_A_DINERO.test(p.texto);
 const precio = p => { const P = JORNADA.arca.conceder, t = (p.temas || []).find(x => P[x]) || "otro"; return P[t] || 0; };
 
-const porDia = {};
-for (const p of PETICIONES) if (p.dia) (porDia[p.dia] = porDia[p.dia] || []).push(p);
-for (const l of Object.values(porDia)) l.sort((a, b) => (a.orden || 99) - (b.orden || 99));
+// Cada mandato con su semilla: su reparto del año (juego/reparto.js), como en el juego
+function calendario(semillaPartida) {
+  REPARTO.reparteElAño(PETICIONES, semillaPartida);
+  const porDia = {};
+  for (const p of PETICIONES) if (p.dia) (porDia[p.dia] = porDia[p.dia] || []).push(p);
+  for (const l of Object.values(porDia)) l.sort((a, b) => (a.orden || 99) - (b.orden || 99));
+  return porDia;
+}
 
 let semilla = 1;
 const azar = () => { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
 const reparte = (w) => { let r = azar() * Object.values(w).reduce((s, v) => s + v, 0); for (const [d, v] of Object.entries(w)) if ((r -= v) < 0) return d; return "denegar"; };
 const encaja = (m, x) => m && (!m.razas || m.razas.includes(x.raza)) && (!m.asuntos || m.asuntos.includes(x.asunto)) && (!m.dinero || x.monedas > 0);
 // Hace caso al consejo: si la petición encaja con un remedio, lo aplica (los que valen para todos, «poco», de vez en cuando)
-const atento = (x, ctx, w) => { const m = ctx.remedios.find(r => encaja(r, x)); return m && azar() < (m.poco ? 0.15 : 0.6) ? m.d : reparte(w); };
+const atento = (x, ctx, w) => { if (x.crisis && x.bien && azar() < 0.7) return x.bien;   // el implicado de una crisis se entiende leyéndolo
+  const m = ctx.remedios.find(r => encaja(r, x)); return m && azar() < (m.poco ? 0.15 : 0.6) ? m.d : reparte(w); };
 const NORMAL = { conceder: 45, denegar: 35, mazmorra: 12, matar: 8 };
 const JUGADORES = {
   normal: () => reparte(NORMAL),
@@ -43,15 +51,21 @@ const JUGADORES = {
 };
 
 function mandato(jugador) {
-  const R = MOTOR.nuevo(), presos = [], hechos = { rumores: {}, crisis: {}, estallan: {}, caidas: [], partes: 0, caja: { recauda: 0, gastado: 0, compromisos: 0 } };
+  const suya = semilla, porDia = calendario(suya);
+  const R = REPARTO.reinoAlAzar(MOTOR.nuevo(), suya), presos = [], hechos = { rumores: {}, crisis: {}, estallan: {}, caidas: [], partes: 0, guerras: {}, implicados: 0, caja: { recauda: 0, gastado: 0, compromisos: 0 } };
   let remedios = [];
   for (let dia = 1; dia <= DIAS; dia++) {
     if (dia % 7 === 1) remedios = MOTOR.problemas(R, dia).slice(0, 2).map(p => p.remedio);       // el consejo de la semana
     if (R.crisis) { const c = MOTOR.problemas(R, dia).find(p => p.id === R.crisis.id); if (c && !remedios.includes(c.remedio)) remedios = [c.remedio, ...remedios]; }
-    const lista = porDia[dia] || [], veces = {};
+    // los implicados de la crisis o de la guerra ocupan el sitio de los últimos del día
+    const extra = [];
+    for (const [k, n] of Object.entries(MOTOR.implicados(R))) { const l = CRISIS.filter(p => p.crisis === k); for (let i = 0; i < n && l.length; i++) extra.push(l[Math.floor(azar() * l.length)]); }
+    hechos.implicados += extra.length;
+    const lista = [...extra, ...(porDia[dia] || [])], veces = {};
     let gastado = presos.length * JORNADA.arca.mazmorra, racha = { d: null, n: 0 };
     for (const p of lista.slice(0, POR_DIA)) {
-      const N = NPCS.clases[p.clase] || {}, x = { raza: p.raza, clase: p.clase, estamento: N.estamento, asunto: p.asunto, conNombre: !!p.cadena, monedas: deDinero(p) ? precio(p) : 0 };
+      const N = NPCS.clases[p.clase] || {}, x = { raza: p.raza, clase: p.clase, estamento: N.estamento, asunto: p.asunto, conNombre: !!p.cadena, monedas: deDinero(p) ? precio(p) : 0,
+        crisis: p.crisis, bien: p.bien, mal: p.mal, aliado: p.aliado };
       let d = JUGADORES[jugador](x, { remedios, R, dia });
       if (d === "mazmorra" && presos.length >= CELDAS) d = "denegar";      // llena: el botón no hace nada (y acaba en otra cosa)
       const monedas = d === "conceder" ? x.monedas : 0;      // lo de matar («impuestos que ya no pagará») ya lo cuenta el censo
@@ -62,13 +76,14 @@ function mandato(jugador) {
       const consejo = azar() < 0.3 ? (azar() < 0.4 ? "seguido" : "desoido") : null;
       MOTOR.sentencia(R, { ...x, monedas }, d, { dia, veces: veces[k], racha: racha.n, cumple: azar() < 0.5 ? null : azar() < 0.8, consejo });
     }
-    const r = MOTOR.noche(R, { dia, gastado, presos: presos.length });
+    const r = MOTOR.noche(R, { dia, gastado, presos: presos.length, azar });
     presos.splice(0, SUELTAN);
     for (const k in hechos.caja) hechos.caja[k] += R.cuentas[k] / DIAS;
     for (const a of r.parte) {
       if (a.tipo === "rumor") hechos.rumores[a.clave] = (hechos.rumores[a.clave] || 0) + 1;
       if (a.tipo === "empieza") hechos.crisis[a.clave] = (hechos.crisis[a.clave] || 0) + 1;
       if (a.tipo === "estalla") hechos.estallan[a.clave] = (hechos.estallan[a.clave] || 0) + 1;
+      if (["victoria", "tributo"].includes(a.tipo) || (a.tipo === "desenlace" && a.clave === "tension")) hechos.guerras[a.tipo] = (hechos.guerras[a.tipo] || 0) + 1;
       hechos.partes++;
     }
     if (r.caida) { hechos.caidas.push(`${r.caida}@${dia}`); MOTOR.perdona(R, r.caida); }
@@ -87,6 +102,7 @@ for (const j of Object.keys(JUGADORES)) {
   const R = l[0].R, pu = Object.keys(R.pueblos).map(k => `${k.slice(0, 3)} ${Math.round(l.reduce((s, h) => s + h.R.pueblos[k], 0) / PARTIDAS)}`).join(" ");
   console.log(`\n== ${j}: caen ${caen}/${PARTIDAS} (${primera.slice(0, 4).join(" ")}) · ganan ${ganan}/${PARTIDAS} · votos ${pct.toFixed(1)} %`);
   console.log(`   rumores: ${fmt(suma(l, h => h.rumores))}`);
+  console.log(`   guerras: ${fmt(suma(l, h => h.guerras))} · implicados por mandato ${(l.reduce((s, h) => s + h.implicados, 0) / PARTIDAS).toFixed(0)}`);
   console.log(`   crisis:  ${fmt(suma(l, h => h.crisis))} · estallan: ${fmt(suma(l, h => h.estallan))} · líneas en el parte por mandato ${(l.reduce((s, h) => s + h.partes, 0) / PARTIDAS).toFixed(0)}`);
   console.log(`   al final (1ª): tesoro ${Math.round(R.tesoro)} · pop ${Math.round(R.popularidad)} · miedo ${Math.round(R.miedo)} · legit ${Math.round(R.legitimidad)} · rival ${Math.round(R.amenazas.rival)} · ${pu}`);
   const caja = suma(l, h => h.caja);

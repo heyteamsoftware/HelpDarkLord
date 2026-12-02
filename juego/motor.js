@@ -52,6 +52,11 @@ const MOTOR = (() => {
     magia: [["estamentos.magia", 1, -0.5]], salud: [["censo", 0.05, -0.02]], corte: [["torre.reina", 1, -0.5]],
   };
   const RECAUDA = 70, PAGA = 15, OLVIDO = 0.04, DERIVA = 0.03, DURA_CRISIS = 7;
+  // Lo que mueve cada implicado de una crisis (en la amenaza) y de la guerra (en el frente, de -100 a 100), y la guerra:
+  // dura de 10 a 20 días, cuesta cada noche y el frente se mueve solo según el ejército, la paga y el miedo.
+  const CRISIS_BIEN = 6, CRISIS_MAL = 4, TRAS = 3;           // TRAS: los días que vienen los implicados de una crisis pequeña
+  const GUERRA = { bien: 8, aliado: 12, mal: 6, coste: 20, despensa: 1.5, dura: [10, 20], tributo: 250, invasion: -50 };
+  const frente = v => Math.max(-100, Math.min(100, v));
 
   const clamp = v => Math.max(0, Math.min(100, v));
   function lugar(R, clave) { const [a, b] = clave.split("."); return b ? [R[a], b] : [R, a]; }
@@ -63,7 +68,7 @@ const MOTOR = (() => {
   const nuevo = () => ({ pueblos: { ...PUEBLOS }, estamentos: { ...ESTAMENTOS }, torre: { ...TORRE }, amenazas: { ...AMENAZAS },
     tesoro: 600, compromisos: 0, comercio: 0, despensa: 60, impuestos: 50, ejercito: 60, orden: 60, papeleo: 40, censo: 100, cementerio: 50,
     popularidad: 40, miedo: 60, justo: 50, palabra: 50, legitimidad: 30, mano: 0,
-    manos: [], zombis: [], precedentes: [], sinCobrar: 0, crisis: null, rumor: {}, efectos: {}, ultimo: null, caidas: 0 });
+    manos: [], zombis: [], precedentes: [], sinCobrar: 0, crisis: null, guerra: null, tras: {}, rumor: {}, efectos: {}, ultimo: null, caidas: 0 });
   const INICIO = nuevo(), estamentoDe = e => ESTAMENTO_DE[e] || e;
 
   // --- Una sentencia. x: { raza, estamento, asunto, monedas, conNombre (personaje de cadena) };
@@ -106,6 +111,17 @@ const MOTOR = (() => {
       if (otro) mueve(R, "justo", otro.d === d ? 0.3 : -0.8);
       R.precedentes.push({ asunto: x.asunto, raza, d, dia: o.dia || 0 });
       if (R.precedentes.length > 200) R.precedentes.splice(0, R.precedentes.length - 200);
+    }
+    // Los implicados de una crisis (contenido/crisis.js): la sentencia «bien» la calma y la «mal» la empeora. En la guerra
+    // mueven el frente (los aliados, más, y además se lo agradece su pueblo).
+    if (x.crisis) {
+      const bien = d === x.bien, mal = !!x.mal && d === x.mal;
+      if (x.crisis === "guerra") {
+        if (R.guerra) {
+          R.guerra.frente = frente(R.guerra.frente + (bien ? (x.aliado ? GUERRA.aliado : GUERRA.bien) : mal ? -GUERRA.mal : 0));
+          if (bien && x.aliado && x.aliado in R.pueblos) mueve(R, "pueblos." + x.aliado, 2);
+        }
+      } else if (x.crisis in R.amenazas) mueve(R, "amenazas." + x.crisis, bien ? -CRISIS_BIEN : mal ? CRISIS_MAL : 0);
     }
     R.manos.push({ conceder: -1, denegar: 0.3, mazmorra: 1, matar: 2 }[d]);   // la Mano: las últimas cien
     if (R.manos.length > 100) R.manos.shift();
@@ -173,8 +189,27 @@ const MOTOR = (() => {
 
     // Avisos y crisis
     const parte = []; let caida = null;
+    for (const k of Object.keys(R.tras || {})) if (--R.tras[k] <= 0) delete R.tras[k];
+    // La guerra (sistema.md, punto 6: «una guerra es un estado, no un botón»)
+    const G = R.guerra;
+    if (G) {
+      G.dias++;
+      R.tesoro -= GUERRA.coste; mueve(R, "despensa", -GUERRA.despensa);
+      G.frente = frente(G.frente + (R.ejercito - 50) / 10 + (R.sinCobrar > 0 ? -5 : 1.5) + (R.miedo > 60 ? 1 : 0));
+      if (G.dias >= G.dura) {
+        R.guerra = null; R.rumor.tension = false;
+        if (G.frente >= 0) {
+          R.amenazas.tension = 15; mueve(R, "miedo", 8); mueve(R, "legitimidad", 6); mueve(R, "ejercito", 4); mueve(R, "popularidad", 3);
+          parte.push({ tipo: "victoria", clave: "tension" });
+        } else if (G.frente > GUERRA.invasion) {
+          R.amenazas.tension = 35; R.tesoro -= GUERRA.tributo; mueve(R, "popularidad", -5);
+          parte.push({ tipo: "tributo", clave: "tension" });
+        } else { caida = CAIDA.tension; parte.push({ tipo: "desenlace", clave: "tension" }); }
+      } else parte.push({ tipo: "guerra", clave: "tension", frente: G.frente, dia: G.dias + 1, de: G.dura });
+    }
     const C = R.crisis;
-    if (C) {
+    if (G) { /* en guerra no empieza otra crisis */ }
+    else if (C) {
       C.dias++;
       if (C.dias >= DURA_CRISIS) {
         R.crisis = null;
@@ -183,11 +218,15 @@ const MOTOR = (() => {
       } else parte.push({ tipo: "crisis", clave: C.id, dia: C.dias + 1, de: DURA_CRISIS });
     } else if (mes >= 3 || dia > 365) {
       const k = Object.keys(CAIDA).filter(k => vivo(k) && R.amenazas[k] >= 80 && avisada(R, k, dia)).sort((a, b) => R.amenazas[b] - R.amenazas[a])[0];
-      if (k) { R.crisis = { id: k, dias: 0 }; parte.push({ tipo: "empieza", clave: k }); }
+      if (k === "tension") {                  // la crisis de la frontera es la guerra
+        const [a, b] = GUERRA.dura;
+        R.guerra = { dias: 0, dura: a + Math.floor((o.azar || Math.random)() * (b - a + 1)), frente: 0 };
+        parte.push({ tipo: "empieza", clave: k });
+      } else if (k) { R.crisis = { id: k, dias: 0 }; parte.push({ tipo: "empieza", clave: k }); }
     }
     for (const k of ESTALLA) if (vivo(k) && R.amenazas[k] >= 80 && avisada(R, k, dia)) { estalla(R, k); parte.push({ tipo: "estalla", clave: k }); }
     for (const k of Object.keys(AMENAZAS)) {
-      if (k === "rival" || !vivo(k) || (R.crisis && R.crisis.id === k)) continue;
+      if (k === "rival" || !vivo(k) || (R.crisis && R.crisis.id === k) || (R.guerra && k === "tension")) continue;
       if (R.amenazas[k] >= 60 && !R.rumor[k]) { R.rumor[k] = dia; parte.push({ tipo: "rumor", clave: k }); }
       else if (R.amenazas[k] < 50) R.rumor[k] = false;
     }
@@ -204,6 +243,7 @@ const MOTOR = (() => {
   const avisada = (R, k, dia) => R.rumor[k] && dia - R.rumor[k] >= 7;   // nada estalla sin una semana de rumor antes
   function estalla(R, k) {                    // las crisis que no tumban: cuestan algo y se olvidan
     R.amenazas[k] = 20; R.rumor[k] = false;
+    R.tras = R.tras || {}; R.tras[k] = TRAS;                           // y unos días vienen los implicados
     if (k === "huelga") R.efectos.huelga = 3;                          // tres días sin recaudar
     if (k === "hambre") { mueve(R, "censo", -2); mueve(R, "popularidad", -5); mueve(R, "despensa", 30); }
     if (k === "corrupcion") R.tesoro -= Math.max(0, Math.round(R.tesoro * 0.2));
@@ -214,7 +254,7 @@ const MOTOR = (() => {
     const k = Object.keys(CAIDA).find(x => CAIDA[x] === id);
     if (k) { R.amenazas[k] = 30; R.rumor[k] = false; }
     if (k === "bancarrota") R.tesoro = Math.max(R.tesoro, 300);
-    R.crisis = null; R.caidas = (R.caidas || 0) + 1;
+    R.crisis = null; R.guerra = null; R.caidas = (R.caidas || 0) + 1;
   }
 
   // --- Lo que va mal, de más a menos grave, con su remedio: para el consejo de ministros, el político y el simulador.
@@ -231,6 +271,7 @@ const MOTOR = (() => {
     amenaza("huelga", "tesorero", { d: "conceder", asuntos: ["trabajo", "gremio", "horario"] });
     amenaza("hambre", "tesorero", { d: "conceder", asuntos: ["comida", "animales"] });
     amenaza("corrupcion", "escriba", { d: "denegar", razas: ["goblin"] });
+    if (R.guerra) l.push({ id: "guerra", ministro: "politico", peso: 80 - R.guerra.frente / 2, remedio: { d: "conceder", asuntos: ["ejercito", "paga"] } });
     if (vivo("tesoro") && R.tesoro < 150 && A.bancarrota < 45) l.push({ id: "arca", ministro: "tesorero", peso: 40, remedio: { d: "denegar", dinero: true } });
     if (vivo("pueblos")) {
       const peor = Object.keys(PUEBLOS).sort((a, b) => R.pueblos[a] - R.pueblos[b])[0];
@@ -268,8 +309,18 @@ const MOTOR = (() => {
     return { pct: Math.round(pct * 10) / 10, gana: pct >= 50, pueblos: v.pueblos, notas };
   }
 
-  const api = { nuevo, sentencia, noche, perdona, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe,
-    PUEBLOS, POBLACION, MUERTOS, ESTAMENTOS, TORRE, AMENAZAS, CAIDA, ESTALLA, DESPIERTA, DURA_CRISIS };
+  // Quiénes vienen hoy a la cola por una crisis: { clave: cuántos } (la guerra, la crisis en marcha o los días de después
+  // de una pequeña). Las peticiones son de contenido/crisis.js, por su campo `crisis`.
+  function implicados(R) {
+    const o = {};
+    if (R.guerra) o.guerra = 4;
+    if (R.crisis) o[R.crisis.id] = 3;
+    for (const [k, d] of Object.entries(R.tras || {})) if (d > 0) o[k] = 2;
+    return o;
+  }
+
+  const api = { nuevo, sentencia, noche, perdona, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
+    PUEBLOS, POBLACION, MUERTOS, ESTAMENTOS, TORRE, AMENAZAS, CAIDA, ESTALLA, DESPIERTA, DURA_CRISIS, GUERRA };
   return api;
 })();
 if (typeof module !== "undefined") module.exports = MOTOR;
