@@ -1,5 +1,6 @@
 package com.heyteamsoftware.senoroscuro;
 
+import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
 
@@ -18,6 +19,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(HeyKingPlugin.class);    // la cámara de arriba y cerrar el juego (ver HeyKingPlugin)
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         pantallaCompleta();
@@ -51,6 +53,11 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void pantallaCompleta() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {   // el juego llega hasta arriba, también junto a la cámara
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         c.hide(WindowInsetsCompat.Type.systemBars());

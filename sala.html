@@ -89,7 +89,7 @@
   .callado { visibility: hidden; }             /* lo que aún no se ha dicho: ocupa su sitio (el bocadillo no baila) pero no se ve */
   .bocadillo.corte::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2317131f' d='M0 0h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23e9d7ff' d='M1 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
   /* Jornada: el rótulo del día, las celdas de la mazmorra y el libro del escriba */
-  #dia { position: absolute; left: 0; right: 0; top: calc(var(--u) * .3); text-align: center; font-size: calc(var(--u) * 3.6); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  #dia { justify-self: start; font-size: calc(var(--u) * 4.4); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
          color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; pointer-events: none; z-index: 2; }
   #celdas { position: absolute; left: 83%; top: 90.6%; font-size: calc(var(--u) * 3.4); font-weight: 700; color: #f6ecc9; background: #17131f; padding: 0 calc(var(--u) * 1); pointer-events: none; z-index: 2; }
   .boton.llena { background: rgba(13, 10, 18, .6); }
@@ -105,7 +105,7 @@
   #libro[hidden] { display: none; }
   #libro.fuera { background: transparent; transition: background .2s; pointer-events: none; }
   /* El de los papeles mide lo que su texto (con un mínimo, y como mucho la pantalla: entonces la hoja tiene barra). */
-  #libroRollo { position: absolute; left: 1.5%; right: 1.5%; top: 2%; min-height: 40%; max-height: 96%; box-sizing: border-box;
+  #libroRollo { position: absolute; left: 1.5%; right: 1.5%; top: 2%; bottom: 2%; margin: auto 0; height: fit-content; min-height: 40%; max-height: 96%; box-sizing: border-box;
                 display: grid; grid-template-rows: 1fr; animation: desenrollaLibro .42s steps(10); }
   #libroRollo .dentro { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
   #libro.fuera #libroRollo { animation: enrollaLibro .22s steps(6) forwards; }
@@ -132,7 +132,7 @@
   #edicto { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(13, 10, 18, .74); cursor: pointer;
             -webkit-tap-highlight-color: transparent; }
   #edicto[hidden] { display: none; }
-  #edicto { align-items: flex-start; padding-top: 16%; }
+  #edicto { align-items: flex-start; padding-top: calc(16% + var(--sobra, 0px) / 2); }
   #edicto.fuera { background: transparent; transition: background .2s; pointer-events: none; }
   #edictoHoja { width: 97%; font-weight: 700; text-transform: uppercase; text-align: center;
                 display: grid; grid-template-rows: 1fr; animation: desenrolla .42s steps(10); }     /* el alto de la fila va de 0 a lo que ocupe el texto */
@@ -149,7 +149,7 @@
   #edictoHoja .parte:not(:empty) { margin-top: calc(var(--u) * 5); padding-top: calc(var(--u) * 3); border-top: calc(var(--u) * .4) dotted #9a8560; }
   #edictoHoja .parte p { margin: 0 0 calc(var(--u) * 2); }
   /* El resumen del día: el pergamino del goblin político al acabar las audiencias. Poco y en letra grande. */
-  #resumen { position: absolute; inset: 0; z-index: 6; display: flex; align-items: flex-start; justify-content: center; padding-top: 12%; background: rgba(13, 10, 18, .74);
+  #resumen { position: absolute; inset: 0; z-index: 6; display: flex; align-items: flex-start; justify-content: center; padding-top: calc(12% + var(--sobra, 0px) / 2); background: rgba(13, 10, 18, .74);
              cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #resumen[hidden] { display: none; }
   #resumen.fuera { background: transparent; transition: background .2s; pointer-events: none; }
@@ -178,7 +178,7 @@
   #foco.nada { outline-color: transparent; }
   #tutorial.fuera #foco { box-shadow: 0 0 0 300vmax transparent; outline-color: transparent; transition: box-shadow .2s; }
   @keyframes late { 50% { outline-offset: calc(var(--u) * 1.4); } }
-  #tutorialHoja { position: absolute; left: 1.5%; right: 1.5%; font-weight: 700; text-transform: uppercase; text-align: center;
+  #tutorialHoja { position: absolute; left: 1.5%; right: 1.5%; height: fit-content; max-height: 96%; margin: auto 0; font-weight: 700; text-transform: uppercase; text-align: center;
                   display: grid; grid-template-rows: 1fr; animation: desenrolla .42s steps(10); }
   #tutorialHoja .dentro { min-height: 0; overflow: hidden; }
   #tutorial.fuera #tutorialHoja { animation: enrolla .22s steps(6) forwards; }
@@ -226,6 +226,29 @@
   #menuHoja button[hidden] { display: none; }
   /* La carga del principio: un porcentaje que tarda al menos CARGA_MS (aunque esté todo listo antes) y una frase
      de oficina. Va en unidades de la pantalla y no en --u, porque sale antes de que el juego mida nada. */
+  /* Las capas que tapan la sala (libro, edicto, resumen, manual del trono, opciones del menú) tapan también lo que
+     asoma por encima en los móviles alargados (--sobra: el alto de #muro): llegan hasta arriba de la pantalla y lo
+     de dentro se centra en la pantalla entera. */
+  #libro, #edicto, #resumen, #tutorial, #menuHoja { top: calc(-1 * var(--sobra, 0px)); }
+  /* y los pergaminos grandes, centrados en la pantalla y con la letra algo mayor si hay sitio (--g, ver mide) */
+  #edicto, #resumen { align-items: center; padding-top: 0; }
+  #edictoHoja, #resumenHoja, #tutorialHoja, #libroRollo, #menuHoja .rollo { --u: calc(var(--ub, 1px) * var(--g, 1)); }
+  #libroRollo { font-size: calc(var(--u) * 4.6); }   /* (el tamaño de #libro no se escalaría con --g) */
+  /* LA BARRA DE ARRIBA: el día a la izquierda, la hora (de verdad) en el centro y la ✕ para cerrar el juego a la
+     derecha. Va en lo más alto de la pantalla, por debajo de la cámara del móvil (--hueco, lo dice la app). */
+  #barra { position: absolute; left: 0; right: 0; top: calc(-1 * var(--sobra, 0px)); z-index: 4; box-sizing: content-box;
+           padding: max(env(safe-area-inset-top, 0px), var(--hueco, 0px)) calc(var(--u) * 3) 0; height: calc(var(--u) * 9);
+           display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+           background: linear-gradient(rgba(13, 10, 18, .88), rgba(13, 10, 18, .62)); border-bottom: calc(var(--u) * .5) solid #17131f;
+           color: #f6ecc9; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; pointer-events: none; }
+  #hora { font-size: calc(var(--u) * 5); letter-spacing: .08em; text-shadow: 0 calc(var(--u) * .5) 0 #17131f; }
+  #salir { justify-self: end; pointer-events: auto; cursor: pointer; font: inherit; font-weight: 700; font-size: calc(var(--u) * 4.4); line-height: 1;
+           min-width: calc(var(--u) * 7.5); height: calc(var(--u) * 7); padding: 0 calc(var(--u) * 1.5); color: #f6ecc9; background: #8a1a1a;
+           border: calc(var(--u) * .6) solid #5a1010; box-shadow: 0 calc(var(--u) * .7) 0 #3b0a0a; -webkit-tap-highlight-color: transparent; }
+  #salir:active { transform: translateY(calc(var(--u) * .5)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
+  #salir.seguro { font-size: calc(var(--u) * 3.4); }
+  body:has(#menu:not([hidden])) #barra, body:has(#carga:not([hidden])) #barra { display: none; }
+  #menu { overflow: visible; }
   #carga { position: fixed; inset: 0; z-index: 40; background: #0d0a12; display: flex; flex-direction: column; align-items: center; justify-content: center;
            --w: min(100vw, calc(100dvh * 134 / 240)); color: #f6ecc9; text-transform: uppercase; font-weight: 700; transition: opacity .25s; }
   #carga.fuera { opacity: 0; pointer-events: none; }
@@ -241,6 +264,7 @@
 <div id="juego">
   <div id="carga"><div class="pct">0%</div><div class="barra"><i></i></div><div class="que">Buscando el formulario…</div></div>
   <canvas id="c" width="201" height="480"></canvas>
+  <div id="barra"><div id="dia"></div><div id="hora"></div><button id="salir" aria-label="Cerrar el juego">✕</button></div>
   <div id="pergamino" class="vacio"><div id="texto"></div></div>
   <div id="muescaPergamino"></div>
   <div id="sello"></div>
@@ -255,7 +279,6 @@
   <button id="zonaTesorero" aria-label="Ver las cuentas del arca" hidden></button>
   <button id="zonaPolitico" aria-label="Ver cómo está la corte" hidden></button>
   <button id="zonaSenor" aria-label="Preguntar cuántos quedan" hidden></button>
-  <div id="dia"></div>
   <span id="celdas"></span>
   <div id="edicto" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
     <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="parte"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
@@ -501,14 +524,37 @@ g.imageSmoothingEnabled = false;
 let u = 1;                                 // píxeles de pantalla por unidad nativa
 // arriba: cuánto sube el pergamino por encima de la sala, en unidades (en los móviles alargados, hasta casi lo alto de
 // la pantalla; con un margen para la cámara). 0 si la sala ocupa todo el alto.
-let arriba = 0;
-const muro = document.getElementById("muro");
+let camara = 0;                             // lo que tapa la cámara del móvil por arriba (px CSS; lo dice la app)
+let arriba = 0;                             // dónde empieza el pergamino de las peticiones, en unidades desde lo alto de la sala (negativo: por encima)
+const muro = document.getElementById("muro"), barra = document.getElementById("barra");
 const mide = () => {
   u = juego.clientWidth / 134;
-  arriba = Math.max(0, Math.min(muro.offsetHeight / u, ARRIBA / K) - 3);   // nunca por encima del techo dibujado
-  juego.style.setProperty("--u", u + "px"); juego.style.setProperty("--arriba", -arriba * u + "px"); ajusta();
+  const sobra = muro.offsetHeight / u;
+  juego.style.setProperty("--u", u + "px"); juego.style.setProperty("--ub", u + "px");
+  juego.style.setProperty("--sobra", muro.offsetHeight + "px"); juego.style.setProperty("--hueco", camara + "px");
+  juego.style.setProperty("--g", Math.min(1.22, (240 + sobra) / 240).toFixed(3));   // los pergaminos grandes crecen con la pantalla
+  arriba = Math.max(-sobra + barra.offsetHeight / u + 1.5, -ARRIBA / K);            // bajo la barra, y nunca por encima del techo dibujado
+  juego.style.setProperty("--arriba", arriba * u + "px"); ajusta();
 };
-new ResizeObserver(mide).observe(juego); new ResizeObserver(mide).observe(muro);
+new ResizeObserver(mide).observe(juego); new ResizeObserver(mide).observe(muro); new ResizeObserver(mide).observe(barra);
+// La app de Android (MainActivity: plugin HeyKing) dice cuánto tapa la cámara arriba y sabe cerrarse; en el navegador,
+// cerrar es volver al menú. La ✕ pide un segundo toque: el día a medias no se guarda.
+// (sin el paquete JS de Capacitor no hay registerPlugin: el puente nativo deja los plugins en Capacitor.Plugins)
+const APP = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.HeyKing) || null;
+if (APP) APP.hueco().then(r => { camara = r.px || 0; mide(); }).catch(() => {});
+const horaBarra = document.getElementById("hora"), salir = document.getElementById("salir");
+const ponHora = () => { const d = new Date(); horaBarra.textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+ponHora(); setInterval(ponHora, 5000);
+let salirSeguro = 0;
+salir.addEventListener("click", ev => {
+  ev.stopPropagation();
+  if (Date.now() > salirSeguro) {           // primer toque: avisa
+    salirSeguro = Date.now() + 3000; salir.textContent = "¿Salir?"; salir.classList.add("seguro");
+    setTimeout(() => { if (Date.now() >= salirSeguro) { salir.textContent = "✕"; salir.classList.remove("seguro"); } }, 3100);
+    return;
+  }
+  if (APP) APP.salir(); else location.reload();
+});
 
 const img = {};
 // Al desplegar, tools/desplegar.sh cambia __VERSION__ por la hora de la subida, aquí y en los <script>: así el navegador
@@ -1155,7 +1201,7 @@ function lee(t) {                         // destapa lo que ya lleva dicho de la
 }
 pergamino.addEventListener("click", () => { if (lectura) lectura.h.ini = -1e9; });   // un toque en el pergamino: entera de una vez
 function ajusta() {                        // crece con el texto hasta el tope; si aun así no cabe, se achica la letra
-  const tope = ALTO_MAX + arriba;          // en los móviles alargados empieza más arriba: cabe más y con letra más grande
+  const tope = ALTO_MAX - arriba;          // en los móviles alargados empieza más arriba: cabe más y con letra más grande
   let cuerpo = 6.8 * Math.min(1.3, tope / ALTO_MAX);
   texto.style.setProperty("--cuerpo", cuerpo);
   while (pergamino.offsetHeight > tope * u + 1 && cuerpo > 3.7) { cuerpo -= 0.25; texto.style.setProperty("--cuerpo", cuerpo); }
@@ -2948,14 +2994,17 @@ function pintaTutorial() {
     return b;
   }));
   focoTutorial.classList.toggle("nada", !e);
-  let arriba = true;                         // la hoja va donde no tape lo que señala
   if (e) {
-    const j = marcoJuego.getBoundingClientRect(), r = e.getBoundingClientRect(), m = j.width * 0.012;
+    const j = capaTutorial.getBoundingClientRect(), r = e.getBoundingClientRect(), m = j.width * 0.012;   // en % de la capa (que sube hasta arriba de la pantalla)
     Object.assign(focoTutorial.style, { left: (r.left - j.left - m) / j.width * 100 + "%", top: (r.top - j.top - m) / j.height * 100 + "%",
       width: (r.width + 2 * m) / j.width * 100 + "%", height: (r.height + 2 * m) / j.height * 100 + "%" });
-    arriba = r.top + r.height / 2 - j.top > j.height * 0.45;
-  } else Object.assign(focoTutorial.style, { left: "50%", top: "70%", width: "0%", height: "0%" });
-  hojaTutorial.style.top = arriba ? "4%" : "52%";
+    // la hoja, centrada en el trozo de pantalla que queda libre por encima o por debajo de lo que señala
+    if (r.top + r.height / 2 - j.top > j.height * 0.45) Object.assign(hojaTutorial.style, { top: "2%", bottom: (j.bottom - r.top) / j.height * 100 + 2 + "%" });
+    else Object.assign(hojaTutorial.style, { top: (r.bottom - j.top) / j.height * 100 + 2 + "%", bottom: "2%" });
+  } else {
+    Object.assign(focoTutorial.style, { left: "50%", top: "70%", width: "0%", height: "0%" });
+    Object.assign(hojaTutorial.style, { top: "2%", bottom: "2%" });
+  }
 }
 function sigueTutorial(salta) {
   if (capaTutorial.hidden || capaTutorial.classList.contains("fuera")) return;
