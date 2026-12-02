@@ -11,17 +11,26 @@ antorcha y ventanas. La deja a la escala del juego (201 de ancho) y la parte en 
                          En techo.png y sala.png las llamas se borran (se rellenan con lo que las rodea): el juego las
                          pinta encima, moviéndose.
 
-Uso:  python -P tools/sala_alta.py
+Grano (usuario, 02-12-2026: «la resolución del fondo y los personajes contrasta mucho»): la imagen del usuario, bajada a
+201 de ancho con suavizado, tiene degradados y ruido de 1 píxel; los personajes son pixel art de colores planos. Así que la
+sala (sin el panel de los botones) se baja a la mitad (GRANO), con algo más de contraste y color (al promediar, las rayas
+oscuras se agrisan), una paleta de COLORES colores sin tramado, y se vuelve a subir con píxeles cuadrados de 2x2. Las llamas
+se recortan antes, a 1 píxel. (Probado: con 48 colores por corte de mediana se perdía la luz cálida de la antorcha.)
+
+Uso:  python -P tools/sala_alta.py [grano, 1 = sin grano] [colores]
 """
+import sys
 import json
 import pathlib
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance
 from scipy import ndimage
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 RAW, ISO = RAIZ / "assets" / "raw" / "sala_alta", RAIZ / "assets" / "iso"
 ALTO, RECORTE, ARRIBA, PANEL = 482, 2, 120, 292        # a 201 de ancho mide 482: sobran 2 filas arriba · el panel empieza en la 292 de la sala
+GRANO = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+COLORES = int(sys.argv[2]) if len(sys.argv) > 2 else 64
 
 n = Image.open(RAW / "sala_alta_usuario.jpg").convert("RGB").resize((201, ALTO), Image.LANCZOS)
 a = np.asarray(n).astype(int)[RECORTE:]                 # 480 filas: 0..119 techo, 120..479 sala
@@ -72,6 +81,16 @@ while falta.any():
     borde = falta & (cuenta > 0)
     b[borde] = suma[borde] / cuenta[borde, None]; falta &= ~borde
 b = np.clip(b, 0, 255).astype(np.uint8)
+
+# el grano: techo y sala hasta el panel, a 1/GRANO con pocos colores y de vuelta con píxeles de GRANOxGRANO
+if GRANO > 1:
+    hasta = ARRIBA + PANEL
+    trozo = Image.fromarray(b[:hasta])
+    w, h = -(-trozo.width // GRANO), hasta // GRANO
+    chico = trozo.resize((w, h), Image.BOX)
+    chico = ImageEnhance.Color(ImageEnhance.Contrast(chico).enhance(1.15)).enhance(1.1)
+    chico = chico.quantize(colors=COLORES, method=Image.Quantize.MAXCOVERAGE, kmeans=3, dither=Image.Dither.NONE).convert("RGB")
+    b[:h * GRANO] = np.asarray(chico.resize((w * GRANO, h * GRANO), Image.NEAREST))[:, :b.shape[1]]
 Image.fromarray(b[:ARRIBA]).save(ISO / "techo.png")
 Image.fromarray(b[ARRIBA:]).save(ISO / "sala.png")
 
