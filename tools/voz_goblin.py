@@ -12,8 +12,8 @@ Cuando los goblins hablan de sus cosas (comentan una sentencia, cuentan monedas,
 bocadillo, con su soniquete. Las que tuvieran audio de antes y ya no les toque, aquí se retiran (línea y archivo).
 
 Recorre lo que dicen los goblins (respuestas al Señor Oscuro, la cuenta del escriba, la pregunta del músico, el
-amanecer, el tesorero, el político, sus comentarios, su hoja del manual del trono y las frases sueltas del escriba que
-están en sala.html) y genera
+amanecer, el tesorero, el político, sus comentarios, su hoja del manual del trono, las frases sueltas del escriba que
+están en sala.html y lo del reino de contenido/reino.js: consejo, avisos, caídas y elecciones) y genera
 las que aún no tengan audio: assets/audio/goblin_<frase>.m4a, apuntadas en contenido/dichos.txt. Las frases con {n}
 (súbditos que quedan) se generan una vez por cada número posible; las que llevan {dia} o {faltan} no tienen voz.
 Al final pasa tools/dichos.py. Para rehacer una frase: borrar su .m4a y su línea de dichos.txt.
@@ -61,6 +61,13 @@ const M = J.ministros || {}, pueblos = Object.values(M.pueblos || {});   // el c
 const conPueblo = f => f.includes("{pueblo}") ? pueblos.map(x => f.replace("{pueblo}", x)) : [f];
 for (const g of ["escriba", "tesorero", "politico", "musico"]) for (const h of Object.values(M[g] || {})) for (const f of [].concat(h.texto || [], h.recuerda || [])) todas.push(...conPueblo(f));
 todas.push(...(M.mejora || []));
+// el reino (contenido/reino.js): las hojas del consejo y lo que recuerda el político, las caídas y las elecciones
+const RE = fs.existsSync("contenido/reino.js") ? new Function(fs.readFileSync("contenido/reino.js", "utf8") + ";return REINO")() : null;
+if (RE) {
+  const pr = Object.values(RE.pueblos), conP = f => f.includes("{pueblo}") ? pr.map(x => f.replace("{pueblo}", x)) : [f];
+  for (const h of Object.values(RE.consejo)) for (const f of [h.texto, ...h.recuerda]) todas.push(...conP(f));
+  for (const h of [...Object.values(RE.caidas), RE.defecto, RE.elecciones.portada, RE.elecciones.gana, RE.elecciones.pierde]) todas.push(h.texto);
+}
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
 const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof o === "object" ? Object.values(o).forEach(h) : typeof o === "string" && alto.push(o); })(J.noche);
 console.log(JSON.stringify({ todas: [...new Set(todas)], alto }));

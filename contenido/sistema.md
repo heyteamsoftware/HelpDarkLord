@@ -342,7 +342,12 @@ Popularidad) y cada mes despierta un bloque, que es el tema del mes del calendar
 
 Una variable dormida no puede hacerte caer. Las crisis graves no empiezan antes del mes 3.
 
-## 9. Las elecciones (días 361 a 365)
+## 9. Las elecciones
+
+**Decidido (usuario, 02-12-2026):** las elecciones son un evento especial **al acabar las audiencias del día 365**
+(no hay días sin cola). **Se gana de una sola manera:** ganando esas elecciones. Lo de abajo (los días 361 a 364 y los
+ocho finales) queda como idea antigua; lo que hay hecho está en «Hecho (v1)», al final de este punto.
+
 
 | Día | Qué pasa |
 |---|---|
@@ -366,6 +371,21 @@ Elegido, Grumbak, Thorda la sindicalista, el visir… o la vaca Margarita, si se
 - Pierdes y entregas el trono con dignidad.
 - Pierdes y te quedan los guardias: empieza otra cosa.
 - Derrocado antes de tiempo (según quién: la Reina, los nobles, el Elegido, el reino vecino).
+
+**Hecho (v1, 02-12-2026).** Una manera de ganar y **seis de perder**:
+
+| | Cómo | Viene de |
+|---|---|---|
+| Ganar | Reelegido: más de la mitad de los votos al acabar las audiencias del día 365 | Lo que os quieren los siete pueblos vivos |
+| Perder 1 | Golpe palaciego | Conspiración (poco miedo, la Reina, los nobles o los guardias hartos) |
+| Perder 2 | La revuelta | La Resistencia del Bien (humanos y elfos hartos, poca popularidad, impuestos altos; el miedo la frena) |
+| Perder 3 | El motín | Arca vacía y tropa sin cobrar |
+| Perder 4 | La invasión | Tensión con el reino vecino (ejército flojo, nadie os teme) |
+| Perder 5 | La batalla final, esta vez sí | El Elegido (poca legitimidad, héroes fulminados) |
+| Perder 6 | Derrotado en las urnas | Las elecciones del día 365 |
+
+El escrutinio lo lee el escriba en las hojas del manual: portada, cómo vota cada pueblo (en palabras), los muertos
+que no votan y, si toca, la corrupción, las impugnaciones o el voto con miedo; y el resultado. Después, el acta.
 
 ## 10. Lo que hay que añadir al contenido
 
@@ -405,10 +425,31 @@ Elegido, Grumbak, Thorda la sindicalista, el visir… o la vaca Margarita, si se
 
 **Abiertas:**
 
-1. **Qué pasa al caer antes del día 365.** Con una jornada por día real, volver al día 1 es perder meses.
+1. **Qué pasa al caer antes del día 365.** *Hecho a prueba (02-12-2026), a falta de que el usuario lo confirme:*
+   la propuesta de abajo. Al amanecer tras la caída, el escriba cuenta lo que pasó y encuentra el defecto de forma;
+   el mes se repite desde su primer día (se guarda una copia de la partida al empezar cada mes) y la amenaza que os
+   tumbó se queda baja. Perder las elecciones hace lo mismo con el último mes. Con una jornada por día real, volver al día 1 es perder meses.
    Propuesta: el escriba encuentra un defecto de forma en el golpe (así se ganó la guerra) y **se repite el mes
    desde su primer día**, con el reino como estaba entonces; las jornadas perdidas se recuperan seguidas, porque
    los días se acumulan. Alternativas: empezar de cero, o seguir gobernando como títere del que te derrocó.
+
+## 12 bis. El motor, hecho (v1, 02-12-2026)
+
+- **`juego/motor.js`**: las 50 variables (más un contador de bancarrota), lo que mueve cada sentencia (punto 4), el
+  cierre de cada noche (punto 5), los bloques por mes (punto 8), los avisos y crisis (punto 6) y las elecciones. Sin
+  pantalla ni textos.
+- **`contenido/reino.js`**: todas las palabras: el parte de la mañana (una o dos líneas debajo del edicto), los
+  rumores y las crisis, lo que dicen el consejo y el político, los papeles (la corte: cómo os quiere cada pueblo y
+  cada oficio y la encuesta; el arca: el tesoro y Hacienda; la mazmorra: el miedo), las caídas y las elecciones.
+- **El consejo de ministros** sigue mirando los botones, pero si algo del reino va mal en la cartera de un ministro
+  lo dice él primero, con su remedio. Los rumores y las crisis entran también en lo que recuerda el político.
+- **Nada estalla sin aviso:** rumor a 60; la crisis no empieza hasta una semana después del rumor; dura siete días
+  y solo tumba si al acabar sigue a tope. Las crisis que tumban no empiezan antes del mes 3.
+- **Simulador: `node tools/simula_reino.js [partidas]`.** Mandatos enteros con las peticiones de verdad. Con los
+  números de ahora: el jugador «normal» (45 % conceder, 35 % denegar, 12 % mazmorra, 8 % rayo, sin leer nada) no
+  cae nunca y gana la mitad de las veces; el que además hace caso al consejo gana trece de cada dieciséis; el
+  cariñoso que hace caso, siempre. El que lo concede todo se arruina (motín hacia el día 93), el que lo niega todo
+  cae por la revuelta y el tirano cae o pierde las elecciones.
 
 ## 13. Objetos en las manos
 

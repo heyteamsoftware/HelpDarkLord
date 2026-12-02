@@ -122,6 +122,9 @@
   #edictoHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 5); }
   #edictoHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 4); border-top: calc(var(--u) * .5) solid #8a1a1a; }
   #edictoHoja .texto { font-size: calc(var(--u) * 7.6); line-height: 1.16; letter-spacing: .02em; }
+  #edictoHoja .parte { text-transform: none; font-style: italic; font-weight: 400; color: #4e3f28; font-size: calc(var(--u) * 5); line-height: 1.18; }
+  #edictoHoja .parte:not(:empty) { margin-top: calc(var(--u) * 5); padding-top: calc(var(--u) * 3); border-top: calc(var(--u) * .4) dotted #9a8560; }
+  #edictoHoja .parte p { margin: 0 0 calc(var(--u) * 2); }
   #edictoHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; }
   #libroCierra { align-self: center; margin: calc(var(--u) * 1.6) 0 calc(var(--u) * .6); border: calc(var(--u) * .7) solid #5a1010; background: #8a1a1a; color: #f6ecc9; padding: calc(var(--u) * 1.6) calc(var(--u) * 7);
                  font-size: calc(var(--u) * 4.4); letter-spacing: .06em; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; }      /* el lacre */
@@ -171,7 +174,7 @@
   <div id="dia"></div>
   <span id="celdas"></span>
   <div id="edicto" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
-    <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
+    <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="parte"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
   </div>
   <div id="tutorial" hidden role="button" aria-label="Manual del trono: toca para seguir">
     <div id="foco"></div>
@@ -198,6 +201,8 @@
 <script src="contenido/edictos.js?v=__VERSION__"></script>
 <script src="contenido/objetos.js?v=__VERSION__"></script>
 <script src="assets/iso/objetos.js?v=__VERSION__"></script>
+<script src="juego/motor.js?v=__VERSION__"></script>
+<script src="contenido/reino.js?v=__VERSION__"></script>
 <script>
 // ====================================================================================================
 //  MEDIDAS
@@ -660,7 +665,7 @@ function retira(cuatro) {                  // sala despejada: los cuatro se van 
     a.ruta = [[esquina[0] + 2 + i * 7, esquina[1] + i * 2, () => { if (--faltan || finDeDia) return; desalojando = false; llenoDesde = 0; sinResponder = 0; llegada = performance.now() + 300; }],
               [...a.casa, () => {
                 a.ausente = true; a.prisa = 1;
-                if (!--fuera_ && finDeDia) { finDeDia = false; desalojando = false; llenoDesde = 0; sinResponder = 0; abreLibro("hoy", true); }   // sala vacía: el acta
+                if (!--fuera_ && finDeDia) { finDeDia = false; desalojando = false; llenoDesde = 0; sinResponder = 0; abreActa(); }   // sala vacía: el acta (y el día 365, antes, las elecciones)
               }]];
   });
 }
@@ -1674,7 +1679,8 @@ const semanaNueva = () => ({ dias: 0, n: 0, conceder: 0, denegar: 0, matar: 0, m
 const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
   archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] }, semana: semanaNueva(), consejo: null,
   baraja: barajaEdictos() });               // el orden de los edictos de esta partida (ver edictoDe)
-// La partida se guarda sola (día, mazmorra, cadenas, lealtades y archivo). Un día a medias se empieza de nuevo.
+// La partida se guarda sola (día, mazmorra, cadenas, lealtades y archivo), y el día a medias también (partida.hoy):
+// si se vuelve a abrir el juego el mismo día, se sigue por donde iba (ver empiezaDia y ponAlDia).
 const PRUEBA = new URLSearchParams(location.search).get("prueba");
 const CLAVE_PARTIDA = "heyking.partida" + (PRUEBA === null ? "" : ".prueba" + PRUEBA);   // ?prueba (o ?prueba=2…): partida aparte, para probar sin tocar la buena
 let partida = partidaNueva();
@@ -1685,8 +1691,50 @@ try {
 // Las partidas guardadas de antes de la baraja (o con una que no cuadra) reciben una nueva aquí, sin tocar el día en
 // que van; se queda guardada con el primer guarda() (al empezar el día). Las de ?prueba van con su clave y su baraja.
 if (!Array.isArray(partida.baraja) || partida.baraja.length !== DIAS) partida.baraja = barajaEdictos();
+// El reino (juego/motor.js): las 50 variables de contenido/sistema.md. Las partidas de antes lo empiezan aquí.
+const CON_REINO = typeof MOTOR !== "undefined" && typeof REINO !== "undefined";
+if (CON_REINO && !partida.reino) partida.reino = MOTOR.nuevo();
 Object.values(partida.cadenas).forEach(c => { c.turno = -99; });
-const guarda = () => { try { localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida)); } catch (e) { /* no pasa nada: solo no se recuerda */ } };
+let diaAbierto = false;                     // hay un día de audiencias en marcha (se guarda con la partida)
+const guarda = () => {
+  try {
+    if (diaAbierto) partida.hoy = { ...hoy, dia: partida.dia, fijas: [...new Set([...fila.filter(c => c.fija).map(c => c.pide), ...(hoy.fijas || [])].map(q => q.texto))] };
+    localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida));
+  } catch (e) { /* no pasa nada: solo no se recuerda */ }
+};
+// --- Los días sin jugar. Cada día de juego es un día de verdad (partida.fecha). Si el jugador no vuelve hasta días
+// después: el día que dejó a medias se cortó a medianoche (lo que quedaba, para el siguiente) y cada día entero sin
+// abrir el juego se queda sin oír a nadie, así que sus veinte se acumulan al siguiente: con 5 pendientes, 25; con 20,
+// 40. El tope es TOPE_DIA: llegado ahí no se acumula más y los días sin jugar ya no cuentan (el día no avanza). En
+// ?prueba y ?despierto el reloj no manda (salvo con ?fechas, para probarlo).
+const TOPE_DIA = 2 * POR_DIA;
+const CON_FECHAS = new URLSearchParams(location.search).has("fechas");
+const fechaReal = (ahora = Date.now()) => { const d = new Date(ahora); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const diaDe = f => { const [a, m, d] = f.split("-").map(Number); return Date.UTC(a, m - 1, d) / 864e5; };
+const diasEntre = (a, b) => Math.round(diaDe(b) - diaDe(a));
+const textosDe = l => [...new Set((l || []).map(q => typeof q === "string" ? q : q.texto))];
+function restauraHoy(h) {                  // el día a medias guardado (las peticiones con fecha van por su texto)
+  const x = { ...nuevoHoy(), ...h };
+  x.fijas = typeof PETICIONES_BETA === "undefined" ? [] : (h.fijas || []).map(t => PETICIONES_BETA.find(q => q.texto === t)).filter(Boolean);
+  return x;
+}
+function ponAlDia() {
+  if (!(MANDA_RELOJ || CON_FECHAS)) return;
+  const ahora = fechaReal();
+  if (!partida.fecha) { partida.fecha = ahora; return; }
+  const pasados = diasEntre(partida.fecha, ahora);
+  if (pasados <= 0) return;
+  if (partida.hoy && partida.hoy.dia === partida.dia) { hoy = restauraHoy(partida.hoy); cuentaDia(); }   // se quedó a medias: lo cortaron las doce
+  partida.hoy = null; diaAbierto = false;
+  for (let i = 1; i < pasados; i++) {      // los días enteros sin abrir el juego
+    const P = partida.pendientes || { n: 0, textos: [] };
+    if (POR_DIA + P.n >= TOPE_DIA) break;  // ya en el tope: no se acumula más y estos días no cuentan
+    hoy = nuevoHoy(); hoy.total = POR_DIA + P.n;
+    hoy.fijas = [...(P.textos || []), ...textosDe(fijasDe(partida.dia, null))];
+    cuentaDia();                           // nadie oído: quedan todas para el siguiente
+  }
+  partida.fecha = ahora; hoy = nuevoHoy(); guarda();
+}
 
 let hoy = nuevoHoy(), edicto = null, racha = { d: null, n: 0 }, turno = 0;
 let anuncio = null;                        // el edicto del día está a la vista (pergamino en primer plano): nadie habla hasta que se quita
@@ -1740,28 +1788,45 @@ function estampa(d) {
 }
 
 function empiezaDia() {
-  hoy = nuevoHoy(); racha = { d: null, n: 0 }; cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
-  const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
-  if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
-  afinaBaraja(partida.dia);                                  // si el de hoy no tocaría a nadie, se cambia por uno que sí (se guarda abajo)
-  edicto = edictoDe(partida.dia);
-  if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
-  hoy.fijas = fijasDe(partida.dia, edicto);                  // las peticiones con fecha de hoy, por orden (ver siguienteFija)
-  const P = partida.pendientes;                              // las que se quedaron sin oír ayer a medianoche: hoy, las primeras
-  if (P && P.n > 0) {
-    hoy.total = POR_DIA + Math.min(POR_DIA, P.n);
-    const viejas = typeof PETICIONES_BETA === "undefined" ? [] : (P.textos || []).map(x => PETICIONES_BETA.find(q => q.texto === x)).filter(q => q && !hoy.fijas.includes(q));
-    hoy.fijas = [...viejas.map(q => ({ ...q, orden: 0 })), ...hoy.fijas];
+  ponAlDia();                                                // si hubo días sin jugar, se cuentan antes (ver arriba)
+  const sigue = !!(partida.hoy && partida.hoy.dia === partida.dia);   // el día ya había empezado: se sigue por donde iba
+  if (!sigue && CON_REINO && partida.caida) { caeDelTrono(); return; }   // os tumbaron anoche: defecto de forma y se repite el mes
+  if (!sigue && CON_REINO) {                                   // el primer día de cada mes se guarda una copia (para el defecto de forma)
+    const mes = MOTOR.mesDe(partida.dia) + 12 * Math.floor((partida.dia - 1) / DIAS);
+    if (partida.mesCopia !== mes) { partida.mesCopia = mes; partida.copiaMes = JSON.stringify({ ...partida, copiaMes: null, hoy: null, parte: [] }); }
   }
+  hoy = sigue ? restauraHoy(partida.hoy) : nuevoHoy(); racha = { d: null, n: 0 }; cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
+  if (!sigue) {
+    const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
+    if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
+    afinaBaraja(partida.dia);                                // si el de hoy no tocaría a nadie, se cambia por uno que sí (se guarda abajo)
+  }
+  edicto = edictoDe(partida.dia);
+  if (!sigue) {
+    if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
+    hoy.fijas = fijasDe(partida.dia, edicto);                // las peticiones con fecha de hoy, por orden (ver siguienteFija)
+    const P = partida.pendientes;                            // las que se quedaron sin oír (a medianoche o en días sin jugar): hoy, las primeras
+    if (P && P.n > 0) {
+      hoy.total = POR_DIA + Math.min(TOPE_DIA - POR_DIA, P.n);
+      const viejas = typeof PETICIONES_BETA === "undefined" ? [] : (P.textos || []).map(x => PETICIONES_BETA.find(q => q.texto === x)).filter(q => q && !hoy.fijas.includes(q));
+      hoy.fijas = [...viejas.map(q => ({ ...q, orden: 0 })), ...hoy.fijas];
+    }
+    partida.pendientes = null;
+  }
+  if (MANDA_RELOJ || CON_FECHAS) partida.fecha = fechaReal();
+  diaAbierto = true;
   const v = actor("verdugo");
   if (v && verdugoDeBaja) { verdugoDeBaja = false; v.oculto = false; v.ausente = false; v.ruta = []; [v.x, v.y] = v.casa; }
   pintaDia(); guarda();
+  if (sigue && hoy.n >= hoy.total) { anuncio = null; capaEdicto.hidden = true; llegada = Infinity; cerrando = performance.now() + 800; return; }   // ya estaban todos oídos: el acta
   // El día empieza con la sala vacía y el pergamino de la mañana: «Día 1 de 365 para las elecciones» y el edicto.
   // Hasta que se quita no entra nadie (ver quitaEdicto y las llegadas del bucle).
   anuncio = edicto || { texto: "" };
   const falta = partida.dia <= DIAS;
-  hojaEdicto.querySelector(".dia").replaceChildren(`Día ${partida.dia}${falta ? ` de ${DIAS}` : ""}`, Object.assign(document.createElement("small"), { textContent: falta ? "para las elecciones" : "de mandato" }));
+  const cuantas = hoy.total > POR_DIA ? ` · hoy, ${hoy.total - hoy.n} audiencias` : "";    // con las acumuladas, se avisa
+  hojaEdicto.querySelector(".dia").replaceChildren(`Día ${partida.dia}${falta ? ` de ${DIAS}` : ""}`, Object.assign(document.createElement("small"), { textContent: (falta ? "para las elecciones" : "de mandato") + cuantas }));
   for (const [clase, texto] of [["titulo", edicto ? "Edicto del día" : ""], ["texto", edicto ? edicto.texto : ""]]) hojaEdicto.querySelector("." + clase).textContent = texto;
+  hojaEdicto.querySelector(".parte").replaceChildren(...(partida.parte || []).map(t => el("p", "", t)));   // el parte del reino: lo de anoche
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
   capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;
   llegada = Infinity;
@@ -1912,6 +1977,11 @@ function anota(c, d, t) {
   hoy.registro.push({ n, d, raza: c.nombre, quien: c.pide.quien || "", texto: c.pide.texto, cumple });
   const gasto = cuesta(c, d);
   if (gasto) hoy.gastos.push({ d, quien: c.pide.quien || c.nombre, ...gasto });
+  if (CON_REINO && partida.reino) {          // y el reino se entera (ver juego/motor.js)
+    const veces = hoy.registro.filter(r => r.raza === c.nombre && r.d === d).length, reina = c.consejo && c.consejo.quien === "reina";
+    MOTOR.sentencia(partida.reino, { ...expediente(c), monedas: d === "conceder" && gasto ? gasto.monedas : 0, conNombre: !!c.pide.cadena }, d,
+      { dia: partida.dia, veces, racha: racha.d === d ? racha.n + 1 : 1, cumple, consejo: reina ? (c.consejo.d === d ? "seguido" : "desoido") : null });
+  }
   if (c.consejo) {
     const { quien } = c.consejo, hecho = c.consejo.d === d, l = ((J.consejos || {}).respuesta || {})[quien];
     partida.lealtad[quien] += hecho ? 1 : -1;
@@ -2005,7 +2075,7 @@ function finJornada(t) {
       levanta(c, t);
       fuera.push(c);
     });
-    setTimeout(() => abreLibro("hoy", true), 3600);
+    setTimeout(abreActa, 3600);
   } else if (!desaloja(t, true)) return;   // algún guardia va aún de camino: se intenta en el fotograma siguiente
   cerrado = true; pendienteRival = null; escribe(null);
   if (!hoy.medianoche) dicho(actor("escriba"), azar((J.noche || {}).cena || ["¡SE LEVANTA LA SESIÓN!"]));
@@ -2027,6 +2097,17 @@ function medianoche(t) {
 }
 function siguienteDia() {
   acta = false; libro.hidden = true; libro.classList.remove("fuera"); pausado = false;
+  cuentaDia();
+  seAcuesta();                             // y la corte se va a dormir hasta la mañana (ver LA NOCHE)
+}
+// Se cierra el día de `hoy` (jugado, cortado a medianoche o sin jugar): a las cuentas, y lo que quedó sin oír, a mañana
+function cuentaDia() {
+  let parte = [];
+  if (CON_REINO && partida.reino) {           // el reino echa cuentas: lo que cuente el pergamino de mañana, y si os han tumbado
+    const r = MOTOR.noche(partida.reino, { dia: partida.dia, gastado: hoy.gastos.filter(g => g.d !== "matar").reduce((s, g) => s + g.monedas, 0), presos: partida.presos.length });
+    parte = r.parte; partida.parte = parte.map(textoParte).filter(Boolean);
+    if (r.caida) partida.caida = r.caida;
+  }
   apuntaSemana();
   partida.archivo.dias++; partida.dia++;
   if ((partida.dia - 1) % SEMANA === 0) {     // amanece tras siete días: el consejo de ministros, con lo de esa semana
@@ -2035,8 +2116,65 @@ function siguienteDia() {
   }
   partida.archivo.gastado = (partida.archivo.gastado || 0) + gastadoHoy();   // el día se cierra: sus gastos pasan al archivo
   partida.presos.splice(0, SUELTAN);       // amanece: salen los que más tiempo llevan
-  partida.pendientes = hoy.pendientes && hoy.pendientes.n > 0 ? hoy.pendientes : null;   // cortado a medianoche: lo que quedó, mañana
-  seAcuesta();                             // y la corte se va a dormir hasta la mañana (ver LA NOCHE)
+  const quedan = Math.max(0, hoy.total - hoy.n);              // cortado a medianoche o sin jugar: lo que quedó, mañana
+  partida.pendientes = quedan > 0 ? { n: quedan, textos: (hoy.pendientes ? hoy.pendientes.textos : textosDe(hoy.fijas)).slice(0, TOPE_DIA) } : null;
+  partida.hoy = null; diaAbierto = false;
+  alertas(parte);
+}
+// --- EL REINO EN PALABRAS. El parte de la mañana (debajo del edicto), los avisos que el político recuerda en la sala,
+// las caídas con su defecto de forma y las elecciones. Los textos, en contenido/reino.js; los números, en juego/motor.js.
+const unaDe = l => Array.isArray(l) ? (l.length ? azar(l) : null) : l || null;
+const segun = (v, tabla) => (tabla.find(([u]) => v < u) || tabla[tabla.length - 1])[1];
+const conMayuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
+function textoParte(a) {
+  if (a.tipo === "novedad") return unaDe((REINO.novedad[a.clave] || {})[a.dir]);
+  if (a.tipo === "crisis") { const l = REINO.crisis[a.clave] || []; return l.length ? l[(a.dia - 2) % l.length] : null; }
+  if (a.tipo === "encuesta") return REINO.encuesta;
+  return unaDe((REINO[a.tipo] || {})[a.clave]);          // rumor, empieza, superada, estalla
+}
+function alertas(parte) {                   // un rumor o una crisis: el político lo recordará en la sala (ver recuerdaConsejo)
+  const ids = parte.filter(a => ["rumor", "empieza", "encuesta"].includes(a.tipo)).map(a => a.tipo === "encuesta" ? "encuesta" : a.clave);
+  if (!ids.length || !CON_REINO) return;
+  const K = partida.consejo || (partida.consejo = { semana: 0, pasos: [], avisos: [], visto: true, ultima: null });
+  for (const id of ids) {
+    const C = REINO.consejo[id];
+    if (!C || K.avisos.some(x => x.tema === id)) continue;
+    const pr = MOTOR.problemas(partida.reino, partida.dia).find(p => p.id === id), pueblo = REINO.pueblos[pr && pr.raza] || "algunos";
+    K.avisos.unshift({ id: "reino." + id, tema: id, raza: pr && pr.raza, recuerda: C.recuerda.map(f => f.replace("{pueblo}", pueblo)) });
+  }
+}
+// Al amanecer tras una caída: lo que pasó y el defecto de forma; el mes se repite desde su primer día (partida.copiaMes)
+function caeDelTrono() {
+  const id = partida.caida, C = REINO.caidas[id] || REINO.caidas.golpe, caidas = (partida.caidas || 0) + 1;
+  anuncio = null; capaEdicto.hidden = true; llegada = Infinity;
+  const repite = () => {
+    const copia = partida.copiaMes ? JSON.parse(partida.copiaMes) : null;
+    if (copia) partida = { ...copia, copiaMes: partida.copiaMes, fecha: partida.fecha, duerme: null, tutorial: true, hoy: null };
+    if (partida.consejo) partida.consejo.visto = true;
+    partida.caida = null; partida.caidas = caidas;
+    if (partida.reino) MOTOR.perdona(partida.reino, id);
+    guarda(); empiezaDia();
+  };
+  trasHojas = repite;
+  if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.defecto }], () => {}, "Seguir")) { trasHojas = null; repite(); }
+}
+// Las elecciones: al acabar las audiencias del último día del mandato, antes del acta. Una sola manera de ganar.
+function abreActa() {
+  if (CON_REINO && partida.reino && partida.dia >= DIAS && !partida.votado) votaciones();
+  else abreLibro("hoy", true);
+}
+function votaciones() {
+  const E = REINO.elecciones, r = MOTOR.elecciones(partida.reino);
+  partida.votado = { pct: r.pct, gana: r.gana, dia: partida.dia };
+  if (!r.gana) partida.caida = "elecciones";            // mañana, el defecto de forma: se repite el último mes
+  const lineas = Object.entries(r.pueblos).map(([p, v]) => `${conMayuscula(REINO.pueblos[p])} ${segun(v, E.votan)}.`);
+  const mitad = Math.ceil(lineas.length / 2);
+  const pasos = [{ foco: "escriba", ...E.portada }, { foco: "escriba", titulo: E.recuento, texto: lineas.slice(0, mitad).join(" ") },
+    { foco: "escriba", titulo: E.recuento, texto: [...lineas.slice(mitad), E.muertos, ...r.notas.map(n => E.notas[n])].join(" ") },
+    { foco: "escriba", ...(r.gana ? E.gana : E.pierde) }];
+  guarda();
+  trasHojas = () => abreLibro("hoy", true);
+  if (!abreHojas(pasos, () => {}, "Ver el resultado")) { trasHojas = null; abreLibro("hoy", true); }
 }
 
 // --- LA NOCHE. Despachados los veinte y cerrada el acta, la corte se va a dormir: todos salen andando por la
@@ -2266,6 +2404,7 @@ function pintaLibro() {
       linea(`Celda ${i + 1}: ` + (x ? `${x.quien} (${x.raza}), desde el día ${x.dia}` : "vacía"), x ? "" : "gris");
     }
     linea(`Cada amanecer quedan libres los ${SUELTAN} que más tiempo llevan. Con la mazmorra llena no se puede encerrar a nadie.`, "gris");
+    if (CON_REINO && partida.reino) { linea("El miedo", "sub"); linea(segun(partida.reino.miedo, REINO.miedo)); }
   } else if (pestana === "corte") {
     linea("La corte", "titulo");
     linea("La Reina", "sub"); linea(humor(partida.lealtad.reina, HUMOR_REINA));
@@ -2273,7 +2412,17 @@ function pintaLibro() {
     linea("El verdugo", "sub");
     linea(verdugoDeBaja ? "De tarde libre hasta mañana. Con masaje." : hachaSegura ? "La próxima cabeza es suya. Lo tiene por escrito." : hoy.matar ? `Hoy van ${hoy.matar} ${hoy.matar === 1 ? "ejecución" : "ejecuciones"} entre el rayo y él.` : "Afila el hacha y mira el reloj de arena.");
     if (actor("bufon")) { linea("El bufón", "sub"); linea(hoy.audiencias.chiste ? "Ya ha pedido la palabra hoy." : "Ensaya en voz baja."); }
-    if (partida.consejo && partida.consejo.visto) {
+    if (CON_REINO && partida.reino) {
+      const R = partida.reino;
+      linea("Los pueblos", "sub");
+      for (const [p, nombre] of Object.entries(REINO.pueblos)) linea(`${conMayuscula(nombre)}: ${segun(R.pueblos[p], REINO.quieren)}.`);
+      if (MOTOR.despierto("estamentos", partida.dia)) {
+        linea("Los oficios", "sub");
+        for (const [e, nombre] of Object.entries(REINO.estamentos)) linea(`${nombre}: ${segun(R.estamentos[e], REINO.quieren)}.`);
+      }
+      if (MOTOR.despierto("rival", partida.dia) && !partida.votado) { linea("La encuesta", "sub"); linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais."); }
+    }
+    if (partida.consejo && partida.consejo.visto && partida.consejo.pasos.length) {
       linea(`El consejo de ministros (semana ${partida.consejo.semana})`, "sub");
       for (const q of partida.consejo.pasos) if (q.foco) linea(q.titulo);
     }
@@ -2281,6 +2430,10 @@ function pintaLibro() {
     const R = J.arca || {}, precios = Object.values(R.conceder || {}), total = gastadoHoy();
     linea("El arca", "titulo");
     linea(`Gastado hoy: ${total} ${total === 1 ? "moneda" : "monedas"}`, "centro");
+    if (CON_REINO && partida.reino) {
+      linea("El tesoro", "sub"); linea(segun(partida.reino.tesoro, REINO.arca));
+      if (MOTOR.despierto("impuestos", partida.dia)) linea(segun(partida.reino.impuestos, REINO.impuestos));
+    }
     linea("Lo que ha costado dinero hoy", "sub");
     for (const g of [...hoy.gastos].reverse()) {
       const p = el("p", "asiento");
@@ -2376,7 +2529,7 @@ function hablaTutorial(p, texto) {
   const b = bocadillos.find(b => b.deCorte && b.quien === a);
   if (b) b.e.classList.add("mudo");
 }
-let alAcabarHojas = null;
+let alAcabarHojas = null, trasHojas = null;   // trasHojas: lo que viene después (si no, el pergamino de la mañana)
 function abreHojas(pasos, alAcabar, rotuloSalta) {   // la misma capa sirve para el manual del trono y para el consejo de ministros
   pasosTutorial = pasos.filter(p => focoDe(p.foco) !== undefined);
   if (!pasosTutorial.length) return false;
@@ -2411,7 +2564,10 @@ function sigueTutorial(salta) {
   if (capaTutorial.hidden || capaTutorial.classList.contains("fuera")) return;
   if (!salta && ++pasoTutorial < pasosTutorial.length) { pintaTutorial(); return; }
   if (alAcabarHojas) alAcabarHojas(); guarda(); callaTutorial();
-  enrolla(capaTutorial, () => { capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false; });   // y ahora sí, el pergamino de la mañana
+  enrolla(capaTutorial, () => {
+    if (trasHojas) { const f = trasHojas; trasHojas = null; f(); return; }
+    capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;    // y ahora sí, el pergamino de la mañana
+  });
 }
 // --- El consejo de ministros goblins: tras cada siete días de mandato, al amanecer y antes del edicto, los cuatro
 // goblins dicen cómo ha ido la semana, cada uno en lo suyo y una sola cosa: el escriba, las sentencias (si se abusa
@@ -2452,7 +2608,15 @@ function hazConsejo(s, semana) {
   const pueblo = (M.pueblos || {})[raza] || "los suyos", pon = t => t.replace("{pueblo}", pueblo).replace("{semana}", semana);
   const elige = l => pon(Array.isArray(l) ? l[semana % l.length] : l || "");
   const pasos = [{ titulo: (M.portada || {}).titulo || "Consejo de ministros", texto: pon((M.portada || {}).texto || "") }], avisos = [];
+  const reino = CON_REINO && partida.reino ? MOTOR.problemas(partida.reino, partida.dia) : [];   // lo que va mal en el reino, con su ministro
   for (const [quien, que] of [["escriba", escriba], ["tesorero", tesorero], ["politico", politico], ["musico", musico]]) {
+    const pr = reino.find(p => p.ministro === quien), K = pr && REINO.consejo[pr.id];
+    if (K && (que === "bien" || pr.peso >= 60)) {       // si va mal algo del reino, lo dice antes que lo de los botones
+      const pon2 = t => t.replace("{pueblo}", REINO.pueblos[pr.raza] || "algunos");
+      pasos.push({ foco: quien, titulo: K.titulo, texto: pon2(K.texto) });
+      if (avisos.length < 2) avisos.push({ id: "reino." + pr.id, tema: pr.id, raza: pr.raza, recuerda: K.recuerda.map(pon2) });
+      continue;
+    }
     const h = (M[quien] || {})[que];
     if (!h) continue;
     pasos.push({ foco: quien, titulo: h.titulo, texto: elige(h.texto) });
@@ -2597,7 +2761,7 @@ const MANIQUIES = new URLSearchParams(location.search).has("maniquies") ? { seno
 const DE_PIE = new Set(Object.values(PIE));                 // hojas de andar de la corte: están en ENT, pero no son súbditos
 const nombres = Object.keys(ENT).filter(n => !DE_PIE.has(n));
 const hojas = [...new Set(CORTE.filter(d => !DE_BAJA.includes(d.id)).flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
-Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "delante", "antorcha", "objetos", ...hojas].map(carga)).then(() => {
+Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "delante", "antorcha", ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
   nombres.forEach(midaCabezas);
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
   despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
@@ -2608,8 +2772,10 @@ Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]),
   window.__llena = (n = AFORO) => { while (fila.length < Math.min(n, AFORO)) entra(performance.now()); };   // para probar el gentío sin esperar
   window.__noche = () => { hoy.n = hoy.total; cerrando = performance.now(); };   // para probar el final del día sin despachar a los veinte
   window.__medianoche = () => medianoche(performance.now());                    // y el corte de las doce
+  window.__ayer = (n = 1) => { const d = new Date(); d.setDate(d.getDate() - n); partida.fecha = fechaReal(d.getTime()); guarda(); };   // ?fechas: como si se hubiera jugado hace n días
   // Se abre el juego: si el Señor Oscuro duerme todavía, de noche (y de 0 a 8 siempre: hasta su hora de esta mañana);
   // si ya es su hora, amanece con la corte entrando
+  ponAlDia();                              // los días sin jugar, contados antes de nada
   if (MANDA_RELOJ && deMadrugada() && !(partida.duerme > Date.now())) { partida.duerme = horaDeDespertar(); guarda(); }
   if (partida.duerme && !DESPIERTO && Date.now() < partida.duerme) yaDeNoche();
   else if (partida.duerme && !DESPIERTO) { llegada = Infinity; oscuro = 1; amanece(); }

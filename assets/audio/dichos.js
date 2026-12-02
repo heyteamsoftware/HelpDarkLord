@@ -3665,6 +3665,551 @@ const DICHOS = {
    "a": "assets/audio/goblin_apago_la_vela_del_tintero_c32c.m4a",
    "ms": 2856,
    "boca": "1111011110111100110011100000000000000000000011110111100000"
+  },
+  "Mi señor, el arca está vacía y la tropa no cobra. Si sigue así, se amotinan. Denegad lo que cueste dinero unos días. Yo ya he empezado a contar también los botones.": {
+   "a": "assets/audio/goblin_mi_senor_el_arca_esta_f053.m4a",
+   "ms": 11262,
+   "boca": "1111011110100000111101111001111011110110110111101111000000000000000000000001111011110111000000111101101000000000000000000000001111011011110111101111011110011100000000000000000000000000111101111001111011110111101111001011000000"
+  },
+  "Mi señor, lo que cueste dinero, mejor que no. La tropa no cobra": {
+   "a": "assets/audio/goblin_mi_senor_lo_que_cueste_92b7.m4a",
+   "ms": 4505,
+   "boca": "1111011110100000011110111011110111000001111011001010000000000000000000000110111101101101000"
+  },
+  "Mi señor, la tropa pregunta por su paga. Otra vez": {
+   "a": "assets/audio/goblin_mi_senor_la_tropa_pregunta_cf1b.m4a",
+   "ms": 3738,
+   "boca": "111101111010000001101101111011110011110110100000000000000000000001101111000"
+  },
+  "Mi señor, el arca se vacía deprisa. Si concedéis menos cosas que cuesten dinero, aguanta. Si no, pronto pagaremos a la tropa con abrazos.": {
+   "a": "assets/audio/goblin_mi_senor_el_arca_se_6ef4.m4a",
+   "ms": 9381,
+   "boca": "11110111101000001111000111101011110111101000000000000000000000011011101111011110101111001101111011110110000011110001000000000000000000000001111010000001111011110111101110110110111100000000"
+  },
+  "Mi señor, el arca se vacía. Menos cosas que cuesten dinero": {
+   "a": "assets/audio/goblin_mi_senor_el_arca_se_1ab2.m4a",
+   "ms": 4296,
+   "boca": "11110111101000001111010111101011100000000000000000000000111101011110101001101111011110"
+  },
+  "Mi señor, el tesorero ha empezado a llorar en verso": {
+   "a": "assets/audio/goblin_mi_senor_el_tesorero_ha_54df.m4a",
+   "ms": 2763,
+   "boca": "11110111101000001110111101111011110111101111010010000000"
+  },
+  "Mi señor, en la Torre se conspira: nadie os tiene miedo y hay quien ya se prueba la corona. Que os teman un poco: un rayo de vez en cuando, o la mazmorra. Yo toco algo tenso para ambientar.": {
+   "a": "assets/audio/goblin_mi_senor_en_la_torre_b870.m4a",
+   "ms": 11471,
+   "boca": "11110111101000001111001111011110101111000001111011110011110111100111011110111101111010111101000000000000000000000011110111101011011100001111011110111011011110000011110100110010000000000000000000000011110011110111101101110011011100"
+  },
+  "Mi señor, se conspira. Un rayo de vez en cuando no viene mal": {
+   "a": "assets/audio/goblin_mi_senor_se_conspira_un_63f2.m4a",
+   "ms": 4272,
+   "boca": "11110111101000000011110101111000000000000000000001111011110111101110111101111011011000"
+  },
+  "Mi señor, alguien se prueba vuestra corona. Un poco de miedo, por favor": {
+   "a": "assets/audio/goblin_mi_senor_alguien_se_prueba_0f49.m4a",
+   "ms": 4876,
+   "boca": "11110111101000001111011110011110111101011110000000000000000000000011110111101111010000001101111000"
+  },
+  "Mi señor, la Resistencia del Bien crece: los humanos y los elfos están hartos. Conceded algo a los humanos y a los elfos, y si podéis, perdonad algún impuesto. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_5fed.m4a",
+   "ms": 11935,
+   "boca": "11110111101000000111101110111011110111011101000000111101111011110111011110011110001000000000000000000000001110111101111011110111101111011101100000111101111010000001111011110011100010001000000000000000000000011110111101111011101111011100100"
+  },
+  "Mi señor, algo para los humanos y los elfos. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_e0d8.m4a",
+   "ms": 5039,
+   "boca": "11110111101000001111010111101111011110111100000000000000000000000000001111011110011011110111001100000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los humanos": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_9acb.m4a",
+   "ms": 4714,
+   "boca": "11110111101000000111101110111011110111101101110110000000000000000000000011110111101111011000000"
+  },
+  "Mi señor, Tobías el Elegido se está despertando: os ven como un usurpador. Conceded lo de cultura, honor, escuelas y fiestas, y no fulminéis a más héroes, que cada mártir lo despierta un poco. Tengo la profecía archivada, por si acaso.": {
+   "a": "assets/audio/goblin_mi_senor_tobias_el_elegido_4529.m4a",
+   "ms": 14512,
+   "boca": "111101111010000001111011110101111011100111101111011100000111101111011110110011110000000000000000000000111011110111011011110000111101000011101111011011100100000011110011110111101011110000000000001011110110111101100111101001101000000000000000000000011110101111011110111100100000001111001110100"
+  },
+  "Mi señor, nada de fulminar héroes. Y algo de cultura, por favor": {
+   "a": "assets/audio/goblin_mi_senor_nada_de_fulminar_d555.m4a",
+   "ms": 4505,
+   "boca": "1111011110100000011110111011110111101000000000000000000000001111011101101111000011101111000"
+  },
+  "Mi señor, Tobías ha bostezado. Fiestas y escuelas, que eso duerme a cualquiera": {
+   "a": "assets/audio/goblin_mi_senor_tobias_ha_bostezado_b6c5.m4a",
+   "ms": 5178,
+   "boca": "11110111101000000111101111010101110000000000000000000000001110111101011110000000011110111101110110111100"
+  },
+  "Mi señor, el reino vecino se crece: el ejército está flojo y al otro lado del río no os temen. Conceded lo que pidan los soldados. Allí ya han comprado flotadores.": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_83bf.m4a",
+   "ms": 10333,
+   "boca": "111101111010000011110111101011110101110100000011110111100110110111011110110111101111011110111100110000000000000000000000000111011110110101111011110111010000000000000000000000011110111100111101110111101100000"
+  },
+  "Mi señor, lo que pidan los soldados, concedido. Hay flotadores en el río": {
+   "a": "assets/audio/goblin_mi_senor_lo_que_pidan_e560.m4a",
+   "ms": 4969,
+   "boca": "1111011110100000011110111101111011110000000011101111010000000000000000000001110111100111101110111100"
+  },
+  "Mi señor, el reino vecino nos mira raro. Más ejército": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_bd8c.m4a",
+   "ms": 4226,
+   "boca": "1111011110100000111101111010111101111011110100000000000000000000000001111010111100100"
+  },
+  "Mi señor, los orcos veteranos echan de menos la guerra. Atended lo que pidan los soldados y que cobren a su hora, o se irán a invadir algo por su cuenta. Y eso se paga.": {
+   "a": "assets/audio/goblin_mi_senor_los_orcos_veteranos_eca7.m4a",
+   "ms": 10101,
+   "boca": "11110111101000000111101011011110111101111011110111101110110000000000000000000001101111011110011110111101111011101011110111101110000011110111101111011110010110110001000000000000000000000011110111101101100"
+  },
+  "Mi señor, a los soldados, algo. Los veteranos se aburren": {
+   "a": "assets/audio/goblin_mi_senor_a_los_soldados_fa57.m4a",
+   "ms": 4342,
+   "boca": "111101111010000011110111101110000001110010000000000000000000000111101111011110111100000"
+  },
+  "Mi señor, un orco veterano ha invadido una huerta. De momento, una": {
+   "a": "assets/audio/goblin_mi_senor_un_orco_veterano_2799.m4a",
+   "ms": 4737,
+   "boca": "11110111101000001111010111011110111101111011110110010000000000000000000000001111011010000011110"
+  },
+  "Mi señor, se prepara una huelga: los oficios y las minas están descontentos. Conceded lo de trabajo, gremios y horarios. Si paran, no entra una moneda.": {
+   "a": "assets/audio/goblin_mi_senor_se_prepara_una_3ed1.m4a",
+   "ms": 10240,
+   "boca": "1111011110100000001101111011110111100000011110111011110111101101101111001100100000000000000000000000000011110111101101111001100000011110111101110000000000000000000000000001111011100000011110111101111000100"
+  },
+  "Mi señor, lo de trabajo y gremios, concedido. Que viene huelga": {
+   "a": "assets/audio/goblin_mi_senor_lo_de_trabajo_5131.m4a",
+   "ms": 4621,
+   "boca": "111101111010000001111011110011110110000000000011011110100000000000000000000001111011110101100"
+  },
+  "Mi señor, los gremios ensayan consignas. Riman fatal": {
+   "a": "assets/audio/goblin_mi_senor_los_gremios_ensayan_2bc3.m4a",
+   "ms": 4226,
+   "boca": "1111011110100000011110111101111011101101110000000000000000000000000000111101011110000"
+  },
+  "Mi señor, hay hambre en el reino. Conceded lo de comida y animales unos días. He visto a un mediano mirar con cariño a otro mediano.": {
+   "a": "assets/audio/goblin_mi_senor_hay_hambre_en_e1aa.m4a",
+   "ms": 8406,
+   "boca": "1111011110100000111101111011110100000000000000000000000001111011110110111101111011110111101011100000000000000000000000011110011110111101111011001101111011110111101100000"
+  },
+  "Mi señor, lo de comida, concedido. Hay hambre": {
+   "a": "assets/audio/goblin_mi_senor_lo_de_comida_e0b5.m4a",
+   "ms": 3901,
+   "boca": "1111011110100000011110111101100000000111011110100000000000000000000011110111100"
+  },
+  "Mi señor, en las aldeas ya cuecen las suelas. Algo de comida": {
+   "a": "assets/audio/goblin_mi_senor_en_las_aldeas_a931.m4a",
+   "ms": 4249,
+   "boca": "1111011110100000111101111011011001101110111100000000000000000000000001111011011110100"
+  },
+  "Mi señor, hay corrupción: los goblins se han acomodado y el papeleo esconde cosas. Decid que no a los goblins de vez en cuando. A mí no, que soy primo.": {
+   "a": "assets/audio/goblin_mi_senor_hay_corrupcion_los_2ec6.m4a",
+   "ms": 9567,
+   "boca": "111101111010000011110111001110000011110111101111011110111100110111101111011110011001000000000000000000000000110110011110101111001111001001100000000000000000000000011110111000000011110101110000"
+  },
+  "Mi señor, a los goblins, algún «no». Menos a mí": {
+   "a": "assets/audio/goblin_mi_senor_a_los_goblins_dfb7.m4a",
+   "ms": 3901,
+   "boca": "1111011110100000111101111010000011110110011110000000000000000000001111011110000"
+  },
+  "Mi señor, el arca tiene un agujero con forma de goblin": {
+   "a": "assets/audio/goblin_mi_senor_el_arca_tiene_593b.m4a",
+   "ms": 2902,
+   "boca": "11110111101000001111001100111101110111101110111101010000000"
+  },
+  "Mi señor, los humanos os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_humanos_os_4458.m4a",
+   "ms": 7732,
+   "boca": "11110111101000000111101111010111101110000000000000000000000001111011110110000011101111001101100000011110111101111011110110111101101111001111011110000111100"
+  },
+  "Mi señor, los orcos os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_orcos_os_d7a2.m4a",
+   "ms": 7593,
+   "boca": "11110111101000000111101011110111101000000000000000000000000111101111010000011110111100110110000001111011110111101111011011110100111101111011110110010100"
+  },
+  "Mi señor, los goblins os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_goblins_os_75c2.m4a",
+   "ms": 7616,
+   "boca": "111101111010000001111011110111101110000000000000000000000001111011110110000011101111011100100000011110111101111011110111101111001111001111011110000111100"
+  },
+  "Mi señor, los enanos os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_enanos_os_5739.m4a",
+   "ms": 7686,
+   "boca": "1111011110100000011110111101111011110000000000000000000000001111011110110000011101111011100100000011110111101111011110111101111001111001111011110000111100"
+  },
+  "Mi señor, los elfos os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_elfos_os_ec2c.m4a",
+   "ms": 7616,
+   "boca": "111101111010000001111010111101111010000000000000000000000001111011110100000011110111101101100000011110111101111011110110111101101111001111011110100101100"
+  },
+  "Mi señor, los medianos os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_medianos_os_47c4.m4a",
+   "ms": 7756,
+   "boca": "111101111010000001111011110111101111010000000000000000000000001111011110100000111101111001101100000011110111101111011110110111101001111001111011110100101000"
+  },
+  "Mi señor, los trolls os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_trolls_os_71dc.m4a",
+   "ms": 7639,
+   "boca": "111101111010000001110111101111011110000000000000000000000001111011110110000011101111011110100000011110111101111011110111101111000111101111011110000111100"
+  },
+  "Mi señor, los esqueletos os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_esqueletos_os_6443.m4a",
+   "ms": 7848,
+   "boca": "1111011110100000011110101111011110111101000000000000000000000000111101111011000001111011110110110000001111011110111101111011011110110111100111101111010010110"
+  },
+  "Mi señor, los zombis os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_zombis_os_9c40.m4a",
+   "ms": 7663,
+   "boca": "1111011110100000011101111011110111100000000000000000000000001111011110100000111101111001101100000011110111101111011110110111101001111011110111101100111000"
+  },
+  "Mi señor, los fantasmas os odian. Dadles algo, aunque sea poco: si siguen así votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_fantasmas_os_9323.m4a",
+   "ms": 7848,
+   "boca": "1111011110100000011101110111101111011110000000000000000000000001111011110110000011101111011110100000011110111101111001111011110111101111001111011110000111100"
+  },
+  "Mi señor, a los humanos, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_humanos_a140.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000111101111011000000111100000000000000000000000111101111000"
+  },
+  "Mi señor, a los orcos, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_orcos_0154.m4a",
+   "ms": 3646,
+   "boca": "1111011110100000111101111011100000111101000000000000000000000011110111100"
+  },
+  "Mi señor, a los goblins, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_goblins_49ac.m4a",
+   "ms": 3553,
+   "boca": "111101111010000011110111101000000111010000000000000000000000111101111000"
+  },
+  "Mi señor, a los enanos, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_enanos_93e4.m4a",
+   "ms": 3576,
+   "boca": "111101111010000011110111101100000111101000000000000000000000111101111000"
+  },
+  "Mi señor, a los elfos, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_elfos_abc5.m4a",
+   "ms": 3576,
+   "boca": "111101111010000011110111011100000111011000000000000000000000111101111000"
+  },
+  "Mi señor, a los medianos, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_medianos_8c49.m4a",
+   "ms": 3622,
+   "boca": "1111011110100000111101111011100000011110000000000000000000000111101111000"
+  },
+  "Mi señor, a los trolls, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_trolls_2d7b.m4a",
+   "ms": 3669,
+   "boca": "11110111101000001111001111010000000111101000000000000000000000111101111000"
+  },
+  "Mi señor, a los esqueletos, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_esqueletos_820e.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000111101110111011000000111001000000000000000000000111101110000"
+  },
+  "Mi señor, a los zombis, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_zombis_12b7.m4a",
+   "ms": 3576,
+   "boca": "111101111010000011110011110100000111101000000000000000000000111101111000"
+  },
+  "Mi señor, a los fantasmas, algo. Os odian": {
+   "a": "assets/audio/goblin_mi_senor_a_los_fantasmas_eefe.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000111100111101011000000111101000000000000000000000111101111000"
+  },
+  "Mi señor, los humanos han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_humanos_han_55ec.m4a",
+   "ms": 3112,
+   "boca": "111101111010000001111011110111011110011101111011110110010001110"
+  },
+  "Mi señor, los orcos han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_orcos_han_47e7.m4a",
+   "ms": 3065,
+   "boca": "11110111101000000111101011110011011011011110111101110010001100"
+  },
+  "Mi señor, los goblins han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_goblins_han_dc20.m4a",
+   "ms": 3065,
+   "boca": "11110111101000000111101111011011011011011110111101110010001100"
+  },
+  "Mi señor, los enanos han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_enanos_han_fba0.m4a",
+   "ms": 3065,
+   "boca": "11110111101000000111101111011011101111001111011110110010101100"
+  },
+  "Mi señor, los elfos han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_elfos_han_211c.m4a",
+   "ms": 3019,
+   "boca": "1111011110100000011110011110111101111001111011110110010001100"
+  },
+  "Mi señor, los medianos han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_medianos_han_cc2c.m4a",
+   "ms": 3158,
+   "boca": "1111011110100000011110111101111011011011011110111101110010001100"
+  },
+  "Mi señor, los trolls han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_trolls_han_93a2.m4a",
+   "ms": 3088,
+   "boca": "11110111101000000111011110111011101011011110111101110011000110"
+  },
+  "Mi señor, los esqueletos han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_esqueletos_han_e3b3.m4a",
+   "ms": 3228,
+   "boca": "11110111101000000111100111101111001101111001111011110110011000110"
+  },
+  "Mi señor, los zombis han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_zombis_han_6b99.m4a",
+   "ms": 3065,
+   "boca": "11110111101000000111011110111011101111001111011110110010000100"
+  },
+  "Mi señor, los fantasmas han puesto vuestro nombre a una enfermedad": {
+   "a": "assets/audio/goblin_mi_senor_los_fantasmas_han_d936.m4a",
+   "ms": 3228,
+   "boca": "11110111101000000111101011110011101110101101111011110111011010110"
+  },
+  "Mi señor, la Reina está harta. Conceded lo de la corte y las fiestas, y no repitáis siempre la misma sentencia. Ayer suspiró tan fuerte que se apagaron tres velas.": {
+   "a": "assets/audio/goblin_mi_senor_la_reina_esta_1c19.m4a",
+   "ms": 10356,
+   "boca": "1111011110100000011110111101001111001000000000000000000000011011110111100111011110011100110000001111011110111101111011110111010010001100000000000000000000011110111101111011101111010111101111011110110110100000"
+  },
+  "Mi señor, la Reina. Algo de fiestas, por favor": {
+   "a": "assets/audio/goblin_mi_senor_la_reina_algo_98a7.m4a",
+   "ms": 3854,
+   "boca": "111101111010000001111011110000000000000000000011110111101011000000001101111000"
+  },
+  "Mi señor, la Reina ha preguntado cuánto cuesta un divorcio. Por saber": {
+   "a": "assets/audio/goblin_mi_senor_la_reina_ha_6859.m4a",
+   "ms": 4574,
+   "boca": "11110111101000000111101111011110011110111010011011110111000100000000000000000000000111101100"
+  },
+  "Mi señor, ya no os teme nadie. Un niño os ha imitado en la plaza y le ha salido muy bien. Un poco de mazmorra de vez en cuando.": {
+   "a": "assets/audio/goblin_mi_senor_ya_no_os_13b0.m4a",
+   "ms": 8127,
+   "boca": "1111011110100000001111011110111101000000000000000000000011110111101111011110101101110111101111011110110110000000000000000000000001110111101110011110011110110110100"
+  },
+  "Mi señor, un poco de mazmorra. Ya no os teme ni el gato": {
+   "a": "assets/audio/goblin_mi_senor_un_poco_de_eef2.m4a",
+   "ms": 4110,
+   "boca": "11110111101000001111011110111011110100000000000000000000000111101011110111101101000"
+  },
+  "Mi señor, la cola entra silbando. Eso no puede ser": {
+   "a": "assets/audio/goblin_mi_senor_la_cola_entra_8c2a.m4a",
+   "ms": 3831,
+   "boca": "11110111101000000111011110111101111000000000000000000000000111101101111011100"
+  },
+  "Mi señor, el pueblo no os quiere. Decid que sí más a menudo: casi siempre sale gratis.": {
+   "a": "assets/audio/goblin_mi_senor_el_pueblo_no_627d.m4a",
+   "ms": 5596,
+   "boca": "1111011110100000111101111011110110000000000000000000000001101100111101111011110100000001111011110111101011000000"
+  },
+  "Mi señor, algún «sí» más. Casi siempre sale gratis": {
+   "a": "assets/audio/goblin_mi_senor_algun_si_mas_a123.m4a",
+   "ms": 4621,
+   "boca": "111101111010000011110111000001111000000011110000000000000000000000011110111101111011110010000"
+  },
+  "Mi señor, han quemado un muñeco con vuestra cara. Lo han hecho muy parecido": {
+   "a": "assets/audio/goblin_mi_senor_han_quemado_un_b7a8.m4a",
+   "ms": 4714,
+   "boca": "11110111101000001111011110111101101101111001101110000000000000000000000111101111011110101101000"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los humanos: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_fb33.m4a",
+   "ms": 7895,
+   "boca": "11110111101000000011110111011110000111101100000011001111011000000000000000000000000001111011110111101111011110111101010000000011110111101111010111101110111100"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los orcos: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_55bd.m4a",
+   "ms": 7848,
+   "boca": "1111011110100000001111011101111000011110110000001110111101100000000000000000000000000111101111011110111101111011110001000000001111011110111100011110110011100"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los goblins: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_a191.m4a",
+   "ms": 7709,
+   "boca": "11110111101000000011110111011110100111101110000011101111011000000000000000000000000001111011110111101111011110111101000000001111011110111100111101110111000"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los enanos: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_3b55.m4a",
+   "ms": 7895,
+   "boca": "11110111101000000011110111011110100111101100000011110111101000000000000000000000000001111011110111101111001111011110110000000011110111101111010111100110011100"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los elfos: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_98f4.m4a",
+   "ms": 7779,
+   "boca": "111101111010000000111101110111101001111011100000111011110110000000000000000000000000011110111101111011110111101111001000000011110111101111010111101110011100"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los medianos: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_3af3.m4a",
+   "ms": 7941,
+   "boca": "111101111010000000111101110111101001111011100000110011110110000000000000000000000000011101111011110011110111101111011110000000011110111101111010111101111011100"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los trolls: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_e127.m4a",
+   "ms": 7802,
+   "boca": "1111011110100000001111011101111010011110111000011110111101100000000000000000000000000011110111101110111101111011011110100000111101111011110101111011101111000"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los esqueletos: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_f9d9.m4a",
+   "ms": 8011,
+   "boca": "11110111101000000011110111011110100111101110000111101111011000000000000000000000000001110111101111011110111101111001111010000000011110111101110110111101110111000"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los zombis: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_bb22.m4a",
+   "ms": 7756,
+   "boca": "111101111010000000111101110111101001111011000000111101111010000000000000000000000000011101111011110011110111101101111000000011110111101110111101101110111000"
+  },
+  "Mi señor, si las elecciones fueran hoy, las perderíais. Los que menos os votan son los fantasmas: dadles algo antes del último día.": {
+   "a": "assets/audio/goblin_mi_senor_si_las_elecciones_9c7a.m4a",
+   "ms": 8011,
+   "boca": "11110111101000000011110111011110100111101100000011110111101000000000000000000000000001110111101111011110111101110110110010000000011110111101111010111101110111100"
+  },
+  "Mi señor, la encuesta va mal. Algo para los humanos": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_866e.m4a",
+   "ms": 3878,
+   "boca": "111101111010000001111011101111011000000000000000000000011110111101111011000000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los orcos": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_1f95.m4a",
+   "ms": 3854,
+   "boca": "111101111010000001111011101111011000000000000000000000011110111101111000110000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los goblins": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_736e.m4a",
+   "ms": 3854,
+   "boca": "111101111010000001111011101111011000000000000000000000011110101111001001000000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los enanos": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_bbb3.m4a",
+   "ms": 3831,
+   "boca": "11110111101000000111101110111101100000000000000000000001111011110111011000000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los elfos": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_039b.m4a",
+   "ms": 3831,
+   "boca": "11110111101000000111101110111101100000000000000000000001111011110111100010000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los medianos": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_18d3.m4a",
+   "ms": 3924,
+   "boca": "1111011110100000011110111011110110000000000000000000000111101111011110111000000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los trolls": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_0e41.m4a",
+   "ms": 3831,
+   "boca": "11110111101000000111101110111101100000000000000000000000111101111010011000000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los esqueletos": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_2bc3.m4a",
+   "ms": 4017,
+   "boca": "111101111010000001111011101111011000000000000000000000011110101111011101110110000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los zombis": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_3990.m4a",
+   "ms": 3831,
+   "boca": "11110111101000000111101110111101100000000000000000000001111011110110111000000"
+  },
+  "Mi señor, la encuesta va mal. Algo para los fantasmas": {
+   "a": "assets/audio/goblin_mi_senor_la_encuesta_va_9639.m4a",
+   "ms": 4017,
+   "boca": "111101111010000001111011101111011000000000000000000000001111001111001101110110000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los humanos": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_8b57.m4a",
+   "ms": 4296,
+   "boca": "11110111101000001111011110111101111011010000000000000000000000001111001111011110000000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los orcos": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_6677.m4a",
+   "ms": 4272,
+   "boca": "11110111101000001111011110111101111011010000000000000000000000001111001111011100110000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los goblins": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_7429.m4a",
+   "ms": 4249,
+   "boca": "1111011110100000111101111011110111101101000000000000000000000000111100111100110100000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los enanos": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_39e4.m4a",
+   "ms": 4249,
+   "boca": "1111011110100000111101111011110111101101000000000000000000000000111100111101111000000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los elfos": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_4fbb.m4a",
+   "ms": 4249,
+   "boca": "1111011110100000111101111011110111101101000000000000000000000000111100111101110000000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los medianos": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_640c.m4a",
+   "ms": 4342,
+   "boca": "111101111010000011110111101111011110110100000000000000000000000011110011110011110000000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los trolls": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_0514.m4a",
+   "ms": 4249,
+   "boca": "1111011110100000111101111011110111101101000000000000000000000000111101111010011100000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los esqueletos": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_3795.m4a",
+   "ms": 4435,
+   "boca": "11110111101000001111011110111101111011010000000000000000000000001111011110111101110010000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los zombis": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_28e9.m4a",
+   "ms": 4249,
+   "boca": "1111011110100000111101111011110111101101000000000000000000000000111100111100011000000"
+  },
+  "Mi señor, el rival ha besado otro bebé. Algo para los fantasmas": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_9ccd.m4a",
+   "ms": 4435,
+   "boca": "11110111101000001111011110111101111011010000000000000000000000001111001111001110110010000"
+  },
+  "Mi señor, esta noche os han derrocado. Los conjurados entraron por la puerta de la cocina, que no vigila nadie, y os han sentado en un taburete. El trono ya tiene otro culo.": {
+   "a": "assets/audio/goblin_mi_senor_esta_noche_os_caa2.m4a",
+   "ms": 10658,
+   "boca": "1111011110100000111011110111101111011110101000000000000000000000011110110111101111011110111101111011101001110000000111101011110111100000111101111011110111101111000000000000000000000000011101111011101111010110111100"
+  },
+  "Mi señor, la Resistencia del Bien ha tomado la Torre. Han cantado canciones con moraleja, han abierto la mazmorra y os han dejado el trono lleno de flores. Es horrible.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_54ea.m4a",
+   "ms": 10101,
+   "boca": "11110111101000000111101110111101111011101111011101100000000000000000000000111101101111011011110011110111001100001111011110111101111011110111100011110011110011101001110000000000000000000000001111011110100"
+  },
+  "Mi señor, la tropa llevaba días sin cobrar y se ha amotinado. Os han cambiado por un sargento que paga en sopa. Y la sopa está buena.": {
+   "a": "assets/audio/goblin_mi_senor_la_tropa_llevaba_da12.m4a",
+   "ms": 8545,
+   "boca": "111101111010000001101111001111011110111101111011110111101011100000000000000000000000111101011110111011110110111100101111001110110000000000000000000000111101111010111100000"
+  },
+  "Mi señor, el reino vecino ha ganado la guerra. Han colgado su bandera en la Torre. Es blanca y pone «Bien».": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_55e9.m4a",
+   "ms": 7430,
+   "boca": "11110111101000001111011110101111011110111100110100000000000000000000001111011110111101111011011011100000000000000000000001111011110101111000000011100"
+  },
+  "Mi señor, Tobías el Elegido se ha despertado del todo, ha desenvainado y os ha vencido en el patio. Luego se ha vuelto a dormir. La profecía estaba bien archivada.": {
+   "a": "assets/audio/goblin_mi_senor_tobias_el_elegido_cd9e.m4a",
+   "ms": 10008,
+   "boca": "111101111010000001111011110101111011110110110111101001101000000011110111101111011110111101111011011000000000000000000000000111101111011110111100000000000000000000000000111100110111101111011110111101100"
+  },
+  "Mi señor, ayer perdisteis las elecciones y el rival ha dormido en vuestro trono. Ha dejado migas.": {
+   "a": "assets/audio/goblin_mi_senor_ayer_perdisteis_las_dafa.m4a",
+   "ms": 5782,
+   "boca": "11110111101000001111010111100111011110001111001111011110111101111001100110110000000000000000000000011110111101010000"
+  },
+  "Mi señor, un momento: lo he revisado y le falta un sello. Es nulo. Así os ganasteis vos el trono y así lo conserváis. Eso sí, el trámite obliga a repetir el mes desde el principio. Cada uno a su sitio.": {
+   "a": "assets/audio/goblin_mi_senor_un_momento_lo_5b6d.m4a",
+   "ms": 14420,
+   "boca": "1111011110100000011110111011000011110111101111001101101100101000000000000000000000000111101111000000000000000000000111101111010111001111001111010011110111101111010000000000000000000000001111011110000001110111101111011110101011110110111100100010010000000000000000000000111101111011110001100"
+  },
+  "Mi señor, se acabaron las audiencias del último día del mandato. Se abren las urnas. Bueno, la urna: es un caldero.": {
+   "a": "assets/audio/goblin_mi_senor_se_acabaron_las_db78.m4a",
+   "ms": 8359,
+   "boca": "111101111010000000111101111011110111101101111011110111100110110000000000000000000000000011110111101110010000000000000000000000000011110000011110111100001111011110111000"
+  },
+  "Mi señor, habéis ganado las elecciones. El pueblo os quiere y además os ha votado, que no siempre va junto. Gobernáis otro mandato. ¡Larga vida al Señor Oscuro! Y a la Reina, que está mirando.": {
+   "a": "assets/audio/goblin_mi_senor_habeis_ganado_las_a263.m4a",
+   "ms": 13514,
+   "boca": "1111011110100000111101111011110111001100000000000000000000000001110111101100111101111011110111011010000000111101110111101100100000000000000000000000111101111011110110110100000000000000000000011110111101111011110001111000000000000000000000111101111011000000111101111000000"
+  },
+  "Mi señor, el rival ha ganado las elecciones. Voy recogiendo las cosas del trono. Mañana ya veremos qué se puede hacer con el reglamento.": {
+   "a": "assets/audio/goblin_mi_senor_el_rival_ha_7d74.m4a",
+   "ms": 8591,
+   "boca": "1111011110100000111101111011110111101100110000000000000000000000000000111101110111101101111001101111000000000000000000000001111011110111101110111011110011101111010111000000"
   }
  }
 };
