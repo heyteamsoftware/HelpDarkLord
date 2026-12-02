@@ -1,0 +1,198 @@
+// Hey King · RAREZAS (usuario, 02-12-2026: «implementa todo»). Lo que pasa de vez en cuando en la sala y no es una
+// petición de las de siempre: los rayos según a quién le dan, el día que se averían, los fantasmas que recurren, los
+// herederos, los que vienen a vaciar la mazmorra, los gremios, las parejas, el troll con su intérprete, lo que opina la
+// Reina si se la toca, los guardias, los sueños del Señor Oscuro, la hora del día en la cola y el formulario absurdo
+// que el escriba descubre cada día. Lo usa sala.html (ver RAREZAS ahí).
+//
+// Voces: las frases de los goblins que van dirigidas al Señor Oscuro («Mi señor, …») tienen voz (tools/voz_goblin.py);
+// todo lo de la Reina, con la de Ximena (tools/voz_reina.py). Lo de los súbditos y los guardias es solo bocadillo.
+// Las peticiones (texto) no pasan de 140 letras.
+"use strict";
+const RAREZAS = (() => {
+  // --- Los formularios absurdos: uno nuevo cada día, que el escriba descubre y guarda en su libro (el álbum)
+  const FORMULARIOS = [
+    ["4-Z bis", "respirar en la sala"], ["27-B", "quejarse de las quejas"], ["0-0", "solicitar un formulario"],
+    ["13-Ñ", "estornudar en presencia del trono"], ["88-Q", "pedir perdón por pedir permiso"], ["5-X triplicado", "tener sombra en horario de audiencias"],
+    ["12-Bis-Bis", "mirar al techo sin motivo"], ["71-K", "declarar que no se tiene nada que declarar"], ["3-Ω", "existir los martes"],
+    ["40-F", "devolver un sí que no se quería"], ["9-Y", "esperar en la cola de esperar"], ["66-M", "renunciar a renunciar"],
+    ["2-P", "tener un pariente sospechoso"], ["101-A", "ser fulminado con preaviso"], ["17-L", "llevar sombrero en la mazmorra"],
+    ["55-H", "pensar en voz alta"], ["8-G", "que un fantasma cambie de domicilio"], ["30-C", "pedir prestada una vaca a un muerto"],
+    ["14-T", "hacer cola para entrar en la cola"], ["62-R", "rellenar el formulario 62-R"], ["7-W", "llorar con permiso"],
+    ["19-S", "saludar al verdugo sin segundas"], ["44-D", "que la Reina no se entere"], ["99-Z", "abrir el formulario 98-Z"],
+    ["21-V", "tener frío en la torre"], ["36-J", "tropezar en la alfombra real"], ["50-N", "cambiar de raza por motivos laborales"],
+    ["11-E", "solicitar un apellido más malvado"], ["73-U", "dormir en la cola"], ["6-I", "pedir que se lea en voz baja"],
+  ];
+  const formularios = FORMULARIOS.map(([codigo, para]) => ({ codigo, para,
+    dice: `Mi señor, ¡un formulario nuevo! El ${codigo}, para ${para}. Lo guardo en el álbum` }));
+
+  return {
+    formularios,
+    // --- Los rayos según a quién le dan
+    rayos: {
+      fantasma: ["Ya estoy muerto, mi señor, pero gracias", "Me ha hecho cosquillas, mi señor", "Lo siento, mi señor: ya lo estaba"],
+      fantasmaCola: ["¡LE HA ATRAVESADO!", "NI SE HA DESPEINADO", "¿ESO VALE?"],
+      esqueleto: ["CLAC… ¿QUÉ ME HE PERDIDO?", "UN MOMENTO… ¿Y MI RÓTULA?", "YA ESTOY. CREO. FALTA UN DEDO", "¿ME HE MONTADO AL REVÉS?"],
+      esqueletoCola: ["SE HA DESMONTADO", "¡SE HA VUELTO A MONTAR!", "QUÉ ENVIDIA DE HUESOS"],
+      zombi: ["¿Eso cuenta como denegado?", "¿Me lo devolvéis o lo dejo en depósito?", "No pasa nada, tengo otro. Bueno, tenía"],
+      zombiCola: ["SE LE HA CAÍDO UN BRAZO", "¿DE QUIÉN ES ESTE BRAZO?", "¡QUE NADIE LO PISE!"],
+      // el día que se averían los ojos
+      averia: ["¿Esto es un sí o un no?", "¿Ya está? ¿Era esto?", "Huele a chamuscado. ¿Es bueno?"],
+      averiaEscriba: ["Mi señor, los ojos están en garantía. Que vaya el verdugo", "Mi señor, hoy los rayos vienen flojos. Llamo al verdugo",
+        "Mi señor, se os ha fundido un ojo. Tengo el formulario de reparación"],
+      averiaCola: ["SOLO LO HA TOSTADO", "¿SE HA QUEDADO SIN PILAS?", "QUÉ RAYO MÁS TRISTE"],
+    },
+    // --- El fantasma del que ejecutasteis ayer vuelve a recurrir
+    difunto: {
+      saludo: ["Buuu… digo, buenos días, mi señor", "Con permiso, mi señor, y sin cuerpo", "Mi señor, cuánto tiempo. Desde ayer"],
+      texto: [
+        "Vengo a recurrir lo de ayer. Traigo el formulario de defunción, pero me falta la firma del difunto.",
+        "Recurro mi ejecución. El plazo es de un día y yo ya tengo todo el tiempo del mundo.",
+        "Ayer me fulminasteis. Pido que conste que yo no había terminado de hablar.",
+        "Solicito que me devolváis el cuerpo. Lo tenía a medio pagar.",
+      ],
+      despues: {
+        conceder: ["¡CONCEDIDO! ¿Y AHORA QUÉ HAGO?", "¡VUELVO A ESTAR VIVO! …¿NO? BUENO, CONTENTO IGUAL"],
+        denegar: ["PUES ME QUEDO A VIVIR AQUÍ. BUENO, A MORIR", "VOLVERÉ. LITERALMENTE"],
+        mazmorra: ["ATRAVIESO PAREDES, PERO SI INSISTÍS…", "¿UNA CELDA? PARA MÍ ES UN PASILLO"],
+      },
+      cola: ["¡UN FANTASMA!", "ESE ES EL DE AYER", "YO NO LE DEBO NADA"],
+    },
+    // --- Viudas y herederos, días después de una ejecución
+    herederos: {
+      pariente: { m: ["el heredero", "el sobrino", "el viudo", "el primo segundo", "el hijo mayor"], f: ["la viuda", "la heredera", "la sobrina", "la hija mayor", "la prima segunda"] },
+      saludo: ["Mi señor, con el debido luto", "Mi señor, traigo el testamento", "Mi señor, vengo de negro, que se vea"],
+      texto: [
+        "Soy {pariente} de {quien}. Él ya no necesita la vaca. Yo sí.",
+        "Soy {pariente} de {quien}. Reclamo su casa, su vaca y su sitio en la cola.",
+        "Soy {pariente} de {quien}. Me dejó en herencia su turno. Vengo a usarlo.",
+        "Soy {pariente} de {quien}. Pido sus zapatos. Ya que no los va a usar, que no se pierdan.",
+        "Soy {pariente} de {quien}. Dejó dicho que su silla de la taberna es para mí.",
+      ],
+      despues: {
+        conceder: ["¡LA VACA ES MÍA!", "GRACIAS. Y SIN RENCOR. POCO", "ME LO QUEDO TODO. HASTA LAS DEUDAS, QUÉ REMEDIO"],
+        denegar: ["PUES ME QUEDO CON EL LUTO", "ESTO SE LO CUENTO A SU FANTASMA"],
+        mazmorra: ["¡ESTO NO VENÍA EN EL TESTAMENTO!"],
+      },
+    },
+    // --- Los que vienen a por los presos: si se les concede, se llevan a los de la mazmorra
+    vaciar: [
+      { raza: "humano", clase: "campesino", saludo: "Mi señor, vengo de la cosecha", texto: "Necesito brazos para la cosecha. ¿Me prestáis a los de la mazmorra? Los devuelvo… en principio.", lleva: 2,
+        gracias: "¡VAMOS, QUE LOS NABOS NO SE ARRANCAN SOLOS!", sale: "¿HAY SOPA EN EL CAMPO?" },
+      { raza: "esqueleto", clase: "pirata", saludo: "¡Ah del trono!", texto: "Mi barco necesita remeros. Los míos se me desmontan con la humedad. ¿Me dais a los presos?", lleva: 3,
+        gracias: "¡TODOS A BORDO! EL MAR ESTÁ A DOS SEMANAS", sale: "YO NO SÉ REMAR" },
+      { raza: "humano", clase: "feriante", saludo: "¡Pasen y vean, mi señor!", texto: "Busco un hombre bala para la feria. Bueno, uno o dos. Sin experiencia, que no vuelven.", lleva: 2,
+        gracias: "¡AL CAÑÓN, ARTISTAS!", sale: "¿ESTO ES UNA MEJORA?" },
+      { raza: "humano", clase: "nigromante", saludo: "Mi señor, saludos de ultratumba", texto: "Necesito voluntarios para un experimento. Vivos, a ser posible. ¿Me dais los de la mazmorra?", lleva: 2,
+        gracias: "PERFECTO. NO DUELE. CASI", sale: "¿VOLUNTARIOS? ¿QUIÉN HA DICHO VOLUNTARIOS?" },
+      { raza: "goblin", clase: "gestor", saludo: "Mi señor, vengo de una empresa seria", texto: "Busco esclavos. Bueno, «becarios». Pago en experiencia y una galleta al mes.", lleva: 3,
+        gracias: "¡BIENVENIDOS A LA FAMILIA! TRAED VUESTRA SILLA", sale: "¿LA GALLETA ES ENTERA?" },
+      { raza: "enano", clase: "minero", saludo: "Mi señor, desde el fondo de la mina", texto: "En la mina falta gente. Los presos ya están acostumbrados a la oscuridad. ¿Me los dejáis?", lleva: 2,
+        gracias: "¡ABAJO SE ESTÁ FRESQUITO!", sale: "AL MENOS LA MINA TIENE VENTANAS. ¿NO?" },
+      { raza: "troll", clase: "peajero", saludo: "Señor grande", texto: "Troll necesita gente para cobrar peaje del puente. Gente lista. O presos. Lo que sobre.", lleva: 1,
+        gracias: "¡AL PUENTE! UNA MONEDA POR CABEZA", sale: "¿Y SI NO PAGAN?" },
+      { raza: "humano", clase: "bruja", saludo: "Oh, oscuro señor", texto: "Me faltan ingredientes vivos para el caldero. Nada grave: un pelo, un diente, un preso entero.", lleva: 1,
+        gracias: "¡AL CALDERO, PRECIOSO!", sale: "¿ENTERO ENTERO?" },
+      { raza: "humano", clase: "bardo", saludo: "Mi señor, mi público os saluda", texto: "Monto un coro de mazmorra. Los presos cantan con mucho sentimiento. ¿Me los prestáis para la gira?", lleva: 3,
+        gracias: "¡DO, RE, MI, Y A LA CALLE!", sale: "YO SOLO SÉ CANTAR LAS CUARENTA" },
+      { raza: "orco", clase: "mercenario", saludo: "Mi señor, vengo a reclutar", texto: "Me falta tropa para una guerra pequeñita. Los presos ya tienen cara de malos. ¿Me los dais?", lleva: 2,
+        gracias: "¡FIRMES! YA SOIS EJÉRCITO", sale: "¿HAY PAGA O SOLO GLORIA?" },
+    ],
+    vaciarEscriba: ["Mi señor, se los llevan atados con un lazo", "Mi señor, celdas libres. Las ventilo", "Mi señor, la mazmorra respira. Por fin"],
+    vaciarNadie: ["¿NO HAY NADIE? PUES VAYA MAZMORRA", "VUELVO CUANDO TENGÁIS STOCK"],
+    vaciarDenegar: ["PUES CONTRATARÉ A MI CUÑADO", "OTRA VEZ A HACERLO YO SOLO"],
+    // --- Gremios: entran todos juntos, habla el que manda; si se lo llevan, los demás corren
+    gremios: [
+      { raza: "humano", clase: "panadero", n: 4, quien: "El gremio de panaderos", saludo: "Mi señor, en nombre del gremio", texto: "Pedimos que el pan duro deje de usarse como arma en las guerras. Nos estropea el oficio." },
+      { raza: "enano", clase: "minero", n: 4, quien: "La hermandad de mineros", saludo: "Mi señor, hablo por todos", texto: "Exigimos que la mina tenga ventanas. Hacia fuera. Las de hacia dentro no sirven." },
+      { raza: "esqueleto", clase: "soldado", n: 3, quien: "El sindicato de esqueletos", saludo: "Mi señor, en nombre del sindicato", texto: "Pedimos un plus de peligrosidad. Ya no tenemos carne, pero los perros nos siguen mordiendo." },
+      { raza: "zombi", clase: "campesino", n: 4, quien: "La asociación de zombis", saludo: "Mi… señor… hablo… por todos", texto: "Pedimos… que las audiencias… vayan… más despacio. No llegamos… a la sentencia." },
+      { raza: "goblin", clase: "inspector", n: 3, quien: "El colegio de inspectores", saludo: "Mi señor, venimos a inspeccionar", texto: "Inspeccionamos la sala del trono. Falta un formulario. Y sobra un dragón en algún sitio." },
+      { raza: "orco", clase: "soldado", n: 4, quien: "La compañía de orcos", saludo: "Mi señor, a la orden", texto: "La compañía pide armaduras con agujeros para las orejas. Nos las aplastan desde hace tres guerras." },
+      { raza: "elfo", clase: "bardo", n: 3, quien: "La cofradía de bardos élficos", saludo: "Oh, señor, os saludamos a cuatro voces", texto: "Pedimos permiso para cantar las sentencias. Ya tenemos la melodía del «denegado»." },
+      { raza: "mediano", clase: "cocinero", n: 4, quien: "La cofradía de cocineros medianos", saludo: "Mi señor, de parte de la cocina", texto: "Pedimos un segundo desayuno oficial en el calendario del reino. Y un tercero, si os sobra." },
+      { raza: "troll", clase: "peajero", n: 3, quien: "Los peajeros de los puentes", saludo: "Señor grande, hablamos todos", texto: "Pedimos más puentes. Hay más trolls que puentes. Y debajo de un puente no caben dos." },
+      { raza: "humano", clase: "noble", n: 3, quien: "La nobleza ofendida", saludo: "Mi señor, en nombre de la sangre azul", texto: "Pedimos que la cola tenga un carril para nobles. No es por nada: es por todo." },
+    ],
+    huyen: ["¡CORRED!", "¡SÁLVESE QUIEN PUEDA!", "¡YO NO LE CONOCÍA!", "¡EL GREMIO SE DISUELVE!"],
+    // --- Parejas y cosas raras: la sentencia vale para los dos (y en la mazmorra ocupan dos celdas)
+    parejas: [
+      { raza: "humano", clase: "campesino", sexo: "f", raza2: "humano", clase2: "campesino", sexo2: "m", quien: "Un matrimonio de campesinos", saludo: "Mi señor, venimos los dos",
+        texto: "Nos queremos divorciar, pero los dos queremos quedarnos con la vaca. Decidid vos: ¿es de ella o de él?", responde: "uno",
+        segundo: ["¡ES MÍA!", "LA VACA ME PREFIERE A MÍ"] },
+      { raza: "elfo", clase: "bardo", sexo: "f", raza2: "elfo", clase2: "bardo", sexo2: "m", quien: "Dos bardos gemelos", saludo: "Mi señor, a dúo",
+        texto: "Somos gemelos y nadie nos distingue. Pedimos un edicto que obligue a uno de los dos a llevar sombrero.",
+        segundo: ["YO NO ME PONGO SOMBRERO", "QUE SE LO PONGA ÉL"] },
+      { raza: "orco", clase: "soldado", sexo: "m", raza2: "orco", clase2: "anciano", sexo2: "f", quien: "Un orco y su madre", saludo: "Mi señor, vengo con mi madre",
+        texto: "Mi madre dice que la guerra es muy peligrosa y que vuelva a casa antes de las nueve. ¿Puedo?",
+        segundo: ["Y QUE SE ABRIGUE", "ES QUE ES MUY BUENO"] },
+      { raza: "goblin", clase: "estafador", sexo: "m", raza2: "goblin", clase2: "estafador", sexo2: "f", quien: "Dos socios de confianza", saludo: "Mi señor, una oferta única",
+        texto: "Os vendemos el puente de la capital. Sí, el vuestro. A mitad de precio, porque somos dos.",
+        segundo: ["OFERTA POR TIEMPO LIMITADO", "SIN PREGUNTAS"] },
+      { raza: "esqueleto", clase: "soldado", sexo: "m", raza2: "zombi", clase2: "soldado", sexo2: "f", quien: "Una pareja de no-muertos", saludo: "Mi señor, venimos juntos",
+        texto: "Nos queremos casar. Pedimos que el «hasta que la muerte os separe» se cambie por algo más largo.",
+        segundo: ["ES QUE YA ESTAMOS MUERTOS", "LA FIESTA ES EN EL CEMENTERIO"] },
+      { raza: "enano", clase: "cervecero", sexo: "m", raza2: "enano", clase2: "cervecero", sexo2: "f", quien: "Dos cerveceros rivales", saludo: "Mi señor, uno de los dos miente",
+        texto: "Los dos decimos que inventamos la cerveza negra. ¿Quién la inventó: él o ella?", responde: "uno",
+        segundo: ["¡FUI YO!", "ÉL SOLO LA BEBE"] },
+      // la torre: un mediano a hombros de otro, para parecer alto
+      { tipo: "torre", raza: "mediano", clase: "campesino", sexo: "f", raza2: "mediano", clase2: "nino", sexo2: "m", quien: "Un mediano muy alto", saludo: "Mi señor, soy un humano normal",
+        texto: "Soy humano y alto, como se ve. Pido entrar en la guardia real, que piden metro ochenta.",
+        segundo: ["NO MIRÉIS ABAJO", "SOY SU… RODILLA"] },
+      { tipo: "torre", raza: "goblin", clase: "buhonero", sexo: "m", raza2: "goblin", clase2: "nino", sexo2: "m", quien: "Un señor muy serio", saludo: "Mi señor, buenas tardes, soy un adulto",
+        texto: "Soy un adulto de estatura normal y vengo a pedir un préstamo de adulto. Sin preguntas.",
+        segundo: ["SÍ, SÍ, ADULTO", "ME PICA LA NARIZ"] },
+    ],
+    // --- El troll y su intérprete: gruñe y el goblin lo traduce mal y a su favor
+    troll: {
+      grunidos: ["GRRR. GRAAAH. UGH.", "UGH. UGH. GRRRAAAH.", "MRRRF. GRUH.", "AAARGH. GRRR. UGH, UGH."],
+      saludo: ["Traduzco, mi señor", "Mi señor, os lo traduzco", "Con permiso, mi señor: traduzco yo"],
+      peticiones: [
+        { texto: "Dice que os adora y que le regaléis un puente. A mi nombre, por los papeles.",
+          despues: { conceder: "DICE QUE GRACIAS Y QUE EL PUENTE ME LO QUEDO YO", denegar: "DICE QUE… MEJOR NO LO TRADUZCO", mazmorra: "DICE QUE ME DEJA SU CUEVA. QUÉ DETALLE", matar: "¡YO SOLO TRADUCÍA!" } },
+        { texto: "Dice que tiene hambre y que le deis una vaca. O dos. Y que el intérprete coma gratis.",
+          despues: { conceder: "DICE QUE LA VACA PARA MÍ, POR LAS MOLESTIAS", denegar: "DICE QUE OS RESPETA MUCHO. MÁS O MENOS", mazmorra: "DICE QUE SUS MONEDAS ME LAS GUARDE YO", matar: "¡NO MATÉIS AL MENSAJERO! NI AL TRADUCTOR" } },
+        { texto: "Dice que sois el señor más guapo del reino y que me subáis el sueldo a mí.",
+          despues: { conceder: "DICE QUE OS QUIERE. Y YO MÁS", denegar: "DICE QUE ES BROMA. LO DEL SUELDO NO", mazmorra: "DICE QUE NO ESTÁ DE ACUERDO. YO SÍ", matar: "¡LO HA DICHO ÉL, YO NO!" } },
+        { texto: "Dice que quiere ser consejero real. Bueno, que el consejero sea yo y él me lleve en brazos.",
+          despues: { conceder: "DICE QUE EMPIEZO MAÑANA", denegar: "DICE QUE VUELVE MAÑANA. CONMIGO", mazmorra: "DICE QUE ME NOMBRA HEREDERO", matar: "¡ACEPTO EL PUESTO, MI SEÑOR!" } },
+      ],
+      cola: ["¿QUÉ HA DICHO?", "ESE TRADUCE LO QUE LE DA LA GANA", "YO HABLO TROLL Y NO HA DICHO ESO"],
+    },
+    // --- La Reina, si se la toca: lo que opina del que está pidiendo (voz de Ximena)
+    reina: {
+      general: ["ESTE ME DA MALA ESPINA, AMOR", "QUÉ ZAPATOS LLEVA. DENIÉGASELO POR LOS ZAPATOS", "A MÍ ME CAE BIEN. NO SÉ POR QUÉ, PERO BIEN",
+        "HABLA MUCHO. YO LO MANDARÍA ABAJO", "ESTE VIENE A POR TU TRONO, CARI. SE LE NOTA", "PRECIOSO. DALE LO QUE PIDA, QUE HOY ESTOY DE BUENAS",
+        "MÍRALE LAS MANOS. ESTE ROBA", "ME RECUERDA A MI PRIMER MARIDO. RAYO", "QUÉ ABURRIDO. SIGUIENTE, AMOR", "ESE PEINADO ES UNA PROVOCACIÓN"],
+      raza: {
+        orco: ["LOS ORCOS HUELEN A GUERRA, CARI", "ESTE ORCO ME HA GUIÑADO UN OJO"],
+        esqueleto: ["NO LE VEO LA CARA. BUENO, SÍ: ES TODO CARA", "ESTE NECESITA COMER, AMOR"],
+        zombi: ["QUE NO TOQUE LA ALFOMBRA, QUE SE LE CAEN COSAS", "ESTE YA VIENE ENTERRADO DE CASA"],
+        goblin: ["LOS GOBLINS SIEMPRE PIDEN ALGO MÁS. VIGÍLALO", "ESTE ES PRIMO DE TU ESCRIBA. NO TE FÍES"],
+        troll: ["NO CABE POR LA PUERTA Y AUN ASÍ PIDE", "QUÉ GRANDOTE. ME LO QUEDO DE MUEBLE"],
+        elfo: ["LOS ELFOS SE CREEN MÁS GUAPOS QUE TÚ. NI CASO", "ESTE CANTA. LO SÉ. NO LE DEJES"],
+        enano: ["HABLA CON LA BARBA, AMOR. NO SE LE ENTIENDE", "ESTE TRAE ORO EN LOS BOLSILLOS. ME LO HUELO"],
+        mediano: ["QUÉ MONO. NO LE VEO DESDE AQUÍ, PERO QUÉ MONO", "ESTE YA HA DESAYUNADO DOS VECES"],
+      },
+      fantasma: ["UN FANTASMA EN MI SALÓN. QUÉ VERGÜENZA, AMOR", "ESE ES EL DE AYER. QUÉ INSISTENTE"],
+      grupo: ["VIENEN TODOS JUNTOS PARA QUE NO LOS FULMINES. LISTOS", "A ESTOS LOS MANDABA ABAJO A TODOS, CARI"],
+    },
+    // --- Los guardias, si se les toca: firmes (o bostezando, por la tarde)
+    guardias: {
+      firmes: ["¡SIN NOVEDAD!", "¡SIN NOVEDAD, MI SEÑOR!", "¡TODO EN ORDEN!", "¡FIRMES Y ATENTOS!"],
+      bostezo: ["AAAAH… SIN NOVEDAD", "¿EH? ¡SIN NOVEDAD! CREO", "NO DORMÍA. VIGILABA CON LOS OJOS CERRADOS"],
+    },
+    // --- Los sueños del Señor Oscuro: de noche, tocando las zetas
+    suenos: ["Sueña con un formulario sin casillas", "Sueña que le conceden algo", "Sueña que la cola se acaba", "Sueña que el escriba no encuentra el sello",
+      "Sueña que gana las elecciones por un voto. El suyo", "Sueña con una vaca que pide audiencia", "Sueña que los rayos le salen de colores",
+      "Sueña que la Reina le da la razón", "Sueña con un mundo entero que dominar. Con formulario", "Sueña que tiene vacaciones. Se despierta un poco",
+      "Sueña que el tesorero sonríe", "Sueña que un esqueleto le pide la mano. La suya", "Sueña que el verdugo se jubila", "Sueña que nadie se queja de nada. Pesadilla",
+      "Sueña que el músico toca algo alegre", "Sueña que firma sin leer. Qué miedo"],
+    // --- La hora del día en la cola
+    hora: {
+      comer: ["¿HACEMOS UNA PAUSA PARA COMER?", "ES MEDIODÍA. ¿SE PUEDE IR A COMER Y GUARDAR EL SITIO?", "¡LLEVO TRES HORAS Y ME RUGE LA TRIPA!", "¿ALGUIEN TIENE UN BOCADILLO?"],
+      tarde: ["Mi señor, ¿queda mucho?", "Mi señor, ¿cuántos quedan? Pregunto por la cena", "Mi señor, se me cierran los ojos. Bueno, el tintero"],
+      ultimo: ["PERDONAD LA HORA, MI SEÑOR", "SIENTO VENIR TAN TARDE. HABÍA COLA", "YA SÉ QUE ES DE NOCHE. SERÉ BREVE. MÁS O MENOS"],
+    },
+  };
+})();
+if (typeof module !== "undefined") module.exports = RAREZAS;

@@ -407,55 +407,6 @@ goblin_el_senor_oscuro_todavia_duerme_8c62.m4a	goblin	El Señor Oscuro todavía 
 goblin_el_senor_oscuro_todavia_duerme_6590.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 28 horas
 goblin_el_senor_oscuro_todavia_duerme_5954.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 29 horas
 goblin_el_senor_oscuro_todavia_duerme_2007.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en unas 30 horas
-goblin_chsss_el_senor_oscuro_todavia_b47e.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 1 minuto
-goblin_chsss_el_senor_oscuro_todavia_fb3a.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 2 minutos
-goblin_chsss_el_senor_oscuro_todavia_1855.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 3 minutos
-goblin_chsss_el_senor_oscuro_todavia_7946.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 4 minutos
-goblin_chsss_el_senor_oscuro_todavia_a9a9.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 5 minutos
-goblin_chsss_el_senor_oscuro_todavia_f813.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 6 minutos
-goblin_chsss_el_senor_oscuro_todavia_a785.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 7 minutos
-goblin_chsss_el_senor_oscuro_todavia_1091.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 8 minutos
-goblin_chsss_el_senor_oscuro_todavia_aff4.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 9 minutos
-goblin_chsss_el_senor_oscuro_todavia_d911.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 10 minutos
-goblin_chsss_el_senor_oscuro_todavia_4132.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 15 minutos
-goblin_chsss_el_senor_oscuro_todavia_84b2.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 20 minutos
-goblin_chsss_el_senor_oscuro_todavia_d194.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 25 minutos
-goblin_chsss_el_senor_oscuro_todavia_ca1e.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 30 minutos
-goblin_chsss_el_senor_oscuro_todavia_4bde.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 35 minutos
-goblin_chsss_el_senor_oscuro_todavia_1257.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 40 minutos
-goblin_chsss_el_senor_oscuro_todavia_bcb5.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 45 minutos
-goblin_chsss_el_senor_oscuro_todavia_d5ee.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 50 minutos
-goblin_chsss_el_senor_oscuro_todavia_f0ba.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en 55 minutos
-goblin_chsss_el_senor_oscuro_todavia_dd8b.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en una hora
-goblin_chsss_el_senor_oscuro_todavia_0c6d.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 2 horas
-goblin_chsss_el_senor_oscuro_todavia_2a04.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 3 horas
-goblin_chsss_el_senor_oscuro_todavia_2501.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 4 horas
-goblin_chsss_el_senor_oscuro_todavia_09c6.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 5 horas
-goblin_chsss_el_senor_oscuro_todavia_9788.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 6 horas
-goblin_chsss_el_senor_oscuro_todavia_bf0f.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 7 horas
-goblin_chsss_el_senor_oscuro_todavia_bc33.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 8 horas
-goblin_chsss_el_senor_oscuro_todavia_ab68.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 9 horas
-goblin_chsss_el_senor_oscuro_todavia_6b76.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 10 horas
-goblin_chsss_el_senor_oscuro_todavia_09b4.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 11 horas
-goblin_chsss_el_senor_oscuro_todavia_3af8.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 12 horas
-goblin_chsss_el_senor_oscuro_todavia_20f1.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 13 horas
-goblin_chsss_el_senor_oscuro_todavia_4443.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 14 horas
-goblin_chsss_el_senor_oscuro_todavia_d422.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 15 horas
-goblin_chsss_el_senor_oscuro_todavia_75cd.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 16 horas
-goblin_chsss_el_senor_oscuro_todavia_cdd5.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 17 horas
-goblin_chsss_el_senor_oscuro_todavia_ba71.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 18 horas
-goblin_chsss_el_senor_oscuro_todavia_6e62.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 19 horas
-goblin_chsss_el_senor_oscuro_todavia_5e8b.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 20 horas
-goblin_chsss_el_senor_oscuro_todavia_6b77.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 21 horas
-goblin_chsss_el_senor_oscuro_todavia_98e2.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 22 horas
-goblin_chsss_el_senor_oscuro_todavia_b889.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 23 horas
-goblin_chsss_el_senor_oscuro_todavia_c31c.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 24 horas
-goblin_chsss_el_senor_oscuro_todavia_4d39.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 25 horas
-goblin_chsss_el_senor_oscuro_todavia_4bff.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 26 horas
-goblin_chsss_el_senor_oscuro_todavia_8e11.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 27 horas
-goblin_chsss_el_senor_oscuro_todavia_f2b0.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 28 horas
-goblin_chsss_el_senor_oscuro_todavia_4a09.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 29 horas
-goblin_chsss_el_senor_oscuro_todavia_019b.m4a	goblin	Chsss. El Señor Oscuro todavía duerme. Despertará en unas 30 horas
 goblin_el_senor_oscuro_todavia_duerme_e030.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 1 minuto, y de mal humor
 goblin_el_senor_oscuro_todavia_duerme_54b4.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 2 minutos, y de mal humor
 goblin_el_senor_oscuro_todavia_duerme_77f1.m4a	goblin	El Señor Oscuro todavía duerme. Despertará en 3 minutos, y de mal humor
@@ -1424,3 +1375,195 @@ goblin_hoy_rimar_es_delito_como_aff5.m4a	goblin	Hoy rimar es delito. Como los ba
 goblin_trabajar_esta_mal_visto_hasta_19a0.m4a	goblin	Trabajar está mal visto hasta nuevo aviso. Quien venga por asuntos de trabajo no puede salir de aquí con un sí.
 goblin_quien_pide_en_pocas_palabras_f2ba.m4a	goblin	Quien pide en pocas palabras algo esconde. Hoy las peticiones de una sola frase no se conceden.
 goblin_atencion_atencion_edicto_del_dia_f3c3.m4a	goblin	¡ATENCIÓN, ATENCIÓN! ¡EDICTO DEL DÍA!
+reina_yo_no_pienso_tocarlo_cari_72c1.m4a	reina	YO NO PIENSO TOCARLO, CARI
+reina_pues_el_mio_es_comodisimo_8c35.m4a	reina	PUES EL MÍO ES COMODÍSIMO, CARI
+reina_cenaras_cuando_acabes_con_todos_fa80.m4a	reina	CENARÁS CUANDO ACABES CON TODOS, AMOR
+reina_te_dije_que_conquistaras_uno_93ff.m4a	reina	TE DIJE QUE CONQUISTARAS UNO MÁS PEQUEÑO
+reina_en_la_tintoreria_cari_tenia_1210.m4a	reina	EN LA TINTORERÍA, CARI. TENÍA SANGRE
+reina_pues_quitatelo_amor_ah_no_e8a9.m4a	reina	PUES QUÍTATELO, AMOR. AH, NO, QUE NO SALE
+reina_descansaras_cuando_seas_un_espectro_9a28.m4a	reina	DESCANSARÁS CUANDO SEAS UN ESPECTRO, CARI
+reina_lo_prometiste_en_la_boda_3245.m4a	reina	LO PROMETISTE EN LA BODA, CARI
+reina_te_miro_como_me_da_788b.m4a	reina	TE MIRO COMO ME DA LA GANA, CARI
+reina_no_te_miro_a_ti_4467.m4a	reina	NO TE MIRO A TI. MIRO LA COLA QUE QUEDA
+reina_asi_miraba_mi_madre_y_df8a.m4a	reina	ASÍ MIRABA MI MADRE. Y CONQUISTÓ TRES REINOS
+reina_no_me_des_ideas_amor_d960.m4a	reina	NO ME DES IDEAS, AMOR
+reina_daselo_que_me_da_pena_719d.m4a	reina	DÁSELO, QUE ME DA PENA
+reina_yo_se_lo_daria_cari_e447.m4a	reina	YO SE LO DARÍA, CARI
+reina_ni_se_te_ocurra_amor_e9d8.m4a	reina	NI SE TE OCURRA, AMOR
+reina_dile_que_no_y_ya_1397.m4a	reina	DILE QUE NO Y YA ESTÁ
+reina_me_cae_mal_fulminalo_4c6f.m4a	reina	ME CAE MAL. FULMÍNALO
+reina_a_este_rayo_cari_4dc2.m4a	reina	A ESTE, RAYO, CARI
+reina_al_sotano_y_que_piense_72c2.m4a	reina	AL SÓTANO, Y QUE PIENSE
+reina_encierralo_un_ratito_04ed.m4a	reina	ENCIÉRRALO UN RATITO
+reina_asi_me_gusta_de6d.m4a	reina	ASÍ ME GUSTA
+reina_que_bien_me_escuchas_2078.m4a	reina	QUÉ BIEN ME ESCUCHAS
+reina_ya_no_me_escuchas_6282.m4a	reina	YA NO ME ESCUCHAS
+reina_luego_hablamos_cari_d569.m4a	reina	LUEGO HABLAMOS, CARI
+reina_con_la_venia_7e84.m4a	reina	¡CON LA VENIA!
+reina_lo_quiero_verde_9b4e.m4a	reina	LO QUIERO VERDE
+reina_duermes_en_la_torre_9c81.m4a	reina	DUERMES EN LA TORRE
+reina_falta_mucho_para_la_cena_449c.m4a	reina	¿FALTA MUCHO PARA LA CENA?
+reina_este_trono_es_mas_bajo_5be9.m4a	reina	ESTE TRONO ES MÁS BAJO QUE EL TUYO.
+reina_me_aburro_fulmina_a_alguien_e614.m4a	reina	ME ABURRO. FULMINA A ALGUIEN.
+reina_esa_antorcha_esta_torcida_3926.m4a	reina	ESA ANTORCHA ESTÁ TORCIDA.
+reina_tu_escriba_me_mira_raro_c7e0.m4a	reina	TU ESCRIBA ME MIRA RARO.
+reina_cuanta_gente_y_que_poca_ce95.m4a	reina	CUÁNTA GENTE Y QUÉ POCA ROPA BUENA.
+reina_me_voy_bueno_me_quedo_f941.m4a	reina	ME VOY. BUENO, ME QUEDO UN RATO.
+reina_has_visto_al_visir_yo_f1c8.m4a	reina	¿HAS VISTO AL VISIR? YO TAMPOCO. MALO.
+reina_sientate_recto_que_te_miran_e64a.m4a	reina	SIÉNTATE RECTO, QUE TE MIRAN.
+reina_hoy_vienen_muchos_esqueletos_no_3fa3.m4a	reina	HOY VIENEN MUCHOS ESQUELETOS, ¿NO?
+reina_mi_madre_viene_el_jueves_f49a.m4a	reina	MI MADRE VIENE EL JUEVES. AVISADO ESTÁS.
+reina_ese_bicho_de_la_pared_b4bb.m4a	reina	ESE BICHO DE LA PARED ME CAE BIEN.
+reina_querido_te_estas_ablandando_d4f6.m4a	reina	QUERIDO, TE ESTÁS ABLANDANDO.
+reina_otra_vez_si_luego_se_2b0c.m4a	reina	¿OTRA VEZ SÍ? LUEGO SE ACOSTUMBRAN.
+reina_mi_madre_ya_me_lo_7257.m4a	reina	MI MADRE YA ME LO ADVIRTIÓ: ES BUENO.
+reina_que_generoso_que_asco_f202.m4a	reina	QUÉ GENEROSO. QUÉ ASCO.
+reina_a_mi_nunca_me_concedes_4047.m4a	reina	A MÍ NUNCA ME CONCEDES NADA.
+reina_eso_lo_pagamos_nosotros_lo_38d0.m4a	reina	ESO LO PAGAMOS NOSOTROS, ¿LO SABES?
+reina_anota_escriba_hoy_ha_sonreido_b480.m4a	reina	ANOTA, ESCRIBA: HOY HA SONREÍDO.
+reina_por_menos_fulminaste_a_mi_9504.m4a	reina	POR MENOS FULMINASTE A MI PRIMO.
+reina_el_mal_ya_no_es_16b3.m4a	reina	EL MAL YA NO ES LO QUE ERA.
+reina_muy_bien_y_lo_mio_69be.m4a	reina	MUY BIEN. ¿Y LO MÍO PARA CUÁNDO?
+reina_que_no_se_entere_el_1983.m4a	reina	QUE NO SE ENTERE EL OTRO REINO.
+reina_me_gusta_no_se_por_1c66.m4a	reina	ME GUSTA. NO SÉ POR QUÉ, PERO ME GUSTA.
+reina_un_dia_te_van_a_289a.m4a	reina	UN DÍA TE VAN A PEDIR EL TRONO.
+reina_vaya_hoy_has_desayunado_bien_5d76.m4a	reina	VAYA, HOY HAS DESAYUNADO BIEN.
+reina_concedido_concedido_que_ordinariez_7812.m4a	reina	CONCEDIDO, CONCEDIDO… ¡QUÉ ORDINARIEZ!
+reina_si_yo_fuera_senor_oscuro_11a3.m4a	reina	SI YO FUERA SEÑOR OSCURO… EN FIN.
+reina_te_van_a_perder_el_cd17.m4a	reina	TE VAN A PERDER EL MIEDO, CARIÑO.
+reina_ese_me_caia_bien_raro_5586.m4a	reina	ESE ME CAÍA BIEN. RARO EN MÍ.
+reina_aplaudo_porque_toca_no_por_c99d.m4a	reina	APLAUDO PORQUE TOCA, NO POR GANAS.
+reina_ves_cuando_quieres_eres_un_91b1.m4a	reina	¿VES? CUANDO QUIERES, ERES UN ENCANTO.
+reina_bien_dicho_que_trabaje_757e.m4a	reina	BIEN DICHO. QUE TRABAJE.
+reina_yo_le_habria_dicho_que_a08d.m4a	reina	YO LE HABRÍA DICHO QUE NO MÁS ALTO.
+reina_pobre_en_fin_que_hay_645d.m4a	reina	POBRE. EN FIN, ¿QUÉ HAY DE CENAR?
+reina_no_pues_a_mi_me_bce0.m4a	reina	¿NO? PUES A MÍ ME PARECÍA RAZONABLE.
+reina_asi_me_gusta_firme_y_6d0e.m4a	reina	ASÍ ME GUSTA: FIRME Y ANTIPÁTICO.
+reina_se_ha_ido_sin_hacer_8ef1.m4a	reina	SE HA IDO SIN HACER REVERENCIA.
+reina_ni_que_fueramos_una_beneficencia_62cb.m4a	reina	NI QUE FUÉRAMOS UNA BENEFICENCIA.
+reina_lo_mismo_me_dijiste_de_5463.m4a	reina	LO MISMO ME DIJISTE DE LA BODA.
+reina_ese_vuelve_manana_ya_veras_3e6a.m4a	reina	ESE VUELVE MAÑANA, YA VERÁS.
+reina_tanto_no_cansa_querido_d28b.m4a	reina	TANTO NO CANSA, QUERIDO.
+reina_un_no_elegante_casi_me_a38f.m4a	reina	UN NO ELEGANTE. CASI ME EMOCIONO.
+reina_a_veces_un_no_es_a4de.m4a	reina	A VECES UN NO ES UN REGALO. HOY NO.
+reina_mira_que_carita_ha_puesto_397c.m4a	reina	MIRA QUÉ CARITA HA PUESTO. DELICIOSO.
+reina_eso_que_se_busque_otro_093c.m4a	reina	ESO, QUE SE BUSQUE OTRO SEÑOR OSCURO.
+reina_denegar_es_gratis_me_encanta_9c69.m4a	reina	DENEGAR ES GRATIS. ME ENCANTA.
+reina_que_peticion_mas_vulgar_por_8c12.m4a	reina	QUÉ PETICIÓN MÁS VULGAR, POR FAVOR.
+reina_yo_no_digo_nada_pero_c5f3.m4a	reina	YO NO DIGO NADA, PERO LO HABRÍA DADO.
+reina_otro_disgustado_ya_van_cuarenta_fa62.m4a	reina	OTRO DISGUSTADO. YA VAN CUARENTA.
+reina_has_estado_seco_como_tu_dd73.m4a	reina	HAS ESTADO SECO. COMO TU MADRE.
+reina_no_es_no_lo_aprendio_9fd3.m4a	reina	NO ES NO. LO APRENDIÓ DE MÍ.
+reina_la_alfombra_querido_la_alfombra_34da.m4a	reina	¡LA ALFOMBRA, QUERIDO, LA ALFOMBRA!
+reina_otra_vez_ceniza_en_mi_f089.m4a	reina	OTRA VEZ CENIZA EN MI VESTIDO.
+reina_avisa_antes_que_me_despeinas_e3e7.m4a	reina	AVISA ANTES, QUE ME DESPEINAS.
+reina_ese_no_habia_hecho_nada_63f7.m4a	reina	ESE NO HABÍA HECHO NADA. EN FIN.
+reina_que_mirada_asi_me_enamoraste_593f.m4a	reina	QUÉ MIRADA. ASÍ ME ENAMORASTE.
+reina_era_necesario_si_claro_que_7752.m4a	reina	¿ERA NECESARIO? SÍ, CLARO QUE SÍ.
+reina_luego_no_hay_quien_pague_0d93.m4a	reina	LUEGO NO HAY QUIEN PAGUE IMPUESTOS.
+reina_huele_a_pollo_que_hambre_d542.m4a	reina	HUELE A POLLO. QUÉ HAMBRE ME ENTRA.
+reina_el_tercero_de_hoy_te_98b6.m4a	reina	EL TERCERO DE HOY. TE NOTO TENSO.
+reina_a_ese_le_debia_dinero_5cba.m4a	reina	A ESE LE DEBÍA DINERO. GRACIAS.
+reina_barred_eso_antes_de_la_984e.m4a	reina	BARRED ESO ANTES DE LA CENA.
+reina_con_lo_que_cuesta_criar_9250.m4a	reina	CON LO QUE CUESTA CRIAR UN SÚBDITO.
+reina_menos_rayos_y_mas_dialogo_9724.m4a	reina	MENOS RAYOS Y MÁS DIÁLOGO. ES BROMA.
+reina_me_has_dejado_sorda_del_ffa5.m4a	reina	ME HAS DEJADO SORDA DEL OJO.
+reina_un_dia_te_vas_a_d448.m4a	reina	UN DÍA TE VAS A QUEDAR BIZCO.
+reina_las_botas_estan_bien_me_4548.m4a	reina	LAS BOTAS ESTÁN BIEN. ME LAS QUEDO.
+reina_no_mires_asi_a_mi_bd52.m4a	reina	NO MIRES ASÍ A MI MADRE EL JUEVES.
+reina_te_has_quedado_a_gusto_f47f.m4a	reina	¿TE HAS QUEDADO A GUSTO? PUES YA ESTÁ.
+reina_que_pena_tenia_buena_letra_42b3.m4a	reina	QUÉ PENA. TENÍA BUENA LETRA.
+reina_asi_no_llegamos_al_censo_ff06.m4a	reina	ASÍ NO LLEGAMOS AL CENSO, CARIÑO.
+reina_la_mazmorra_esta_llena_te_c4b8.m4a	reina	LA MAZMORRA ESTÁ LLENA, TE LO DIJE.
+reina_a_ese_ponedle_celda_interior_dfba.m4a	reina	A ESE PONEDLE CELDA INTERIOR.
+reina_otro_inquilino_que_no_paga_a5cc.m4a	reina	OTRO INQUILINO QUE NO PAGA.
+reina_que_le_den_sopa_la_9e5c.m4a	reina	QUE LE DEN SOPA. LA DE AYER.
+reina_llevadlo_despacio_que_lo_vea_6eb9.m4a	reina	LLEVADLO DESPACIO, QUE LO VEA BIEN.
+reina_alli_abajo_hay_mas_gente_f0b4.m4a	reina	ALLÍ ABAJO HAY MÁS GENTE QUE ARRIBA.
+reina_mi_madre_visita_el_jueves_baf2.m4a	reina	MI MADRE VISITA EL JUEVES. JUNTADLOS.
+reina_ni_matas_ni_perdonas_que_1433.m4a	reina	NI MATAS NI PERDONAS. QUÉ TIBIEZA.
+reina_guardia_espalda_recta_al_arrastrar_a6c4.m4a	reina	GUARDIA, ESPALDA RECTA AL ARRASTRAR.
+reina_a_la_sombra_que_aqui_dc1d.m4a	reina	A LA SOMBRA, QUE AQUÍ SOBRA.
+reina_ya_veremos_que_hacemos_con_da45.m4a	reina	YA VEREMOS QUÉ HACEMOS CON ÉL. O NO.
+reina_ese_canta_ponedlo_lejos_de_ace8.m4a	reina	ESE CANTA. PONEDLO LEJOS DE MI TORRE.
+reina_la_llave_no_la_pierdas_4af7.m4a	reina	LA LLAVE NO LA PIERDAS OTRA VEZ.
+reina_un_anito_alli_y_sale_22ec.m4a	reina	UN AÑITO ALLÍ Y SALE HECHO UN SOL.
+reina_que_manera_de_llenar_el_5515.m4a	reina	QUÉ MANERA DE LLENAR EL SÓTANO.
+reina_se_lo_ha_tomado_bien_b4a5.m4a	reina	SE LO HA TOMADO BIEN. SOSPECHOSO.
+reina_habra_que_ampliar_otra_derrama_18bb.m4a	reina	HABRÁ QUE AMPLIAR. OTRA DERRAMA.
+reina_a_pan_y_agua_bueno_d0e5.m4a	reina	A PAN Y AGUA. BUENO, A AGUA.
+reina_no_lo_junteis_con_el_ad19.m4a	reina	NO LO JUNTÉIS CON EL BARDO. ES CRUEL.
+reina_me_da_pena_ya_se_1105.m4a	reina	ME DA PENA. YA SE ME HA PASADO.
+reina_este_me_da_mala_espina_42ae.m4a	reina	ESTE ME DA MALA ESPINA, AMOR
+reina_que_zapatos_lleva_deniegaselo_por_fb3b.m4a	reina	QUÉ ZAPATOS LLEVA. DENIÉGASELO POR LOS ZAPATOS
+reina_a_mi_me_cae_bien_2e79.m4a	reina	A MÍ ME CAE BIEN. NO SÉ POR QUÉ, PERO BIEN
+reina_habla_mucho_yo_lo_mandaria_4780.m4a	reina	HABLA MUCHO. YO LO MANDARÍA ABAJO
+reina_este_viene_a_por_tu_7901.m4a	reina	ESTE VIENE A POR TU TRONO, CARI. SE LE NOTA
+reina_precioso_dale_lo_que_pida_9bb2.m4a	reina	PRECIOSO. DALE LO QUE PIDA, QUE HOY ESTOY DE BUENAS
+reina_mirale_las_manos_este_roba_e692.m4a	reina	MÍRALE LAS MANOS. ESTE ROBA
+reina_me_recuerda_a_mi_primer_9639.m4a	reina	ME RECUERDA A MI PRIMER MARIDO. RAYO
+reina_que_aburrido_siguiente_amor_fff3.m4a	reina	QUÉ ABURRIDO. SIGUIENTE, AMOR
+reina_ese_peinado_es_una_provocacion_4f47.m4a	reina	ESE PEINADO ES UNA PROVOCACIÓN
+reina_un_fantasma_en_mi_salon_f722.m4a	reina	UN FANTASMA EN MI SALÓN. QUÉ VERGÜENZA, AMOR
+reina_ese_es_el_de_ayer_ca2e.m4a	reina	ESE ES EL DE AYER. QUÉ INSISTENTE
+reina_vienen_todos_juntos_para_que_a873.m4a	reina	VIENEN TODOS JUNTOS PARA QUE NO LOS FULMINES. LISTOS
+reina_a_estos_los_mandaba_abajo_c3fc.m4a	reina	A ESTOS LOS MANDABA ABAJO A TODOS, CARI
+reina_los_orcos_huelen_a_guerra_7f9c.m4a	reina	LOS ORCOS HUELEN A GUERRA, CARI
+reina_este_orco_me_ha_guinado_8f89.m4a	reina	ESTE ORCO ME HA GUIÑADO UN OJO
+reina_no_le_veo_la_cara_6873.m4a	reina	NO LE VEO LA CARA. BUENO, SÍ: ES TODO CARA
+reina_este_necesita_comer_amor_318f.m4a	reina	ESTE NECESITA COMER, AMOR
+reina_que_no_toque_la_alfombra_937b.m4a	reina	QUE NO TOQUE LA ALFOMBRA, QUE SE LE CAEN COSAS
+reina_este_ya_viene_enterrado_de_457d.m4a	reina	ESTE YA VIENE ENTERRADO DE CASA
+reina_los_goblins_siempre_piden_algo_8eec.m4a	reina	LOS GOBLINS SIEMPRE PIDEN ALGO MÁS. VIGÍLALO
+reina_este_es_primo_de_tu_a91d.m4a	reina	ESTE ES PRIMO DE TU ESCRIBA. NO TE FÍES
+reina_no_cabe_por_la_puerta_a618.m4a	reina	NO CABE POR LA PUERTA Y AUN ASÍ PIDE
+reina_que_grandote_me_lo_quedo_806f.m4a	reina	QUÉ GRANDOTE. ME LO QUEDO DE MUEBLE
+reina_los_elfos_se_creen_mas_a844.m4a	reina	LOS ELFOS SE CREEN MÁS GUAPOS QUE TÚ. NI CASO
+reina_este_canta_lo_se_no_3664.m4a	reina	ESTE CANTA. LO SÉ. NO LE DEJES
+reina_habla_con_la_barba_amor_bdbe.m4a	reina	HABLA CON LA BARBA, AMOR. NO SE LE ENTIENDE
+reina_este_trae_oro_en_los_2273.m4a	reina	ESTE TRAE ORO EN LOS BOLSILLOS. ME LO HUELO
+reina_que_mono_no_le_veo_9400.m4a	reina	QUÉ MONO. NO LE VEO DESDE AQUÍ, PERO QUÉ MONO
+reina_este_ya_ha_desayunado_dos_2865.m4a	reina	ESTE YA HA DESAYUNADO DOS VECES
+goblin_mi_senor_estamos_en_guerra_502a.m4a	goblin	Mi señor, estamos en guerra con el reino vecino. Se gana con soldados contentos, la paga al día y los aliados: los enanos traen armas, los trolls puentes y los medianos el rancho. Lo que pidan los soldados y los aliados, concedido. A los desertores y a los espías, ni caso.
+goblin_mi_senor_a_los_soldados_0060.m4a	goblin	Mi señor, a los soldados y a los aliados, lo que pidan. Estamos en guerra
+goblin_mi_senor_los_enanos_traen_795e.m4a	goblin	Mi señor, los enanos traen armas y los trolls puentes. Concededles algo
+goblin_mi_senor_a_los_espias_1afd.m4a	goblin	Mi señor, a los espías, mazmorra. Se les ve el bigote postizo
+goblin_mi_senor_un_formulario_nuevo_b647.m4a	goblin	Mi señor, ¡un formulario nuevo! El 4-Z bis, para respirar en la sala. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_b5d1.m4a	goblin	Mi señor, ¡un formulario nuevo! El 27-B, para quejarse de las quejas. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_7fd5.m4a	goblin	Mi señor, ¡un formulario nuevo! El 0-0, para solicitar un formulario. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_a6ab.m4a	goblin	Mi señor, ¡un formulario nuevo! El 13-Ñ, para estornudar en presencia del trono. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_25f2.m4a	goblin	Mi señor, ¡un formulario nuevo! El 88-Q, para pedir perdón por pedir permiso. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_4184.m4a	goblin	Mi señor, ¡un formulario nuevo! El 5-X triplicado, para tener sombra en horario de audiencias. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_972a.m4a	goblin	Mi señor, ¡un formulario nuevo! El 12-Bis-Bis, para mirar al techo sin motivo. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_e88d.m4a	goblin	Mi señor, ¡un formulario nuevo! El 71-K, para declarar que no se tiene nada que declarar. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_0f2c.m4a	goblin	Mi señor, ¡un formulario nuevo! El 3-Ω, para existir los martes. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_c9eb.m4a	goblin	Mi señor, ¡un formulario nuevo! El 40-F, para devolver un sí que no se quería. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_0646.m4a	goblin	Mi señor, ¡un formulario nuevo! El 9-Y, para esperar en la cola de esperar. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_9aa5.m4a	goblin	Mi señor, ¡un formulario nuevo! El 66-M, para renunciar a renunciar. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_4d1f.m4a	goblin	Mi señor, ¡un formulario nuevo! El 2-P, para tener un pariente sospechoso. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_f2a2.m4a	goblin	Mi señor, ¡un formulario nuevo! El 101-A, para ser fulminado con preaviso. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_8490.m4a	goblin	Mi señor, ¡un formulario nuevo! El 17-L, para llevar sombrero en la mazmorra. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_8a8a.m4a	goblin	Mi señor, ¡un formulario nuevo! El 55-H, para pensar en voz alta. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_9a06.m4a	goblin	Mi señor, ¡un formulario nuevo! El 8-G, para que un fantasma cambie de domicilio. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_ddf0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 30-C, para pedir prestada una vaca a un muerto. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_3ad0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 14-T, para hacer cola para entrar en la cola. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_3302.m4a	goblin	Mi señor, ¡un formulario nuevo! El 62-R, para rellenar el formulario 62-R. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_253f.m4a	goblin	Mi señor, ¡un formulario nuevo! El 7-W, para llorar con permiso. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_4f75.m4a	goblin	Mi señor, ¡un formulario nuevo! El 19-S, para saludar al verdugo sin segundas. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_5e14.m4a	goblin	Mi señor, ¡un formulario nuevo! El 44-D, para que la Reina no se entere. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_8f14.m4a	goblin	Mi señor, ¡un formulario nuevo! El 99-Z, para abrir el formulario 98-Z. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_e5b0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 21-V, para tener frío en la torre. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_3f5b.m4a	goblin	Mi señor, ¡un formulario nuevo! El 36-J, para tropezar en la alfombra real. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_c74e.m4a	goblin	Mi señor, ¡un formulario nuevo! El 50-N, para cambiar de raza por motivos laborales. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_8ffa.m4a	goblin	Mi señor, ¡un formulario nuevo! El 11-E, para solicitar un apellido más malvado. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_7559.m4a	goblin	Mi señor, ¡un formulario nuevo! El 73-U, para dormir en la cola. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_66b9.m4a	goblin	Mi señor, ¡un formulario nuevo! El 6-I, para pedir que se lea en voz baja. Lo guardo en el álbum
+goblin_mi_senor_los_ojos_estan_cb33.m4a	goblin	Mi señor, los ojos están en garantía. Que vaya el verdugo
+goblin_mi_senor_hoy_los_rayos_eae8.m4a	goblin	Mi señor, hoy los rayos vienen flojos. Llamo al verdugo
+goblin_mi_senor_se_os_ha_1e0e.m4a	goblin	Mi señor, se os ha fundido un ojo. Tengo el formulario de reparación
+goblin_mi_senor_se_los_llevan_4129.m4a	goblin	Mi señor, se los llevan atados con un lazo
+goblin_mi_senor_celdas_libres_las_5d14.m4a	goblin	Mi señor, celdas libres. Las ventilo
+goblin_mi_senor_la_mazmorra_respira_df70.m4a	goblin	Mi señor, la mazmorra respira. Por fin
+goblin_mi_senor_queda_mucho_633f.m4a	goblin	Mi señor, ¿queda mucho?
+goblin_mi_senor_cuantos_quedan_pregunto_fb72.m4a	goblin	Mi señor, ¿cuántos quedan? Pregunto por la cena
+goblin_mi_senor_se_me_cierran_3dc3.m4a	goblin	Mi señor, se me cierran los ojos. Bueno, el tintero

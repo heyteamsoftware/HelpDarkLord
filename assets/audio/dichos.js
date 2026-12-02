@@ -6870,6 +6870,968 @@ const DICHOS = {
    "a": "assets/audio/goblin_atencion_atencion_edicto_del_dia_f3c3.m4a",
    "ms": 3065,
    "boca": "10111011110000001111001110000000000000000000001111011110111100"
+  },
+  "Mi señor, estamos en guerra con el reino vecino. Se gana con soldados contentos, la paga al día y los aliados: los enanos traen armas, los trolls puentes y los medianos el rancho. Lo que pidan los soldados y los aliados, concedido. A los desertores y a los espías, ni caso.": {
+   "a": "assets/audio/goblin_mi_senor_estamos_en_guerra_502a.m4a",
+   "ms": 17322,
+   "boca": "11110111101000001110111101111011101111011110101101000000000000000000000000111101011110111100111011101000000011101111011110111101111000000011110111101011110101100000000001111011110011110111101111011110111100001000000000000000000000011011110111101111011110111101101000000001101111010000000000000000000000111101111011110111101101111000000111011110100"
+  },
+  "Mi señor, a los soldados y a los aliados, lo que pidan. Estamos en guerra": {
+   "a": "assets/audio/goblin_mi_senor_a_los_soldados_0060.m4a",
+   "ms": 4992,
+   "boca": "1111011110100000111101111011110111101111010000000111100111100000000000000000000001110111101111011100"
+  },
+  "Mi señor, los enanos traen armas y los trolls puentes. Concededles algo": {
+   "a": "assets/audio/goblin_mi_senor_los_enanos_traen_795e.m4a",
+   "ms": 4946,
+   "boca": "111101111010000001111011110011110111101111001111001110000000000000000000000000001110111101111010100"
+  },
+  "Mi señor, a los espías, mazmorra. Se les ve el bigote postizo": {
+   "a": "assets/audio/goblin_mi_senor_a_los_espias_1afd.m4a",
+   "ms": 4737,
+   "boca": "11110111101000001111011011110000000111011110000000000000000000000001111011110111101101100100100"
+  },
+  "Mi señor, ¡un formulario nuevo! El 4-Z bis, para respirar en la sala. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_b647.m4a",
+   "ms": 7129,
+   "boca": "11110111101000000111011110111101111000000000000000000000111011011101111011000000001111010111101110111000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 27-B, para quejarse de las quejas. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_b5d1.m4a",
+   "ms": 7338,
+   "boca": "111101111010000001110111101111011110000000000000000000001111010111101100111000000011101011110111100100100000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 0-0, para solicitar un formulario. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_7fd5.m4a",
+   "ms": 7175,
+   "boca": "111101111010000001110111101111011110000000000000000000001110011110011110000001111011101111010111101100000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 13-Ñ, para estornudar en presencia del trono. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_a6ab.m4a",
+   "ms": 7477,
+   "boca": "111101111010000001110111101111011110000000000000000000001111010111100000000001111011110111101111010111101110000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 88-Q, para pedir perdón por pedir permiso. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_25f2.m4a",
+   "ms": 7732,
+   "boca": "11110111101000000111011110111101111000000000000000000000111101111011110001110000011110111101111001101111011000000000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 5-X triplicado, para tener sombra en horario de audiencias. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_4184.m4a",
+   "ms": 8359,
+   "boca": "111101111010000011110111101111011110000000000000000000001110111101001101101101101111000000001110111101111011110111011110100110000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 12-Bis-Bis, para mirar al techo sin motivo. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_972a.m4a",
+   "ms": 7361,
+   "boca": "1111011110100000111101111011110111100000000000000000000011110111101110011100000001111011110110111101111001000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 71-K, para declarar que no se tiene nada que declarar. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_e88d.m4a",
+   "ms": 8197,
+   "boca": "11110111101000001111011110111101111000000000000000000000111100111101111010111000000011110011110001111010111101110111001111000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 3-Ω, para existir los martes. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_0f2c.m4a",
+   "ms": 7012,
+   "boca": "111101111010000001110111101111011110000000000000000000001110111011110000000011110110011110111100000000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 40-F, para devolver un sí que no se quería. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_c9eb.m4a",
+   "ms": 7407,
+   "boca": "11110111101000000111011110111101111000000000000000000000111011110111001100000001111011110111100111101011110000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 9-Y, para esperar en la cola de esperar. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_0646.m4a",
+   "ms": 7059,
+   "boca": "1111011110100000111101111011110111100000000000000000000011110111100000000111100111101110111101001111000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 66-M, para renunciar a renunciar. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_9aa5.m4a",
+   "ms": 7384,
+   "boca": "1111011110100000011101111011110111100000000000000000000011110111101111011110110000000111101110111101100011000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 2-P, para tener un pariente sospechoso. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_4d1f.m4a",
+   "ms": 7268,
+   "boca": "11110111101000001111011110111101111000000000000000000000111101101111000000011101111011110101111010011101000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 101-A, para ser fulminado con preaviso. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_f2a2.m4a",
+   "ms": 7454,
+   "boca": "111101111010000001110111101111011110000000000000000000001110111101111011000000011110110111101110111101110000000000000000000000000011110111101111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 17-L, para llevar sombrero en la mazmorra. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_8490.m4a",
+   "ms": 7454,
+   "boca": "111101111010000011110111101111011110000000000000000000001111011110110111100000000111101111011110101111000101000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 55-H, para pensar en voz alta. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_8a8a.m4a",
+   "ms": 7570,
+   "boca": "11110111101000000111011110111101111000000000000000000000111011011110011101111001110000000111101111011110111001000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 8-G, para que un fantasma cambie de domicilio. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_9a06.m4a",
+   "ms": 7593,
+   "boca": "11110111101000000111011110111101111000000000000000000000111101100001110000001111011101111011110111101111000100100000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 30-C, para pedir prestada una vaca a un muerto. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_ddf0.m4a",
+   "ms": 7663,
+   "boca": "1111011110100000011101111011110111100000000000000000000011101111010011100000001111011101101111011110011100010001000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 14-T, para hacer cola para entrar en la cola. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_3ad0.m4a",
+   "ms": 7546,
+   "boca": "1111011110100000011101111011110111100000000000000000000011101111001101110000000011110110011101111011110110111100000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 62-R, para rellenar el formulario 62-R. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_3302.m4a",
+   "ms": 8429,
+   "boca": "1111011110100000011101111011110111100000000000000000000011110111101111011110110000000011110111101101111011110111100111101001000000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 7-W, para llorar con permiso. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_253f.m4a",
+   "ms": 7175,
+   "boca": "111101111010000001110111101111011110000000000000000000001111010110111101111000000011110111101101101000000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 19-S, para saludar al verdugo sin segundas. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_4f75.m4a",
+   "ms": 7732,
+   "boca": "11110111101000000111011110111101111000000000000000000000111100111101111011000000011110111101111001111010010100000000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 44-D, para que la Reina no se entere. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_5e14.m4a",
+   "ms": 7546,
+   "boca": "1111011110100000011101111011110111100000000000000000000011101111011011011000110000001111011110111101111010010000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 99-Z, para abrir el formulario 98-Z. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_8f14.m4a",
+   "ms": 8429,
+   "boca": "1111011110100000111101111011110111100000000000000000000011110111101111010001111010000011110111100111101111011110111101110001001000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 21-V, para tener frío en la torre. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_e5b0.m4a",
+   "ms": 7221,
+   "boca": "1111011110100000011101111011110111100000000000000000000011110101111000111100000001111011110111101101100000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 36-J, para tropezar en la alfombra real. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_3f5b.m4a",
+   "ms": 7756,
+   "boca": "111101111010000011110111101111011110000000000000000000001111011110111100000111100000001110111101111011011110111100000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 50-N, para cambiar de raza por motivos laborales. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_c74e.m4a",
+   "ms": 7918,
+   "boca": "111101111010000001110111101111011110000000000000000000001110110111101111000000001111011110111100101111011110111101000000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 11-E, para solicitar un apellido más malvado. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_8ffa.m4a",
+   "ms": 7430,
+   "boca": "11110111101000001111011110111101111000000000000000000000111100111100000000111101111011110111101111001111000000000000000000000000001111011110111100000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 73-U, para dormir en la cola. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_7559.m4a",
+   "ms": 7059,
+   "boca": "1111011110100000011101111011110111100000000000000000000011110111101111011110000001111011110111101101000000000000000000000001111011110111000000"
+  },
+  "Mi señor, ¡un formulario nuevo! El 6-I, para pedir que se lea en voz baja. Lo guardo en el álbum": {
+   "a": "assets/audio/goblin_mi_senor_un_formulario_nuevo_66b9.m4a",
+   "ms": 7198,
+   "boca": "111101111010000011110111101111011110000000000000000000001111011101100000001110111100111101111011011100100000000000000000000000111101111011100000"
+  },
+  "Mi señor, los ojos están en garantía. Que vaya el verdugo": {
+   "a": "assets/audio/goblin_mi_senor_los_ojos_estan_cb33.m4a",
+   "ms": 4087,
+   "boca": "1111011110100000011110011110011110111101111000000000000000000000011110111101111000"
+  },
+  "Mi señor, hoy los rayos vienen flojos. Llamo al verdugo": {
+   "a": "assets/audio/goblin_mi_senor_hoy_los_rayos_eae8.m4a",
+   "ms": 4087,
+   "boca": "1111011110100000111101111011001111000110011000000000000000000000000111101111011100"
+  },
+  "Mi señor, se os ha fundido un ojo. Tengo el formulario de reparación": {
+   "a": "assets/audio/goblin_mi_senor_se_os_ha_1e0e.m4a",
+   "ms": 4458,
+   "boca": "111101111010000000111101011110111100010000000000000000000000111101011110111101111010011000"
+  },
+  "Mi señor, se los llevan atados con un lazo": {
+   "a": "assets/audio/goblin_mi_senor_se_los_llevan_4129.m4a",
+   "ms": 2368,
+   "boca": "111101111010000000111101111011110110111101100100"
+  },
+  "Mi señor, celdas libres. Las ventilo": {
+   "a": "assets/audio/goblin_mi_senor_celdas_libres_las_5d14.m4a",
+   "ms": 3228,
+   "boca": "11110111101000000011110111101100000000000000000000001111011011110"
+  },
+  "Mi señor, la mazmorra respira. Por fin": {
+   "a": "assets/audio/goblin_mi_senor_la_mazmorra_respira_df70.m4a",
+   "ms": 3297,
+   "boca": "111101111010000001111001111011100111100000000000000000000011001110"
+  },
+  "Mi señor, ¿queda mucho?": {
+   "a": "assets/audio/goblin_mi_senor_queda_mucho_633f.m4a",
+   "ms": 1440,
+   "boca": "11110111101000000111101111010"
+  },
+  "Mi señor, ¿cuántos quedan? Pregunto por la cena": {
+   "a": "assets/audio/goblin_mi_senor_cuantos_quedan_pregunto_fb72.m4a",
+   "ms": 3437,
+   "boca": "111101111010000001111010111100000000000000000000011110111011110110000"
+  },
+  "Mi señor, se me cierran los ojos. Bueno, el tintero": {
+   "a": "assets/audio/goblin_mi_senor_se_me_cierran_3dc3.m4a",
+   "ms": 4226,
+   "boca": "1111011110100000001111011110111101011000000000000000000000000011110000000110111101100"
+  }
+ },
+ "reina": {
+  "YO NO PIENSO TOCARLO, CARI": {
+   "a": "assets/audio/reina_yo_no_pienso_tocarlo_cari_72c1.m4a",
+   "ms": 1811,
+   "boca": "1111010011110110101110111000001111000"
+  },
+  "PUES EL MÍO ES COMODÍSIMO, CARI": {
+   "a": "assets/audio/reina_pues_el_mio_es_comodisimo_8c35.m4a",
+   "ms": 2183,
+   "boca": "11110111101111010011110111101111000011110110"
+  },
+  "CENARÁS CUANDO ACABES CON TODOS, AMOR": {
+   "a": "assets/audio/reina_cenaras_cuando_acabes_con_todos_fa80.m4a",
+   "ms": 2531,
+   "boca": "011110111001111011011110101110011110000001111011000"
+  },
+  "TE DIJE QUE CONQUISTARAS UNO MÁS PEQUEÑO": {
+   "a": "assets/audio/reina_te_dije_que_conquistaras_uno_93ff.m4a",
+   "ms": 2322,
+   "boca": "11110011011110101000111100111101110011011110100"
+  },
+  "EN LA TINTORERÍA, CARI. TENÍA SANGRE": {
+   "a": "assets/audio/reina_en_la_tintoreria_cari_tenia_1210.m4a",
+   "ms": 3669,
+   "boca": "11110011110111101110000001111010000000000000000000000001111011101111011100"
+  },
+  "PUES QUÍTATELO, AMOR. AH, NO, QUE NO SALE": {
+   "a": "assets/audio/reina_pues_quitatelo_amor_ah_no_e8a9.m4a",
+   "ms": 4110,
+   "boca": "11110011011011110000111101100000000000000000000000001110001111010000011110111100000"
+  },
+  "DESCANSARÁS CUANDO SEAS UN ESPECTRO, CARI": {
+   "a": "assets/audio/reina_descansaras_cuando_seas_un_espectro_9a28.m4a",
+   "ms": 2902,
+   "boca": "01110011100111100011110100111100111100011001110000011110000"
+  },
+  "LO PROMETISTE EN LA BODA, CARI": {
+   "a": "assets/audio/reina_lo_prometiste_en_la_boda_3245.m4a",
+   "ms": 2043,
+   "boca": "11110111101110011110111101110000001111010"
+  },
+  "TE MIRO COMO ME DA LA GANA, CARI": {
+   "a": "assets/audio/reina_te_miro_como_me_da_788b.m4a",
+   "ms": 1950,
+   "boca": "1111011001111011110110111100000011110100"
+  },
+  "NO TE MIRO A TI. MIRO LA COLA QUE QUEDA": {
+   "a": "assets/audio/reina_no_te_miro_a_ti_4467.m4a",
+   "ms": 3506,
+   "boca": "11110111101111001110000000000000000000000001111011110011110010011110000"
+  },
+  "ASÍ MIRABA MI MADRE. Y CONQUISTÓ TRES REINOS": {
+   "a": "assets/audio/reina_asi_miraba_mi_madre_y_df8a.m4a",
+   "ms": 3924,
+   "boca": "1110111101111011110110101000000000000000000000000110111011001101110111100000000"
+  },
+  "NO ME DES IDEAS, AMOR": {
+   "a": "assets/audio/reina_no_me_des_ideas_amor_d960.m4a",
+   "ms": 1625,
+   "boca": "111101111010111101100000111101000"
+  },
+  "DÁSELO, QUE ME DA PENA": {
+   "a": "assets/audio/reina_daselo_que_me_da_pena_719d.m4a",
+   "ms": 1532,
+   "boca": "1111011110100001111011101110000"
+  },
+  "YO SE LO DARÍA, CARI": {
+   "a": "assets/audio/reina_yo_se_lo_daria_cari_e447.m4a",
+   "ms": 1509,
+   "boca": "0011110111101111010000011110100"
+  },
+  "NI SE TE OCURRA, AMOR": {
+   "a": "assets/audio/reina_ni_se_te_ocurra_amor_e9d8.m4a",
+   "ms": 1602,
+   "boca": "111101101110011110100011110111000"
+  },
+  "DILE QUE NO Y YA ESTÁ": {
+   "a": "assets/audio/reina_dile_que_no_y_ya_1397.m4a",
+   "ms": 1440,
+   "boca": "11110110111101111011100011100"
+  },
+  "ME CAE MAL. FULMÍNALO": {
+   "a": "assets/audio/reina_me_cae_mal_fulminalo_4c6f.m4a",
+   "ms": 2694,
+   "boca": "111101111011110100000000000000000000000001111011110110"
+  },
+  "A ESTE, RAYO, CARI": {
+   "a": "assets/audio/reina_a_este_rayo_cari_4dc2.m4a",
+   "ms": 1695,
+   "boca": "1111000111000111101111000011110110"
+  },
+  "AL SÓTANO, Y QUE PIENSE": {
+   "a": "assets/audio/reina_al_sotano_y_que_piense_72c2.m4a",
+   "ms": 1695,
+   "boca": "1111011011110000011011011110101110"
+  },
+  "ENCIÉRRALO UN RATITO": {
+   "a": "assets/audio/reina_encierralo_un_ratito_04ed.m4a",
+   "ms": 1347,
+   "boca": "111000111101111011101100100"
+  },
+  "ASÍ ME GUSTA": {
+   "a": "assets/audio/reina_asi_me_gusta_de6d.m4a",
+   "ms": 929,
+   "boca": "1110111100110001100"
+  },
+  "QUÉ BIEN ME ESCUCHAS": {
+   "a": "assets/audio/reina_que_bien_me_escuchas_2078.m4a",
+   "ms": 1184,
+   "boca": "111101111011001101111000"
+  },
+  "YA NO ME ESCUCHAS": {
+   "a": "assets/audio/reina_ya_no_me_escuchas_6282.m4a",
+   "ms": 1161,
+   "boca": "111101111011011101110000"
+  },
+  "LUEGO HABLAMOS, CARI": {
+   "a": "assets/audio/reina_luego_hablamos_cari_d569.m4a",
+   "ms": 1509,
+   "boca": "1111001110111101000000011110000"
+  },
+  "¡CON LA VENIA!": {
+   "a": "assets/audio/reina_con_la_venia_7e84.m4a",
+   "ms": 743,
+   "boca": "111101111011100"
+  },
+  "LO QUIERO VERDE": {
+   "a": "assets/audio/reina_lo_quiero_verde_9b4e.m4a",
+   "ms": 952,
+   "boca": "11110011110111011000"
+  },
+  "DUERMES EN LA TORRE": {
+   "a": "assets/audio/reina_duermes_en_la_torre_9c81.m4a",
+   "ms": 1161,
+   "boca": "111101111011110011110100"
+  },
+  "¿FALTA MUCHO PARA LA CENA?": {
+   "a": "assets/audio/reina_falta_mucho_para_la_cena_449c.m4a",
+   "ms": 1393,
+   "boca": "0111011110001111011100111100"
+  },
+  "ESTE TRONO ES MÁS BAJO QUE EL TUYO.": {
+   "a": "assets/audio/reina_este_trono_es_mas_bajo_5be9.m4a",
+   "ms": 2183,
+   "boca": "11100100111101110111101110110111001111000000"
+  },
+  "ME ABURRO. FULMINA A ALGUIEN.": {
+   "a": "assets/audio/reina_me_aburro_fulmina_a_alguien_e614.m4a",
+   "ms": 3019,
+   "boca": "1111001111010000000000000000000000000001111011110111100111100"
+  },
+  "ESA ANTORCHA ESTÁ TORCIDA.": {
+   "a": "assets/audio/reina_esa_antorcha_esta_torcida_3926.m4a",
+   "ms": 1742,
+   "boca": "11101111011110011100110111001111000"
+  },
+  "TU ESCRIBA ME MIRA RARO.": {
+   "a": "assets/audio/reina_tu_escriba_me_mira_raro_c7e0.m4a",
+   "ms": 1486,
+   "boca": "111100011101111011110111100000"
+  },
+  "CUÁNTA GENTE Y QUÉ POCA ROPA BUENA.": {
+   "a": "assets/audio/reina_cuanta_gente_y_que_poca_ce95.m4a",
+   "ms": 1974,
+   "boca": "1111011011110111101101101111001111010000"
+  },
+  "ME VOY. BUENO, ME QUEDO UN RATO.": {
+   "a": "assets/audio/reina_me_voy_bueno_me_quedo_f941.m4a",
+   "ms": 3181,
+   "boca": "1111011110000000000000000000000000111101100111001111011110001100"
+  },
+  "¿HAS VISTO AL VISIR? YO TAMPOCO. MALO.": {
+   "a": "assets/audio/reina_has_visto_al_visir_yo_f1c8.m4a",
+   "ms": 4644,
+   "boca": "111011100111101101110000000000000000000000001111011110011100000000000000000000000011110111100"
+  },
+  "SIÉNTATE RECTO, QUE TE MIRAN.": {
+   "a": "assets/audio/reina_sientate_recto_que_te_miran_e64a.m4a",
+   "ms": 1950,
+   "boca": "0011110110111100001100000111101111010000"
+  },
+  "HOY VIENEN MUCHOS ESQUELETOS, ¿NO?": {
+   "a": "assets/audio/reina_hoy_vienen_muchos_esqueletos_no_3fa3.m4a",
+   "ms": 2067,
+   "boca": "111101111011110111101001111000100000011110"
+  },
+  "MI MADRE VIENE EL JUEVES. AVISADO ESTÁS.": {
+   "a": "assets/audio/reina_mi_madre_viene_el_jueves_f49a.m4a",
+   "ms": 3785,
+   "boca": "1111011110111101110011110000000000000000000000000000001111011110111001110000"
+  },
+  "ESE BICHO DE LA PARED ME CAE BIEN.": {
+   "a": "assets/audio/reina_ese_bicho_de_la_pared_b4bb.m4a",
+   "ms": 1950,
+   "boca": "1111011101111011011110111101111011100000"
+  },
+  "QUERIDO, TE ESTÁS ABLANDANDO.": {
+   "a": "assets/audio/reina_querido_te_estas_ablandando_d4f6.m4a",
+   "ms": 1834,
+   "boca": "1111011000001111001101111011011000000"
+  },
+  "¿OTRA VEZ SÍ? LUEGO SE ACOSTUMBRAN.": {
+   "a": "assets/audio/reina_otra_vez_si_luego_se_2b0c.m4a",
+   "ms": 3274,
+   "boca": "110111101001111000000000000000000000001111001111010110011110111100"
+  },
+  "MI MADRE YA ME LO ADVIRTIÓ: ES BUENO.": {
+   "a": "assets/audio/reina_mi_madre_ya_me_lo_7257.m4a",
+   "ms": 2322,
+   "boca": "11110111101111011110101100011100000110011100000"
+  },
+  "QUÉ GENEROSO. QUÉ ASCO.": {
+   "a": "assets/audio/reina_que_generoso_que_asco_f202.m4a",
+   "ms": 2531,
+   "boca": "111011110110110000000000000000000000000011110001100"
+  },
+  "A MÍ NUNCA ME CONCEDES NADA.": {
+   "a": "assets/audio/reina_a_mi_nunca_me_concedes_4047.m4a",
+   "ms": 1625,
+   "boca": "111101110111101110111101111001100"
+  },
+  "ESO LO PAGAMOS NOSOTROS, ¿LO SABES?": {
+   "a": "assets/audio/reina_eso_lo_pagamos_nosotros_lo_38d0.m4a",
+   "ms": 2322,
+   "boca": "11110111011110111101001101110000001101111010000"
+  },
+  "ANOTA, ESCRIBA: HOY HA SONREÍDO.": {
+   "a": "assets/audio/reina_anota_escriba_hoy_ha_sonreido_b480.m4a",
+   "ms": 2461,
+   "boca": "11110101110001110011110110001111011110111101101000"
+  },
+  "POR MENOS FULMINASTE A MI PRIMO.": {
+   "a": "assets/audio/reina_por_menos_fulminaste_a_mi_9504.m4a",
+   "ms": 1834,
+   "boca": "1111011110011110111100011110011101000"
+  },
+  "EL MAL YA NO ES LO QUE ERA.": {
+   "a": "assets/audio/reina_el_mal_ya_no_es_16b3.m4a",
+   "ms": 1532,
+   "boca": "1111011110111101111010111101100"
+  },
+  "MUY BIEN. ¿Y LO MÍO PARA CUÁNDO?": {
+   "a": "assets/audio/reina_muy_bien_y_lo_mio_69be.m4a",
+   "ms": 2926,
+   "boca": "11110111100000000000000000000000001111011110101111011110110"
+  },
+  "QUE NO SE ENTERE EL OTRO REINO.": {
+   "a": "assets/audio/reina_que_no_se_entere_el_1983.m4a",
+   "ms": 1718,
+   "boca": "11110111101011110111100111101100000"
+  },
+  "ME GUSTA. NO SÉ POR QUÉ, PERO ME GUSTA.": {
+   "a": "assets/audio/reina_me_gusta_no_se_por_1c66.m4a",
+   "ms": 3715,
+   "boca": "111101110011000000000000000000000000001111011011100111000011110111101001100"
+  },
+  "UN DÍA TE VAN A PEDIR EL TRONO.": {
+   "a": "assets/audio/reina_un_dia_te_van_a_289a.m4a",
+   "ms": 1718,
+   "boca": "11110111011110111101111011011100000"
+  },
+  "VAYA, HOY HAS DESAYUNADO BIEN.": {
+   "a": "assets/audio/reina_vaya_hoy_has_desayunado_bien_5d76.m4a",
+   "ms": 1997,
+   "boca": "1111011100011110100111101111011110100000"
+  },
+  "CONCEDIDO, CONCEDIDO… ¡QUÉ ORDINARIEZ!": {
+   "a": "assets/audio/reina_concedido_concedido_que_ordinariez_7812.m4a",
+   "ms": 3576,
+   "boca": "111001111011100001110111101111000000000000000000000000111101111011110000"
+  },
+  "SI YO FUERA SEÑOR OSCURO… EN FIN.": {
+   "a": "assets/audio/reina_si_yo_fuera_senor_oscuro_11a3.m4a",
+   "ms": 3437,
+   "boca": "011110100111101111011110001111000000000000000000000000011110011110000"
+  },
+  "TE VAN A PERDER EL MIEDO, CARIÑO.": {
+   "a": "assets/audio/reina_te_van_a_perder_el_cd17.m4a",
+   "ms": 1974,
+   "boca": "1111011001111011110111011000001111011110"
+  },
+  "ESE ME CAÍA BIEN. RARO EN MÍ.": {
+   "a": "assets/audio/reina_ese_me_caia_bien_raro_5586.m4a",
+   "ms": 3019,
+   "boca": "1110111100111101111010000000000000000000000000111101111011110"
+  },
+  "APLAUDO PORQUE TOCA, NO POR GANAS.": {
+   "a": "assets/audio/reina_aplaudo_porque_toca_no_por_c99d.m4a",
+   "ms": 2299,
+   "boca": "1101111011011101101100100001111011110110000000"
+  },
+  "¿VES? CUANDO QUIERES, ERES UN ENCANTO.": {
+   "a": "assets/audio/reina_ves_cuando_quieres_eres_un_91b1.m4a",
+   "ms": 3553,
+   "boca": "011110000000000000000000000000011110101111010000011110111101110111001000"
+  },
+  "BIEN DICHO. QUE TRABAJE.": {
+   "a": "assets/audio/reina_bien_dicho_que_trabaje_757e.m4a",
+   "ms": 2601,
+   "boca": "11110111100111000000000000000000000000110111100011000"
+  },
+  "YO LE HABRÍA DICHO QUE NO MÁS ALTO.": {
+   "a": "assets/audio/reina_yo_le_habria_dicho_que_a08d.m4a",
+   "ms": 1950,
+   "boca": "1111011110111101101110111101110111001000"
+  },
+  "POBRE. EN FIN, ¿QUÉ HAY DE CENAR?": {
+   "a": "assets/audio/reina_pobre_en_fin_que_hay_645d.m4a",
+   "ms": 3112,
+   "boca": "111101100000000000000000000000111100111100000111100110111100000"
+  },
+  "¿NO? PUES A MÍ ME PARECÍA RAZONABLE.": {
+   "a": "assets/audio/reina_no_pues_a_mi_me_bce0.m4a",
+   "ms": 3344,
+   "boca": "1111000000000000000000000000001111011110101111001111011011110000000"
+  },
+  "ASÍ ME GUSTA: FIRME Y ANTIPÁTICO.": {
+   "a": "assets/audio/reina_asi_me_gusta_firme_y_6d0e.m4a",
+   "ms": 2322,
+   "boca": "11110111101100111000001111011110101011101001100"
+  },
+  "SE HA IDO SIN HACER REVERENCIA.": {
+   "a": "assets/audio/reina_se_ha_ido_sin_hacer_8ef1.m4a",
+   "ms": 1834,
+   "boca": "0111101111010111100111101111010001110"
+  },
+  "NI QUE FUÉRAMOS UNA BENEFICENCIA.": {
+   "a": "assets/audio/reina_ni_que_fueramos_una_beneficencia_62cb.m4a",
+   "ms": 2020,
+   "boca": "11110110011110110111101110010011100010000"
+  },
+  "LO MISMO ME DIJISTE DE LA BODA.": {
+   "a": "assets/audio/reina_lo_mismo_me_dijiste_de_5463.m4a",
+   "ms": 1788,
+   "boca": "111101100111101001110111101111001100"
+  },
+  "ESE VUELVE MAÑANA, YA VERÁS.": {
+   "a": "assets/audio/reina_ese_vuelve_manana_ya_veras_3e6a.m4a",
+   "ms": 1997,
+   "boca": "1100111101111011110111100001111011110000"
+  },
+  "TANTO NO CANSA, QUERIDO.": {
+   "a": "assets/audio/reina_tanto_no_cansa_querido_d28b.m4a",
+   "ms": 1672,
+   "boca": "1111011110111101011000011110111000"
+  },
+  "UN NO ELEGANTE. CASI ME EMOCIONO.": {
+   "a": "assets/audio/reina_un_no_elegante_casi_me_a38f.m4a",
+   "ms": 3181,
+   "boca": "1111011110111100110000000000000000000000001111011110111011110000"
+  },
+  "A VECES UN NO ES UN REGALO. HOY NO.": {
+   "a": "assets/audio/reina_a_veces_un_no_es_a4de.m4a",
+   "ms": 3204,
+   "boca": "11110011101111011101111001111000000000000000000000000011110111000"
+  },
+  "MIRA QUÉ CARITA HA PUESTO. DELICIOSO.": {
+   "a": "assets/audio/reina_mira_que_carita_ha_puesto_397c.m4a",
+   "ms": 3599,
+   "boca": "111101101101111001110011100010000000000000000000000000001111000111101100"
+  },
+  "ESO, QUE SE BUSQUE OTRO SEÑOR OSCURO.": {
+   "a": "assets/audio/reina_eso_que_se_busque_otro_093c.m4a",
+   "ms": 2368,
+   "boca": "111101100001110101111011110111101111010001111000"
+  },
+  "DENEGAR ES GRATIS. ME ENCANTA.": {
+   "a": "assets/audio/reina_denegar_es_gratis_me_encanta_9c69.m4a",
+   "ms": 3251,
+   "boca": "011110111101111010011000000000000000000000000000011110101111011000"
+  },
+  "QUÉ PETICIÓN MÁS VULGAR, POR FAVOR.": {
+   "a": "assets/audio/reina_que_peticion_mas_vulgar_por_8c12.m4a",
+   "ms": 2136,
+   "boca": "1101101101111011101111011000001110110111000"
+  },
+  "YO NO DIGO NADA, PERO LO HABRÍA DADO.": {
+   "a": "assets/audio/reina_yo_no_digo_nada_pero_c5f3.m4a",
+   "ms": 2229,
+   "boca": "001111011110111100000001111011110111101100000"
+  },
+  "OTRO DISGUSTADO. YA VAN CUARENTA.": {
+   "a": "assets/audio/reina_otro_disgustado_ya_van_cuarenta_fa62.m4a",
+   "ms": 3228,
+   "boca": "11011110111100111010000000000000000000000000011110110111100011000"
+  },
+  "HAS ESTADO SECO. COMO TU MADRE.": {
+   "a": "assets/audio/reina_has_estado_seco_como_tu_dd73.m4a",
+   "ms": 3019,
+   "boca": "1111000111101111001000000000000000000000000011110011110111100"
+  },
+  "NO ES NO. LO APRENDIÓ DE MÍ.": {
+   "a": "assets/audio/reina_no_es_no_lo_aprendio_9fd3.m4a",
+   "ms": 2810,
+   "boca": "111101101111000000000000000000000000011110111101111011100"
+  },
+  "¡LA ALFOMBRA, QUERIDO, LA ALFOMBRA!": {
+   "a": "assets/audio/reina_la_alfombra_querido_la_alfombra_34da.m4a",
+   "ms": 2392,
+   "boca": "111101001111011000001111001100001111010111010000"
+  },
+  "OTRA VEZ CENIZA EN MI VESTIDO.": {
+   "a": "assets/audio/reina_otra_vez_ceniza_en_mi_f089.m4a",
+   "ms": 1765,
+   "boca": "110111100001111001111011110001101000"
+  },
+  "AVISA ANTES, QUE ME DESPEINAS.": {
+   "a": "assets/audio/reina_avisa_antes_que_me_despeinas_e3e7.m4a",
+   "ms": 2090,
+   "boca": "111101111011101100000011110110011110000000"
+  },
+  "ESE NO HABÍA HECHO NADA. EN FIN.": {
+   "a": "assets/audio/reina_ese_no_habia_hecho_nada_63f7.m4a",
+   "ms": 3367,
+   "boca": "11110111101111011101111010100000000000000000000000000011110011110000"
+  },
+  "QUÉ MIRADA. ASÍ ME ENAMORASTE.": {
+   "a": "assets/audio/reina_que_mirada_asi_me_enamoraste_593f.m4a",
+   "ms": 3088,
+   "boca": "11110111101100000000000000000000000001110011110111101111001110"
+  },
+  "¿ERA NECESARIO? SÍ, CLARO QUE SÍ.": {
+   "a": "assets/audio/reina_era_necesario_si_claro_que_7752.m4a",
+   "ms": 3367,
+   "boca": "11110110111101111000000000000000000000000000111100000111101011110110"
+  },
+  "LUEGO NO HAY QUIEN PAGUE IMPUESTOS.": {
+   "a": "assets/audio/reina_luego_no_hay_quien_pague_0d93.m4a",
+   "ms": 1950,
+   "boca": "1111001111011001110111101100111001100000"
+  },
+  "HUELE A POLLO. QUÉ HAMBRE ME ENTRA.": {
+   "a": "assets/audio/reina_huele_a_pollo_que_hambre_d542.m4a",
+   "ms": 3019,
+   "boca": "1111011101110110000000000000000000000000111101111011110011100"
+  },
+  "EL TERCERO DE HOY. TE NOTO TENSO.": {
+   "a": "assets/audio/reina_el_tercero_de_hoy_te_98b6.m4a",
+   "ms": 3158,
+   "boca": "1111011100111101111010000000000000000000000001111011011110111000"
+  },
+  "A ESE LE DEBÍA DINERO. GRACIAS.": {
+   "a": "assets/audio/reina_a_ese_le_debia_dinero_5cba.m4a",
+   "ms": 3135,
+   "boca": "111100111101111011110110000000000000000000000000001111001111000"
+  },
+  "BARRED ESO ANTES DE LA CENA.": {
+   "a": "assets/audio/reina_barred_eso_antes_de_la_984e.m4a",
+   "ms": 1625,
+   "boca": "011110111101111001101111001110000"
+  },
+  "CON LO QUE CUESTA CRIAR UN SÚBDITO.": {
+   "a": "assets/audio/reina_con_lo_que_cuesta_criar_9250.m4a",
+   "ms": 1881,
+   "boca": "11110011011001101111011110011001001000"
+  },
+  "MENOS RAYOS Y MÁS DIÁLOGO. ES BROMA.": {
+   "a": "assets/audio/reina_menos_rayos_y_mas_dialogo_9724.m4a",
+   "ms": 3599,
+   "boca": "111101111011011110111100111101001000000000000000000000000011101111011000"
+  },
+  "ME HAS DEJADO SORDA DEL OJO.": {
+   "a": "assets/audio/reina_me_has_dejado_sorda_del_ffa5.m4a",
+   "ms": 1672,
+   "boca": "1111010110110110111101111011000100"
+  },
+  "UN DÍA TE VAS A QUEDAR BIZCO.": {
+   "a": "assets/audio/reina_un_dia_te_vas_a_d448.m4a",
+   "ms": 1718,
+   "boca": "11110111011110101101111010110001100"
+  },
+  "LAS BOTAS ESTÁN BIEN. ME LAS QUEDO.": {
+   "a": "assets/audio/reina_las_botas_estan_bien_me_4548.m4a",
+   "ms": 3320,
+   "boca": "1111001111010110011110111000000000000000000000000011110111001111000"
+  },
+  "NO MIRES ASÍ A MI MADRE EL JUEVES.": {
+   "a": "assets/audio/reina_no_mires_asi_a_mi_bd52.m4a",
+   "ms": 2136,
+   "boca": "1111011110111100111101111011110100110100000"
+  },
+  "¿TE HAS QUEDADO A GUSTO? PUES YA ESTÁ.": {
+   "a": "assets/audio/reina_te_has_quedado_a_gusto_f47f.m4a",
+   "ms": 3135,
+   "boca": "111100111101111011000110000000000000000000000011110111100011100"
+  },
+  "QUÉ PENA. TENÍA BUENA LETRA.": {
+   "a": "assets/audio/reina_que_pena_tenia_buena_letra_42b3.m4a",
+   "ms": 2810,
+   "boca": "110111101000000000000000000000000011110111101111010111000"
+  },
+  "ASÍ NO LLEGAMOS AL CENSO, CARIÑO.": {
+   "a": "assets/audio/reina_asi_no_llegamos_al_censo_ff06.m4a",
+   "ms": 2229,
+   "boca": "110011110111101111011101101111000001111011110"
+  },
+  "LA MAZMORRA ESTÁ LLENA, TE LO DIJE.": {
+   "a": "assets/audio/reina_la_mazmorra_esta_llena_te_c4b8.m4a",
+   "ms": 2252,
+   "boca": "1111010011110111100111101111000001111010001000"
+  },
+  "A ESE PONEDLE CELDA INTERIOR.": {
+   "a": "assets/audio/reina_a_ese_ponedle_celda_interior_dfba.m4a",
+   "ms": 1834,
+   "boca": "1111011011110111101111011110111101000"
+  },
+  "OTRO INQUILINO QUE NO PAGA.": {
+   "a": "assets/audio/reina_otro_inquilino_que_no_paga_a5cc.m4a",
+   "ms": 1556,
+   "boca": "11011110101111011001111011101000"
+  },
+  "QUE LE DEN SOPA. LA DE AYER.": {
+   "a": "assets/audio/reina_que_le_den_sopa_la_9e5c.m4a",
+   "ms": 2833,
+   "boca": "111101111011101100000000000000000000000000111101111011000"
+  },
+  "LLEVADLO DESPACIO, QUE LO VEA BIEN.": {
+   "a": "assets/audio/reina_llevadlo_despacio_que_lo_vea_6eb9.m4a",
+   "ms": 2136,
+   "boca": "1111010111100011000110000011110111101110000"
+  },
+  "ALLÍ ABAJO HAY MÁS GENTE QUE ARRIBA.": {
+   "a": "assets/audio/reina_alli_abajo_hay_mas_gente_f0b4.m4a",
+   "ms": 2113,
+   "boca": "1101111011100111101111001111010111101111000"
+  },
+  "MI MADRE VISITA EL JUEVES. JUNTADLOS.": {
+   "a": "assets/audio/reina_mi_madre_visita_el_jueves_baf2.m4a",
+   "ms": 3576,
+   "boca": "111101111011110101111001111010000000000000000000000000000011110111100000"
+  },
+  "NI MATAS NI PERDONAS. QUÉ TIBIEZA.": {
+   "a": "assets/audio/reina_ni_matas_ni_perdonas_que_1433.m4a",
+   "ms": 3367,
+   "boca": "11110110111101011101111000000000000000000000000000011011110100111000"
+  },
+  "GUARDIA, ESPALDA RECTA AL ARRASTRAR.": {
+   "a": "assets/audio/reina_guardia_espalda_recta_al_arrastrar_a6c4.m4a",
+   "ms": 2415,
+   "boca": "1111000110000001100111101111000111101111000110000"
+  },
+  "A LA SOMBRA, QUE AQUÍ SOBRA.": {
+   "a": "assets/audio/reina_a_la_sombra_que_aqui_dc1d.m4a",
+   "ms": 1695,
+   "boca": "1111011110111100000111011110101000"
+  },
+  "YA VEREMOS QUÉ HACEMOS CON ÉL. O NO.": {
+   "a": "assets/audio/reina_ya_veremos_que_hacemos_con_da45.m4a",
+   "ms": 3251,
+   "boca": "111101111011001100111100011110100000000000000000000000001111011100"
+  },
+  "ESE CANTA. PONEDLO LEJOS DE MI TORRE.": {
+   "a": "assets/audio/reina_ese_canta_ponedlo_lejos_de_ace8.m4a",
+   "ms": 3413,
+   "boca": "111100111101100000000000000000000000001111001111010011011110011110100"
+  },
+  "LA LLAVE NO LA PIERDAS OTRA VEZ.": {
+   "a": "assets/audio/reina_la_llave_no_la_pierdas_4af7.m4a",
+   "ms": 1811,
+   "boca": "1111011110111101011110110110111100000"
+  },
+  "UN AÑITO ALLÍ Y SALE HECHO UN SOL.": {
+   "a": "assets/audio/reina_un_anito_alli_y_sale_22ec.m4a",
+   "ms": 2183,
+   "boca": "11110111011110111101001111011001111001111000"
+  },
+  "QUÉ MANERA DE LLENAR EL SÓTANO.": {
+   "a": "assets/audio/reina_que_manera_de_llenar_el_5515.m4a",
+   "ms": 1602,
+   "boca": "111101111011110111101111001111000"
+  },
+  "SE LO HA TOMADO BIEN. SOSPECHOSO.": {
+   "a": "assets/audio/reina_se_lo_ha_tomado_bien_b4a5.m4a",
+   "ms": 3228,
+   "boca": "00111101011110111101000000000000000000000000000111001101111011000"
+  },
+  "HABRÁ QUE AMPLIAR. OTRA DERRAMA.": {
+   "a": "assets/audio/reina_habra_que_ampliar_otra_derrama_18bb.m4a",
+   "ms": 3042,
+   "boca": "1111010011110111101000000000000000000000000110111101111011100"
+  },
+  "A PAN Y AGUA. BUENO, A AGUA.": {
+   "a": "assets/audio/reina_a_pan_y_agua_bueno_d0e5.m4a",
+   "ms": 3112,
+   "boca": "110111101111011100000000000000000000000001111011000111101011100"
+  },
+  "NO LO JUNTÉIS CON EL BARDO. ES CRUEL.": {
+   "a": "assets/audio/reina_no_lo_junteis_con_el_ad19.m4a",
+   "ms": 3437,
+   "boca": "111101001110111101111001110000000000000000000000000001111001111011000"
+  },
+  "ME DA PENA. YA SE ME HA PASADO.": {
+   "a": "assets/audio/reina_me_da_pena_ya_se_1105.m4a",
+   "ms": 2972,
+   "boca": "111101011110000000000000000000000000001111011110101111010000"
+  },
+  "ESTE ME DA MALA ESPINA, AMOR": {
+   "a": "assets/audio/reina_este_me_da_mala_espina_42ae.m4a",
+   "ms": 1974,
+   "boca": "1110011110111101111001111000000111101000"
+  },
+  "QUÉ ZAPATOS LLEVA. DENIÉGASELO POR LOS ZAPATOS": {
+   "a": "assets/audio/reina_que_zapatos_lleva_deniegaselo_por_fb3b.m4a",
+   "ms": 4110,
+   "boca": "11001111001111011110000000000000000000000000011110110110111100111101011011101100000"
+  },
+  "A MÍ ME CAE BIEN. NO SÉ POR QUÉ, PERO BIEN": {
+   "a": "assets/audio/reina_a_mi_me_cae_bien_2e79.m4a",
+   "ms": 3738,
+   "boca": "111101110111101111010000000000000000000000011110111011101110000011110111100"
+  },
+  "HABLA MUCHO. YO LO MANDARÍA ABAJO": {
+   "a": "assets/audio/reina_habla_mucho_yo_lo_mandaria_4780.m4a",
+   "ms": 3251,
+   "boca": "111101111000010000000000000000000000000111101111011110110110001000"
+  },
+  "ESTE VIENE A POR TU TRONO, CARI. SE LE NOTA": {
+   "a": "assets/audio/reina_este_viene_a_por_tu_7901.m4a",
+   "ms": 4017,
+   "boca": "111001111011110011101101111011000001111010000000000000000000000000011110111011100"
+  },
+  "PRECIOSO. DALE LO QUE PIDA, QUE HOY ESTOY DE BUENAS": {
+   "a": "assets/audio/reina_precioso_dale_lo_que_pida_9bb2.m4a",
+   "ms": 4296,
+   "boca": "11100111101100000000000000000000000000111101101011101100000111101111001110111100000000"
+  },
+  "MÍRALE LAS MANOS. ESTE ROBA": {
+   "a": "assets/audio/reina_mirale_las_manos_este_roba_e692.m4a",
+   "ms": 3204,
+   "boca": "11110111101110111100000000000000000000000000000111001111011110000"
+  },
+  "ME RECUERDA A MI PRIMER MARIDO. RAYO": {
+   "a": "assets/audio/reina_me_recuerda_a_mi_primer_9639.m4a",
+   "ms": 3506,
+   "boca": "11110101111011110101111011110110110000000000000000000000000111101111000"
+  },
+  "QUÉ ABURRIDO. SIGUIENTE, AMOR": {
+   "a": "assets/audio/reina_que_aburrido_siguiente_amor_fff3.m4a",
+   "ms": 3112,
+   "boca": "111101111001100000000000000000000000000110111101110001111011000"
+  },
+  "ESE PEINADO ES UNA PROVOCACIÓN": {
+   "a": "assets/audio/reina_ese_peinado_es_una_provocacion_4f47.m4a",
+   "ms": 1950,
+   "boca": "1101101111011110100111011110010011110000"
+  },
+  "UN FANTASMA EN MI SALÓN. QUÉ VERGÜENZA, AMOR": {
+   "a": "assets/audio/reina_un_fantasma_en_mi_salon_f722.m4a",
+   "ms": 4064,
+   "boca": "1110011101110111101111011110000000000000000000000000001111011110001110001111011000"
+  },
+  "ESE ES EL DE AYER. QUÉ INSISTENTE": {
+   "a": "assets/audio/reina_ese_es_el_de_ayer_ca2e.m4a",
+   "ms": 3251,
+   "boca": "111011110011110111101000000000000000000000000011110111100111011000"
+  },
+  "VIENEN TODOS JUNTOS PARA QUE NO LOS FULMINES. LISTOS": {
+   "a": "assets/audio/reina_vienen_todos_juntos_para_que_a873.m4a",
+   "ms": 4481,
+   "boca": "111101110111101011110110011110111101110011110111100000000000000000000000000011110001110000"
+  },
+  "A ESTOS LOS MANDABA ABAJO A TODOS, CARI": {
+   "a": "assets/audio/reina_a_estos_los_mandaba_abajo_c3fc.m4a",
+   "ms": 2786,
+   "boca": "11110001101111011011110110110001110011110000000111101000"
+  },
+  "LOS ORCOS HUELEN A GUERRA, CARI": {
+   "a": "assets/audio/reina_los_orcos_huelen_a_guerra_7f9c.m4a",
+   "ms": 2043,
+   "boca": "11110111001100111101111011110000001111000"
+  },
+  "ESTE ORCO ME HA GUIÑADO UN OJO": {
+   "a": "assets/audio/reina_este_orco_me_ha_guinado_8f89.m4a",
+   "ms": 1811,
+   "boca": "1110011110011110111101110111101000000"
+  },
+  "NO LE VEO LA CARA. BUENO, SÍ: ES TODO CARA": {
+   "a": "assets/audio/reina_no_le_veo_la_cara_6873.m4a",
+   "ms": 4064,
+   "boca": "1111011110111101111000000000000000000000000001111011000011110000111001111001111000"
+  },
+  "ESTE NECESITA COMER, AMOR": {
+   "a": "assets/audio/reina_este_necesita_comer_amor_318f.m4a",
+   "ms": 1881,
+   "boca": "11100111101111001100111100001111011000"
+  },
+  "QUE NO TOQUE LA ALFOMBRA, QUE SE LE CAEN COSAS": {
+   "a": "assets/audio/reina_que_no_toque_la_alfombra_937b.m4a",
+   "ms": 2717,
+   "boca": "1111001101111010011110110000011101111011110011000100000"
+  },
+  "ESTE YA VIENE ENTERRADO DE CASA": {
+   "a": "assets/audio/reina_este_ya_viene_enterrado_de_457d.m4a",
+   "ms": 1927,
+   "boca": "111001111011110111011110111100111001000"
+  },
+  "LOS GOBLINS SIEMPRE PIDEN ALGO MÁS. VIGÍLALO": {
+   "a": "assets/audio/reina_los_goblins_siempre_piden_algo_8eec.m4a",
+   "ms": 4087,
+   "boca": "1111001111010001110111011110111101101110000000000000000000000000000011001111011100"
+  },
+  "ESTE ES PRIMO DE TU ESCRIBA. NO TE FÍES": {
+   "a": "assets/audio/reina_este_es_primo_de_tu_a91d.m4a",
+   "ms": 3762,
+   "boca": "1110011110011110111101111001111011000000000000000000000000111101100111100000"
+  },
+  "NO CABE POR LA PUERTA Y AUN ASÍ PIDE": {
+   "a": "assets/audio/reina_no_cabe_por_la_puerta_a618.m4a",
+   "ms": 2113,
+   "boca": "1111011110111101011110111101111001011101000"
+  },
+  "QUÉ GRANDOTE. ME LO QUEDO DE MUEBLE": {
+   "a": "assets/audio/reina_que_grandote_me_lo_quedo_806f.m4a",
+   "ms": 3135,
+   "boca": "111101111010100000000000000000000000000011110001111011110100000"
+  },
+  "LOS ELFOS SE CREEN MÁS GUAPOS QUE TÚ. NI CASO": {
+   "a": "assets/audio/reina_los_elfos_se_creen_mas_a844.m4a",
+   "ms": 3994,
+   "boca": "11110111001100101111011110011101100110111000000000000000000000000111100111101100"
+  },
+  "ESTE CANTA. LO SÉ. NO LE DEJES": {
+   "a": "assets/audio/reina_este_canta_lo_se_no_3664.m4a",
+   "ms": 4621,
+   "boca": "111001101110010000000000000000000000000011110111100000000000000000000000001111011110000000000"
+  },
+  "HABLA CON LA BARBA, AMOR. NO SE LE ENTIENDE": {
+   "a": "assets/audio/reina_habla_con_la_barba_amor_bdbe.m4a",
+   "ms": 3808,
+   "boca": "11110101111001110111000111101100000000000000000000000001111011110110111101100"
+  },
+  "ESTE TRAE ORO EN LOS BOLSILLOS. ME LO HUELO": {
+   "a": "assets/audio/reina_este_trae_oro_en_los_2273.m4a",
+   "ms": 3808,
+   "boca": "11100110111101111011110011101111010000000000000000000000000000111101111010000"
+  },
+  "QUÉ MONO. NO LE VEO DESDE AQUÍ, PERO QUÉ MONO": {
+   "a": "assets/audio/reina_que_mono_no_le_veo_9400.m4a",
+   "ms": 3808,
+   "boca": "11110111100000000000000000000000001111011110111100011001100000111101111000000"
+  },
+  "ESTE YA HA DESAYUNADO DOS VECES": {
+   "a": "assets/audio/reina_este_ya_ha_desayunado_dos_2865.m4a",
+   "ms": 2043,
+   "boca": "11100111101111001111011110111101100000000"
   }
  }
 };

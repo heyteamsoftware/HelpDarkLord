@@ -71,6 +71,8 @@ if (RE) {
   for (const h of [...Object.values(RE.caidas), RE.defecto, RE.elecciones.portada, RE.elecciones.gana, RE.elecciones.pierde]) todas.push(h.texto);
 }
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
+const RZ = fs.existsSync("contenido/rarezas.js") ? new Function(fs.readFileSync("contenido/rarezas.js", "utf8") + ";return RAREZAS")() : null;   // contenido/rarezas.js
+if (RZ) todas.push(...RZ.formularios.map(f => f.dice), ...RZ.rayos.averiaEscriba, ...RZ.vaciarEscriba, ...RZ.hora.tarde);   // el álbum, la avería, la mazmorra vacía, la tarde
 const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof o === "object" ? Object.values(o).forEach(h) : typeof o === "string" && alto.push(o); })(J.noche);
 // los edictos (contenido/edictos.js): el pregonero los lee enteros a toda la sala
 const E = fs.existsSync("contenido/edictos.js") ? new Function(fs.readFileSync("contenido/edictos.js", "utf8") + ";return EDICTOS")() : [];
