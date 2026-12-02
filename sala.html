@@ -2550,11 +2550,15 @@ function amanece() {
   if (conMusica && bsoEmpezada) bso.play().catch(() => {});
 }
 // La corte entra por donde salió de noche y cada uno a su sitio; sentados todos, `luego`
+let corteEntrando = false;                  // la corte va entrando (el pregonero espera a que estén todos sentados)
+const PRIMERO_ENTRAN = ["escriba", "tesorero", "politico", "teclista"];   // los goblins del manual del trono, delante
 function entraLaCorte(luego) {
-  const vienen = corte.filter(a => deLaCorte(a) && a.oculto);
+  const vienen = corte.filter(a => deLaCorte(a) && a.oculto)
+    .sort((a, b) => (PRIMERO_ENTRAN.includes(b.id) ? 1 : 0) - (PRIMERO_ENTRAN.includes(a.id) ? 1 : 0));
   let faltan = vienen.length;
   if (!faltan) { luego(); return; }
-  const sentado = () => { if (--faltan === 0) luego(); };
+  corteEntrando = true;
+  const sentado = () => { if (--faltan === 0) { corteEntrando = false; luego(); } };
   vienen.forEach((a, i) => {
     const camino = salidaDe(a).reverse().map(p => [...p]);
     Object.assign(a, { x: camino[0][0], y: camino[0][1], oculto: true, ausente: true, cola: [], hasta: 0, ocupado: true, prisa: 0.9, andaNoche: true, ruta: [] });
@@ -2562,7 +2566,7 @@ function entraLaCorte(luego) {
     setTimeout(() => {
       a.oculto = false; a.ausente = false;
       a.ruta = [...camino.slice(1), [...sitioDePie(a), () => { [a.x, a.y] = a.casa; a.andaNoche = false; a.ocupado = false; a.mira = 0; sentado(); }]];   // llega y se sienta
-    }, 1200 + i * 700);
+    }, 600 + i * 450);
   });
 }
 const sinCorte = () => corte.forEach(a => { if (deLaCorte(a)) { a.oculto = true; a.ausente = true; } });   // la sala vacía: solo el Señor Oscuro
@@ -2585,6 +2589,7 @@ cv.addEventListener("pointerdown", () => { if (dormido) avisaQueDuerme(); });   
 let cantando = false;
 function cantaEdicto() {
   if (cantando || !anuncio) return;
+  if (corteEntrando) { setTimeout(cantaEdicto, 300); return; }      // aún entrando (el día 1, durante el manual)
   if (corte.some(a => deLaCorte(a) && a.oculto)) { cantando = true; entraLaCorte(() => { cantando = false; cantaEdicto(); }); return; }
   const muestra = () => {
     cantando = false; if (!anuncio) return; capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;
@@ -3059,7 +3064,11 @@ function abreElJuego() {
     partida.duerme = null;
     const nuevo = !(partida.hoy && partida.hoy.dia === partida.dia);   // un día sin empezar: la sala vacía, como cada mañana
     if (nuevo) sinCorte();
-    if (nuevo) entraLaCorte(empiezaDia);   // la corte entra y se sienta; el día 1, luego el manual del trono (cada goblin en su sitio)
+    // la corte entra y se sienta. Con el manual del trono (el día 1 de una partida nueva) el manual sale ya, al pulsar
+    // INICIAR, y la corte va entrando por detrás, los goblins primero: cuando llegan sus hojas ya están en su sitio
+    const conManual = (partida.dia === 1 && !partida.tutorial) || tutorialForzado;
+    if (nuevo && conManual) { entraLaCorte(() => {}); empiezaDia(); }
+    else if (nuevo) entraLaCorte(empiezaDia);
     else empiezaDia();
   }
 }
