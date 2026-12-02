@@ -193,6 +193,28 @@ const RAREZAS = (() => {
       tarde: ["Mi señor, ¿queda mucho?", "Mi señor, ¿cuántos quedan? Pregunto por la cena", "Mi señor, se me cierran los ojos. Bueno, el tintero"],
       ultimo: ["PERDONAD LA HORA, MI SEÑOR", "SIENTO VENIR TAN TARDE. HABÍA COLA", "YA SÉ QUE ES DE NOCHE. SERÉ BREVE. MÁS O MENOS"],
     },
+    // --- El abogado de oficio de los condenados (usuario, 02-12-2026): un goblin con una toga que le viene grande. Al
+    // MATAR o MAZMORRA, a veces se levanta y protesta (con voz)... y al segundo retira la protesta (con voz). Nunca gana
+    // un caso: lleva el marcador en su libro (se ve tocándolo). {perdidos} = casos perdidos.
+    abogado: {
+      protesta: ["¡Protesto!", "¡Protesto, mi señor!", "¡Protesto, Vuestra Oscuridad!", "¡Mi señor, protesto!"],
+      retira: ["Retiro la protesta.", "Retiro la protesta, mi señor.", "Mi señor, retiro la protesta. Perdón.", "…Retiro la protesta."],
+      marcador: ["{perdidos} PERDIDOS, 0 GANADOS. VAMOS BIEN", "LLEVO {perdidos} CASOS. NINGUNO GANADO. AÚN", "{perdidos} A CERO. LA TEMPORADA QUE VIENE, SEGURO",
+        "MI MARCADOR: {perdidos} PERDIDOS. LOS GANADOS LOS APUNTO EN OTRA HOJA. EN BLANCO", "CASO {perdidos}: PERDIDO. COMO LOS OTROS {antes}"],
+      primero: ["NI UN CASO DEFENDIDO. QUÉ PAZ", "TODAVÍA INVICTO. NO ME HAN DEJADO JUGAR"],
+      concede: ["¿ESO CUENTA COMO GANADO? … NO, NO ERA MÍO", "¡GANADO! AH, NO. ERA DE OTRO"],
+    },
+    // --- El limpiador de ceniza (usuario, 02-12-2026): un esqueleto con escoba que entra a barrer después de cada rayo.
+    // A veces barre a quien no debe: los pies del siguiente o la calavera del esqueleto que se estaba recomponiendo.
+    limpiador: {
+      barre: ["BARRO, BARRO", "LA CENIZA NO SE VA SOLA", "OTRO PARA EL CUBO", "SIEMPRE EN LA ALFOMBRA, ¿EH?", "ESTE ERA DE LOS QUE MANCHAN"],
+      pies: ["¡EH, QUE YO ESTOY VIVO!", "¡QUE ME BARRE LOS PIES!", "¡OIGA, QUE A MÍ TODAVÍA NO ME HAN FULMINADO!", "¡CUIDADO, QUE TENGO COSQUILLAS!"],
+      perdon: ["PERDÓN. LA COSTUMBRE", "AH, TODAVÍA NO. LUEGO VUELVO", "UY. USTED AÚN NO TOCA"],
+      cabeza: ["¡EH! ¡QUE ESA ES MI CABEZA!", "¡SUELTE ESO, QUE NO SOY CENIZA!", "¡MI CALAVERA! ¡QUE SE LA LLEVA!"],
+      uy: ["UY. ¿ES SUYA?", "PERDÓN, PARECÍA UN HUESO SUELTO", "AH, QUE ESO ERA USTED"],
+      gracias: ["GRACIAS. CREO", "ASÍ MEJOR. VEO OTRA VEZ", "QUE NO SE REPITA"],
+      brazo: ["¿Y ESTE BRAZO? AL CUBO DE LO ORGÁNICO", "SE HAN DEJADO UN BRAZO. A OBJETOS PERDIDOS", "UN BRAZO. YA VAN TRES ESTA SEMANA"],
+    },
   };
 })();
 if (typeof module !== "undefined") module.exports = RAREZAS;

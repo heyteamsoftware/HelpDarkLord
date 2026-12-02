@@ -98,7 +98,7 @@
          color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; pointer-events: none; z-index: 2; }
   #celdas { position: absolute; left: 83%; top: 90.6%; font-size: calc(var(--u) * 3.4); font-weight: 700; color: #f6ecc9; background: #17131f; padding: 0 calc(var(--u) * 1); pointer-events: none; z-index: 2; }
   .boton.llena { background: rgba(13, 10, 18, .6); }
-  #zonaEscriba, #zonaSenor, #zonaVerdugo, #zonaPolitico, #zonaTesorero, #zonaReina, #zonaGuardiaIzq, #zonaGuardiaDer, #zonaSuenos { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
+  #zonaEscriba, #zonaSenor, #zonaVerdugo, #zonaPolitico, #zonaTesorero, #zonaReina, #zonaGuardiaIzq, #zonaGuardiaDer, #zonaSuenos, #zonaAbogado { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
   /* EL ROLLO: los pergaminos que se abren en primer plano (el de la mañana y los papeles de la corte) son un rollo
      con un cilindro arriba y otro abajo (assets/iso/rollo.png, de tools/rollo.py: 36 px de rollo, 27 de lado). Se
      desenrolla: el de arriba se queda en su sitio y la caja crece hacia abajo a saltos, con el de abajo colgando;
@@ -319,6 +319,7 @@
   <button id="zonaGuardiaIzq" aria-label="Llamar al guardia" hidden></button>
   <button id="zonaGuardiaDer" aria-label="Llamar al guardia" hidden></button>
   <button id="zonaSuenos" aria-label="Ver qué sueña el Señor Oscuro" hidden></button>
+  <button id="zonaAbogado" aria-label="Ver el marcador del abogado" hidden></button>
   <button id="zonaEscriba" aria-label="Abrir el libro del escriba" hidden></button>
   <button id="zonaTesorero" aria-label="Ver las cuentas del arca" hidden></button>
   <button id="zonaPolitico" aria-label="Ver cómo está la corte" hidden></button>
@@ -926,6 +927,16 @@ const CORTE = [
     reaccion: { conceder: [[4, 1100]], denegar: veces(2, [3, 280], [0, 140]), matar: [[5, 260], [6, 260], [7, 1100]], mazmorra: [[7, 1200]] } },
   { id: "bufon", hoja: "bufon", voz: "bufon", x: 57, y: 100, parpadea: 2, respira: 1, gestos: [[3, 300, 1, 200, 3, 300]], habladora: 0.25,
     reaccion: { conceder: veces(3, [3, 240], [0, 140]), denegar: [[4, 1100]], matar: [[5, 1600]], mazmorra: veces(2, [3, 300], [1, 200]) } },
+  // El abogado de oficio de los condenados y el limpiador de ceniza (usuario, 02-12-2026; hojas de Gemini con el estilo
+  // de los súbditos, troceadas con tools/npc.py). Lo que hacen está en RAREZAS (protesta, barre).
+  //   abogado   0 quieto, el libro bajo el brazo · 1 respira · 2 ojos cerrados · 3 hojea el libro · 4-5 ¡protesto! (dedo en
+  //             alto; el 5, de un salto) · 6 encogido, avergonzado · 7 cabizbajo · 8-9 apunta en el libro · 10 tropieza con la
+  //             toga · 11 se la recoge (anda con 10-11: la toga le arrastra)
+  //   limpiador 0 quieto con la escoba · 1 respira · 2 cuencas apagadas · 3 de reojo · 4-7 anda · 8-10 barre · 11 se rasca la calavera
+  { id: "abogado", hoja: "abogado", voz: "abogado", x: 11, y: 115, miraDer: true, parpadea: 2, respira: 1, gestos: [[3, 1800], [8, 450, 9, 450, 8, 450]], habladora: 0,
+    anda: [10, 11],
+    reaccion: { conceder: [[3, 1300]], denegar: [[3, 900]], matar: [[7, 900], [8, 400], [9, 400]], mazmorra: [[8, 400], [9, 400], [8, 400]] } },
+  { id: "limpiador", hoja: "limpiador", x: 176, y: 153, miraDer: true, parpadea: 2, respira: 1, gestos: [[3, 900]], anda: [4, 5, 6, 7], deFuera: true },   // espera fuera, por la puerta de la derecha
 ];
 // Fuera de la sala por ahora (decisión del 01-12-2026): la noble, el visir y el bufón. Sus fichas, hojas y frases se
 // quedan; para que vuelvan basta quitarlos de esta lista. De ese lado solo queda el verdugo, en el centro del hueco.
@@ -935,7 +946,7 @@ const actor = id => corte.find(a => a.id === id);
 
 function despierta() {                     // crea los actores cuyas hojas existen
   corte = CORTE.filter(d => !DE_BAJA.includes(d.id) && img[d.hoja] && SPR[d.hoja]).map(d => ({ ...d, meta: SPR[d.hoja], f: 0, cola: [], hasta: 0, ocupado: false,
-    casa: [d.x, d.y], ruta: [], dist: 0, andando: false, parpadeo: entre(800, 3000), gesto: entre(2500, 7000), ausente: !!(d.refuerzo || d.desalojo) }));
+    casa: [d.x, d.y], ruta: [], dist: 0, andando: false, parpadeo: entre(800, 3000), gesto: entre(2500, 7000), ausente: !!(d.refuerzo || d.desalojo || d.deFuera), oculto: !!d.deFuera }));
 }
 // Refuerzos: entran cuando en la sala hay GENTIO o más esperando y se retiran cuando quedan CALMA o menos.
 const GENTIO = 10, CALMA = 6;
@@ -1206,11 +1217,11 @@ function tintinea() {                      // chapas de armadura: tres parciales
 // un 1 o un 0 por cada PASO_BOCA milisegundos del clip). De la corte solo suena uno a la vez, y si habla el Señor
 // Oscuro se callan.
 const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
-const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", reina: "reina" };   // por id de la ficha
+const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin", reina: "reina" };   // por id de la ficha
 // Los cuatro goblins comparten voz grabada, pero cada uno la dice en su tono: el clip suena algo más rápido y agudo
 // o más lento y grave (playbackRate sin conservar el tono), y sus pitidos igual. Tachón es la voz tal cual; el
 // tesorero, que sufre, más grave; el político, zalamero, un poco más vivo; el músico, el más agudo.
-const TONO_DE = { escriba: 1, tesorero: 0.92, politico: 1.05, teclista: 1.1, heraldo: 1.15 };
+const TONO_DE = { escriba: 1, tesorero: 0.92, politico: 1.05, teclista: 1.1, heraldo: 1.15, abogado: 1.22 };   // el abogado, el más chillón
 const vocesCorte = {};                     // los audios ya pedidos («voz|frase»): son cientos, se cargan según hacen falta
 const SIN_VOZ = new Set(["teclista"]);     // el músico habla solo en bocadillos (con sus pitidos de goblin), sin voz grabada
 function clipDe(quien, frase) {            // el audio de esa frase en la voz de quien la dice, si lo hay
@@ -1784,6 +1795,7 @@ function decide(d) {
   ocupado = true;
   if (d !== "matar") levanta(c, performance.now());        // con la sentencia se levanta, mientras cae el sello (sin hacer esperar a nadie)
   reacciona(d);
+  if (d === "matar" || d === "mazmorra") protesta(); else if (d === "conceder") ganaCaso();   // el abogado de oficio (RAREZAS)
   // MATAR: se decide ya si va el verdugo, que es lo único que dice en voz alta («¡Verdugo, haz lo tuyo!»); con el rayo calla
   const conVerdugo = d === "matar" && verdugoLibre() && (hachaSegura || (window.__hacha ?? Math.random() < A_HACHA));
   if (conVerdugo) hachaSegura = false;
@@ -1871,7 +1883,8 @@ function ejecuta(c, t) {
     c.estado = "ausente"; c.vuelve = performance.now() + 9000;
     juego.classList.remove("tiembla"); void juego.offsetWidth; juego.classList.add("tiembla");
     const ahora = performance.now();
-    efectos.push({ tipo: "ceniza", x: c.x, y: c.y, ini: ahora, fin: ahora + 6000, humo: Array.from({ length: 7 }, () => ({ x: entre(-3, 3), y: -entre(2, 10), v: entre(4, 9), d: entre(0, 500) })) });
+    const e = { tipo: "ceniza", x: c.x, y: c.y, ini: ahora, fin: ahora + 6000, humo: Array.from({ length: 7 }, () => ({ x: entre(-3, 3), y: -entre(2, 10), v: entre(4, 9), d: entre(0, 500) })) };
+    efectos.push(e); aBarrer(e);           // la barre el limpiador (RAREZAS); si no está, se desvanece sola
   }, 640);
 }
 // MAZMORRA: el guardia de la derecha va a por él y se lo lleva. Si aún no hay guardia, se va él solo cabizbajo.
@@ -1925,13 +1938,13 @@ function pintaEfectos(t) {
       }
       if (t - e.ini > 500) { g.fillStyle = "rgba(120,110,120,.45)"; for (const [ox, oy] of OJOS) disco(g, px(ox) + entre(-1, 1), px(oy) - (t - e.ini - 500) / 90, 2); }
     } else if (e.tipo === "brazo") {      // el brazo del zombi: cae girando y se queda en el suelo, hasta que se desvanece
-      const s = Math.min(1, (t - e.ini) / 450), queda = (e.fin - t) / (e.fin - e.ini), w = e.cv.width, h = e.cv.height;
-      g.globalAlpha = Math.min(1, queda * 4);
-      g.save(); g.translate(e.x + w / 2 + e.lado * 6 * s, e.y + h / 2 + (e.suelo - e.y - h / 2) * s * s); g.rotate(e.lado * Math.PI / 2 * s);
+      const s = Math.min(1, (t - e.ini) / 450), queda = (e.fin - t) / (e.fin - e.ini), w = e.cv.width, h = e.cv.height, va = barrido(e, t);
+      g.globalAlpha = e.barrida ? va.a : Math.min(1, queda * 4);
+      g.save(); g.translate(e.x + w / 2 + e.lado * 6 * s + va.dx, e.y + h / 2 + (e.suelo - e.y - h / 2) * s * s); g.rotate(e.lado * Math.PI / 2 * s);
       g.drawImage(e.cv, -w / 2, -h / 2); g.restore(); g.globalAlpha = 1;
     } else if (e.tipo === "ceniza") {
-      const X = px(e.x), Y = px(e.y), queda = (e.fin - t) / (e.fin - e.ini);
-      g.globalAlpha = Math.min(1, queda * 3);
+      const va = barrido(e, t), X = px(e.x) + va.dx, Y = px(e.y), queda = (e.fin - t) / (e.fin - e.ini);
+      g.globalAlpha = e.barrida ? va.a : Math.min(1, queda * 3);
       g.fillStyle = "#2b2530"; g.fillRect(X - 5, Y - 1, 11, 2); g.fillRect(X - 3, Y - 3, 7, 2);
       g.fillStyle = "#5a5260"; g.fillRect(X - 2, Y - 4, 4, 1); g.fillRect(X - 4, Y - 2, 3, 1); g.fillStyle = "#8d8494"; g.fillRect(X, Y - 4, 1, 1); g.fillRect(X + 2, Y - 2, 1, 1);
       g.fillStyle = "rgba(190,180,200,.55)";
@@ -2008,10 +2021,11 @@ function desarma(c, t) {                   // ESQUELETO: se desmonta, se queda e
     c.desarma = { ini: ahora, piezas: Array.from({ length: 6 }, () => ({ dx: entre(-9, 9), gira: entre(-0.7, 0.7) })) };
     juego.classList.remove("tiembla"); void juego.offsetWidth; juego.classList.add("tiembla");
     for (let i = 0; i < 5; i++) setTimeout(() => pio("esqueleto", entre(0.8, 1.3)), i * 90);   // clac, clac
+    comentaCola(R_ && R_.rayos.esqueletoCola, 1200);
+    if (R_ && limpiadorLibre() && (forzarBarre === "cabeza" || (forzarBarre == null && Math.random() < A_ROBA))) { robaCabeza(c); return; }   // entra el limpiador y se lleva la calavera
     setTimeout(() => { for (let i = 0; i < 4; i++) setTimeout(() => pio("esqueleto", entre(1, 1.5)), i * 110); }, 1700);
     setTimeout(() => { c.desarma = null; grita(c, R_ && azar(R_.rayos.esqueleto)); }, 2400);
     setTimeout(() => seVa(c, 0.8), 2400 + 2600);
-    comentaCola(R_ && R_.rayos.esqueletoCola, 1200);
   }, 640);
 }
 function desmiembra(c, t) {                // ZOMBI: se le cae un brazo (un trozo del lado de delante) y pregunta
@@ -2027,7 +2041,8 @@ function desmiembra(c, t) {                // ZOMBI: se le cae un brazo (un troz
     pieza.getContext("2d").drawImage(retoque, caja[0], caja[1], caja[2], caja[3], 0, 0, caja[2], caja[3]);
     c.manco = { caja };
     const base = E.py ?? E.h - 1, X = px(c.x) + (c.espejo ? E.px - caja[0] - caja[2] : caja[0] - E.px), Y = px(c.y) - base + caja[1];
-    efectos.push({ tipo: "brazo", cv: pieza, x: X, y: Y, suelo: px(c.y) - 2, lado: c.espejo ? -1 : 1, ini: ahora, fin: ahora + 12000 });
+    const e = { tipo: "brazo", cv: pieza, x: X, y: Y, suelo: px(c.y) - 2, lado: c.espejo ? -1 : 1, ini: ahora, fin: ahora + 12000, cx: c.x, cy: c.y };
+    efectos.push(e); aBarrer(e);
     grita_(c, R_ && azar(R_.rayos.zombi), 900);
     setTimeout(() => seVa(c, 0.45), 900 + 3600);
     comentaCola(R_ && R_.rayos.zombiCola, 6000);
@@ -2287,16 +2302,133 @@ function pintaRetocado(c, E, f, x, y, espejo, sube, t) {
   g.globalAlpha = 1;
 }
 function pintaDesarmado(c, E, f, t) {
-  const D = c.desarma, k = t - D.ini, cae = k < 420 ? (k / 420) ** 2 : k < 1600 ? 1 : k < 2300 ? 1 - ((k - 1600) / 700) ** 0.7 : 0;
+  const D = c.desarma, k = D.quieto ? Math.min(t - D.ini, 1000) : t - D.ini, cae = k < 420 ? (k / 420) ** 2 : k < 1600 ? 1 : k < 2300 ? 1 - ((k - 1600) / 700) ** 0.7 : 0;
   retoque.width = E.w; retoque.height = E.h; gr.imageSmoothingEnabled = false;
   gr.drawImage(img[c.nombre], f * E.w, 0, E.w, E.h, 0, 0, E.w, E.h);
   const base = E.py ?? E.h - 1, X = px(c.x), Y = px(c.y), n = D.piezas.length, alto = Math.ceil(E.h / n);
   D.piezas.forEach((p, i) => {
     const y0 = i * alto, h = Math.min(alto, E.h - y0); if (h <= 0) return;
+    if (p.fuera) {                          // la calavera, en la escoba del limpiador (ver robaCabeza)
+      const L = D.lleva, lado = L && L.mira < 0 ? -1 : 1;
+      if (L) { g.save(); g.translate(px(L.x) + lado * 15, px(L.y) - h / 2 - 1); if (c.espejo) g.scale(-1, 1); g.drawImage(retoque, 0, y0, E.w, h, -E.px, -h / 2, E.w, h); g.restore(); }
+      return;
+    }
     const baja = Math.max(0, base + 1 - (y0 + h) - (n - 1 - i) * 1.5) * cae;   // cada franja cae al suelo (un poco amontonadas)
     g.save(); g.translate(X + p.dx * cae, Y - base + y0 + h / 2 + baja); g.rotate(p.gira * cae); if (c.espejo) g.scale(-1, 1);
     g.drawImage(retoque, 0, y0, E.w, h, -E.px, -h / 2, E.w, h); g.restore();
   });
+}
+
+// --- EL ABOGADO DE OFICIO (usuario, 02-12-2026). Cada MATAR o MAZMORRA es un caso suyo, perdido (partida.abogado los
+// cuenta). A veces se levanta de un salto: «¡Protesto!» (con voz)... y al segundo, «Retiro la protesta» (con voz).
+// Tocándolo enseña el marcador. Nunca gana un caso.
+const A_PROTESTA = 0.35;                   // de cada cuántas condenas protesta (window.__protesto(true/false) lo fuerza)
+let forzarProtesta = null;
+function abogadoListo() {
+  const a = actor("abogado");
+  return a && !a.oculto && !a.ausente && !a.ruta.length && capaTutorial.hidden && R_ && R_.abogado ? a : null;
+}
+function protesta() {
+  const a = abogadoListo();
+  if (!a) return;
+  partida.abogado = (partida.abogado || 0) + 1;          // otro caso perdido (se guarda con el día)
+  if (!(forzarProtesta ?? Math.random() < A_PROTESTA)) return;
+  const A = R_.abogado, p = azar(A.protesta), r = azar(A.retira);
+  const ms = typeof DICHO !== "undefined" && DICHO.goblin && DICHO.goblin[p] ? DICHO.goblin[p].ms / (TONO_DE.abogado || 1) : 0;
+  a.cola = [[a.f, 120], [4, 260], [5, 520], [4, 2000]]; a.hasta = 0; a.ocupado = true;   // de un salto, con el dedo en alto
+  setTimeout(() => { quitaCorte(); dice(a, p, performance.now(), true); }, 150);
+  setTimeout(() => {                       // ...y se le pasa enseguida: avergonzado, cabizbajo, y lo apunta en el libro
+    a.cola = [[6, 1100], [7, 1300], [8, 400], [9, 400], [8, 400], [9, 400]]; a.hasta = 0; a.ocupado = true;
+    quitaCorte(); dice(a, r, performance.now(), true);
+  }, 150 + Math.max(1000, ms) + 300);
+}
+function ganaCaso() {                      // al conceder, alguna vez se cree que ha ganado algo
+  const a = abogadoListo();
+  if (a && Math.random() < 0.08) dicho(a, azar(R_.abogado.concede), 900, { aguanta: 3000 });
+}
+function marcador() {
+  const a = actor("abogado");
+  if (dormido) { avisaQueDuerme(); return; }
+  if (!a || a.oculto || a.ausente || a.ruta.length || pausado || anuncio || !R_ || performance.now() < tocadoHasta) return;
+  tocadoHasta = performance.now() + 4000;
+  const n = partida.abogado || 0, A = R_.abogado;
+  const f = n ? azar(A.marcador.filter(x => n > 2 || !x.includes("{antes}"))).replaceAll("{perdidos}", n).replaceAll("{antes}", n - 1) : azar(A.primero);
+  a.cola = [[3, 2600]]; a.hasta = 0; a.ocupado = true;   // lo lee en el libro
+  pide(a, f, { antes: true, aguanta: 4000 });
+}
+
+// --- EL LIMPIADOR DE CENIZA (usuario, 02-12-2026): un esqueleto con escoba. Espera fuera, por la puerta de la derecha;
+// tras cada rayo entra, barre el montoncito (o el brazo que se le cayó al zombi) y se vuelve. A veces barre lo que no
+// debe: los pies del siguiente de la cola, o la calavera del esqueleto que se estaba recomponiendo (y se la devuelve).
+const A_PIES = 0.3, A_ROBA = 0.5;          // window.__barre("pies" | "cabeza" | false) lo fuerza al probar
+let forzarBarre = null, porBarrer = [];
+function limpiadorLibre() { const L = actor("limpiador"); return !!L && !L.trabaja && !dormido; }
+function aBarrer(e) {                      // un estropicio más para el limpiador (si lo hay; si no, se desvanece solo)
+  const L = actor("limpiador");
+  if (!L || dormido || !R_) return;
+  e.fin = performance.now() + 120000;      // la ceniza espera a la escoba
+  porBarrer.push(e);
+  if (!L.trabaja) barreSiguiente();
+}
+function barrido(e, t) {                   // lo barrido se va hacia la derecha, desvaneciéndose
+  if (!e.barrida) return { dx: 0, a: 1 };
+  const k = Math.min(1, (t - e.barrida) / 700);
+  return { dx: Math.round(k * 14), a: 1 - k };
+}
+function sacaLimpiador(L) {                // sale por la puerta de la derecha, si estaba fuera
+  L.trabaja = true;
+  if (L.oculto) Object.assign(L, { oculto: false, ausente: false, x: PUERTA_DER[1][0], y: PUERTA_DER[1][1], cola: [], hasta: 0, dist: 0, ocupado: false });
+  return L.x > 110 ? [[...PUERTA_DER[0]], [98, 147]] : [];
+}
+function barreSiguiente() {
+  const L = actor("limpiador"), e = porBarrer[0];
+  if (!L) return;
+  if (!e) {                                // nada más: se vuelve por donde vino
+    L.cola = []; L.hasta = 0;
+    L.ruta = [[98, 147], [...PUERTA_DER[0]], [...PUERTA_DER[1], () => { L.oculto = true; L.ausente = true; L.trabaja = false; if (porBarrer.length) barreSiguiente(); }]];
+    return;
+  }
+  const [x, y] = e.tipo === "brazo" ? [e.cx, e.cy] : [e.x, e.y];
+  L.ruta = [...sacaLimpiador(L), [x - 9, y + 1, () => barreAqui(L, e)]];
+}
+function barreAqui(L, e) {
+  const L_ = R_.limpiador;
+  L.mira = 0; L.cola = [[8, 280], [9, 280], [8, 280], [9, 280], [10, 420], [8, 280], [9, 280]]; L.hasta = 0; L.ocupado = true;
+  setTimeout(() => { e.barrida = performance.now(); e.fin = e.barrida + 700; }, 950);
+  let fin = 2400;
+  const vivo = e.tipo === "ceniza" && fila.find(c => !c.anda && Math.hypot(c.x - e.x, c.y - e.y) < 6);   // el siguiente, plantado encima de la ceniza
+  if (e.tipo === "brazo") dicho(L, azar(L_.brazo), 600, { antes: true, aguanta: 4000 });
+  else if (vivo && (forzarBarre === "pies" || (forzarBarre == null && Math.random() < A_PIES))) {
+    setTimeout(() => { vivo.gesto = "salto"; vivo.hasta = performance.now() + 900; grita(vivo, azar(L_.pies)); }, 700);
+    setTimeout(() => { L.cola = [[11, 1500]]; L.hasta = 0; pide(L, azar(L_.perdon), { antes: true, aguanta: 4000 }); }, 2500);
+    fin = 4300;
+  } else if (Math.random() < 0.25) dicho(L, azar(L_.barre), 500, { aguanta: 3000 });
+  setTimeout(() => { porBarrer.shift(); barreSiguiente(); }, fin);
+}
+function robaCabeza(c) {                   // el esqueleto en el suelo: el limpiador barre... la calavera
+  const L = actor("limpiador"), D = c.desarma, L_ = R_.limpiador;
+  D.quieto = true;                         // las piezas se quedan en el suelo hasta que llegue
+  L.ruta = [...sacaLimpiador(L), [c.x - 9, c.y + 1, () => {
+    L.mira = 0; L.cola = [[8, 280], [9, 280], [8, 280], [9, 280], [10, 500]]; L.hasta = 0; L.ocupado = true;
+    setTimeout(() => {                     // se lleva la calavera con la escoba, y el resto se monta sin ella
+      D.piezas[0].fuera = true; D.lleva = L; D.quieto = false; D.ini = performance.now() - 1600;
+      for (let i = 0; i < 4; i++) setTimeout(() => pio("esqueleto", entre(1, 1.5)), 100 + i * 110);
+      L.ruta = [[c.x + 6, c.y + 4], [c.x + 16, c.y + 7, () => {
+        L.mira = 0; L.cola = [[0, 600], [11, 1700]]; L.hasta = 0; L.ocupado = true;
+        dicho(L, azar(L_.uy), 500, { antes: true, aguanta: 4000 });
+        setTimeout(() => {                 // se la devuelve
+          L.ruta = [[c.x + 7, c.y + 1, () => {
+            D.piezas[0].fuera = false; D.lleva = null; c.desarma = null; pio("esqueleto", 1.3);
+            L.mira = -1; L.cola = [[3, 700]]; L.hasta = 0;
+            grita_(c, azar(L_.gracias), 300);
+            setTimeout(() => seVa(c, 0.8), 2600);
+            setTimeout(barreSiguiente, 1200);
+          }]];
+        }, 2600);
+      }]];
+      grita_(c, azar(L_.cabeza), 900);
+    }, 1300);
+  }]];
 }
 
 document.querySelectorAll(".boton").forEach(b => b.onclick = () => decide(b.dataset.d));
@@ -3184,7 +3316,7 @@ const HERALDO = "goblin_pregonero_m";      // el pregonero: una hoja de súbdito
 const PUERTA_DER = [[152, 151], [176, 153]];                // la puerta de la derecha y ya fuera de la sala
 const PUERTA_MESAS = [[150, 178], [176, 184]];              // los secretarios salen por la de abajo, la de los despachados
 // Por dónde sale cada uno hasta la puerta (al volver, al revés): los del estrado bajan antes los escalones
-const CAMINO = { guardiaIzq: [[72, 132], [98, 147]], verdugo: [[CABEZA[0] - 16, CABEZA[1] - 9], [98, 147]], reina: [[118, 142]], guardiaDer: [],
+const CAMINO = { guardiaIzq: [[72, 132], [98, 147]], verdugo: [[CABEZA[0] - 16, CABEZA[1] - 9], [98, 147]], reina: [[118, 142]], guardiaDer: [], abogado: [[CABEZA[0] - 16, CABEZA[1] - 9], [98, 147]],
   escriba: [[54, 191], [-26, 204]], teclista: [[124, 168]], politico: [[126, 196]], tesorero: [] };   // los de las mesas, desde donde se ponen de pie
 const POR_SU_PUERTA = new Set(["escriba"]); // los que ya llegan a la puerta con su CAMINO (el escriba sale por la izquierda, por delante de su mesa)
 const ANDA_DE = { guardia: [12, 13, 14, 15] };            // hojas de la corte que saben andar (al guardia de la izquierda nunca le hacía falta)
@@ -3200,7 +3332,7 @@ const sitioDePie = a => dePie(a) ? [a.casa[0] + (SENTADO[a.id] || [0, 0])[0], a.
 let dormido = false;                       // el Señor Oscuro duerme: la sala, de noche
 let oscuro = 0;                            // lo oscura que está la sala (sube y baja despacio)
 const salidaDe = a => [...(CAMINO[a.id] || []), ...(POR_SU_PUERTA.has(a.id) ? [] : ["teclista", "politico", "tesorero"].includes(a.id) ? PUERTA_MESAS : PUERTA_DER)];
-const deLaCorte = a => a.id !== "senor" && a.id !== "heraldo" && !a.refuerzo && !a.desalojo;
+const deLaCorte = a => a.id !== "senor" && a.id !== "heraldo" && !a.refuerzo && !a.desalojo && !a.deFuera;   // el limpiador, por su cuenta
 function horaDeDespertar(ahora = Date.now()) {
   if (PRUEBA !== null) return ahora + NOCHE_PRUEBA;
   const d = new Date(ahora);
@@ -3469,7 +3601,7 @@ function colocaZona(zona, id) {             // la zona pulsable, encima del pers
 }
 function colocaEscriba() {
   colocaZona(zonaEscriba, "escriba"); colocaZona(zonaVerdugo, "verdugo"); colocaZona(zonaPolitico, "politico"); colocaZona(zonaTesorero, "tesorero");
-  colocaZona(zonaReina, "reina"); colocaZona(zonaGuardiaIzq, "guardiaIzq"); colocaZona(zonaGuardiaDer, "guardiaDer");
+  colocaZona(zonaReina, "reina"); colocaZona(zonaGuardiaIzq, "guardiaIzq"); colocaZona(zonaGuardiaDer, "guardiaDer"); colocaZona(zonaAbogado, "abogado");
   const r = actor("reina");                // la de la Reina, solo su cuerpo: a los lados está el trono del Señor Oscuro
   if (r) Object.assign(zonaReina.style, { left: (r.x - r.meta.w / K * 0.3) / 134 * 100 + "%", width: r.meta.w / K * 0.6 / 134 * 100 + "%" });
   Object.assign(zonaSuenos.style, { left: 92 / 134 * 100 + "%", top: 54 / 240 * 100 + "%", width: 20 / 134 * 100 + "%", height: 22 / 240 * 100 + "%" });   // las zetas
@@ -3480,6 +3612,8 @@ zonaReina.onclick = opinaReina;
 zonaGuardiaIzq.onclick = () => cuadraGuardia("guardiaIzq");
 zonaGuardiaDer.onclick = () => cuadraGuardia("guardiaDer");
 zonaSuenos.onclick = e => { e.stopPropagation(); cuentaSueno(); };
+const zonaAbogado = document.getElementById("zonaAbogado");
+zonaAbogado.onclick = marcador;
 
 // --- El manual del trono: el tutorial del día 1. Antes del primer edicto, Tachón le planta delante al Señor Oscuro un
 // pergamino por paso (contenido/jornada.js, tutorial) y en la sala se ilumina de qué habla: las cuatro sentencias y los
@@ -3769,7 +3903,7 @@ Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]),
   fila = [];                               // la sala amanece vacía: los súbditos entran al quitar el pergamino de la mañana
   window.__estado = () => ({ fila: fila.map(c => [c.nombre, Math.round(c.x), Math.round(c.y), c.estado]), fuera: fuera.map(c => [c.nombre, c.estado, Math.round(c.x), Math.round(c.y)]),
     corte: corte.map(a => [a.id, a.f, Math.round(a.x), Math.round(a.y)]), bichos: bichos.map(b => b.tipo), bocadillos: bocadillos.map(b => b.e.textContent), pergamino: window.__pergamino });
-  window.__decide = decide; window.__hoy = () => hoy; window.__rareza = k => { forzarRara = k; }; window.__averia = (v = true) => { hoy.averia = v; }; window.__bicho = tipo => sueltaBicho(performance.now(), tipo);
+  window.__decide = decide; window.__hoy = () => hoy; window.__rareza = k => { forzarRara = k; }; window.__averia = (v = true) => { hoy.averia = v; }; window.__protesto = v => { forzarProtesta = v; }; window.__barre = k => { forzarBarre = k; }; window.__bicho = tipo => sueltaBicho(performance.now(), tipo);
   window.__llena = (n = AFORO) => { while (fila.length < Math.min(n, AFORO)) entra(performance.now()); };   // para probar el gentío sin esperar
   window.__noche = () => { hoy.n = hoy.total; cerrando = performance.now(); };   // para probar el final del día sin despachar a los veinte
   window.__medianoche = () => medianoche(performance.now());                    // y el corte de las doce

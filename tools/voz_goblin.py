@@ -77,6 +77,8 @@ const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof 
 // los edictos (contenido/edictos.js): el pregonero los lee enteros a toda la sala
 const E = fs.existsSync("contenido/edictos.js") ? new Function(fs.readFileSync("contenido/edictos.js", "utf8") + ";return EDICTOS")() : [];
 for (const e of E) { todas.push(e.texto); alto.push(e.texto); }
+// el abogado de oficio: «¡Protesto!» y «Retiro la protesta» van con voz aunque no lleven tratamiento (usuario, 02-12-2026)
+if (RZ && RZ.abogado) for (const f of [...RZ.abogado.protesta, ...RZ.abogado.retira]) { todas.push(f); alto.push(f); }
 console.log(JSON.stringify({ todas: [...new Set(todas)], alto }));
 """ % json.dumps(GOBLINS)
 

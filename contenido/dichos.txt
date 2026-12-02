@@ -1567,3 +1567,11 @@ goblin_mi_senor_la_mazmorra_respira_df70.m4a	goblin	Mi señor, la mazmorra respi
 goblin_mi_senor_queda_mucho_633f.m4a	goblin	Mi señor, ¿queda mucho?
 goblin_mi_senor_cuantos_quedan_pregunto_fb72.m4a	goblin	Mi señor, ¿cuántos quedan? Pregunto por la cena
 goblin_mi_senor_se_me_cierran_3dc3.m4a	goblin	Mi señor, se me cierran los ojos. Bueno, el tintero
+goblin_protesto_d005.m4a	goblin	¡Protesto!
+goblin_protesto_mi_senor_e0f2.m4a	goblin	¡Protesto, mi señor!
+goblin_protesto_vuestra_oscuridad_5184.m4a	goblin	¡Protesto, Vuestra Oscuridad!
+goblin_mi_senor_protesto_3066.m4a	goblin	¡Mi señor, protesto!
+goblin_retiro_la_protesta_9dd3.m4a	goblin	Retiro la protesta.
+goblin_retiro_la_protesta_mi_senor_24d5.m4a	goblin	Retiro la protesta, mi señor.
+goblin_mi_senor_retiro_la_protesta_ff62.m4a	goblin	Mi señor, retiro la protesta. Perdón.
+goblin_retiro_la_protesta_6d99.m4a	goblin	…Retiro la protesta.

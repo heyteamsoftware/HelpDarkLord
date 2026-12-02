@@ -7085,6 +7085,46 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_senor_se_me_cierran_3dc3.m4a",
    "ms": 4226,
    "boca": "1111011110100000001111011110111101011000000000000000000000000011110000000110111101100"
+  },
+  "¡Protesto!": {
+   "a": "assets/audio/goblin_protesto_d005.m4a",
+   "ms": 488,
+   "boca": "1101100100"
+  },
+  "¡Protesto, mi señor!": {
+   "a": "assets/audio/goblin_protesto_mi_senor_e0f2.m4a",
+   "ms": 1184,
+   "boca": "110110011100001111011100"
+  },
+  "¡Protesto, Vuestra Oscuridad!": {
+   "a": "assets/audio/goblin_protesto_vuestra_oscuridad_5184.m4a",
+   "ms": 1440,
+   "boca": "11011001000000110111001111010"
+  },
+  "¡Mi señor, protesto!": {
+   "a": "assets/audio/goblin_mi_senor_protesto_3066.m4a",
+   "ms": 1231,
+   "boca": "1111011110000001101101100"
+  },
+  "Retiro la protesta.": {
+   "a": "assets/audio/goblin_retiro_la_protesta_9dd3.m4a",
+   "ms": 975,
+   "boca": "01101111001101000000"
+  },
+  "Retiro la protesta, mi señor.": {
+   "a": "assets/audio/goblin_retiro_la_protesta_mi_senor_24d5.m4a",
+   "ms": 1695,
+   "boca": "0110111101110110011000001111010100"
+  },
+  "Mi señor, retiro la protesta. Perdón.": {
+   "a": "assets/audio/goblin_mi_senor_retiro_la_protesta_ff62.m4a",
+   "ms": 3158,
+   "boca": "1111011110100000011101111001101001100000000000000000000011110100"
+  },
+  "…Retiro la protesta.": {
+   "a": "assets/audio/goblin_retiro_la_protesta_6d99.m4a",
+   "ms": 975,
+   "boca": "01101111001101000000"
   }
  },
  "reina": {
