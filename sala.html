@@ -114,7 +114,7 @@
   #libro button { font: inherit; font-weight: 700; text-transform: uppercase; cursor: pointer; }
   #libroPestanas[hidden] { display: none; }
   #libroPestanas { display: flex; justify-content: center; gap: calc(var(--u) * 5); padding-bottom: calc(var(--u) * 1.4); border-bottom: calc(var(--u) * .5) solid #b79c63; }
-  #libroPestanas button { font-size: calc(var(--u) * 3.9); padding: calc(var(--u) * 1) calc(var(--u) * 2.4); border: 0; border-bottom: calc(var(--u) * .9) solid transparent; background: transparent; color: #8a7448; letter-spacing: .05em; }
+  #libroPestanas button { font-size: calc(var(--u) * 4.6); padding: calc(var(--u) * 1) calc(var(--u) * 2.4); border: 0; border-bottom: calc(var(--u) * .9) solid transparent; background: transparent; color: #8a7448; letter-spacing: .05em; }
   #libroPestanas button.activa { color: #8a1a1a; border-bottom-color: #8a1a1a; }
   #libroHoja { flex: 1; min-height: 0; overflow-y: auto; padding: calc(var(--u) * 2.4) calc(var(--u) * 1.5); }
   #libroHoja p { margin: 0 0 calc(var(--u) * 1.6); }
@@ -128,14 +128,15 @@
   #libroHoja .asiento i { color: #b3242f; font-style: normal; }
   .s-conceder { color: #1f7a33; } .s-denegar { color: #b3242f; } .s-matar { color: #6b1220; } .s-mazmorra { color: #3d566b; }
   /* Los papeles de los goblins (escriba, político, tesorero), con letra grande para leerse de un vistazo */
-  #libroHoja.grande { font-size: 1.22em; line-height: 1.25; }
+  #libroHoja.grande { font-size: 1.1em; line-height: 1.2; }
   #libroHoja.grande .sub { font-size: .82em; letter-spacing: .05em; color: #8a1a1a; }
   #libroHoja.grande .cita { font-size: 1.06em; }
   #libroHoja .colea b { color: #5a2a12; }
-  #libroHoja .pueblo { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 2); margin: 0; padding: calc(var(--u) * 1.1) 0;
+  #libroHoja .pueblo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: calc(var(--u) * 2); margin: 0; padding: calc(var(--u) * 1.1) 0;
     border-bottom: calc(var(--u) * .3) dashed #c9b07a; }
   #libroHoja .pueblo span { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-  #libroHoja .pueblo b { text-align: right; }
+  #libroHoja .pueblo b { margin-left: auto; line-height: 0; }
+  #libroHoja .pueblo .flecha { width: 1.1em; height: 1.1em; vertical-align: middle; }
   #libroHoja .q0 { color: #8a1a1a; } #libroHoja .q1 { color: #a8361c; } #libroHoja .q2 { color: #9a5a14; } #libroHoja .q3 { color: #6e5a32; }
   #libroHoja .q4 { color: #4f6e1e; } #libroHoja .q5 { color: #2f7a28; } #libroHoja .q6 { color: #1c6b2e; }
   #libroHoja .aviso { margin-top: calc(var(--u) * 3); text-align: center; font-weight: 700; }
@@ -158,7 +159,7 @@
   #edictoHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 5); }
   #edictoHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 4); border-top: calc(var(--u) * .5) solid #8a1a1a; }
   #edictoHoja .texto { font-size: calc(var(--u) * 7.6); line-height: 1.16; letter-spacing: .02em; }
-  #edictoHoja .parte { text-transform: none; font-style: italic; font-weight: 400; color: #4e3f28; font-size: calc(var(--u) * 5); line-height: 1.18; }
+  #edictoHoja .parte { color: #4e3f28; font-size: calc(var(--u) * 6.2); line-height: 1.16; }
   #edictoHoja .parte:not(:empty) { margin-top: calc(var(--u) * 5); padding-top: calc(var(--u) * 3); border-top: calc(var(--u) * .4) dotted #9a8560; }
   #edictoHoja .parte p { margin: 0 0 calc(var(--u) * 2); }
   /* El resumen del día: el pergamino del goblin político al acabar las audiencias. Poco y en letra grande. */
@@ -173,13 +174,14 @@
   #resumenHoja .quien { text-transform: uppercase; font-size: calc(var(--u) * 4.2); letter-spacing: .08em; color: #7a6846; padding-top: calc(var(--u) * 1); }
   #resumenHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 3.5); border-top: calc(var(--u) * .5) solid #8a1a1a; }
   #resumenHoja .hoy { font-size: calc(var(--u) * 7); line-height: 1.18; }
-  #resumenHoja .cuenta { font-size: calc(var(--u) * 5.2); line-height: 1.2; color: #4e3f28; font-weight: 400; padding-top: calc(var(--u) * 2.5); }
+  #resumenHoja .cuenta { font-size: calc(var(--u) * 6.2); line-height: 1.16; color: #4e3f28; padding-top: calc(var(--u) * 2.5); }
   #resumenHoja .manana { margin-top: calc(var(--u) * 5); padding-top: calc(var(--u) * 3.5); border-top: calc(var(--u) * .4) dotted #9a8560; font-size: calc(var(--u) * 7); line-height: 1.18; }
   #resumenHoja .manana b { display: block; color: #8a1a1a; font-size: calc(var(--u) * 4.6); letter-spacing: .08em; text-transform: uppercase; padding-bottom: calc(var(--u) * 1.5); }
-  #resumenHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; text-transform: uppercase; }
-  #edictoHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; }
+  #resumenHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 4.4); color: #7a6846; letter-spacing: .06em; text-transform: uppercase; }
+  #edictoHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 4.4); color: #7a6846; letter-spacing: .06em; }
   #libroCierra { align-self: center; margin: calc(var(--u) * 1.6) 0 calc(var(--u) * .6); border: calc(var(--u) * .7) solid #5a1010; background: #8a1a1a; color: #f6ecc9; padding: calc(var(--u) * 1.6) calc(var(--u) * 7);
-                 font-size: calc(var(--u) * 4.4); letter-spacing: .06em; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; }      /* el lacre */
+                 letter-spacing: .06em; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; }      /* el lacre */
+  #libro #libroCierra { font-size: calc(var(--u) * 4.8); }                 /* (#libro button le ponía la letra del texto) */
   #libroCierra:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
   /* El manual del trono (tutorial del día 1): un rollo por paso y, en la sala, un foco sobre lo que explica. El foco es
      una caja hueca cuya sombra oscurece todo lo demás; late para que se vea dónde hay que mirar. */
@@ -197,8 +199,8 @@
   #tutorial.fuera #tutorialHoja { animation: enrolla .22s steps(6) forwards; }
   #tutorialHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 1.5); }
   #tutorialHoja .raya { width: 60%; margin: calc(var(--u) * 2) auto calc(var(--u) * 2.6); border-top: calc(var(--u) * .5) solid #8a1a1a; }
-  #tutorialHoja .texto { font-size: calc(var(--u) * 5.4); line-height: 1.18; letter-spacing: .02em; }
-  #tutorialHoja .pie { margin-top: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 1.5); font-size: calc(var(--u) * 3.6); color: #7a6846; letter-spacing: .06em; }
+  #tutorialHoja .texto { font-size: calc(var(--u) * 6.4); line-height: 1.15; letter-spacing: .02em; }
+  #tutorialHoja .pie { margin-top: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 1.5); font-size: calc(var(--u) * 4.4); color: #7a6846; letter-spacing: .06em; }
   /* el botón de saltar: un lacre como el de «Cerrar el libro», algo más pequeño */
   #tutorialSalta { display: block; margin: calc(var(--u) * 3) auto calc(var(--u) * 1); padding: calc(var(--u) * 1.3) calc(var(--u) * 5); font: inherit; font-weight: 700; font-size: calc(var(--u) * 4);
                    text-transform: uppercase; letter-spacing: .06em; color: #f6ecc9; background: #8a1a1a; border: calc(var(--u) * .7) solid #5a1010; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; cursor: pointer; }
@@ -246,7 +248,12 @@
   /* y los pergaminos grandes, centrados en la pantalla y con la letra algo mayor si hay sitio (--g, ver mide) */
   #edicto, #resumen { align-items: center; padding-top: 0; }
   #edictoHoja, #resumenHoja, #tutorialHoja, #libroRollo, #menuHoja .rollo { --u: calc(var(--ub, 1px) * var(--g, 1)); }
-  #libroRollo { font-size: calc(var(--u) * 4.6); }   /* (el tamaño de #libro no se escalaría con --g) */
+  #libroRollo { font-size: calc(var(--u) * 6); }     /* (el tamaño de #libro no se escalaría con --g) */
+  /* Usuario (02-12-2026): «se leen mucho mejor las peticiones que los pergaminos, quiero que se lean igual de bien».
+     Todo lo que va en un rollo, con la letra de las peticiones: negrita, en mayúsculas y casi del mismo cuerpo (nada
+     de cursiva ni de letra fina, que en Tiny5 pequeña se emborronan). */
+  .rollo { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .rollo i, .rollo em { font-style: normal; }
   /* LA BARRA DE ARRIBA: el día a la izquierda, la hora (de verdad) en el centro y la ✕ para cerrar el juego a la
      derecha. Va en lo más alto de la pantalla, por debajo de la cámara del móvil (--hueco, lo dice la app). */
   #barra { position: absolute; left: 0; right: 0; top: calc(-1 * var(--sobra, 0px)); z-index: 4; box-sizing: content-box;
@@ -2988,8 +2995,13 @@ function pintaLibro() {
     if (CON_REINO && partida.reino) {
       const R = partida.reino, Q = REINO.quieren;
       for (const p of Object.keys(REINO.pueblos).sort((a, b) => R.pueblos[b] - R.pueblos[a])) {
-        const nivel = Q.findIndex(([u]) => R.pueblos[p] < u), f = el("p", "pueblo");
-        f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), el("b", "q" + (nivel < 0 ? Q.length - 1 : nivel), segun(R.pueblos[p], Q)));
+        // el nombre y una flechita (usuario, 02-12-2026): hacia arriba, os quieren; de lado, ni fu ni fa; hacia
+        // abajo, os odian. Gira según el nivel (de 180° el peor a 0° el mejor) y lleva su color; la frase, de rótulo.
+        const nivel = Q.findIndex(([u]) => R.pueblos[p] < u), q = nivel < 0 ? Q.length - 1 : nivel, f = el("p", "pueblo");
+        const flecha = el("b", "q" + q), dice = segun(R.pueblos[p], Q);
+        flecha.innerHTML = `<svg class="flecha" viewBox="0 0 10 10" style="transform: rotate(${Math.round(180 * (1 - q / (Q.length - 1)))}deg)"><polygon points="5,0 10,5 7,5 7,10 3,10 3,5 0,5" fill="currentColor"/></svg>`;
+        flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
+        f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), flecha);
         h.push(f);
       }
       if (MOTOR.despierto("rival", partida.dia) && !partida.votado) linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais.", "aviso");

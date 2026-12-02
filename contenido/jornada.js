@@ -94,8 +94,9 @@ musica: ["Mi señor, ¿os gusta la música?", "Mi malignidad, ¿os agrada esta p
 // minutos», «7 horas y 5 minutos»). Por la mañana vuelve con la trompeta a proclamar el edicto (pregon).
 // despedida: lo que dice algún secretario al irse.
 noche: {
-  // con voz: una grabación por cada {cuando} posible (ver cuantoFalta en sala.html y tools/voz_goblin.py)
-  duerme: ["El Señor Oscuro todavía duerme. Despertará en {cuando}", "Chsss. El Señor Oscuro todavía duerme. Despertará en {cuando}",
+  // con voz: una grabación por cada {cuando} posible (ver cuantoFalta en sala.html y tools/voz_goblin.py). Sin «chsss»:
+  // la voz sintética no sabe leerlo (usuario, 02-12-2026)
+  duerme: ["El Señor Oscuro todavía duerme. Despertará en {cuando}",
            "El Señor Oscuro todavía duerme. Despertará en {cuando}, y de mal humor"],
   pregon: ["¡ATENCIÓN, ATENCIÓN! ¡EDICTO DEL DÍA!"],    // siempre esta, antes de leer el edicto (usuario, 02-12-2026)
   // el escriba, en voz alta, al acabarse el día: a medianoche (se cortan las audiencias; las que quedan pasan a
