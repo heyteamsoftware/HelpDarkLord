@@ -132,7 +132,7 @@ const REINO = {
       recuerda: ["Mi señor, la encuesta va mal. Algo para {pueblo}", "Mi señor, el rival ha besado otro bebé. Algo para {pueblo}"] },
   },
 
-  // --- Las caídas (al amanecer del día siguiente) y el defecto de forma que lo arregla: se repite el mes
+  // --- Las caídas (al amanecer del día siguiente) y el defecto de forma que lo arregla: se elige entre repetir el mes o empezar de cero
   caidas: {
     golpe: { titulo: "Golpe palaciego", texto: "Mi señor, esta noche os han derrocado. Los conjurados entraron por la puerta de la cocina, que no vigila nadie, y os han sentado en un taburete. El trono ya tiene otro culo." },
     revuelta: { titulo: "La revuelta", texto: "Mi señor, la Resistencia del Bien ha tomado la Torre. Han cantado canciones con moraleja, han abierto la mazmorra y os han dejado el trono lleno de flores. Es horrible." },
@@ -141,7 +141,8 @@ const REINO = {
     elegido: { titulo: "La batalla final, esta vez sí", texto: "Mi señor, Tobías el Elegido se ha despertado del todo, ha desenvainado y os ha vencido en el patio. Luego se ha vuelto a dormir. La profecía estaba bien archivada." },
     elecciones: { titulo: "El rival en el trono", texto: "Mi señor, ayer perdisteis las elecciones y el rival ha dormido en vuestro trono. Ha dejado migas." },
   },
-  defecto: { titulo: "Defecto de forma", texto: "Mi señor, un momento: lo he revisado y le falta un sello. Es nulo. Así os ganasteis vos el trono y así lo conserváis. Eso sí, el trámite obliga a repetir el mes desde el principio. Cada uno a su sitio." },
+  defecto: { titulo: "Defecto de forma", texto: "Mi señor, un momento: lo he revisado y le falta un sello. Es nulo. Así os ganasteis vos el trono y así lo conserváis. Eso sí, el trámite os deja elegir: repetir el mes desde su primer día o empezar el mandato desde cero." },
+  opciones: { mes: "Repetir desde el día 1 del mes", cero: "Empezar el mandato desde 0" },
 
   // --- Las elecciones: al acabar las audiencias del último día del mandato
   elecciones: {

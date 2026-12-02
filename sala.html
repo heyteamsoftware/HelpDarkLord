@@ -152,6 +152,11 @@
                    text-transform: uppercase; letter-spacing: .06em; color: #f6ecc9; background: #8a1a1a; border: calc(var(--u) * .7) solid #5a1010; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; cursor: pointer; }
   #tutorialSalta:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
   #tutorialSalta[hidden] { display: none; }
+  /* las hojas que piden elegir (tras una caída): un lacre por opción, uno debajo de otro */
+  #tutorialHoja .opciones button { display: block; width: 86%; margin: calc(var(--u) * 2.4) auto; padding: calc(var(--u) * 1.6) calc(var(--u) * 3); font: inherit; font-weight: 700;
+                   font-size: calc(var(--u) * 4); text-transform: uppercase; letter-spacing: .05em; color: #f6ecc9; background: #8a1a1a; border: calc(var(--u) * .7) solid #5a1010;
+                   box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; cursor: pointer; }
+  #tutorialHoja .opciones button:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
 </style>
 </head>
 <body>
@@ -178,7 +183,7 @@
   </div>
   <div id="tutorial" hidden role="button" aria-label="Manual del trono: toca para seguir">
     <div id="foco"></div>
-    <div id="tutorialHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie"><span class="cuenta"></span><button id="tutorialSalta">Saltar tutorial</button></div></div></div>
+    <div id="tutorialHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie"><div class="opciones"></div><span class="cuenta"></span><button id="tutorialSalta">Saltar tutorial</button></div></div></div>
   </div>
   <div id="libro" hidden>
     <div id="libroRollo" class="rollo"><div class="dentro">
@@ -2155,8 +2160,14 @@ function caeDelTrono() {
     if (partida.reino) MOTOR.perdona(partida.reino, id);
     guarda(); empiezaDia();
   };
-  trasHojas = repite;
-  if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.defecto }], () => {}, "Seguir")) { trasHojas = null; repite(); }
+  const deCero = () => {                     // un mandato nuevo: día 1, el reino como el primer día (sin el manual, que ya se sabe)
+    partida = { ...partidaNueva(), reino: MOTOR.nuevo(), fecha: partida.fecha, tutorial: true, caidas };
+    guarda(); empiezaDia();
+  };
+  const O = REINO.opciones || {};
+  trasHojas = repite;                        // si no se puede elegir (sin escriba en la sala), se repite el mes
+  if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.defecto,
+    opciones: [{ texto: O.mes || "Repetir desde el día 1 del mes", hace: repite }, { texto: O.cero || "Empezar el mandato desde 0", hace: deCero }] }], () => {}, "")) { trasHojas = null; repite(); }
 }
 // Las elecciones: al acabar las audiencias del último día del mandato, antes del acta. Una sola manera de ganar.
 function abreActa() {
@@ -2549,7 +2560,14 @@ function pintaTutorial() {
   hojaTutorial.querySelector(".texto").textContent = texto;
   hablaTutorial(p, texto);
   hojaTutorial.querySelector(".cuenta").textContent = `${ultimo ? "Toca para empezar" : "Toca para seguir"} · ${pasoTutorial + 1} de ${pasosTutorial.length}`;
-  tutorialSalta.hidden = ultimo;
+  tutorialSalta.hidden = ultimo || !tutorialSalta.textContent;
+  // una hoja con `opciones` no se pasa tocando: se elige con sus botones (cada uno dice qué viene después)
+  hojaTutorial.querySelector(".cuenta").hidden = !!p.opciones;
+  hojaTutorial.querySelector(".opciones").replaceChildren(...(p.opciones || []).map(o => {
+    const b = el("button", "", o.texto);
+    b.addEventListener("click", ev => { ev.stopPropagation(); trasHojas = o.hace; sigueTutorial(true); });
+    return b;
+  }));
   focoTutorial.classList.toggle("nada", !e);
   let arriba = true;                         // la hoja va donde no tape lo que señala
   if (e) {
@@ -2672,7 +2690,7 @@ function recuerdaConsejo(n) {
   dicho(p, K.ultima, 900);
   return true;
 }
-capaTutorial.addEventListener("click", () => sigueTutorial(false));
+capaTutorial.addEventListener("click", () => { if (!(pasosTutorial[pasoTutorial] || {}).opciones) sigueTutorial(false); });
 tutorialSalta.addEventListener("click", ev => { ev.stopPropagation(); sigueTutorial(true); });
 
 // ====================================================================================================

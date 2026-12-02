@@ -843,3 +843,4 @@ goblin_mi_senor_un_momento_lo_5b6d.m4a	goblin	Mi señor, un momento: lo he revis
 goblin_mi_senor_se_acabaron_las_db78.m4a	goblin	Mi señor, se acabaron las audiencias del último día del mandato. Se abren las urnas. Bueno, la urna: es un caldero.
 goblin_mi_senor_habeis_ganado_las_a263.m4a	goblin	Mi señor, habéis ganado las elecciones. El pueblo os quiere y además os ha votado, que no siempre va junto. Gobernáis otro mandato. ¡Larga vida al Señor Oscuro! Y a la Reina, que está mirando.
 goblin_mi_senor_el_rival_ha_7d74.m4a	goblin	Mi señor, el rival ha ganado las elecciones. Voy recogiendo las cosas del trono. Mañana ya veremos qué se puede hacer con el reglamento.
+goblin_mi_senor_un_momento_lo_b7ed.m4a	goblin	Mi señor, un momento: lo he revisado y le falta un sello. Es nulo. Así os ganasteis vos el trono y así lo conserváis. Eso sí, el trámite os deja elegir: repetir el mes desde su primer día o empezar el mandato desde cero.

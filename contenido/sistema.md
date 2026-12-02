@@ -425,10 +425,12 @@ que no votan y, si toca, la corrupción, las impugnaciones o el voto con miedo; 
 
 **Abiertas:**
 
-1. **Qué pasa al caer antes del día 365.** *Hecho a prueba (02-12-2026), a falta de que el usuario lo confirme:*
-   la propuesta de abajo. Al amanecer tras la caída, el escriba cuenta lo que pasó y encuentra el defecto de forma;
-   el mes se repite desde su primer día (se guarda una copia de la partida al empezar cada mes) y la amenaza que os
-   tumbó se queda baja. Perder las elecciones hace lo mismo con el último mes. Con una jornada por día real, volver al día 1 es perder meses.
+1. **Qué pasa al caer antes del día 365.** *Decidido (usuario, 02-12-2026): se da a elegir.* Al amanecer tras la
+   caída, el escriba cuenta lo que pasó y encuentra el defecto de forma, y el jugador elige con dos botones:
+   **«Repetir desde el día 1 del mes»** (se guarda una copia de la partida al empezar cada mes; la amenaza que os
+   tumbó se queda baja) o **«Empezar el mandato desde 0»** (día 1, el reino como al principio, sin el manual).
+   Perder las elecciones da la misma elección (repetir el último mes o empezar de cero).
+   Lo de abajo era la propuesta de antes: Con una jornada por día real, volver al día 1 es perder meses.
    Propuesta: el escriba encuentra un defecto de forma en el golpe (así se ganó la guerra) y **se repite el mes
    desde su primer día**, con el reino como estaba entonces; las jornadas perdidas se recuperan seguidas, porque
    los días se acumulan. Alternativas: empezar de cero, o seguir gobernando como títere del que te derrocó.
