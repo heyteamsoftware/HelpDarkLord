@@ -188,6 +188,61 @@
   #cuadroMarcoImg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
   #cuadro .pie { margin-top: calc(var(--u) * 3); font-weight: 700; font-size: calc(var(--u) * 4.4); letter-spacing: .06em; text-transform: uppercase; color: #c9b98f; }
   @keyframes cuelga { from { transform: translateY(-6%) scale(.92); opacity: 0; } }
+
+  /* LA INTRO (contenido/intro.js y muestraIntro): el cómic del Señor Oscuro con su narración, antes del primer día de la
+     partida nueva. Las viñetas van en una tira que baja; la que toca, encendida y en grande; las de antes, en penumbra. */
+  #intro { position: fixed; inset: 0; z-index: 35; overflow: hidden; background: #0d0a12 radial-gradient(ellipse at 50% 40%, #261b36 0%, #0d0a12 72%); }
+  #intro[hidden] { display: none; }
+  #intro.fuera { opacity: 0; transition: opacity 1.1s; pointer-events: none; }
+  #intro.sacude { animation: sacudeIntro .55s steps(9); }
+  @keyframes sacudeIntro { 20% { transform: translate(-1.4%, .7%); } 40% { transform: translate(1.2%, -.9%); } 60% { transform: translate(-.8%, -.5%); } 80% { transform: translate(.6%, .8%); } }
+  #introTira { position: absolute; left: 0; right: 0; margin: 0 auto; width: min(90%, calc(var(--u) * 124)); top: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 7);
+               transition: transform 1.5s cubic-bezier(.6, 0, .3, 1); will-change: transform; }
+  #introTira .vin { position: relative; flex: none; aspect-ratio: 698 / 402; overflow: hidden; background: #000;
+                    border: calc(var(--u) * 1.1) solid #050308; outline: calc(var(--u) * .5) solid #4a3b5e;
+                    box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0, 0, 0, .8);
+                    transform: rotate(var(--g, 0deg)) scale(.86); opacity: 0; filter: brightness(.3) saturate(.4);
+                    transition: transform 1s cubic-bezier(.3, 1.4, .5, 1), opacity .8s, filter 1s; }
+  #introTira .vin.vista { opacity: 1; }
+  #introTira .vin.ya { transform: rotate(calc(var(--g, 0deg) * .25)) scale(1); filter: none; }
+  #introTira .vin img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #introTira .fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  #introFlash { position: absolute; inset: 0; background: #ff2416; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+  #introOscuro { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s;
+                 background: radial-gradient(ellipse at 50% 40%, transparent 22%, rgba(70, 0, 12, .9) 100%); }
+  #introOscuro.si { opacity: 1; }
+  #introSub { position: absolute; left: 0; right: 0; margin: 0 auto; width: min(88%, calc(var(--u) * 122)); bottom: calc(var(--u) * 13); display: flex; align-items: flex-end; justify-content: center;
+              text-align: center; color: #f3e8c8; font-size: calc(var(--u) * 4.8); line-height: 1.25; pointer-events: none;
+              text-shadow: 0 calc(var(--u) * .5) 0 #000, 0 0 calc(var(--u) * 1) #000, 0 0 calc(var(--u) * 2.5) #000; }
+  #introSalta { position: absolute; right: 5%; bottom: calc(var(--u) * 4); font: inherit; font-size: calc(var(--u) * 3.6); color: #c9b98f;
+                background: rgba(13, 10, 18, .7); border: calc(var(--u) * .4) solid #6b5a85; padding: calc(var(--u) * .8) calc(var(--u) * 2.4); cursor: pointer; }
+  #introToca { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: inherit; font-size: calc(var(--u) * 6);
+               color: #f3e8c8; background: rgba(13, 10, 18, .6); border: 0; cursor: pointer; text-transform: uppercase; letter-spacing: .06em;
+               text-shadow: 0 calc(var(--u) * .6) 0 #8a1a1a; }
+  #introToca[hidden] { display: none; }
+  #introTitulo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 2);
+                 background: rgba(8, 6, 12, .8); opacity: 0; transition: opacity 1s; pointer-events: none; }
+  #introTitulo.si { opacity: 1; }
+  #introTitulo b { font-size: calc(var(--u) * 21); color: #ecdcaa; letter-spacing: .04em; text-shadow: 0 calc(var(--u) * 1.4) 0 #8a1a1a, 0 0 calc(var(--u) * 4) #000; }
+  #introTitulo.si b { animation: tituloIntro .5s steps(6) both; }
+  @keyframes tituloIntro { from { transform: scale(2.4); opacity: 0; } }
+  #introTitulo small { font-size: calc(var(--u) * 4.4); color: #c9b98f; text-transform: uppercase; letter-spacing: .1em; }
+  /* los efectos, dentro de cada viñeta (EFECTOS en muestraIntro) */
+  .selloIntro { position: absolute; transform: translate(-50%, -50%) rotate(var(--giro, -10deg)); white-space: nowrap; font-weight: 700; text-transform: uppercase;
+                font-size: calc(var(--u) * 5.4); padding: calc(var(--u) * .4) calc(var(--u) * 1.6); border: calc(var(--u) * .8) solid currentColor;
+                background: rgba(240, 228, 196, .92); box-shadow: 0 calc(var(--u) * .8) 0 rgba(0, 0, 0, .5); animation: sellaIntro .4s steps(6) both; }
+  @keyframes sellaIntro { from { transform: translate(-50%, -50%) rotate(var(--giro, -10deg)) scale(2.6); opacity: 0; } }
+  .bocaIntro { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; font-size: calc(var(--u) * 5); color: #17131f; background: #f6ecc9;
+               border: calc(var(--u) * .7) solid #17131f; border-radius: calc(var(--u) * 3); padding: calc(var(--u) * .6) calc(var(--u) * 2); animation: popIntro .3s steps(4) both; }
+  @keyframes popIntro { from { transform: translate(-50%, -100%) scale(.2); opacity: 0; } }
+  .chispaIntro { position: absolute; border-radius: 50%; }
+  .letraIntro { position: absolute; font-weight: 700; color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; }
+  .brilloIntro { position: absolute; width: 42%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen;
+                 background: radial-gradient(circle, rgba(255, 222, 110, .9) 0%, rgba(255, 196, 60, .35) 38%, transparent 70%); animation: lateIntro 1.3s ease-in-out infinite alternate; }
+  @keyframes lateIntro { from { opacity: .3; transform: translate(-50%, -50%) scale(.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } }
+  .cuentaIntro { position: absolute; transform: translate(-50%, -50%) rotate(-6deg); text-align: center; line-height: .9; animation: sellaIntro .4s steps(6) both; --giro: -6deg; }
+  .cuentaIntro b { display: block; font-size: calc(var(--u) * 13); color: #ecdcaa; text-shadow: 0 calc(var(--u) * 1) 0 #8a1a1a, 0 0 calc(var(--u) * 3) #000; }
+  .cuentaIntro span { font-size: calc(var(--u) * 4.6); color: #ecdcaa; text-transform: uppercase; text-shadow: 0 calc(var(--u) * .5) 0 #000, 0 0 calc(var(--u) * 2) #000; }
   #resumenHoja .titulo { text-transform: uppercase; color: #8a1a1a; font-size: calc(var(--u) * 7.4); letter-spacing: .04em; padding-top: calc(var(--u) * 3); }
   #resumenHoja .quien { text-transform: uppercase; font-size: calc(var(--u) * 4.2); letter-spacing: .08em; color: #7a6846; padding-top: calc(var(--u) * 1); }
   #resumenHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 3.5); border-top: calc(var(--u) * .5) solid #8a1a1a; }
@@ -353,6 +408,15 @@
     <div id="cuadroMarco"><img id="cuadroPintura" alt=""><img id="cuadroMarcoImg" src="assets/iso/cuadros/marco.webp" alt=""></div>
     <div class="pie">Toca para seguir</div>
   </div>
+  <div id="intro" hidden>
+    <div id="introTira"></div>
+    <div id="introOscuro"></div>
+    <div id="introFlash"></div>
+    <div id="introSub"></div>
+    <div id="introTitulo"><b>Día 1</b><small>de 365 para las elecciones</small></div>
+    <button id="introToca" hidden>Toca para ver la intro</button>
+    <button id="introSalta">Saltar intro</button>
+  </div>
   <div id="tutorial" hidden role="button" aria-label="Manual del trono: toca para seguir">
     <div id="foco"></div>
     <div id="tutorialHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie"><div class="opciones"></div><span class="cuenta"></span><button id="tutorialSalta">Saltar tutorial</button></div></div></div>
@@ -375,6 +439,7 @@
     <div id="menuHoja" hidden><div class="rollo"><div class="dentro">
       <div class="titulo">Opciones</div><div class="raya"></div>
       <button id="opcMusica"></button>
+      <button id="opcIntro">Ver la intro</button>
       <button id="opcBorra" class="gris"></button>
       <button id="opcVuelve">Volver</button>
     </div></div></div>
@@ -400,6 +465,7 @@
 <script src="juego/motor.js?v=__VERSION__"></script>
 <script src="juego/reparto.js?v=__VERSION__"></script>
 <script src="contenido/reino.js?v=__VERSION__"></script>
+<script src="contenido/intro.js?v=__VERSION__"></script>
 <script>
 // --- La carga del principio (usuario, 02-12-2026): el porcentaje sube durante CARGA_MS como mínimo; si para entonces
 // aún no ha cargado todo, se queda en 99% hasta que acabe. quitaCarga(luego) la retira y sigue (ver menuPrincipal).
@@ -1686,7 +1752,7 @@ function pausaJuego() {
   if (enPausa) return;
   enPausa = true;
   bso.pause(); murmullo.pause(); fuego.pause();
-  vocesParadas = [...Object.values(vocesCorte), ...Object.values(clipsSenor), laser].filter(a => !a.paused && !a.ended);
+  vocesParadas = [...Object.values(vocesCorte), ...Object.values(clipsSenor), laser, ...(introVoz ? [introVoz] : [])].filter(a => !a.paused && !a.ended);
   for (const a of vocesParadas) a.pause();
   if (ctxSon && ctxSon.state === "running") ctxSon.suspend().catch(() => {});
 }
@@ -2862,6 +2928,139 @@ function cuadrosDeHoy() {                    // los del amanecer de hoy (día 1 
   if (d === 1 || MOTOR.mesDe(d - 1) !== m) ids.push(String(m).padStart(2, "0"));
   return ids;
 }
+// --- LA INTRO (usuario, 03-12-2026): el cómic del Señor Oscuro con su narración (contenido/intro.js), antes del primer
+// día de la partida nueva y, cuando se quiera, desde Opciones > Ver la intro. Las quince viñetas (assets/iso/intro) van
+// en una tira vertical, como un cómic: la cámara baja a la que toca, que se enciende y se acerca despacio por dentro;
+// las de antes se quedan arriba, en penumbra. Manda el audio: subtítulos, viñetas y efectos salen en su segundo
+// (INTRO.guion, INTRO.efectos). Al final, «Día 1» y fundido. Si el navegador no deja sonar sin un toque (al volver de
+// «Empezar partida nueva» se recarga la página), se pide uno. «Saltar intro» la quita. Durante la intro la música baja
+// y la gente de la sala calla.
+const capaIntro = document.getElementById("intro");
+let introVoz = null, introEnMarcha = false, introForzada = new URLSearchParams(location.search).has("intro");
+// hacia dónde se acerca la cámara en cada viñeta: [x %, y %, cuánto]
+const KB_INTRO = { 1: [50, 72, 1.22], 2: [72, 30, 1.16], 3: [78, 35, 1.2], 4: [30, 45, 1.22], 5: [45, 40, 1.25], 6: [26, 48, 1.2],
+  7: [22, 55, 1.15], 8: [85, 45, 1.16], 9: [45, 70, 1.14], 10: [55, 50, 1.1], 11: [66, 48, 1.22], 12: [30, 55, 1.14],
+  13: [82, 28, 1.18], 14: [72, 30, 1.2], 15: [50, 55, 1.08] };
+function muestraIntro(luego) {
+  if (typeof INTRO === "undefined" || !INTRO.guion || introEnMarcha) { if (luego) luego(); return; }
+  introEnMarcha = true;
+  const G = INTRO.guion, E = INTRO.efectos || [], $ = id => document.getElementById(id);
+  const tira = $("introTira"), sub = $("introSub"), titulo = $("introTitulo"), oscuro = $("introOscuro"), flash = $("introFlash"), toca = $("introToca");
+  const azarEntre = (a, b) => a + Math.random() * (b - a);
+  // la tira, en el orden en que entran las viñetas en el guion; cada una algo torcida, como pegada a mano
+  const vin = {};
+  tira.replaceChildren(); tira.style.transition = "none"; tira.style.transform = "";
+  G.filter(g => g[2]).forEach((g, i) => {
+    const d = el("div", "vin"), im = new Image();
+    d.style.setProperty("--g", ((i % 2 ? 1 : -1) * (0.5 + (i * 37 % 7) / 10)) + "deg");
+    im.src = `assets/iso/intro/${String(g[2]).padStart(2, "0")}.webp`; im.alt = "";
+    d.append(im, el("div", "fx")); tira.appendChild(d); vin[g[2]] = d;
+  });
+  sub.textContent = ""; titulo.classList.remove("si"); oscuro.classList.remove("si"); toca.hidden = true;
+  capaIntro.classList.remove("fuera", "sacude"); capaIntro.hidden = false;
+  let actual = 0, iG = -1, iE = -1, sinVoz = false, t0 = 0, acabando = false;
+  const capa = n => vin[n] && vin[n].querySelector(".fx");   // la capa de efectos de la viñeta n
+  const pon = (n, e, x, y) => { const f = capa(n); if (!f) return e; e.style.left = x + "%"; e.style.top = y + "%"; f.appendChild(e); return e; };
+  const sello = (n, texto, color, x, y, giro) => { const s = el("div", "selloIntro", texto); s.style.color = color; s.style.setProperty("--giro", giro + "deg"); return pon(n, s, x, y); };
+  const boca = (n, texto, x, y, ms) => { const b = pon(n, el("div", "bocaIntro", texto), x, y); setTimeout(() => b.remove(), ms); };
+  const sacude = () => { capaIntro.classList.remove("sacude"); void capaIntro.offsetWidth; capaIntro.classList.add("sacude"); };
+  // algo que sale de un punto y se va (brasas, zetas, notas, monedas, polvo): [dx, dy] en % del ancho de la viñeta
+  const suelta = (n, e, x, y, dx, dy, ms, retraso, gira) => {
+    pon(n, e, x, y); const w = vin[n].clientWidth / 100;
+    e.animate([{ transform: "translate(-50%, -50%) scale(.6)", opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .65 },
+      { transform: `translate(calc(-50% + ${dx * w}px), calc(-50% + ${dy * w}px)) rotate(${gira || 0}deg) scale(1.1)`, opacity: 0 }],
+      { duration: ms, delay: retraso, easing: "ease-out", fill: "both" }).onfinish = () => e.remove();
+  };
+  const letra = (n, txt, x, y, tam, dx, dy, ms, retraso, color) => {
+    const e = el("span", "letraIntro", txt); e.style.fontSize = `calc(var(--u) * ${tam})`; if (color) e.style.color = color;
+    suelta(n, e, x, y, dx, dy, ms, retraso, azarEntre(-25, 25));
+  };
+  const chispa = (n, x, y, tam, color, brillo, dx, dy, ms, retraso) => {
+    const e = el("span", "chispaIntro"); e.style.width = e.style.height = `calc(var(--u) * ${tam})`;
+    e.style.background = color; e.style.boxShadow = `0 0 calc(var(--u) * ${tam * 1.5}) ${brillo}`;
+    suelta(n, e, x, y, dx, dy, ms, retraso);
+  };
+  const EFECTOS = {
+    firma: () => sello(1, "Fdo.: el abajo firmante", "#2a1d52", 50, 84, -5),
+    brasas: () => { for (let i = 0; i < 60; i++) chispa(2, azarEntre(0, 100), azarEntre(70, 105), azarEntre(1.3, 2.6), i % 3 ? "#ffb347" : "#ff6a2a", "#ff5a00", azarEntre(-10, 10), azarEntre(-22, -40), azarEntre(2600, 4600), i * 150); },
+    sacude,
+    brillo: () => pon(3, el("div", "brilloIntro"), 79, 32),
+    zzz: () => { for (let i = 0; i < 9; i++) letra(4, "Z", 33, 40, 5 + (i % 3) * 2, 8 + i % 3 * 3, -26, 2400, i * 650); },
+    duda: () => { letra(5, "?", 52, 14, 9, -6, -12, 2600, 0); letra(5, "?", 58, 18, 7, 6, -14, 2600, 700); letra(5, "?", 48, 20, 6, -4, -10, 2400, 1400); },
+    penumbria: () => { vin[6].penumbria = sello(6, "Penumbria", "#5a1a6b", 24, 42, -8); },
+    seCae: () => { const p = vin[6].penumbria; if (p) setTimeout(() => p.animate([{ transform: "translate(-50%, -50%) rotate(-8deg)" },
+      { transform: "translate(-50%, 140%) rotate(38deg)", opacity: 0 }], { duration: 1300, easing: "cubic-bezier(.5, 0, .9, .4)", fill: "forwards" }), 900); },
+    muu: () => boca(7, "¡Muuu!", 15, 30, 3000),
+    concedido: () => sello(8, SELLOS.conceder[0], SELLOS.conceder[1], 28, 30, -12),
+    denegado: () => sello(8, SELLOS.denegar[0], SELLOS.denegar[1], 70, 52, 9),
+    mazmorra: () => sello(8, SELLOS.mazmorra[0], SELLOS.mazmorra[1], 45, 78, -4),
+    rayo: () => {
+      flash.animate([{ opacity: 0 }, { opacity: .85 }, { opacity: .1 }, { opacity: .6 }, { opacity: 0 }], { duration: 700 });
+      sacude(); try { laser.currentTime = 0; laser.play().catch(() => {}); } catch (e) { /* sin sonido */ }
+      for (let i = 0; i < 18; i++) chispa(9, 55, 86, azarEntre(.8, 1.6), "#ff3b2a", "#ff0000", azarEntre(-14, 14), azarEntre(-22, -6), azarEntre(600, 1200), i * 40);
+    },
+    triplicado: () => sello(10, "Por triplicado", "#8a1a1a", 22, 30, -8),
+    monedas: () => { for (let i = 0; i < 14; i++) chispa(10, 36, 52, azarEntre(1.2, 1.8), "#f2c84b", "#ffcf40", azarEntre(-6, 6), azarEntre(-16, -8), 1100, i * 160); },
+    notas: () => { for (let i = 0; i < 10; i++) letra(10, i % 2 ? "♪" : "♫", 88, 55, azarEntre(5, 8), azarEntre(-14, -4), azarEntre(-26, -16), 2600, i * 380, "#ffe9a8"); },
+    enContra: () => sello(11, "En contra", "#b3242f", 74, 22, 10),
+    cenizas: () => { for (let i = 0; i < 16; i++) chispa(12, azarEntre(45, 92), azarEntre(62, 80), azarEntre(1.5, 3), "rgba(120, 112, 120, .8)", "rgba(80, 76, 80, .6)", azarEntre(-4, 4), azarEntre(-14, -6), 1600, i * 120); },
+    cuenta: () => {
+      const c = pon(14, el("div", "cuentaIntro"), 17, 70), b = el("b", "", "0"); c.append(b, el("span", "", "días"));
+      const ini = performance.now(), sube = () => { const k = Math.min(1, (performance.now() - ini) / 1600); b.textContent = Math.round(365 * (1 - Math.pow(1 - k, 3))); if (k < 1 && introEnMarcha) requestAnimationFrame(sube); };
+      requestAnimationFrame(sube);
+    },
+    oscuro: () => { oscuro.classList.add("si"); sacude(); },
+    fin: () => { titulo.classList.add("si"); setTimeout(() => acaba(), 3200); },
+  };
+  function enfoca(n, t) {
+    const d = vin[n]; if (!d) return;
+    for (const v of Object.values(vin)) v.classList.remove("ya");
+    d.classList.add("ya", "vista");
+    if (n !== 14) oscuro.classList.remove("si");
+    const alto = capaIntro.clientHeight, libre = alto - sub.offsetHeight - capaIntro.clientWidth * .2;   // centrada en lo que dejan los subtítulos
+    tira.style.transform = `translateY(${Math.round(Math.max(libre, alto * .55) / 2 - (d.offsetTop + d.offsetHeight / 2))}px)`;
+    const siguiente = (G.find(g => g[2] && g[0] > t) || [INTRO.dura])[0];
+    const [x, y, k] = KB_INTRO[n] || [50, 50, 1.15], img = d.querySelector("img");
+    img.style.transformOrigin = `${x}% ${y}%`;
+    img.getAnimations().forEach(a => a.cancel());
+    img.animate([{ transform: "scale(1.02)" }, { transform: `scale(${k})` }], { duration: Math.max(2000, (siguiente - t + 1.5) * 1000), easing: "ease-in-out", fill: "forwards" });
+  }
+  const reloj = () => sinVoz ? (performance.now() - t0) / 1000 : introVoz.currentTime;
+  const base = () => VOLUMEN_BSO * (PISTAS[pista] ? PISTAS[pista][1] : 1);
+  function paso() {
+    if (!introEnMarcha || acabando) return;
+    const t = reloj();
+    while (iG + 1 < G.length && G[iG + 1][0] <= t) {
+      const g = G[++iG]; sub.textContent = g[1]; sub.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+      if (g[2]) { actual = g[2]; enfoca(g[2], g[0]); }
+    }
+    while (iE + 1 < E.length && E[iE + 1][0] <= t) { const f = EFECTOS[E[++iE][1]]; if (f) try { f(); } catch (e) { /* un efecto que falla no para la intro */ } }
+    bso.volume = base() * .3; calladoHasta = performance.now() + 1000;      // la música, por debajo; la gente, callada
+    if (t > INTRO.dura + 4) { acaba(); return; }                                // por si el «fin» no llegara
+    requestAnimationFrame(paso);
+  }
+  function acaba(rapido) {
+    if (acabando) return;
+    acabando = true; introEnMarcha = false;
+    capaIntro.classList.add("fuera");
+    const voz = introVoz;
+    setTimeout(() => {
+      if (voz) voz.pause();
+      if (introVoz === voz) introVoz = null;
+      capaIntro.hidden = true; capaIntro.classList.remove("fuera", "sacude"); tira.replaceChildren(); sub.textContent = "";
+      bso.volume = base(); calladoHasta = performance.now();
+      if (luego) luego();
+    }, rapido ? 500 : 1150);
+  }
+  $("introSalta").onclick = e => { e.stopPropagation(); acaba(true); };
+  requestAnimationFrame(() => { enfoca(G[0][2] || 1, 0); requestAnimationFrame(() => { tira.style.transition = ""; }); });
+  introVoz = new Audio(INTRO.audio); introVoz.preload = "auto";
+  const empieza = () => { toca.hidden = true; t0 = performance.now(); requestAnimationFrame(paso); };
+  introVoz.play().then(empieza).catch(() => {                  // sin un toque no deja sonar: se pide
+    toca.hidden = false;
+    toca.onclick = e => { e.stopPropagation(); introVoz.play().then(empieza).catch(() => { sinVoz = true; empieza(); }); };
+  });
+}
 function callaHeraldo() {
   const h = actor("heraldo");
   if (!h) return;
@@ -2953,7 +3152,11 @@ function empiezaDia() {
     if ((consejoForzado || (partida.consejo && !partida.consejo.visto)) && abreConsejo()) return;   // tras cada semana, el consejo de ministros
     cantaEdicto();
   };
-  muestraCuadros(sigue ? [] : cuadrosDeHoy(), arranca);    // día 1 o primer día de mes: antes de nada, su cuadro
+  const cuadros = () => muestraCuadros(sigue ? [] : cuadrosDeHoy(), arranca);    // día 1 o primer día de mes: antes de nada, su cuadro
+  if (!sigue && ((partida.dia === 1 && !partida.introVista && PRUEBA === null) || introForzada)) {   // partida nueva: antes, la intro
+    introForzada = false;
+    muestraIntro(() => { partida.introVista = true; guarda(); cuadros(); });
+  } else cuadros();
 }
 
 // --- Los implicados de las crisis (contenido/crisis.js). Mientras dura una crisis, la guerra o los días de después de
@@ -4192,6 +4395,7 @@ function menuPrincipal(entra) {
   $("menuInicia").onclick = () => { pantallaCompleta(); menu.hidden = true; entra(); arrancaBso({}); };   // aún dentro del toque: el navegador deja sonar
   $("menuOpciones").onclick = () => { seguro = false; pinta(); hoja.hidden = false; };
   $("opcVuelve").onclick = () => { hoja.hidden = true; };
+  $("opcIntro").onclick = () => { hoja.hidden = true; muestraIntro(null); };   // la intro otra vez, encima del menú
   musica.onclick = () => {
     conMusica = !conMusica; pintaMusica(); pinta();
     try { localStorage.setItem(CLAVE_MUSICA, conMusica ? "1" : "0"); } catch (e) { /* solo no se recuerda */ }
