@@ -8,7 +8,8 @@
 // el desenlace. Lo que aún no ha despertado (DESPIERTA, un bloque por mes) no avisa ni puede tumbaros.
 "use strict";
 const MOTOR = (() => {
-  const PUEBLOS = { humano: 45, orco: 55, goblin: 60, enano: 50, elfo: 25, mediano: 50, troll: 50, esqueleto: 45, zombi: 50, fantasma: 40 };
+  // al empezar partida, todos los pueblos os tienen el mismo aprecio (usuario, 03-12-2026); luego cada uno va a lo suyo
+  const PUEBLOS = { humano: 50, orco: 50, goblin: 50, enano: 50, elfo: 50, mediano: 50, troll: 50, esqueleto: 50, zombi: 50, fantasma: 50 };
   const POBLACION = { humano: 24, orco: 12, goblin: 12, enano: 9, elfo: 9, mediano: 10, troll: 7, esqueleto: 7, zombi: 6, fantasma: 4 };
   const MUERTOS = ["esqueleto", "zombi", "fantasma"];       // no votan (están muertos; lo han recurrido)
   const ESTAMENTOS = { campo: 50, villa: 50, papeleo: 55, armas: 55, magia: 45, corte: 40, calle: 50 };

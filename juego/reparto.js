@@ -85,15 +85,11 @@ const REPARTO = (() => {
     for (const p of conDia) if (p.tanda === "edicto" && p.dia0 !== 1) p.orden = 1 + Math.floor(az() * 20);
   }
 
-  // Cómo empieza el reino en esta partida: cada pueblo, oficio y cortesano con su humor (y dos pueblos que ya os
-  // tienen manía y dos que os tienen simpatía), el arca, la despensa y algo de miedo, popularidad y ejército.
-  // Todo dentro de lo cómodo: nada que haga difícil el principio (el juego es chill).
+  // Cómo empieza el reino en esta partida: cada oficio y cortesano con su humor, el arca, la despensa y algo de miedo,
+  // popularidad y ejército. Todo dentro de lo cómodo: nada que haga difícil el principio (el juego es chill).
+  // Los pueblos no se tocan: al empezar, todos os tienen el mismo aprecio (usuario, 03-12-2026; ver MOTOR.PUEBLOS).
   function reinoAlAzar(R, semilla) {
     const az = generador(semilla ^ 0xC0FFEE), mas = (v, a) => Math.max(5, Math.min(95, Math.round(v + (az() * 2 - 1) * a)));
-    for (const k in R.pueblos) R.pueblos[k] = mas(R.pueblos[k], 7);
-    const vivos = baraja(Object.keys(R.pueblos).filter(k => k !== "fantasma"), az);
-    for (const k of vivos.slice(0, 2)) R.pueblos[k] = Math.max(25, R.pueblos[k] - 10);   // manía
-    for (const k of vivos.slice(2, 4)) R.pueblos[k] = Math.min(75, R.pueblos[k] + 10);   // simpatía
     for (const k in R.estamentos) R.estamentos[k] = mas(R.estamentos[k], 6);
     for (const k in R.torre) R.torre[k] = mas(R.torre[k], 6);
     R.tesoro = Math.round(R.tesoro * (0.8 + az() * 0.4));

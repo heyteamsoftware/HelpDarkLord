@@ -1232,7 +1232,7 @@ const TONO_DE = { escriba: 1, tesorero: 0.92, politico: 1.05, teclista: 1.1, her
 const vocesCorte = {};                     // los audios ya pedidos («voz|frase»): son cientos, se cargan según hacen falta
 const SIN_VOZ = new Set(["teclista"]);     // el músico habla solo en bocadillos (con sus pitidos de goblin), sin voz grabada
 function clipDe(quien, frase) {            // el audio de esa frase en la voz de quien la dice, si lo hay
-  if (SIN_VOZ.has(quien.id)) return null;
+  if (SIN_VOZ.has(quien.id) && capaTutorial.hidden) return null;   // en el manual del trono, el músico sí dice su hoja de viva voz
   const voz = VOZ_DE[quien.id], d = voz && DICHO[voz] && DICHO[voz][frase];
   if (!d) return null;
   const k = voz + "|" + frase;
@@ -1571,7 +1571,7 @@ function parte(frase) {
   }
 }
 function dice(quien, frase, t, deCorte = false) {
-  if (!quien || quien.id === "senor" || CALLADOS.has(quien.id)) return;   // el Señor Oscuro no lleva bocadillos: lo suyo es todo hablado (clips de voz)
+  if (!quien || quien.id === "senor" || (CALLADOS.has(quien.id) && capaTutorial.hidden)) return;   // el Señor Oscuro no lleva bocadillos: lo suyo es todo hablado (clips de voz). El músico, en el manual del trono, sí dice su hoja (usuario, 03-12-2026)
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
   const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); e.style.setProperty("--tam", tamDe(frase)); juego.appendChild(e);
   const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
