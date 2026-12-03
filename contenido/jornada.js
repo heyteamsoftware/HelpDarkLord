@@ -10,15 +10,15 @@ const JORNADA = {
 // {celdas} y {sueltan} son los números de la mazmorra.
 tutorial: [
   { titulo: "Manual del trono", texto: "Ganasteis la guerra, mi señor. Enhorabuena. Ahora viene lo peor: gobernar. Cada día hay veinte en la cola y cuatro maneras de quitároslos de encima." },
-  { foco: "denegar", titulo: "Denegar", texto: "Decir que no es gratis.\nY nos gusta ver sus caras.\nPero siempre le sienta mal a alguien." },
-  { foco: "conceder", titulo: "Conceder", texto: "El súbdito se va contento\ny a nosotros nos cuesta\npor principios\ny al bolsillo." },
-  { foco: "matar", titulo: "Matar", texto: "Fulminado por tocar la moral.\nA la reina le encanta.\nY damos trabajo al limpiador." },
+  { foco: "denegar", titulo: "Denegar", texto: "Decir que no es gratis.\nSe van con cara triste\ny disfrutamos haciéndolo." },
+  { foco: "conceder", titulo: "Conceder", texto: "El súbdito se va contento,\nnosotros no mucho, pero\nnecesitamos votos." },
+  { foco: "matar", titulo: "Matar", texto: "Para peticiones caprichosas.\nA la reina le encanta,\ny damos trabajo al limpiador." },
   { foco: "mazmorra", titulo: "Mazmorra", texto: "Para quién te cae mal,\npero prefieres que sufra el doble.\nLa sentencia es de 24h" },
   { foco: "escriba", titulo: "Tachón, el escriba", texto: "Mi señor, soy Tachón, vuestro escriba. Lo apunto todo por triplicado. Tocadme y os enseño lo que lleváis sentenciado hoy, y el archivo entero." },
   { foco: "tesorero", titulo: "El tesorero", texto: "Mi malignidad, soy el tesorero. Cuento las monedas y sufro con cada una. Tocadme para ver lo que ha salido hoy del arca." },
   { foco: "politico", titulo: "El político", texto: "Vuestra Oscuridad, soy el político. Sé quién os quiere y quién os la tiene guardada. Tocadme para ver cómo anda la corte." },
   { foco: "musico", titulo: "El músico", texto: "Mi tenebroso señor, soy el músico. Toco mientras gobernáis. Si os canso, tocadme y me callo. Si me echáis de menos, otra vez." },
-  { titulo: "El edicto", texto: "A los goblins funcionarios\nles encantan los formularios,\nEL EDICTO es la norma del día\ncumplidla y el reino irá mejor.\nEso dicen." },
+  { titulo: "El edicto", texto: "A los goblins les encantan los formularios,\nEL EDICTO es la norma del día, cumplidla y el reino irá mejor.\nEso dicen." },
 ],
 
 // MINISTROS: el consejo de ministros goblins. Al amanecer, tras cada siete días de mandato (días 8, 15, 22…), antes
