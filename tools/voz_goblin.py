@@ -40,6 +40,7 @@ RESTO = ("-6%", "-4Hz")            # y del resto de la frase: seco
 PAUSA = 0.22                       # segundos entre el tratamiento y el resto
 VOLUMEN = -19.0                    # dB de media, como las demás voces
 POR_DIA = 20                       # súbditos de una jornada
+DIAS = 365                         # días del mandato (para «Hoy es el día {hoy}…» del pregonero)
 MAX_DIA = 2 * POR_DIA              # con las audiencias que se quedan sin hacer a medianoche (se acumulan, hasta el doble): para las frases con {n}
 RECORTE = "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse"
 CHILLON = "asetrate=48000*1.33,aresample=44100,atempo=0.86,highpass=f=220,equalizer=f=1800:t=q:w=1.2:g=6,equalizer=f=4500:t=q:w=1:g=3"
@@ -78,7 +79,7 @@ const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof 
 const E = fs.existsSync("contenido/edictos.js") ? new Function(fs.readFileSync("contenido/edictos.js", "utf8") + ";return EDICTOS")() : [];
 for (const e of E) { todas.push(e.texto); alto.push(e.texto); }
 // el abogado de oficio: «¡Protesto!» y «Retiro la protesta» van con voz aunque no lleven tratamiento (usuario, 02-12-2026)
-if (RZ && RZ.abogado) for (const f of [...RZ.abogado.protesta, ...RZ.abogado.retira]) { todas.push(f); alto.push(f); }
+if (RZ && RZ.abogado) for (const f of [...RZ.abogado.protesta, ...RZ.abogado.retira, ...(RZ.abogado.muerte || []), ...(RZ.abogado.mazmorra || [])]) { todas.push(f); alto.push(f); }
 console.log(JSON.stringify({ todas: [...new Set(todas)], alto }));
 """ % json.dumps(GOBLINS)
 
@@ -90,9 +91,11 @@ CUANDO = ([f"{m} {'minuto' if m == 1 else 'minutos'}" for m in range(1, 10)] + [
 
 def con_numero(frase):
     """Las frases con {n}: una por cada número de súbditos con que puede decirse. Las de {cuando} (el pregonero de
-    noche), una por cada tiempo que puede faltar."""
+    noche), una por cada tiempo que puede faltar. Las de {hoy} (el pregón de la mañana), una por cada día."""
     if "{dia}" in frase or "{faltan}" in frase:
         return []
+    if "{hoy}" in frase:                       # el pregonero: «Hoy es el día {hoy} de 365…», una por cada día del mandato
+        return [frase.replace("{hoy}", str(d)) for d in range(1, DIAS + 1)]
     if "{cuando}" in frase:
         return [frase.replace("{cuando}", c) for c in CUANDO]
     if "{n}" not in frase:

@@ -9021,807 +9021,2100 @@ const DICHOS = {
    "ms": 6153,
    "boca": "1111000000011011110000111101011110111101111011000000000000111100111101111011110011110111101111001111011110011110111100111000"
   },
-  "El edicto del día es:": {
-   "a": "assets/audio/goblin_el_edicto_del_dia_es_864a.m4a",
-   "ms": 1045,
-   "boca": "111100011110111100000"
-  }
- },
- "reina": {
-  "YO NO PIENSO TOCARLO, CARI": {
-   "a": "assets/audio/reina_yo_no_pienso_tocarlo_cari_72c1.m4a",
-   "ms": 1811,
-   "boca": "0011110111101110010111101101111000000"
-  },
-  "PUES EL MÍO ES COMODÍSIMO, CARI": {
-   "a": "assets/audio/reina_pues_el_mio_es_comodisimo_8c35.m4a",
-   "ms": 2159,
-   "boca": "11110111101111011011110111101110001111000000"
-  },
-  "CENARÁS CUANDO ACABES CON TODOS, AMOR": {
-   "a": "assets/audio/reina_cenaras_cuando_acabes_con_todos_fa80.m4a",
-   "ms": 2485,
-   "boca": "01111011110011110101111010111011110110011110100000"
-  },
-  "TE DIJE QUE CONQUISTARAS UNO MÁS PEQUEÑO": {
-   "a": "assets/audio/reina_te_dije_que_conquistaras_uno_93ff.m4a",
-   "ms": 2461,
-   "boca": "01111011101001100110011110111101111011011110100000"
-  },
-  "EN LA TINTORERÍA, CARI. TENÍA SANGRE": {
-   "a": "assets/audio/reina_en_la_tintoreria_cari_tenia_1210.m4a",
-   "ms": 3599,
-   "boca": "111101011101111011110100111100000000000000000000001111011110111101110000"
-  },
-  "PUES QUÍTATELO, AMOR. AH, NO, QUE NO SALE": {
-   "a": "assets/audio/reina_pues_quitatelo_amor_ah_no_e8a9.m4a",
-   "ms": 4040,
-   "boca": "111100110111011110101111010000000000000000000000111100011110100011110111101110000"
-  },
-  "DESCANSARÁS CUANDO SEAS UN ESPECTRO, CARI": {
-   "a": "assets/audio/reina_descansaras_cuando_seas_un_espectro_9a28.m4a",
-   "ms": 2740,
-   "boca": "0111100111101111001111011110111101101100011100111100000"
-  },
-  "LO PROMETISTE EN LA BODA, CARI": {
-   "a": "assets/audio/reina_lo_prometiste_en_la_boda_3245.m4a",
-   "ms": 2113,
-   "boca": "0111101111011100111101111011000001111000000"
-  },
-  "TE MIRO COMO ME DA LA GANA, CARI": {
-   "a": "assets/audio/reina_te_miro_como_me_da_788b.m4a",
-   "ms": 2090,
-   "boca": "011110111011110111101111011100000111100000"
-  },
-  "NO TE MIRO A TI. MIRO LA COLA QUE QUEDA": {
-   "a": "assets/audio/reina_no_te_miro_a_ti_4467.m4a",
-   "ms": 3622,
-   "boca": "1111011110111101001110000000000000000000000111101111000111100100101100000"
-  },
-  "ASÍ MIRABA MI MADRE. Y CONQUISTÓ TRES REINOS": {
-   "a": "assets/audio/reina_asi_miraba_mi_madre_y_df8a.m4a",
-   "ms": 4180,
-   "boca": "111101111011110111101000000000000000000000000110011101110011101111011110111100000000"
-  },
-  "NO ME DES IDEAS, AMOR": {
-   "a": "assets/audio/reina_no_me_des_ideas_amor_d960.m4a",
-   "ms": 1602,
-   "boca": "111101111011101111000011110000000"
-  },
-  "DÁSELO, QUE ME DA PENA": {
-   "a": "assets/audio/reina_daselo_que_me_da_pena_719d.m4a",
-   "ms": 1579,
-   "boca": "01111011110000111101111011100000"
-  },
-  "YO SE LO DARÍA, CARI": {
-   "a": "assets/audio/reina_yo_se_lo_daria_cari_e447.m4a",
-   "ms": 1625,
-   "boca": "111101111011110111100001111000000"
-  },
-  "NI SE TE OCURRA, AMOR": {
-   "a": "assets/audio/reina_ni_se_te_ocurra_amor_e9d8.m4a",
-   "ms": 1625,
-   "boca": "111101110111100111101111011100000"
-  },
-  "DILE QUE NO Y YA ESTÁ": {
-   "a": "assets/audio/reina_dile_que_no_y_ya_1397.m4a",
-   "ms": 1463,
-   "boca": "011110111101111011110011100000"
-  },
-  "ME CAE MAL. FULMÍNALO": {
-   "a": "assets/audio/reina_me_cae_mal_fulminalo_4c6f.m4a",
-   "ms": 2856,
-   "boca": "1111001111011110100000000000000000000000011110111101100000"
-  },
-  "A ESTE, RAYO, CARI": {
-   "a": "assets/audio/reina_a_este_rayo_cari_4dc2.m4a",
-   "ms": 1625,
-   "boca": "111101100111011110111001111000000"
-  },
-  "AL SÓTANO, Y QUE PIENSE": {
-   "a": "assets/audio/reina_al_sotano_y_que_piense_72c2.m4a",
-   "ms": 1811,
-   "boca": "1111011101111000011011101111011100000"
-  },
-  "ENCIÉRRALO UN RATITO": {
-   "a": "assets/audio/reina_encierralo_un_ratito_04ed.m4a",
-   "ms": 1579,
-   "boca": "11100111101111011110101100100000"
-  },
-  "ASÍ ME GUSTA": {
-   "a": "assets/audio/reina_asi_me_gusta_de6d.m4a",
-   "ms": 1138,
-   "boca": "11110111101111000110000"
-  },
-  "¡QUÉ BIEN ME ESCUCHAS!": {
-   "a": "assets/audio/reina_que_bien_me_escuchas_7af7.m4a",
-   "ms": 1393,
-   "boca": "1111011110111001100000000000"
-  },
-  "YA NO ME ESCUCHAS": {
-   "a": "assets/audio/reina_ya_no_me_escuchas_6282.m4a",
-   "ms": 1347,
-   "boca": "001111011110001100010000000"
-  },
-  "LUEGO HABLAMOS, CARI": {
-   "a": "assets/audio/reina_luego_hablamos_cari_d569.m4a",
-   "ms": 1463,
-   "boca": "111101111011110100001111000000"
-  },
-  "VOY A TOMAR ALGO. NO ME ESPERES, AMOR": {
-   "a": "assets/audio/reina_voy_a_tomar_algo_no_0507.m4a",
-   "ms": 3599,
-   "boca": "001111010111101111011000000000000000000000111101111000111101011110100000"
-  },
-  "ME VOY A EMPOLVAR LA NARIZ. Y A CRITICAR A ALGUIEN": {
-   "a": "assets/audio/reina_me_voy_a_empolvar_la_7a7b.m4a",
-   "ms": 4087,
-   "boca": "1111011110111011110111101111000000000000000000000000011110111010011110111011110000"
-  },
-  "SALGO A QUE ME DÉ EL AIRE. AQUÍ HUELE A PLEBE": {
-   "a": "assets/audio/reina_salgo_a_que_me_de_4338.m4a",
-   "ms": 3831,
-   "boca": "01111011110011110111101111011000000000000000000000111001111011110001111000000"
-  },
-  "VOY A CAMBIARME DE CORONA. ESTA NO PEGA CON EL DÍA": {
-   "a": "assets/audio/reina_voy_a_cambiarme_de_corona_a71f.m4a",
-   "ms": 4226,
-   "boca": "0111101111011110111100011110110000000000000000000000111001111001111001111011110100000"
-  },
-  "ME HA LLAMADO MI MADRE. SÍ, LA DEL VOLCÁN": {
-   "a": "assets/audio/reina_me_ha_llamado_mi_madre_a041.m4a",
-   "ms": 3854,
-   "boca": "111101111011110111101110110000000000000000000000111101000011110111100111100000"
-  },
-  "VOY A MIRARME AL ESPEJO, A VER QUÉ OPINA": {
-   "a": "assets/audio/reina_voy_a_mirarme_al_espejo_4661.m4a",
-   "ms": 2601,
-   "boca": "00111101111011110111100111001100111100011101110000000"
-  },
-  "ME ABURRO. VOY A ABURRIRME A OTRA SALA": {
-   "a": "assets/audio/reina_me_aburro_voy_a_aburrirme_7933.m4a",
-   "ms": 3785,
-   "boca": "1111011110011000000000000000000000001111011110111101111011110011110111000000"
-  },
-  "YA ESTOY, AMOR. ¿HAS FULMINADO A ALGUIEN SIN MÍ?": {
-   "a": "assets/audio/reina_ya_estoy_amor_has_fulminado_858e.m4a",
-   "ms": 4133,
-   "boca": "11110110011110011110110000000000000000000000111101111011110111101101111011110100000"
-  },
-  "YA VOLVÍ. ¿ME HAS ECHADO DE MENOS? DI QUE SÍ": {
-   "a": "assets/audio/reina_ya_volvi_me_has_echado_c3d8.m4a",
-   "ms": 4992,
-   "boca": "1111011110110000000000000000000000111101111000111101111011110000000000000000000000011110011110110000"
-  },
-  "¡QUÉ ABURRIDO ES AHÍ FUERA! COMO AQUÍ, PERO CON VIENTO": {
-   "a": "assets/audio/reina_que_aburrido_es_ahi_fuera_47bf.m4a",
-   "ms": 4203,
-   "boca": "1111011110111101111010011110000000000000000000000011110100111000111101111011101100000"
-  },
-  "¡CON LA VENIA!": {
-   "a": "assets/audio/reina_con_la_venia_7e84.m4a",
-   "ms": 906,
-   "boca": "1111011110111100000"
-  },
-  "LO QUIERO VERDE": {
-   "a": "assets/audio/reina_lo_quiero_verde_9b4e.m4a",
-   "ms": 1138,
-   "boca": "01111001111011100100000"
-  },
-  "DUERMES EN LA TORRE": {
-   "a": "assets/audio/reina_duermes_en_la_torre_9c81.m4a",
-   "ms": 1393,
-   "boca": "0011110111101111001101100000"
-  },
-  "¿FALTA MUCHO PARA LA CENA?": {
-   "a": "assets/audio/reina_falta_mucho_para_la_cena_449c.m4a",
-   "ms": 1579,
-   "boca": "00111011110111011110100111100000"
-  },
-  "ESTE TRONO ES MÁS BAJO QUE EL TUYO.": {
-   "a": "assets/audio/reina_este_trono_es_mas_bajo_5be9.m4a",
-   "ms": 2183,
-   "boca": "11100110111101111011110110010111001110100000"
-  },
-  "ME ABURRO. FULMINA A ALGUIEN.": {
-   "a": "assets/audio/reina_me_aburro_fulmina_a_alguien_e614.m4a",
-   "ms": 3088,
-   "boca": "01111011110110000000000000000000000001111011110111101011100000"
-  },
-  "ESA ANTORCHA ESTÁ TORCIDA.": {
-   "a": "assets/audio/reina_esa_antorcha_esta_torcida_3926.m4a",
-   "ms": 1904,
-   "boca": "111101111001110111100111101001111000000"
-  },
-  "TU ESCRIBA ME MIRA RARO.": {
-   "a": "assets/audio/reina_tu_escriba_me_mira_raro_c7e0.m4a",
-   "ms": 1649,
-   "boca": "011110011110111101111011110110000"
-  },
-  "CUÁNTA GENTE Y QUÉ POCA ROPA BUENA.": {
-   "a": "assets/audio/reina_cuanta_gente_y_que_poca_ce95.m4a",
-   "ms": 2067,
-   "boca": "111101101111011011011110111101111011100000"
-  },
-  "ME VOY. BUENO, ME QUEDO UN RATO.": {
-   "a": "assets/audio/reina_me_voy_bueno_me_quedo_f941.m4a",
-   "ms": 3181,
-   "boca": "1111011110000000000000000000000111101111011101111011110100100000"
-  },
-  "¿HAS VISTO AL VISIR? YO TAMPOCO. MALO.": {
-   "a": "assets/audio/reina_has_visto_al_visir_yo_f1c8.m4a",
-   "ms": 4644,
-   "boca": "111101111011110111101000000000000000000000011110111101100110000000000000000000000111101110000"
-  },
-  "SIÉNTATE RECTO, QUE TE MIRAN.": {
-   "a": "assets/audio/reina_sientate_recto_que_te_miran_e64a.m4a",
-   "ms": 1904,
-   "boca": "011110111101111000011001011110111000000"
-  },
-  "HOY VIENEN MUCHOS ESQUELETOS, ¿NO?": {
-   "a": "assets/audio/reina_hoy_vienen_muchos_esqueletos_no_3fa3.m4a",
-   "ms": 2136,
-   "boca": "1111011110111101111011101111001000001110000"
-  },
-  "MI MADRE VIENE EL JUEVES. AVISADO ESTÁS.": {
-   "a": "assets/audio/reina_mi_madre_viene_el_jueves_f49a.m4a",
-   "ms": 3808,
-   "boca": "11110111101111011110001101100000000000000000000000011110111101111011100000000"
-  },
-  "ESE BICHO DE LA PARED ME CAE BIEN.": {
-   "a": "assets/audio/reina_ese_bicho_de_la_pared_b4bb.m4a",
-   "ms": 2136,
-   "boca": "1111011110111101111011011110111101111000000"
-  },
-  "QUERIDO, TE ESTÁS ABLANDANDO.": {
-   "a": "assets/audio/reina_querido_te_estas_ablandando_d4f6.m4a",
-   "ms": 1974,
-   "boca": "1111011110000111101111011110111101110000"
-  },
-  "¿OTRA VEZ SÍ? LUEGO SE ACOSTUMBRAN.": {
-   "a": "assets/audio/reina_otra_vez_si_luego_se_2b0c.m4a",
-   "ms": 3390,
-   "boca": "11110111101111000000000000000000000000111101111011101110111101110000"
-  },
-  "MI MADRE YA ME LO ADVIRTIÓ: ES BUENO.": {
-   "a": "assets/audio/reina_mi_madre_ya_me_lo_7257.m4a",
-   "ms": 2531,
-   "boca": "111101111011110111101101000111100000011110111000000"
-  },
-  "QUÉ GENEROSO. QUÉ ASCO.": {
-   "a": "assets/audio/reina_que_generoso_que_asco_f202.m4a",
+  "¡Buenos días a la corte, súbditos y sabandijas!": {
+   "a": "assets/audio/goblin_buenos_dias_a_la_corte_2f9c.m4a",
    "ms": 2624,
-   "boca": "11110111101111010000000000000000000000111101101110000"
+   "boca": "01111001110111101110110000000110110110111101011011000"
   },
-  "A MÍ NUNCA ME CONCEDES NADA.": {
-   "a": "assets/audio/reina_a_mi_nunca_me_concedes_4047.m4a",
-   "ms": 1811,
-   "boca": "1111011110111100110011011011110000000"
+  "¡Bienvenidos al oscuro reinado del nuevo señor de estas tierras!": {
+   "a": "assets/audio/goblin_bienvenidos_al_oscuro_reinado_del_f315.m4a",
+   "ms": 2926,
+   "boca": "11110111101111000111101111011110111101111011101100111100000"
   },
-  "ESO LO PAGAMOS NOSOTROS, ¿LO SABES?": {
-   "a": "assets/audio/reina_eso_lo_pagamos_nosotros_lo_38d0.m4a",
-   "ms": 2554,
-   "boca": "1111011101111011110111100011110000111101111000000000"
-  },
-  "ANOTA, ESCRIBA: HOY HA SONREÍDO.": {
-   "a": "assets/audio/reina_anota_escriba_hoy_ha_sonreido_b480.m4a",
-   "ms": 2508,
-   "boca": "111101001111010011110100000111101111011110111100000"
-  },
-  "POR MENOS FULMINASTE A MI PRIMO.": {
-   "a": "assets/audio/reina_por_menos_fulminaste_a_mi_9504.m4a",
-   "ms": 1950,
-   "boca": "0111101111001111011110011110011110000000"
-  },
-  "EL MAL YA NO ES LO QUE ERA.": {
-   "a": "assets/audio/reina_el_mal_ya_no_es_16b3.m4a",
-   "ms": 1742,
-   "boca": "01111011101111011101110111101100000"
-  },
-  "MUY BIEN. ¿Y LO MÍO PARA CUÁNDO?": {
-   "a": "assets/audio/reina_muy_bien_y_lo_mio_69be.m4a",
-   "ms": 3019,
-   "boca": "1111011110110000000000000000000000011110111100111101111010000"
-  },
-  "QUE NO SE ENTERE EL OTRO REINO.": {
-   "a": "assets/audio/reina_que_no_se_entere_el_1983.m4a",
-   "ms": 1950,
-   "boca": "1111011110100111101111001111011110000000"
-  },
-  "ME GUSTA. NO SÉ POR QUÉ, PERO ME GUSTA.": {
-   "a": "assets/audio/reina_me_gusta_no_se_por_1c66.m4a",
-   "ms": 3576,
-   "boca": "111101111001110000000000000000000001111011110110011011110111101101100000"
-  },
-  "UN DÍA TE VAN A PEDIR EL TRONO.": {
-   "a": "assets/audio/reina_un_dia_te_van_a_289a.m4a",
-   "ms": 1927,
-   "boca": "111101111001111011011110111001111010000"
-  },
-  "VAYA, HOY HAS DESAYUNADO BIEN.": {
-   "a": "assets/audio/reina_vaya_hoy_has_desayunado_bien_5d76.m4a",
-   "ms": 2183,
-   "boca": "01111011110000011110101111011110111101100000"
-  },
-  "CONCEDIDO, CONCEDIDO… ¡QUÉ ORDINARIEZ!": {
-   "a": "assets/audio/reina_concedido_concedido_que_ordinariez_7812.m4a",
-   "ms": 3251,
-   "boca": "111101111011101110111100110000000000000000000001111011110111100000"
-  },
-  "SI YO FUERA SEÑOR OSCURO… EN FIN.": {
-   "a": "assets/audio/reina_si_yo_fuera_senor_oscuro_11a3.m4a",
-   "ms": 3297,
-   "boca": "011110111011110111101111000111100000000000000000000011110111100000"
-  },
-  "TE VAN A PERDER EL MIEDO, CARIÑO.": {
-   "a": "assets/audio/reina_te_van_a_perder_el_cd17.m4a",
-   "ms": 1974,
-   "boca": "1111011110110111101111011001111011000000"
-  },
-  "ESE ME CAÍA BIEN. RARO EN MÍ.": {
-   "a": "assets/audio/reina_ese_me_caia_bien_raro_5586.m4a",
-   "ms": 3158,
-   "boca": "1111011110111101111011000000000000000000000001111011110111100000"
-  },
-  "APLAUDO PORQUE TOCA, NO POR GANAS.": {
-   "a": "assets/audio/reina_aplaudo_porque_toca_no_por_c99d.m4a",
-   "ms": 2415,
-   "boca": "1111011110110110110110111100111101111011100000000"
-  },
-  "¿VES? CUANDO QUIERES, ERES UN ENCANTO.": {
-   "a": "assets/audio/reina_ves_cuando_quieres_eres_un_91b1.m4a",
-   "ms": 3460,
-   "boca": "0111101000000000000000000000011110110111101100111101111011110101110000"
-  },
-  "BIEN DICHO. QUE TRABAJE.": {
-   "a": "assets/audio/reina_bien_dicho_que_trabaje_757e.m4a",
-   "ms": 2670,
-   "boca": "011110111101111000000000000000000000111011110100100000"
-  },
-  "YO LE HABRÍA DICHO QUE NO MÁS ALTO.": {
-   "a": "assets/audio/reina_yo_le_habria_dicho_que_a08d.m4a",
-   "ms": 2067,
-   "boca": "001111011110111100110011110111011000000000"
-  },
-  "POBRE. EN FIN, ¿QUÉ HAY DE CENAR?": {
-   "a": "assets/audio/reina_pobre_en_fin_que_hay_645d.m4a",
-   "ms": 3251,
-   "boca": "111101110000000000000000000001110011110000000001111011110111100000"
-  },
-  "¿NO? PUES A MÍ ME PARECÍA RAZONABLE.": {
-   "a": "assets/audio/reina_no_pues_a_mi_me_bce0.m4a",
-   "ms": 3483,
-   "boca": "1111011000000000000000000000011110111101111011001111011001111011000000"
-  },
-  "ASÍ ME GUSTA: FIRME Y ANTIPÁTICO.": {
-   "a": "assets/audio/reina_asi_me_gusta_firme_y_6d0e.m4a",
-   "ms": 2531,
-   "boca": "111101111001111011100000111101111010101110000000000"
-  },
-  "SE HA IDO SIN HACER REVERENCIA.": {
-   "a": "assets/audio/reina_se_ha_ido_sin_hacer_8ef1.m4a",
-   "ms": 2043,
-   "boca": "01111011110111101100111101111010001100000"
-  },
-  "NI QUE FUÉRAMOS UNA BENEFICENCIA.": {
-   "a": "assets/audio/reina_ni_que_fueramos_una_beneficencia_62cb.m4a",
-   "ms": 2090,
-   "boca": "111101110011110111101111010010111000100000"
-  },
-  "LO MISMO ME DIJISTE DE LA BODA.": {
-   "a": "assets/audio/reina_lo_mismo_me_dijiste_de_5463.m4a",
-   "ms": 1881,
-   "boca": "11110111101111000111011110111101100000"
-  },
-  "ESE VUELVE MAÑANA, YA VERÁS.": {
-   "a": "assets/audio/reina_ese_vuelve_manana_ya_veras_3e6a.m4a",
-   "ms": 2183,
-   "boca": "11110111101111011110111000000111101100000000"
-  },
-  "TANTO NO CANSA, QUERIDO.": {
-   "a": "assets/audio/reina_tanto_no_cansa_querido_d28b.m4a",
-   "ms": 1672,
-   "boca": "1111011110011110111000111101100000"
-  },
-  "UN NO ELEGANTE. CASI ME EMOCIONO.": {
-   "a": "assets/audio/reina_un_no_elegante_casi_me_a38f.m4a",
-   "ms": 3320,
-   "boca": "1111011110111101001000000000000000000000011110111101111001111000000"
-  },
-  "A VECES UN NO ES UN REGALO. HOY NO.": {
-   "a": "assets/audio/reina_a_veces_un_no_es_a4de.m4a",
-   "ms": 3297,
-   "boca": "111101011110111101111011110111100000000000000000000001111011110000"
-  },
-  "MIRA QUÉ CARITA HA PUESTO. DELICIOSO.": {
-   "a": "assets/audio/reina_mira_que_carita_ha_puesto_397c.m4a",
-   "ms": 3437,
-   "boca": "111101101101111001111011100100000000000000000000000111101011110110000"
-  },
-  "ESO, QUE SE BUSQUE OTRO SEÑOR OSCURO.": {
-   "a": "assets/audio/reina_eso_que_se_busque_otro_093c.m4a",
-   "ms": 2415,
-   "boca": "1111011101111011110011110111101111011100111000000"
-  },
-  "DENEGAR ES GRATIS. ME ENCANTA.": {
-   "a": "assets/audio/reina_denegar_es_gratis_me_encanta_9c69.m4a",
-   "ms": 3297,
-   "boca": "011110111101110111101100000000000000000000000011110110111101110000"
-  },
-  "QUÉ PETICIÓN MÁS VULGAR, POR FAVOR.": {
-   "a": "assets/audio/reina_que_peticion_mas_vulgar_por_8c12.m4a",
-   "ms": 2136,
-   "boca": "1111001100111101110111101100011100111100000"
-  },
-  "YO NO DIGO NADA, PERO LO HABRÍA DADO.": {
-   "a": "assets/audio/reina_yo_no_digo_nada_pero_c5f3.m4a",
-   "ms": 2461,
-   "boca": "00111101111011110110000000111101111011110110000000"
-  },
-  "OTRO DISGUSTADO. YA VAN CUARENTA.": {
-   "a": "assets/audio/reina_otro_disgustado_ya_van_cuarenta_fa62.m4a",
-   "ms": 3320,
-   "boca": "1110111101101110011110000000000000000000000111101111011110100100000"
-  },
-  "HAS ESTADO SECO. COMO TU MADRE.": {
-   "a": "assets/audio/reina_has_estado_seco_como_tu_dd73.m4a",
-   "ms": 3065,
-   "boca": "11110110011110111100110000000000000000000001111001111011100000"
-  },
-  "NO ES NO. LO APRENDIÓ DE MÍ.": {
-   "a": "assets/audio/reina_no_es_no_lo_aprendio_9fd3.m4a",
-   "ms": 2949,
-   "boca": "11110111101110000000000000000000000011110111101111011110000"
-  },
-  "¡LA ALFOMBRA, QUERIDO, LA ALFOMBRA!": {
-   "a": "assets/audio/reina_la_alfombra_querido_la_alfombra_34da.m4a",
-   "ms": 2368,
-   "boca": "011110001111011100111101100000011110011110000000"
-  },
-  "OTRA VEZ CENIZA EN MI VESTIDO.": {
-   "a": "assets/audio/reina_otra_vez_ceniza_en_mi_f089.m4a",
-   "ms": 1834,
-   "boca": "1111011110011110011110111100110100000"
-  },
-  "AVISA ANTES, QUE ME DESPEINAS.": {
-   "a": "assets/audio/reina_avisa_antes_que_me_despeinas_e3e7.m4a",
-   "ms": 2067,
-   "boca": "111101111011110111001111011001111000000000"
-  },
-  "ESE NO HABÍA HECHO NADA. EN FIN.": {
-   "a": "assets/audio/reina_ese_no_habia_hecho_nada_63f7.m4a",
-   "ms": 3228,
-   "boca": "11110111101111011110101111001000000000000000000000011110111100000"
-  },
-  "QUÉ MIRADA. ASÍ ME ENAMORASTE.": {
-   "a": "assets/audio/reina_que_mirada_asi_me_enamoraste_593f.m4a",
-   "ms": 3158,
-   "boca": "1111011110110000000000000000000000111101111011110111101000100000"
-  },
-  "¿ERA NECESARIO? SÍ, CLARO QUE SÍ.": {
-   "a": "assets/audio/reina_era_necesario_si_claro_que_7752.m4a",
-   "ms": 3460,
-   "boca": "1111011101111011110000000000000000000000011110000001111010111101100000"
-  },
-  "LUEGO NO HAY QUIEN PAGUE IMPUESTOS.": {
-   "a": "assets/audio/reina_luego_no_hay_quien_pague_0d93.m4a",
-   "ms": 2206,
-   "boca": "111101111011110011101111011100111000000000000"
-  },
-  "HUELE A POLLO. QUÉ HAMBRE ME ENTRA.": {
-   "a": "assets/audio/reina_huele_a_pollo_que_hambre_d542.m4a",
-   "ms": 3135,
-   "boca": "011110111101110110000000000000000000000111101111011110001100000"
-  },
-  "EL TERCERO DE HOY. TE NOTO TENSO.": {
-   "a": "assets/audio/reina_el_tercero_de_hoy_te_98b6.m4a",
+  "Pasen y sufran la benevolencia de nuestro lord, el que no fue elegido.": {
+   "a": "assets/audio/goblin_pasen_y_sufran_la_benevolencia_e402.m4a",
    "ms": 3181,
-   "boca": "1110011101111011110110000000000000000000001111001101111011110000"
+   "boca": "1111011110011110111101101111010011110000001110111100111100110100"
   },
-  "A ESE LE DEBÍA DINERO. GRACIAS.": {
-   "a": "assets/audio/reina_a_ese_le_debia_dinero_5cba.m4a",
-   "ms": 3251,
-   "boca": "111101111011110111101111010000000000000000000000111101111010000000"
-  },
-  "BARRED ESO ANTES DE LA CENA.": {
-   "a": "assets/audio/reina_barred_eso_antes_de_la_984e.m4a",
-   "ms": 1834,
-   "boca": "0111101111011110110110111101111000000"
-  },
-  "CON LO QUE CUESTA CRIAR UN SÚBDITO.": {
-   "a": "assets/audio/reina_con_lo_que_cuesta_criar_9250.m4a",
-   "ms": 1974,
-   "boca": "1111011101111011011110111101000100100000"
-  },
-  "MENOS RAYOS Y MÁS DIÁLOGO. ES BROMA.": {
-   "a": "assets/audio/reina_menos_rayos_y_mas_dialogo_9724.m4a",
-   "ms": 3506,
-   "boca": "11110111011110111101111011110100100000000000000000000011110011110100000"
-  },
-  "ME HAS DEJADO SORDA DEL OJO.": {
-   "a": "assets/audio/reina_me_has_dejado_sorda_del_ffa5.m4a",
-   "ms": 1858,
-   "boca": "11110110110111101111011110111001000000"
-  },
-  "UN DÍA TE VAS A QUEDAR BIZCO.": {
-   "a": "assets/audio/reina_un_dia_te_vas_a_d448.m4a",
-   "ms": 1881,
-   "boca": "11110111100111101101111010110000000000"
-  },
-  "LAS BOTAS ESTÁN BIEN. ME LAS QUEDO.": {
-   "a": "assets/audio/reina_las_botas_estan_bien_me_4548.m4a",
-   "ms": 3274,
-   "boca": "111101111011110101111011110000000000000000000001111011101111010000"
-  },
-  "NO MIRES ASÍ A MI MADRE EL JUEVES.": {
-   "a": "assets/audio/reina_no_mires_asi_a_mi_bd52.m4a",
-   "ms": 2276,
-   "boca": "1111011110111101111011110111101001111000000000"
-  },
-  "¿TE HAS QUEDADO A GUSTO? PUES YA ESTÁ.": {
-   "a": "assets/audio/reina_te_has_quedado_a_gusto_f47f.m4a",
-   "ms": 3344,
-   "boca": "1111010111101111011110000000000000000000000000011110111101101110000"
-  },
-  "QUÉ PENA. TENÍA BUENA LETRA.": {
-   "a": "assets/audio/reina_que_pena_tenia_buena_letra_42b3.m4a",
-   "ms": 2926,
-   "boca": "11110111101000000000000000000000011110111101111011000100000"
-  },
-  "ASÍ NO LLEGAMOS AL CENSO, CARIÑO.": {
-   "a": "assets/audio/reina_asi_no_llegamos_al_censo_ff06.m4a",
-   "ms": 2392,
-   "boca": "111101111011110111101110011110111000111101100000"
-  },
-  "LA MAZMORRA ESTÁ LLENA, TE LO DIJE.": {
-   "a": "assets/audio/reina_la_mazmorra_esta_llena_te_c4b8.m4a",
-   "ms": 2299,
-   "boca": "1111011110111101001111011110000111101000100000"
-  },
-  "A ESE PONEDLE CELDA INTERIOR.": {
-   "a": "assets/audio/reina_a_ese_ponedle_celda_interior_dfba.m4a",
-   "ms": 1927,
-   "boca": "111101111011110111001111011011110100000"
-  },
-  "OTRO INQUILINO QUE NO PAGA.": {
-   "a": "assets/audio/reina_otro_inquilino_que_no_paga_a5cc.m4a",
-   "ms": 1718,
-   "boca": "11110111101111011101111001111000000"
-  },
-  "QUE LE DEN SOPA. LA DE AYER.": {
-   "a": "assets/audio/reina_que_le_den_sopa_la_9e5c.m4a",
-   "ms": 2833,
-   "boca": "111101111011110111000000000000000000000011110111101100000"
-  },
-  "LLEVADLO DESPACIO, QUE LO VEA BIEN.": {
-   "a": "assets/audio/reina_llevadlo_despacio_que_lo_vea_6eb9.m4a",
-   "ms": 2252,
-   "boca": "1111011110111100110011100011110111101111000000"
-  },
-  "ALLÍ ABAJO HAY MÁS GENTE QUE ARRIBA.": {
-   "a": "assets/audio/reina_alli_abajo_hay_mas_gente_f0b4.m4a",
-   "ms": 2183,
-   "boca": "11110111101100111101111011101101111010100000"
-  },
-  "MI MADRE VISITA EL JUEVES. JUNTADLOS.": {
-   "a": "assets/audio/reina_mi_madre_visita_el_jueves_baf2.m4a",
-   "ms": 3622,
-   "boca": "1111011110111101111010011110000000000000000000000000001111011110100000000"
-  },
-  "NI MATAS NI PERDONAS. QUÉ TIBIEZA.": {
-   "a": "assets/audio/reina_ni_matas_ni_perdonas_que_1433.m4a",
-   "ms": 3367,
-   "boca": "11110111101111001111011110000000000000000000000000111011110001100000"
-  },
-  "GUARDIA, ESPALDA RECTA AL ARRASTRAR.": {
-   "a": "assets/audio/reina_guardia_espalda_recta_al_arrastrar_a6c4.m4a",
-   "ms": 2438,
-   "boca": "0011110111100111001111011110001111011110001110000"
-  },
-  "A LA SOMBRA, QUE AQUÍ SOBRA.": {
-   "a": "assets/audio/reina_a_la_sombra_que_aqui_dc1d.m4a",
-   "ms": 1881,
-   "boca": "11110111101111000000110011110100100000"
-  },
-  "YA VEREMOS QUÉ HACEMOS CON ÉL. O NO.": {
-   "a": "assets/audio/reina_ya_veremos_que_hacemos_con_da45.m4a",
-   "ms": 3204,
-   "boca": "01111011110111011001111000111100000000000000000000001111011110000"
-  },
-  "ESE CANTA. PONEDLO LEJOS DE MI TORRE.": {
-   "a": "assets/audio/reina_ese_canta_ponedlo_lejos_de_ace8.m4a",
-   "ms": 3460,
-   "boca": "1111010111101110000000000000000000001111011110111011011110011101000000"
-  },
-  "LA LLAVE NO LA PIERDAS OTRA VEZ.": {
-   "a": "assets/audio/reina_la_llave_no_la_pierdas_4af7.m4a",
-   "ms": 1974,
-   "boca": "0111101111011110001111011110011110000000"
-  },
-  "UN AÑITO ALLÍ Y SALE HECHO UN SOL.": {
-   "a": "assets/audio/reina_un_anito_alli_y_sale_22ec.m4a",
-   "ms": 2183,
-   "boca": "11110111100111011110111101110001111011100000"
-  },
-  "QUÉ MANERA DE LLENAR EL SÓTANO.": {
-   "a": "assets/audio/reina_que_manera_de_llenar_el_5515.m4a",
-   "ms": 1858,
-   "boca": "11110111101111011110111101110111100000"
-  },
-  "SE LO HA TOMADO BIEN. SOSPECHOSO.": {
-   "a": "assets/audio/reina_se_lo_ha_tomado_bien_b4a5.m4a",
-   "ms": 3320,
-   "boca": "0111101111011110111101100000000000000000000000011110111101111000000"
-  },
-  "HABRÁ QUE AMPLIAR. OTRA DERRAMA.": {
-   "a": "assets/audio/reina_habra_que_ampliar_otra_derrama_18bb.m4a",
-   "ms": 3112,
-   "boca": "111101101111011110100000000000000000000001110111101111011100000"
-  },
-  "A PAN Y AGUA. BUENO, A AGUA.": {
-   "a": "assets/audio/reina_a_pan_y_agua_bueno_d0e5.m4a",
-   "ms": 3320,
-   "boca": "1110111101111011100000000000000000000001111011100000111101011100000"
-  },
-  "NO LO JUNTÉIS CON EL BARDO. ES CRUEL.": {
-   "a": "assets/audio/reina_no_lo_junteis_con_el_ad19.m4a",
-   "ms": 3437,
-   "boca": "111101110111011110011110111101000000000000000000000111100011110110000"
-  },
-  "ME DA PENA. YA SE ME HA PASADO.": {
-   "a": "assets/audio/reina_me_da_pena_ya_se_1105.m4a",
-   "ms": 3135,
-   "boca": "111101110111101000000000000000000000011110111101111011110100000"
-  },
-  "ESTE ME DA MALA ESPINA, AMOR": {
-   "a": "assets/audio/reina_este_me_da_mala_espina_42ae.m4a",
-   "ms": 1997,
-   "boca": "1110111101111011110100111101001111000000"
-  },
-  "QUÉ ZAPATOS LLEVA. DENIÉGASELO POR LOS ZAPATOS": {
-   "a": "assets/audio/reina_que_zapatos_lleva_deniegaselo_por_fb3b.m4a",
-   "ms": 4017,
-   "boca": "110111101011101111010000000000000000000001111011110111101111011101101100100000000"
-  },
-  "A MÍ ME CAE BIEN. NO SÉ POR QUÉ, PERO BIEN": {
-   "a": "assets/audio/reina_a_mi_me_cae_bien_2e79.m4a",
-   "ms": 3715,
-   "boca": "111101111011110111101100000000000000000000011110111011101110111101111000000"
-  },
-  "HABLA MUCHO. YO LO MANDARÍA ABAJO": {
-   "a": "assets/audio/reina_habla_mucho_yo_lo_mandaria_4780.m4a",
-   "ms": 3344,
-   "boca": "1111011110101110000000000000000000000111101111011110111101100000000"
-  },
-  "ESTE VIENE A POR TU TRONO, CARI. SE LE NOTA": {
-   "a": "assets/audio/reina_este_viene_a_por_tu_7901.m4a",
-   "ms": 3831,
-   "boca": "11100111101111011110100111101100111100000000000000000000000011110111101110000"
-  },
-  "PRECIOSO. DALE LO QUE PIDA, QUE HOY ESTOY DE BUENAS": {
-   "a": "assets/audio/reina_precioso_dale_lo_que_pida_9bb2.m4a",
-   "ms": 4481,
-   "boca": "111101111011100000000000000000000011110111101101111010000000011110111001111011110100000000"
-  },
-  "MÍRALE LAS MANOS. ESTE ROBA": {
-   "a": "assets/audio/reina_mirale_las_manos_este_roba_e692.m4a",
-   "ms": 3204,
-   "boca": "11110111101111011110000000000000000000000000011110111101111000000"
-  },
-  "ME RECUERDA A MI PRIMER MARIDO. RAYO": {
-   "a": "assets/audio/reina_me_recuerda_a_mi_primer_9639.m4a",
-   "ms": 3413,
-   "boca": "111101101111011110101111011110100000000000000000000000001111011110000"
-  },
-  "QUÉ ABURRIDO. SIGUIENTE, AMOR": {
-   "a": "assets/audio/reina_que_aburrido_siguiente_amor_fff3.m4a",
-   "ms": 2926,
-   "boca": "11110111101011000000000000000000000011110111101111011000000"
-  },
-  "ESE PEINADO ES UNA PROVOCACIÓN": {
-   "a": "assets/audio/reina_ese_peinado_es_una_provocacion_4f47.m4a",
-   "ms": 2113,
-   "boca": "1111011110111101111011110111101100111100000"
-  },
-  "UN FANTASMA EN MI SALÓN. QUÉ VERGÜENZA, AMOR": {
-   "a": "assets/audio/reina_un_fantasma_en_mi_salon_f722.m4a",
-   "ms": 3808,
-   "boca": "11110111101111011110111101110000000000000000000000011110111101001111011100000"
-  },
-  "ESE ES EL DE AYER. QUÉ INSISTENTE": {
-   "a": "assets/audio/reina_ese_es_el_de_ayer_ca2e.m4a",
+  "Hoy es el día 1 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_1_3cb7.m4a",
    "ms": 3297,
-   "boca": "111101111011110111101110000000000000000000001111011110011100110000"
+   "boca": "111101111011110111101101111011110110111011110100111101110011100000"
   },
-  "VIENEN TODOS JUNTOS PARA QUE NO LOS FULMINES. LISTOS": {
-   "a": "assets/audio/reina_vienen_todos_juntos_para_que_a873.m4a",
-   "ms": 4481,
-   "boca": "011110111101111010111101100111001111011101111011110000000000000000000000001111010111100000"
+  "Hoy es el día 2 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_2_c4ca.m4a",
+   "ms": 3320,
+   "boca": "1111011110111101011110011110111101100110111101101111001100011000000"
   },
-  "A ESTOS LOS MANDABA ABAJO A TODOS, CARI": {
-   "a": "assets/audio/reina_a_estos_los_mandaba_abajo_c3fc.m4a",
-   "ms": 2740,
-   "boca": "1111010011110111101111011110110111001111010000111100000"
+  "Hoy es el día 3 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_3_2937.m4a",
+   "ms": 3344,
+   "boca": "1111011110111011101111001111011110111011011110110111100110011100000"
   },
-  "LOS ORCOS HUELEN A GUERRA, CARI": {
-   "a": "assets/audio/reina_los_orcos_huelen_a_guerra_7f9c.m4a",
-   "ms": 2159,
-   "boca": "11110111011110111101110111101110001111000000"
+  "Hoy es el día 4 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_4_32fc.m4a",
+   "ms": 3413,
+   "boca": "111101111011001111011110011110111100110111101111001111001100011000000"
   },
-  "ESTE ORCO ME HA GUIÑADO UN OJO": {
-   "a": "assets/audio/reina_este_orco_me_ha_guinado_8f89.m4a",
-   "ms": 2067,
-   "boca": "111101111001111011110111101111011000100000"
+  "Hoy es el día 5 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_5_7345.m4a",
+   "ms": 3437,
+   "boca": "111101111011101111011110001111011110110011011110100111100110011100000"
   },
-  "NO LE VEO LA CARA. BUENO, SÍ: ES TODO CARA": {
-   "a": "assets/audio/reina_no_le_veo_la_cara_6873.m4a",
-   "ms": 4203,
-   "boca": "1111011110111101011110000000000000000000000011110111101011100000011101111001111000000"
+  "Hoy es el día 6 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_6_923c.m4a",
+   "ms": 3344,
+   "boca": "1111011110111101101111001111011110110011011011100111100110011100000"
   },
-  "ESTE NECESITA COMER, AMOR": {
-   "a": "assets/audio/reina_este_necesita_comer_amor_318f.m4a",
-   "ms": 1927,
-   "boca": "111001111011110011011110000011110100000"
+  "Hoy es el día 7 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_7_7c18.m4a",
+   "ms": 3390,
+   "boca": "11110111101111011110111101111011110111011110111100111100110001100000"
   },
-  "QUE NO TOQUE LA ALFOMBRA, QUE SE LE CAEN COSAS": {
-   "a": "assets/audio/reina_que_no_toque_la_alfombra_937b.m4a",
-   "ms": 2833,
-   "boca": "111101111011110001111011000001111011101111001111000000000"
+  "Hoy es el día 8 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_8_b4e2.m4a",
+   "ms": 3367,
+   "boca": "11110111101111011110111011110111100110111100111001111001100011000000"
   },
-  "ESTE YA VIENE ENTERRADO DE CASA": {
-   "a": "assets/audio/reina_este_ya_viene_enterrado_de_457d.m4a",
-   "ms": 2136,
-   "boca": "1110011110111101111011110111101011110000000"
+  "Hoy es el día 9 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_9_d9bf.m4a",
+   "ms": 3344,
+   "boca": "1111011110111101111011101111011110011011110111100111101110011100000"
   },
-  "LOS GOBLINS SIEMPRE PIDEN ALGO MÁS. VIGÍLALO": {
-   "a": "assets/audio/reina_los_goblins_siempre_piden_algo_8eec.m4a",
-   "ms": 3924,
-   "boca": "1111011110111101111011011110111101111000000000000000000000000011110111101110000"
+  "Hoy es el día 10 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_10_0da7.m4a",
+   "ms": 3320,
+   "boca": "1111011110111101011110011110111100110111100111101111001100011000000"
   },
-  "ESTE ES PRIMO DE TU ESCRIBA. NO TE FÍES": {
-   "a": "assets/audio/reina_este_es_primo_de_tu_a91d.m4a",
-   "ms": 3785,
-   "boca": "1111011110101111011100111100111100000000000000000000001111011110111101000000"
+  "Hoy es el día 11 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_11_79fc.m4a",
+   "ms": 3390,
+   "boca": "11110111101111010111101101111011110111011110111100111100110011100000"
   },
-  "NO CABE POR LA PUERTA Y AUN ASÍ PIDE": {
-   "a": "assets/audio/reina_no_cabe_por_la_puerta_a618.m4a",
-   "ms": 2299,
-   "boca": "1111011110101111001110011110111101110110100000"
+  "Hoy es el día 12 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_12_38ed.m4a",
+   "ms": 3413,
+   "boca": "111101111011110101111011011110111101110111100111001111001100011000000"
   },
-  "QUÉ GRANDOTE. ME LO QUEDO DE MUEBLE": {
-   "a": "assets/audio/reina_que_grandote_me_lo_quedo_806f.m4a",
-   "ms": 3228,
-   "boca": "11110111101101110000000000000000000001111011110111101111011100000"
+  "Hoy es el día 13 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_13_ffa6.m4a",
+   "ms": 3413,
+   "boca": "111101111011101111011110011110111101110011011110100111101110011000000"
   },
-  "LOS ELFOS SE CREEN MÁS GUAPOS QUE TÚ. NI CASO": {
-   "a": "assets/audio/reina_los_elfos_se_creen_mas_a844.m4a",
-   "ms": 4017,
-   "boca": "111101111011110011110111101011110110010011000000000000000000000111100111101100000"
+  "Hoy es el día 14 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_14_1807.m4a",
+   "ms": 3506,
+   "boca": "11110111101111001111011110011110111101110011011110100111101110011000000"
   },
-  "ESTE CANTA. LO SÉ. NO LE DEJES": {
-   "a": "assets/audio/reina_este_canta_lo_se_no_3664.m4a",
-   "ms": 4365,
-   "boca": "1110010111100110000000000000000000000111101111000000000000000000000111101111010110000000"
+  "Hoy es el día 15 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_15_ac89.m4a",
+   "ms": 3390,
+   "boca": "11110111101100111011110110111101111011011101111010111100110001100000"
   },
-  "HABLA CON LA BARBA, AMOR. NO SE LE ENTIENDE": {
-   "a": "assets/audio/reina_habla_con_la_barba_amor_bdbe.m4a",
+  "Hoy es el día 16 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_16_f513.m4a",
+   "ms": 3506,
+   "boca": "11110111101101011110011110011110111100110111011110101111001100111000000"
+  },
+  "Hoy es el día 17 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_17_9c6b.m4a",
+   "ms": 3529,
+   "boca": "11110111101101011110111101101111011110011011110111100111100110011100000"
+  },
+  "Hoy es el día 18 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_18_c1d6.m4a",
+   "ms": 3529,
+   "boca": "11110111101111011101111011001111011110110111011110101111001100011000000"
+  },
+  "Hoy es el día 19 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_19_ec33.m4a",
+   "ms": 3529,
+   "boca": "11110111101101101111011110101111011110011011110111100111100110011100000"
+  },
+  "Hoy es el día 20 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_20_0cfb.m4a",
+   "ms": 3344,
+   "boca": "1111011110111101011110110111101111011011101111010111100110001100000"
+  },
+  "Hoy es el día 21 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_21_a3ad.m4a",
+   "ms": 3483,
+   "boca": "1111011110111100111101111001111011110011011110111100111101110011100000"
+  },
+  "Hoy es el día 22 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_22_4e5a.m4a",
+   "ms": 3437,
+   "boca": "111101111011110011110111101111011110011011101111010111100110001100000"
+  },
+  "Hoy es el día 23 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_23_3412.m4a",
+   "ms": 3506,
+   "boca": "11110111101111001011110111001111011110110111011110101111001100011000000"
+  },
+  "Hoy es el día 24 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_24_1873.m4a",
+   "ms": 3599,
+   "boca": "111101111011110010111101111010111101111011001101111010111100110001110000"
+  },
+  "Hoy es el día 25 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_25_3a4e.m4a",
+   "ms": 3599,
+   "boca": "111101111011110010111101111001111011110111011110111100111100110011100000"
+  },
+  "Hoy es el día 26 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_26_0121.m4a",
+   "ms": 3529,
+   "boca": "11110111101111001111001111001111011110011011110011100111101110011100000"
+  },
+  "Hoy es el día 27 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_27_e1b5.m4a",
+   "ms": 3576,
+   "boca": "111101111011110011110111101111011110111100111011110101111001100111000000"
+  },
+  "Hoy es el día 28 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_28_29f3.m4a",
+   "ms": 3529,
+   "boca": "11110111101111001110111101101111011110011011110111100111100110011100000"
+  },
+  "Hoy es el día 29 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_29_04b5.m4a",
+   "ms": 3529,
+   "boca": "11110111101111001111011110101111011110011011110111100111100110011100000"
+  },
+  "Hoy es el día 30 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_30_bd9a.m4a",
+   "ms": 3390,
+   "boca": "11110111101110111101111001111011110011011110111100111100110001100000"
+  },
+  "Hoy es el día 31 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_31_c83c.m4a",
+   "ms": 3669,
+   "boca": "11110111101110111101111011110011110111100110111100111101111001100011000000"
+  },
+  "Hoy es el día 32 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_32_d70f.m4a",
+   "ms": 3692,
+   "boca": "11110111101110111101111010110011110111101111011110011110111100110011100000"
+  },
+  "Hoy es el día 33 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_33_d291.m4a",
    "ms": 3762,
-   "boca": "1111011011110111101111011110000000000000000000000011110111101110111101110000"
+   "boca": "1111011110111011101101110111100111101111010110111100111101111001100111000000"
   },
-  "ESTE TRAE ORO EN LOS BOLSILLOS. ME LO HUELO": {
-   "a": "assets/audio/reina_este_trae_oro_en_los_2273.m4a",
+  "Hoy es el día 34 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_34_157d.m4a",
+   "ms": 3762,
+   "boca": "1111011110111011110001101111010011101111011010011110111101111000110011000000"
+  },
+  "Hoy es el día 35 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_35_4fff.m4a",
    "ms": 3808,
-   "boca": "11110110111101111011110101111011011000000000000000000000000111101111011100000"
+   "boca": "11110111101110111101011110111100111011110110110111011110101111001100011000000"
   },
-  "QUÉ MONO. NO LE VEO DESDE AQUÍ, PERO QUÉ MONO": {
-   "a": "assets/audio/reina_que_mono_no_le_veo_9400.m4a",
+  "Hoy es el día 36 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_36_3c0d.m4a",
+   "ms": 3715,
+   "boca": "111101111011101111011110110111011011110110110111100111101111011100111000000"
+  },
+  "Hoy es el día 37 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_37_08a4.m4a",
+   "ms": 3808,
+   "boca": "11110111101110111101111011110110011011110110110111011110101111001100011000000"
+  },
+  "Hoy es el día 38 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_38_6601.m4a",
+   "ms": 3785,
+   "boca": "1111011110111011110111011110110011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 39 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_39_bd18.m4a",
+   "ms": 3715,
+   "boca": "111101111011101111011110111101011110111101110011011110100111100110011000000"
+  },
+  "Hoy es el día 40 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_40_51e2.m4a",
+   "ms": 3506,
+   "boca": "11110111101110111101111010011110111101111011011110100111101110011100000"
+  },
+  "Hoy es el día 41 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_41_693b.m4a",
+   "ms": 3738,
+   "boca": "111101111011001111011110111101011101111011110011110111100111100110011000000"
+  },
+  "Hoy es el día 42 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_42_74fd.m4a",
+   "ms": 3785,
+   "boca": "1111011110111011110111101111010011011110111100011011110100111100110011000000"
+  },
+  "Hoy es el día 43 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_43_0587.m4a",
+   "ms": 3808,
+   "boca": "11110111101110111101101110111100111011110110110111100111001111001100111000000"
+  },
+  "Hoy es el día 44 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_44_caa6.m4a",
+   "ms": 3854,
+   "boca": "111101111011101111011001101110110011011110111100111011110101111001100111000000"
+  },
+  "Hoy es el día 45 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_45_eef1.m4a",
+   "ms": 3854,
+   "boca": "111101111011101111011011110111100111011110110110111101111001111001100111000000"
+  },
+  "Hoy es el día 46 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_46_87ec.m4a",
+   "ms": 3785,
+   "boca": "1111011110111011110111101011110011101111011011011110011100111101110011100000"
+  },
+  "Hoy es el día 47 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_47_02ff.m4a",
+   "ms": 3808,
+   "boca": "11110111101100111101111001110111011110111101110111011110101111001110011000000"
+  },
+  "Hoy es el día 48 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_48_1319.m4a",
+   "ms": 3808,
+   "boca": "11110111101100111101111001110110011110111100110111011110101111001100011000000"
+  },
+  "Hoy es el día 49 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_49_121d.m4a",
+   "ms": 3785,
+   "boca": "1111011110111011110111101111011011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 50 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_50_d171.m4a",
+   "ms": 3529,
+   "boca": "11110111101101101110111101011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 51 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_51_1693.m4a",
+   "ms": 3785,
+   "boca": "1111011110110011011110111101111001101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 52 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_52_149f.m4a",
+   "ms": 3808,
+   "boca": "11110111101101111010111100111100111011110110110111011110101111001100011000000"
+  },
+  "Hoy es el día 53 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_53_8cf0.m4a",
    "ms": 3831,
-   "boca": "11110111100000000000000000000000111101111011110101110001100001111011110100000"
+   "boca": "11110111101101110111100111100110011110111101110011011011100111101110011000000"
   },
-  "ESTE YA HA DESAYUNADO DOS VECES": {
-   "a": "assets/audio/reina_este_ya_ha_desayunado_dos_2865.m4a",
-   "ms": 2322,
-   "boca": "11100111101111011110111101101110011000000000000"
+  "Hoy es el día 54 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_54_b7b4.m4a",
+   "ms": 3901,
+   "boca": "1111011110111011011110011110110110011110111101110111011110001111001100111000000"
+  },
+  "Hoy es el día 55 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_55_67f8.m4a",
+   "ms": 3947,
+   "boca": "1111011110111011011110101101111011011101111011011011110011100111100110011100000"
+  },
+  "Hoy es el día 56 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_56_78f2.m4a",
+   "ms": 3831,
+   "boca": "11110111101101110110110111101111011101111011011011110111100111101110011100000"
+  },
+  "Hoy es el día 57 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_57_1816.m4a",
+   "ms": 3878,
+   "boca": "111101111011011110101111011110110011110111101110011011110100111101110011100000"
+  },
+  "Hoy es el día 58 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_58_ac2c.m4a",
+   "ms": 3878,
+   "boca": "111101111011001111001111011110110011110111101110011011110100111101110011000000"
+  },
+  "Hoy es el día 59 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_59_575d.m4a",
+   "ms": 3808,
+   "boca": "11110111101101111010111101111011011101111011110011011110101111001100011000000"
+  },
+  "Hoy es el día 60 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_60_8cf4.m4a",
+   "ms": 3506,
+   "boca": "11110111101111011110111100011101111011110011110111101111001110011000000"
+  },
+  "Hoy es el día 61 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_61_9c90.m4a",
+   "ms": 3785,
+   "boca": "1111011110111101111011110110111011110111101110011011110100111100110011000000"
+  },
+  "Hoy es el día 62 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_62_426d.m4a",
+   "ms": 3785,
+   "boca": "1111011110111011110111011011110011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 63 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_63_6a60.m4a",
+   "ms": 3831,
+   "boca": "11110111101111011110110111100111011110111101110011110111100111101110011100000"
+  },
+  "Hoy es el día 64 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_64_d203.m4a",
+   "ms": 3854,
+   "boca": "111101111011110111101001101111010011110111101110011011110101111001100011000000"
+  },
+  "Hoy es el día 65 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_65_15be.m4a",
+   "ms": 3878,
+   "boca": "111101111011110111101101111011110011101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 66 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_66_ddf3.m4a",
+   "ms": 3785,
+   "boca": "1111011110111101111011110111101011101111011011011110111100111101110011100000"
+  },
+  "Hoy es el día 67 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_67_df45.m4a",
+   "ms": 3878,
+   "boca": "111101111011110111101111001110111011110111101110011011110100111101110011100000"
+  },
+  "Hoy es el día 68 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_68_9c30.m4a",
+   "ms": 3854,
+   "boca": "111101111011110111101111011110110111011110110110111101111001111001100111000000"
+  },
+  "Hoy es el día 69 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_69_0d56.m4a",
+   "ms": 3785,
+   "boca": "1111011110111101111011110111101011101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 70 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_70_6e7b.m4a",
+   "ms": 3506,
+   "boca": "11110111101111001111011110011101111011110011011110101111001110011100000"
+  },
+  "Hoy es el día 71 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_71_3d73.m4a",
+   "ms": 3762,
+   "boca": "1111011110111100111101111010110011110111100110111011110101111001100011000000"
+  },
+  "Hoy es el día 72 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_72_f941.m4a",
+   "ms": 3785,
+   "boca": "1111011110111100111101111011110011101111011011011110011100111101110011100000"
+  },
+  "Hoy es el día 73 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_73_696a.m4a",
+   "ms": 3808,
+   "boca": "11110111101111011110110111101110011110111101110011011110101111001110011100000"
+  },
+  "Hoy es el día 74 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_74_61e5.m4a",
+   "ms": 3831,
+   "boca": "11110111101111001101101111011011101101111011110011101111000111100110011100000"
+  },
+  "Hoy es el día 75 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_75_6fa9.m4a",
+   "ms": 3878,
+   "boca": "111101111011110011011011101110110011110111101110011011110100111101110011100000"
+  },
+  "Hoy es el día 76 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_76_712c.m4a",
+   "ms": 3785,
+   "boca": "1111011110111100111101111011110101101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 77 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_77_f86c.m4a",
+   "ms": 3901,
+   "boca": "1111011110111100111101111011110110111011110111100111101111001111011100111000000"
+  },
+  "Hoy es el día 78 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_78_07c6.m4a",
+   "ms": 3854,
+   "boca": "111101111011110011110111011110110011011110111100011011110100111101100011000000"
+  },
+  "Hoy es el día 79 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_79_2ea8.m4a",
+   "ms": 3785,
+   "boca": "1111011110111100111101111011110001101111011011011110011110111101110011100000"
+  },
+  "Hoy es el día 80 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_80_40c8.m4a",
+   "ms": 3506,
+   "boca": "11110111101111011110110110111011110111100111011110101111001100011000000"
+  },
+  "Hoy es el día 81 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_81_60e6.m4a",
+   "ms": 3692,
+   "boca": "11110111101111011011110111100011101111011010011110011100111100110011100000"
+  },
+  "Hoy es el día 82 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_82_3110.m4a",
+   "ms": 3738,
+   "boca": "111101111011110111101111010110011110111101111011110011100111101110011100000"
+  },
+  "Hoy es el día 83 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_83_535a.m4a",
+   "ms": 3738,
+   "boca": "111101111011110110110111100110011110111101011011110011110111100110011100000"
+  },
+  "Hoy es el día 84 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_84_5dc8.m4a",
+   "ms": 3808,
+   "boca": "11110111101110111101011011110100111011110110110111100111101111001100111000000"
+  },
+  "Hoy es el día 85 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_85_fccf.m4a",
+   "ms": 3854,
+   "boca": "111101111011110111100111011110110111011110110110111011110101111001100111000000"
+  },
+  "Hoy es el día 86 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_86_4c83.m4a",
+   "ms": 3738,
+   "boca": "111101111011110110111101011110011101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 87 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_87_378d.m4a",
+   "ms": 3785,
+   "boca": "1111011110111011110111101111011001101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 88 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_88_000f.m4a",
+   "ms": 3785,
+   "boca": "1111011110111101111011011110110011110111101010011011110100111100110011000000"
+  },
+  "Hoy es el día 89 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_89_9cbc.m4a",
+   "ms": 3738,
+   "boca": "111101111011110110111101111010011110111101011011110011100111100110011000000"
+  },
+  "Hoy es el día 90 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_90_e48c.m4a",
+   "ms": 3483,
+   "boca": "1111011110111101111011010001101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 91 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_91_876e.m4a",
+   "ms": 3715,
+   "boca": "111101111011110111101111010110011110111100110111011110101111001100011000000"
+  },
+  "Hoy es el día 92 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_92_8528.m4a",
+   "ms": 3738,
+   "boca": "111101111011110111101111010110111101111011110011011110100111100110011100000"
+  },
+  "Hoy es el día 93 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_93_cae8.m4a",
+   "ms": 3762,
+   "boca": "1111011110111101111011110111100111011110110110111011110101111001110011000000"
+  },
+  "Hoy es el día 94 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_94_ee76.m4a",
+   "ms": 3785,
+   "boca": "1111011110111101111000111101011001111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 95 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_95_38da.m4a",
+   "ms": 3831,
+   "boca": "11110111101111011110001101111010011101111011110011011110100111101110011100000"
+  },
+  "Hoy es el día 96 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_96_aa10.m4a",
+   "ms": 3715,
+   "boca": "111101111011110110111101011110011101111011110011110111100111100110011100000"
+  },
+  "Hoy es el día 97 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_97_113f.m4a",
+   "ms": 3785,
+   "boca": "1111011110111101101111011110011001101111011110011101111000111100110001100000"
+  },
+  "Hoy es el día 98 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_98_bc4a.m4a",
+   "ms": 3785,
+   "boca": "1111011110111101101111011110111011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 99 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_99_83c1.m4a",
+   "ms": 3738,
+   "boca": "111101111011110111101111011110011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 100 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_100_f9f0.m4a",
+   "ms": 3344,
+   "boca": "1111011110111011110111011101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 101 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_101_054f.m4a",
+   "ms": 3669,
+   "boca": "11110111101100111011110111100111011110110110111011110101111001100011000000"
+  },
+  "Hoy es el día 102 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_102_1dcd.m4a",
+   "ms": 3715,
+   "boca": "111101111011001110111100111100111011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 103 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_103_19eb.m4a",
+   "ms": 3738,
+   "boca": "111101111011101111010111010110011110111101111011110011100111100110011100000"
+  },
+  "Hoy es el día 104 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_104_000c.m4a",
+   "ms": 3738,
+   "boca": "111101111011001111001111011011001111011110111011101111000111100110011100000"
+  },
+  "Hoy es el día 105 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_105_2769.m4a",
+   "ms": 3831,
+   "boca": "11110111101100111011011110111100111011110111100011011110100111101110011000000"
+  },
+  "Hoy es el día 106 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_106_d74f.m4a",
+   "ms": 3692,
+   "boca": "11110111101100111101111011110011101111011011011110111100111100110001100000"
+  },
+  "Hoy es el día 107 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_107_2950.m4a",
+   "ms": 3762,
+   "boca": "1111011110110011110111101111010011011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 108 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_108_765c.m4a",
+   "ms": 3715,
+   "boca": "111101111011001110111101110110011110111101110011110111101111001100011000000"
+  },
+  "Hoy es el día 109 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_109_6b4d.m4a",
+   "ms": 3692,
+   "boca": "11110111101100111101111011110011101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 110 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_110_b3e8.m4a",
+   "ms": 3669,
+   "boca": "11110111101100111101111011110011110111101110011011110100111100110011000000"
+  },
+  "Hoy es el día 111 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_111_cf61.m4a",
+   "ms": 3738,
+   "boca": "111101111011001110111101111011011101111011011011110011100111101110011000000"
+  },
+  "Hoy es el día 112 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_112_93f5.m4a",
+   "ms": 3785,
+   "boca": "1111011110110011101111011110110011011110111100011011110101111001100011000000"
+  },
+  "Hoy es el día 113 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_113_6b19.m4a",
+   "ms": 3785,
+   "boca": "1111011110110011110101101111011001101111011011011101111010111100110001100000"
+  },
+  "Hoy es el día 114 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_114_bc6e.m4a",
+   "ms": 3854,
+   "boca": "111101111011001101111011011110110011011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 115 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_115_a2a9.m4a",
+   "ms": 3738,
+   "boca": "111101111011101111001110111101001111011110111001101111010111100111001100000"
+  },
+  "Hoy es el día 116 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_116_7774.m4a",
+   "ms": 3901,
+   "boca": "1111011110110011110110111100111100011011110110110111100111101111001100111000000"
+  },
+  "Hoy es el día 117 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_117_dbc7.m4a",
+   "ms": 3971,
+   "boca": "11110111101100110111101111011110111011110111101011011011110101111001110011000000"
+  },
+  "Hoy es el día 118 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_118_ed19.m4a",
+   "ms": 3924,
+   "boca": "1111011110110011110110111011110110011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 119 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_119_02ab.m4a",
+   "ms": 3924,
+   "boca": "1111011110110011110110111101111011011101111011110011011110101111001100011000000"
+  },
+  "Hoy es el día 120 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_120_03e9.m4a",
+   "ms": 3715,
+   "boca": "111101111011101111011101111011011101111011110011011110101111001110011000000"
+  },
+  "Hoy es el día 121 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_121_6b1f.m4a",
+   "ms": 3808,
+   "boca": "11110111101100110111101111011110001101111011011011110111100111101110011100000"
+  },
+  "Hoy es el día 122 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_122_5edb.m4a",
+   "ms": 3831,
+   "boca": "11110111101100111101101111010111011101111011110011011011101111001100011000000"
+  },
+  "Hoy es el día 123 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_123_3a38.m4a",
+   "ms": 3878,
+   "boca": "111101111011001111011010111011110001101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 124 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_124_d879.m4a",
+   "ms": 3924,
+   "boca": "1111011110110011011110101111011011001101111011011011101111010111100110011100000"
+  },
+  "Hoy es el día 125 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_125_20df.m4a",
+   "ms": 3924,
+   "boca": "1111011110110011011110101111011011011101111011011011110111100111101110011000000"
+  },
+  "Hoy es el día 126 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_126_a023.m4a",
+   "ms": 3901,
+   "boca": "1111011110110011011110111100110110011011110111100111011110001111001100111000000"
+  },
+  "Hoy es el día 127 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_127_c271.m4a",
+   "ms": 3971,
+   "boca": "11110111101100110111101111011110011011101111011011011110111101111000110011100000"
+  },
+  "Hoy es el día 128 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_128_ba6f.m4a",
+   "ms": 3878,
+   "boca": "111101111011001111011011101111011001101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 129 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_129_17a8.m4a",
+   "ms": 3878,
+   "boca": "111101111011001111011011110111101001101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 130 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_130_7ee1.m4a",
+   "ms": 3738,
+   "boca": "111101111011101111001111011011001111011110111001101111010111100110011100000"
+  },
+  "Hoy es el día 131 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_131_3ea4.m4a",
+   "ms": 4064,
+   "boca": "1111011110111001101111011110111101110111011110110110111101111001111001100111000000"
+  },
+  "Hoy es el día 132 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_132_d8fc.m4a",
+   "ms": 4040,
+   "boca": "111101111011100111100111011110011110011101111011011011110111100111100110001100000"
+  },
+  "Hoy es el día 133 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_133_ccae.m4a",
+   "ms": 4040,
+   "boca": "111101111011100111100111101011110011101111011110011011101111010111100110001100000"
+  },
+  "Hoy es el día 134 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_134_700c.m4a",
+   "ms": 4110,
+   "boca": "11110111101110011110111101011110110110011101111011110011110111101111001110011000000"
+  },
+  "Hoy es el día 135 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_135_8927.m4a",
+   "ms": 4156,
+   "boca": "111101111011100110111101110011011110110111011110110110111011110101111001100111000000"
+  },
+  "Hoy es el día 136 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_136_e90b.m4a",
+   "ms": 4064,
+   "boca": "1111011110111001111011110111101010111011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 137 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_137_7adc.m4a",
+   "ms": 4133,
+   "boca": "11110111101110111101111011110101111011011101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 138 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_138_2f1a.m4a",
+   "ms": 4110,
+   "boca": "11110111101110011110111101111011110110011011110110110111011110001111001100111000000"
+  },
+  "Hoy es el día 139 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_139_47e0.m4a",
+   "ms": 4040,
+   "boca": "111101111011101110111101111011110011001111011110111011101111010111100110011100000"
+  },
+  "Hoy es el día 140 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_140_f79f.m4a",
+   "ms": 3831,
+   "boca": "11110111101100111100111101111011001101111011110011110111101111001110011000000"
+  },
+  "Hoy es el día 141 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_141_e2ef.m4a",
+   "ms": 4040,
+   "boca": "111101111011001111001111011110111011001101111011011011110011100111100110011000000"
+  },
+  "Hoy es el día 142 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_142_b5fb.m4a",
+   "ms": 4064,
+   "boca": "1111011110111011110011110111101110110011011110110110111011110001111001110011000000"
+  },
+  "Hoy es el día 143 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_143_9a4f.m4a",
+   "ms": 4064,
+   "boca": "1111011110110011110011110110111100110011110111101110011011110101111001110011100000"
+  },
+  "Hoy es el día 144 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_144_589b.m4a",
+   "ms": 4133,
+   "boca": "11110111101110111100111101101111011011001101111011011011101111000111100110011100000"
+  },
+  "Hoy es el día 145 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_145_c866.m4a",
+   "ms": 4133,
+   "boca": "11110111101100110110111101101101111010011101111011011011110011100111100110011100000"
+  },
+  "Hoy es el día 146 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_146_d44e.m4a",
+   "ms": 4064,
+   "boca": "1111011110110011110011110111101010111011110111101110011011110101111001100011000000"
+  },
+  "Hoy es el día 147 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_147_2d4b.m4a",
+   "ms": 4110,
+   "boca": "11110111101100111101111011110101111011011101111011110011011110101111001110011100000"
+  },
+  "Hoy es el día 148 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_148_0d4f.m4a",
+   "ms": 4110,
+   "boca": "11110111101100111100111101111001110110011110111101110111011110101111001100011000000"
+  },
+  "Hoy es el día 149 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_149_47a2.m4a",
+   "ms": 4064,
+   "boca": "1111011110110011110111100111101111010011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 150 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_150_c47f.m4a",
+   "ms": 3831,
+   "boca": "11110111101100110111101111011011001101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 151 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_151_1de2.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011011110111101111010110011110111101110111011110101111001110011000000"
+  },
+  "Hoy es el día 152 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_152_faf4.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011011110111011110011110011110111101111011110011100111100110011100000"
+  },
+  "Hoy es el día 153 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_153_43c2.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011011110111011011011110011101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 154 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_154_2969.m4a",
+   "ms": 4180,
+   "boca": "111101111011001101111011110101111011110011101111011011011110111100111101110011100000"
+  },
+  "Hoy es el día 155 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_155_9a08.m4a",
+   "ms": 4203,
+   "boca": "1111011110110011011110011110011110110110111011110110110111100111101111001100111000000"
+  },
+  "Hoy es el día 156 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_156_5067.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011011110111101111011011001111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 157 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_157_c061.m4a",
+   "ms": 4180,
+   "boca": "111101111011001111011110111101101111010011101111011110011011110110111100110011100000"
+  },
+  "Hoy es el día 158 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_158_56e9.m4a",
+   "ms": 4133,
+   "boca": "11110111101100110111101111011101111011011101111011110011110011100111100110011100000"
+  },
+  "Hoy es el día 159 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_159_a589.m4a",
+   "ms": 4110,
+   "boca": "11110111101100110111101110111101110110011110111101110011011110101111001110011100000"
+  },
+  "Hoy es el día 160 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_160_f598.m4a",
+   "ms": 3785,
+   "boca": "1111011110110011110111101111011101110111101111001101111010111100110001100000"
+  },
+  "Hoy es el día 161 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_161_6f84.m4a",
+   "ms": 4087,
+   "boca": "1111011110111011101111011011110111101011101111011110011011110110111100110011100000"
+  },
+  "Hoy es el día 162 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_162_da51.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011110111101111011110111011110111101111011110011100111100110011100000"
+  },
+  "Hoy es el día 163 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_163_80cf.m4a",
+   "ms": 4133,
+   "boca": "11110111101110111011110111100111100110011110111101111011110011100111100110011100000"
+  },
+  "Hoy es el día 164 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_164_b905.m4a",
+   "ms": 4156,
+   "boca": "111101111011101111011110111001101110110011101111011110011011110100111101100011000000"
+  },
+  "Hoy es el día 165 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_165_e25b.m4a",
+   "ms": 4203,
+   "boca": "1111011110111011101111011110011110111100011110111101110111011110101111001110011000000"
+  },
+  "Hoy es el día 166 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_166_334b.m4a",
+   "ms": 4064,
+   "boca": "1111011110110011110111101111011110111011101111011011011110111100111100110011000000"
+  },
+  "Hoy es el día 167 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_167_1784.m4a",
+   "ms": 4180,
+   "boca": "111101111011001111011110111101101111011011101111011110011110011100111101110011100000"
+  },
+  "Hoy es el día 168 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_168_c20a.m4a",
+   "ms": 4133,
+   "boca": "11110111101100111101111011110101111011011101111011011011110011110111100110011100000"
+  },
+  "Hoy es el día 169 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_169_b8ea.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011011110111101111011110001101111011011011110111100111100110001100000"
+  },
+  "Hoy es el día 170 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_170_fe03.m4a",
+   "ms": 70,
+   "boca": "11"
+  },
+  "Hoy es el día 171 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_171_8063.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011101111011110111101110011110111101110011011110100111100110011000000"
+  },
+  "Hoy es el día 172 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_172_c983.m4a",
+   "ms": 4087,
+   "boca": "1111011110111011101111011110011010110011110111101110011110111100111100110011100000"
+  },
+  "Hoy es el día 173 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_173_f6e1.m4a",
+   "ms": 4156,
+   "boca": "111101111011101110111101111000110111100111011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 174 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_174_eddc.m4a",
+   "ms": 4133,
+   "boca": "11110111101100111101101111000110111101101110111101111001101111010111100110001100000"
+  },
+  "Hoy es el día 175 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_175_0905.m4a",
+   "ms": 4203,
+   "boca": "1111011110111011101111011011011110110110011110111101110111011110100111101110011000000"
+  },
+  "Hoy es el día 176 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_176_9044.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011110110111100111101011001101111011011011101111010111100111001100000"
+  },
+  "Hoy es el día 177 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_177_e74c.m4a",
+   "ms": 4180,
+   "boca": "111101111011101111011011110111101111010011101111011110011110011100111101110011100000"
+  },
+  "Hoy es el día 178 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_178_ba2f.m4a",
+   "ms": 4156,
+   "boca": "111101111011101110111101101111011110111011110111101110111011110101111001100111000000"
+  },
+  "Hoy es el día 179 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_179_c13c.m4a",
+   "ms": 4110,
+   "boca": "11110111101100111101101111011110110111011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 180 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_180_cf56.m4a",
+   "ms": 3808,
+   "boca": "11110111101100111101111011110110111011110110110111011110001111001100011000000"
+  },
+  "Hoy es el día 181 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_181_5a43.m4a",
+   "ms": 3994,
+   "boca": "11110111101110111101111011110111100011101111011011011110011100111100110011100000"
+  },
+  "Hoy es el día 182 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_182_e241.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011101101110111100111100111011110110110111011110101111001100011000000"
+  },
+  "Hoy es el día 183 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_183_92a5.m4a",
+   "ms": 4064,
+   "boca": "1111011110111001111011110110111100110011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 184 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_184_cb21.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011110111101101111011011001101111011011011101111000111100110011100000"
+  },
+  "Hoy es el día 185 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_185_ebaa.m4a",
+   "ms": 4110,
+   "boca": "11110111101110111011110111011101110110011110111101110111011110101111001110011000000"
+  },
+  "Hoy es el día 186 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_186_ee56.m4a",
+   "ms": 4040,
+   "boca": "111101111011101110110111101111011110001101111011011011110011100111100110011100000"
+  },
+  "Hoy es el día 187 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_187_1707.m4a",
+   "ms": 4087,
+   "boca": "1111011110111011110111101111011110011001101111011011011101111000111100110011100000"
+  },
+  "Hoy es el día 188 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_188_e3bb.m4a",
+   "ms": 4064,
+   "boca": "1111011110110011110111101111011110110011110111101110011011110101111001110011100000"
+  },
+  "Hoy es el día 189 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_189_a148.m4a",
+   "ms": 4017,
+   "boca": "111101111011001111011110111101111011011110111101111011110111100111101110011000000"
+  },
+  "Hoy es el día 190 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_190_ea01.m4a",
+   "ms": 3785,
+   "boca": "1111011110110011110111100111011001101111011011011101111000111100110011100000"
+  },
+  "Hoy es el día 191 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_191_5246.m4a",
+   "ms": 4017,
+   "boca": "111101111011001111011110111101110110011110111101110111011110100111101110011000000"
+  },
+  "Hoy es el día 192 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_192_4b53.m4a",
+   "ms": 4064,
+   "boca": "1111011110111011101111011110111101100111101111011110111100111001111001100111000000"
+  },
+  "Hoy es el día 193 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_193_1ae3.m4a",
+   "ms": 4110,
+   "boca": "11110111101110011110111101101110111100111011110110110111100111001111001100111000000"
+  },
+  "Hoy es el día 194 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_194_395f.m4a",
+   "ms": 4110,
+   "boca": "11110111101110111011110111001101111010011110111101110011011110101111001100011000000"
+  },
+  "Hoy es el día 195 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_195_4aa7.m4a",
+   "ms": 4156,
+   "boca": "111101111011101111011110110011011110110111011110110110111101111001111001110011000000"
+  },
+  "Hoy es el día 196 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_196_9ed7.m4a",
+   "ms": 4017,
+   "boca": "111101111011001111011110110111101111011101111011011011110011100111100110011100000"
+  },
+  "Hoy es el día 197 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_197_50b8.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011110111101111011110111001101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 198 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_198_f010.m4a",
+   "ms": 4087,
+   "boca": "1111011110110011101111011110101111010001101111011011011110111100111100110001100000"
+  },
+  "Hoy es el día 199 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_199_bd48.m4a",
+   "ms": 4017,
+   "boca": "111101111011001111011110111101111011011101111011110011011011100111100110011000000"
+  },
+  "Hoy es el día 200 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_200_e959.m4a",
+   "ms": 3646,
+   "boca": "1111011110111101011110010110011101111011011011110111100111101110011100000"
+  },
+  "Hoy es el día 201 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_201_0b0a.m4a",
+   "ms": 3854,
+   "boca": "111101111011110111101111011101100111101111011100110111101001111001100111000000"
+  },
+  "Hoy es el día 202 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_202_9a50.m4a",
+   "ms": 3854,
+   "boca": "111101111011110001111001111001100111101111011100111101111011110001100111000000"
+  },
+  "Hoy es el día 203 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_203_583b.m4a",
+   "ms": 3901,
+   "boca": "1111011110111101011110101110111100111101111011110111100111001111001100111000000"
+  },
+  "Hoy es el día 204 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_204_efde.m4a",
+   "ms": 3947,
+   "boca": "1111011110111101111011001111011110011101111011110011110111100111101110011100000"
+  },
+  "Hoy es el día 205 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_205_9b56.m4a",
+   "ms": 3947,
+   "boca": "1111011110111101111011011101111011011101111011011011110111100111100111001100000"
+  },
+  "Hoy es el día 206 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_206_eba4.m4a",
+   "ms": 3878,
+   "boca": "111101111011101101111011110111100011011110111100111011110100111101110011100000"
+  },
+  "Hoy es el día 207 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_207_5e92.m4a",
+   "ms": 3901,
+   "boca": "1111011110111101011110111101110111011110111101110111011110101111001100011000000"
+  },
+  "Hoy es el día 208 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_208_4d65.m4a",
+   "ms": 3947,
+   "boca": "1111011110111101011110111101111011011110111101110011110111100111100110011100000"
+  },
+  "Hoy es el día 209 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_209_2de9.m4a",
+   "ms": 3901,
+   "boca": "1111011110111101011110111101110110011011110110110111011110001111001100011000000"
+  },
+  "Hoy es el día 210 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_210_6a6e.m4a",
+   "ms": 3878,
+   "boca": "111101111011110101110110110110110011011110111100111011110100111101110011000000"
+  },
+  "Hoy es el día 211 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_211_6c7e.m4a",
+   "ms": 3924,
+   "boca": "1111011110111101011110111101111011011110111101111011110111101111001110011000000"
+  },
+  "Hoy es el día 212 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_212_42cc.m4a",
+   "ms": 3901,
+   "boca": "1111011110111101011110111101111010111011110110110111100111101111001100111000000"
+  },
+  "Hoy es el día 213 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_213_47a6.m4a",
+   "ms": 3971,
+   "boca": "11110111101111010111101011011110100111011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 214 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_214_28f4.m4a",
+   "ms": 4040,
+   "boca": "111101111011110101111011101111011011011101111011011011101111010111100110001100000"
+  },
+  "Hoy es el día 215 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_215_be64.m4a",
+   "ms": 3971,
+   "boca": "11110111101101111011110011101111010111011110110110111011110101111001100111000000"
+  },
+  "Hoy es el día 216 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_216_5bb3.m4a",
+   "ms": 4064,
+   "boca": "1111011110111101011110011011110011110011101111011110011011110100111101110011000000"
+  },
+  "Hoy es el día 217 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_217_567a.m4a",
+   "ms": 4133,
+   "boca": "11110111101111010111101110111101111011101111011110111011101111010111100110011100000"
+  },
+  "Hoy es el día 218 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_218_70f4.m4a",
+   "ms": 4064,
+   "boca": "1111011110110110111011110011101110111011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 219 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_219_dc96.m4a",
+   "ms": 4087,
+   "boca": "1111011110111100111011011011110111011001111011110111011101111010111100110001100000"
+  },
+  "Hoy es el día 220 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_220_839c.m4a",
+   "ms": 3854,
+   "boca": "111101111011110011110111101111011011101111011110011110111100111101110011000000"
+  },
+  "Hoy es el día 221 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_221_9444.m4a",
+   "ms": 4040,
+   "boca": "111101111011110101101101100111101011001111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 222 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_222_37b3.m4a",
+   "ms": 4017,
+   "boca": "111101111011110111101101101111011110011101111011011011110011101111001110011000000"
+  },
+  "Hoy es el día 223 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_223_4fed.m4a",
+   "ms": 4087,
+   "boca": "1111011110111101011110111101011011011001101111011011011101111010111100110011100000"
+  },
+  "Hoy es el día 224 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_224_4ce6.m4a",
+   "ms": 4133,
+   "boca": "11110111101111001110111100101111011110001110111101111001101111010111100110001100000"
+  },
+  "Hoy es el día 225 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_225_ce8e.m4a",
+   "ms": 4180,
+   "boca": "111101111011110101111001111001101111011011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 226 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_226_4d9f.m4a",
+   "ms": 4087,
+   "boca": "1111011110111101011011011011110111011101111011110111001101111010111100110011100000"
+  },
+  "Hoy es el día 227 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_227_3c4c.m4a",
+   "ms": 4180,
+   "boca": "111101111011110101101101101111001111011001101111011011011110111100111100110011000000"
+  },
+  "Hoy es el día 228 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_228_d827.m4a",
+   "ms": 4087,
+   "boca": "1111011110111100111011110011101111011001111011110011011101111000111100110011100000"
+  },
+  "Hoy es el día 229 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_229_1b6d.m4a",
+   "ms": 4087,
+   "boca": "1111011110111100111011110011110111011001111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 230 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_230_f638.m4a",
+   "ms": 3924,
+   "boca": "1111011110111101011110101111011010001101111011011011110111100111101110011000000"
+  },
+  "Hoy es el día 231 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_231_52bc.m4a",
+   "ms": 4203,
+   "boca": "1111011110111101011101101111011110111100111011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 232 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_232_395c.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011101101110111100111100111011110110110111101111000111101110011000000"
+  },
+  "Hoy es el día 233 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_233_d29a.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011101101110110111100110011110111100110111011110100111101110011000000"
+  },
+  "Hoy es el día 234 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_234_9dcf.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110011110101111011011001101111011110011110111100111100110011100000"
+  },
+  "Hoy es el día 235 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_235_fa48.m4a",
+   "ms": 4319,
+   "boca": "111101111011110101111010111101011110110110011110111101110011011110100111101110011100000"
+  },
+  "Hoy es el día 236 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_236_5655.m4a",
+   "ms": 4203,
+   "boca": "1111011110111101011110101111011110110110011011110111100111011110101111001100011000000"
+  },
+  "Hoy es el día 237 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_237_f17d.m4a",
+   "ms": 4319,
+   "boca": "111101111011110101111010111101111011110110011011110110110111100111101111001100011000000"
+  },
+  "Hoy es el día 238 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_238_07b0.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110101111011101111011011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 239 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_239_6ff0.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011101101110111101111011011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 240 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_240_d3a7.m4a",
+   "ms": 4017,
+   "boca": "111101111011110101111010111101111010011110111101110011011110101111001100011000000"
+  },
+  "Hoy es el día 241 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_241_aa5e.m4a",
+   "ms": 4203,
+   "boca": "1111011110111101011011011110111101111010011011110110110111101111001111001110011000000"
+  },
+  "Hoy es el día 242 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_242_c426.m4a",
+   "ms": 4272,
+   "boca": "11110111101111010111100111100111101111010111101111011110111100111001111001100011000000"
+  },
+  "Hoy es el día 243 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_243_a88c.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010111101011110110111100110011011110111100111011110100111100110011000000"
+  },
+  "Hoy es el día 244 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_244_840c.m4a",
+   "ms": 4272,
+   "boca": "11110111101111000110110111101101111011011001101111011011011110111100111101110011100000"
+  },
+  "Hoy es el día 245 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_245_9887.m4a",
+   "ms": 4342,
+   "boca": "111101111011110101101101111011011101110111011101111011110011110111100111101110011100000"
+  },
+  "Hoy es el día 246 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_246_4169.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011011011110111101111011011101111011011011110111100111100110001100000"
+  },
+  "Hoy es el día 247 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_247_08b3.m4a",
+   "ms": 4272,
+   "boca": "11110111101111010110110111101111001111011011110111101111011011110110111101110011100000"
+  },
+  "Hoy es el día 248 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_248_536f.m4a",
+   "ms": 4319,
+   "boca": "111101111011110001101101111001111011110110011011110111100111011110101111001110011000000"
+  },
+  "Hoy es el día 249 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_249_6e16.m4a",
+   "ms": 4272,
+   "boca": "11110111101111010110110111101111011110110011011110111100111011110101111001110011000000"
+  },
+  "Hoy es el día 250 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_250_b68a.m4a",
+   "ms": 3994,
+   "boca": "11110111101111001111011110111101011001111011110111011101111010111100110011100000"
+  },
+  "Hoy es el día 251 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_251_9dcf.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101111011011011110111101110011110111101110011011110100111101110011100000"
+  },
+  "Hoy es el día 252 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_252_4624.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101111011011110011110011110011110111101110011011110100111101110011100000"
+  },
+  "Hoy es el día 253 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_253_4a7e.m4a",
+   "ms": 4272,
+   "boca": "11110111101111001110110110111100111100110011110111101110011011110100111101110011000000"
+  },
+  "Hoy es el día 254 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_254_94fa.m4a",
+   "ms": 4296,
+   "boca": "11110111101111001111010111101110111101111001110111101111001111011110111100111001100000"
+  },
+  "Hoy es el día 255 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_255_c112.m4a",
+   "ms": 4365,
+   "boca": "1111011110111101011110011011110011101110111011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 256 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_256_46aa.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010110110110111101111011011001111011110111011101111010111100111001110000"
+  },
+  "Hoy es el día 257 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_257_af20.m4a",
+   "ms": 4342,
+   "boca": "111101111011110101101101101101111011110011011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 258 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_258_64cb.m4a",
+   "ms": 4296,
+   "boca": "11110111101111001110110110110111100111011101111011110111011101111010111100110011100000"
+  },
+  "Hoy es el día 259 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_259_d4a0.m4a",
+   "ms": 186,
+   "boca": "1111"
+  },
+  "Hoy es el día 260 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_260_0e3d.m4a",
+   "ms": 3971,
+   "boca": "11110111101111010110111101111011110011110111101110011110111101111001110011000000"
+  },
+  "Hoy es el día 261 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_261_ec22.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011110111101111011110111011110111101110011011110110111101110011100000"
+  },
+  "Hoy es el día 262 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_262_a751.m4a",
+   "ms": 4272,
+   "boca": "11110111101111010111101111011110110111100111011110110110111100111101111001100011000000"
+  },
+  "Hoy es el día 263 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_263_6681.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010111011110111101111011110011101111011011011110011110111100110001100000"
+  },
+  "Hoy es el día 264 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_264_d99c.m4a",
+   "ms": 4272,
+   "boca": "11110111101111001110111101101101111011011001101111011011011110011110111101110011100000"
+  },
+  "Hoy es el día 265 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_265_eb43.m4a",
+   "ms": 4365,
+   "boca": "1111011110111101011110111101110011110111100111101111011110111011110101111001110011000000"
+  },
+  "Hoy es el día 266 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_266_8791.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011110111101111011110011001101111011011011110011110111100110001100000"
+  },
+  "Hoy es el día 267 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_267_a0db.m4a",
+   "ms": 4342,
+   "boca": "111101111011110101111011110111101101111011011110111101111011011110110111101110011100000"
+  },
+  "Hoy es el día 268 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_268_5c6f.m4a",
+   "ms": 4319,
+   "boca": "111101111011110101111011110101111011110110011011110110110111101111000111101110011000000"
+  },
+  "Hoy es el día 269 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_269_774a.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010111101111010111101111011011101111011110011011110110111100110011100000"
+  },
+  "Hoy es el día 270 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_270_337e.m4a",
+   "ms": 3971,
+   "boca": "11110111101111010111101101111011011011101111011110011110111101111001110011100000"
+  },
+  "Hoy es el día 271 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_271_d6c6.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011110111101111011110110011110111101110111011110100111101110011000000"
+  },
+  "Hoy es el día 272 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_272_9ef9.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110110111101111010110011110111101110011011110100111100110011100000"
+  },
+  "Hoy es el día 273 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_273_1c57.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110111101111011110111011101111011011011110011110111100110001100000"
+  },
+  "Hoy es el día 274 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_274_914a.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010111101101101100111101011001111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 275 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_275_ac24.m4a",
+   "ms": 4365,
+   "boca": "1111011110111101011110111101111011110111100111101111011110111011110101111001110011100000"
+  },
+  "Hoy es el día 276 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_276_e83d.m4a",
+   "ms": 4272,
+   "boca": "11110111101111010111101111011110111100111011110111101110111011110100111101110011100000"
+  },
+  "Hoy es el día 277 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_277_fdda.m4a",
+   "ms": 4365,
+   "boca": "1111011110111101011110111101111011011110110011011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 278 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_278_e508.m4a",
+   "ms": 4319,
+   "boca": "111101111011110101111011110111101001110110011011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 279 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_279_1117.m4a",
+   "ms": 4272,
+   "boca": "11110111101111010111101111011110111100111011110111101110011011110100111101110011100000"
+  },
+  "Hoy es el día 280 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_280_c25c.m4a",
+   "ms": 3947,
+   "boca": "1111011110111101111011101111011110101111011110111101101111010111100110001100000"
+  },
+  "Hoy es el día 281 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_281_fd50.m4a",
+   "ms": 4133,
+   "boca": "11110111101111010110111011110111101111011101111011110011110011110111100110001100000"
+  },
+  "Hoy es el día 282 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_282_7b68.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110110111101111011110011011110111100111011110100111101110011100000"
+  },
+  "Hoy es el día 283 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_283_2c60.m4a",
+   "ms": 4272,
+   "boca": "11110111101111010111101101111010111101110111011110110110111101111001111001110011000000"
+  },
+  "Hoy es el día 284 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_284_d7ea.m4a",
+   "ms": 4249,
+   "boca": "1111011110111100111011101111000110111101101110111101111001101111010111100110001100000"
+  },
+  "Hoy es el día 285 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_285_ea33.m4a",
+   "ms": 4319,
+   "boca": "111101111011110101111011110011011110110110011110111101110011011110101111001110011100000"
+  },
+  "Hoy es el día 286 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_286_b1c3.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011110111100111101110111011110111101011011110011110111101110011100000"
+  },
+  "Hoy es el día 287 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_287_badd.m4a",
+   "ms": 4272,
+   "boca": "11110111101111011110111011110111101110111011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 288 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_288_a392.m4a",
+   "ms": 4272,
+   "boca": "11110111101111010111101111011110101111011011101111011110011110111101111001110011000000"
+  },
+  "Hoy es el día 289 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_289_1084.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110111100111101111011011101111011011011110011110111100110001100000"
+  },
+  "Hoy es el día 290 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_290_163a.m4a",
+   "ms": 4017,
+   "boca": "111101111011110101111011110111100110011011110110110111101111001111001100011000000"
+  },
+  "Hoy es el día 291 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_291_3d95.m4a",
+   "ms": 4180,
+   "boca": "111101111011110101101111011110111101111011101111011011011110011110111100110001100000"
+  },
+  "Hoy es el día 292 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_292_7e9d.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110111101111011110110011110111101111011110011110111100110011100000"
+  },
+  "Hoy es el día 293 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_293_5f24.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010111011110110110111011110011101111011110011110111100111101110011100000"
+  },
+  "Hoy es el día 294 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_294_43b4.m4a",
+   "ms": 4249,
+   "boca": "1111011110111100111101111011100110111011101111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 295 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_295_2b88.m4a",
+   "ms": 4389,
+   "boca": "1111011110111101011110111101111011110110110011110111101110011110111100111101110011100000"
+  },
+  "Hoy es el día 296 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_296_d75e.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011101111011110111101011001101111011011011101111010111100111001110000"
+  },
+  "Hoy es el día 297 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_297_6e18.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010111101111011110101111010011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 298 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_298_e8ab.m4a",
+   "ms": 4319,
+   "boca": "111101111011110101111011110101111011110110011110111100110111101111001111001110011000000"
+  },
+  "Hoy es el día 299 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_299_1894.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110111101111011110011001101111011110011101111010111100111001110000"
+  },
+  "Hoy es el día 300 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_300_d092.m4a",
+   "ms": 3622,
+   "boca": "1111011110111101011110010110011110111101011011110111100111101110011000000"
+  },
+  "Hoy es el día 301 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_301_ee02.m4a",
+   "ms": 3808,
+   "boca": "11110111101101110111101111010110011110111101110011011110100111101100011000000"
+  },
+  "Hoy es el día 302 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_302_8a60.m4a",
+   "ms": 3808,
+   "boca": "11110111101101100111101111010110011101111011110011011110101111001100011000000"
+  },
+  "Hoy es el día 303 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_303_5e36.m4a",
+   "ms": 3854,
+   "boca": "111101111011110101110110111100110011110111101111011011110101111001110011000000"
+  },
+  "Hoy es el día 304 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_304_0fe0.m4a",
+   "ms": 3947,
+   "boca": "1111011110110110011110100111101011001101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 305 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_305_a2a7.m4a",
+   "ms": 3924,
+   "boca": "1111011110110110011011011101110110011101111011110011110111100111100110011100000"
+  },
+  "Hoy es el día 306 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_306_1483.m4a",
+   "ms": 3831,
+   "boca": "11110111101111010111011110011110011101111011110011110111100111101110011000000"
+  },
+  "Hoy es el día 307 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_307_a73b.m4a",
+   "ms": 3878,
+   "boca": "111101111011011001111011110111101011101111011110011110111100111101110011000000"
+  },
+  "Hoy es el día 308 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_308_4ed0.m4a",
+   "ms": 3901,
+   "boca": "1111011110110111011110111011110110011110111101110111011110001111001100011000000"
+  },
+  "Hoy es el día 309 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_309_582e.m4a",
+   "ms": 3854,
+   "boca": "111101111011011011101101111010110011110111101110111011110101111001100011000000"
+  },
+  "Hoy es el día 310 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_310_f5c2.m4a",
+   "ms": 3854,
+   "boca": "111101111011110100110110110110110011011110110110111101111001111001100111000000"
+  },
+  "Hoy es el día 311 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_311_4bfe.m4a",
+   "ms": 3924,
+   "boca": "1111011110111101011110111101111011011101111011011011110011100111101110011100000"
+  },
+  "Hoy es el día 312 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_312_fec4.m4a",
+   "ms": 3878,
+   "boca": "111101111011110101110110110111101011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 313 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_313_dfd1.m4a",
+   "ms": 3947,
+   "boca": "1111011110110110011110101101111010011101111011011011110111100111100110001100000"
+  },
+  "Hoy es el día 314 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_314_dcd3.m4a",
+   "ms": 4040,
+   "boca": "111101111011011001111001101101111011011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 315 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_315_3a3e.m4a",
+   "ms": 3924,
+   "boca": "1111011110111101011110101110111011001101111011011011101111010111101110011100000"
+  },
+  "Hoy es el día 316 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_316_4221.m4a",
+   "ms": 4064,
+   "boca": "1111011110111101011110101011110011110011101111011011011110111100111100110011000000"
+  },
+  "Hoy es el día 317 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_317_c7de.m4a",
+   "ms": 4133,
+   "boca": "11110111101101101110110101111001111011001101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 318 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_318_1e54.m4a",
+   "ms": 4064,
+   "boca": "1111011110110110011110011011101111011011101111011011011110111101111001110011000000"
+  },
+  "Hoy es el día 319 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_319_c9ef.m4a",
+   "ms": 4087,
+   "boca": "1111011110110110111011011011110111011001101111011011011101111010111100110001100000"
+  },
+  "Hoy es el día 320 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_320_dc42.m4a",
+   "ms": 3878,
+   "boca": "111101111011011011101111011110011011101111011011011110011100111101110011000000"
+  },
+  "Hoy es el día 321 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_321_0422.m4a",
+   "ms": 4087,
+   "boca": "1111011110111100011110111101111011110011110111101110011011110101111001110011000000"
+  },
+  "Hoy es el día 322 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_322_58c6.m4a",
+   "ms": 4064,
+   "boca": "1111011110111101011110111101111010110011110111101110111011110101111001100011000000"
+  },
+  "Hoy es el día 323 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_323_05a9.m4a",
+   "ms": 4087,
+   "boca": "1111011110111100111011110010111011110011101111011011011110011100111100110011100000"
+  },
+  "Hoy es el día 324 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_324_ecae.m4a",
+   "ms": 4133,
+   "boca": "11110111101111001110111100101111011011001111011110111001101111010111100110011100000"
+  },
+  "Hoy es el día 325 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_325_3b40.m4a",
+   "ms": 4133,
+   "boca": "11110111101101101110110110101110111011001111011110111011101111010111100110001100000"
+  },
+  "Hoy es el día 326 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_326_41f6.m4a",
+   "ms": 4087,
+   "boca": "1111011110111100011110011101111011011001111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 327 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_327_f261.m4a",
+   "ms": 4180,
+   "boca": "111101111011110011101101101111011110111011101111011011011110111100111100110011000000"
+  },
+  "Hoy es el día 328 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_328_3027.m4a",
+   "ms": 4087,
+   "boca": "1111011110110110011011110011100111011001111011110011011101111010111100110011100000"
+  },
+  "Hoy es el día 329 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_329_55c3.m4a",
+   "ms": 4110,
+   "boca": "11110111101111001110111100111101110110011110111101110111011110101111001100011000000"
+  },
+  "Hoy es el día 330 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_330_98a3.m4a",
+   "ms": 3947,
+   "boca": "1111011110111101011101101110111011001101111011011011101111000111101110011100000"
+  },
+  "Hoy es el día 331 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_331_4ab0.m4a",
+   "ms": 4203,
+   "boca": "1111011110111101011101101111011110111100111011110110110111100111101111001100011000000"
+  },
+  "Hoy es el día 332 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_332_0d36.m4a",
+   "ms": 4203,
+   "boca": "1111011110111101011101101110111100111100111011110110110111100111101111001100011000000"
+  },
+  "Hoy es el día 333 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_333_6f7e.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011101101110110111101110011110111101110011011110000111101110011000000"
+  },
+  "Hoy es el día 334 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_334_b3c6.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011110001111000111101011001101111011011011101111000111101110011000000"
+  },
+  "Hoy es el día 335 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_335_70d0.m4a",
+   "ms": 4319,
+   "boca": "111101111011110101110110111101011110110111011110111101110011011011101111001110011000000"
+  },
+  "Hoy es el día 336 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_336_bb8e.m4a",
+   "ms": 4203,
+   "boca": "1111011110111101011101101111011110110110011110111101110111011110101111001100111000000"
+  },
+  "Hoy es el día 337 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_337_b6e8.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010011011011110111101111011011101111011011011110111100111100110011100000"
+  },
+  "Hoy es el día 338 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_338_1484.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011101101110111101111011001101111011011011110111100111100110001100000"
+  },
+  "Hoy es el día 339 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_339_9a6d.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011101101110111101111011011101111011011011110111100111101110011100000"
+  },
+  "Hoy es el día 340 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_340_7a0b.m4a",
+   "ms": 4017,
+   "boca": "111101111011110101110110111101111011011101111011110011110111100111101110011000000"
+  },
+  "Hoy es el día 341 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_341_5519.m4a",
+   "ms": 4226,
+   "boca": "1111011110110110011110101111011110111101011101111011110011110111100111101110011000000"
+  },
+  "Hoy es el día 342 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_342_4fd5.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011101101111011110110111011110111101011011110011110111100110011100000"
+  },
+  "Hoy es el día 343 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_343_9e37.m4a",
+   "ms": 4249,
+   "boca": "1111011110110110011110011110111011011011011101111011011011110011110111100110001100000"
+  },
+  "Hoy es el día 344 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_344_e2c8.m4a",
+   "ms": 4319,
+   "boca": "111101111011110101111001111011001101111011011101111011110011110011100111101110011000000"
+  },
+  "Hoy es el día 345 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_345_8504.m4a",
+   "ms": 4342,
+   "boca": "111101111011011001111000111101001111011011001111011110111011101111010111100110011100000"
+  },
+  "Hoy es el día 346 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_346_e7a1.m4a",
+   "ms": 4296,
+   "boca": "11110111101111010111011011110111101011110011101111011110011011110110111101110011100000"
+  },
+  "Hoy es el día 347 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_347_bd6a.m4a",
+   "ms": 4296,
+   "boca": "11110111101101100111100011101101111011011001101111011011011101111010111100110001100000"
+  },
+  "Hoy es el día 348 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_348_5290.m4a",
+   "ms": 4249,
+   "boca": "1111011110110110011011011110111100111011001111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 349 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_349_7071.m4a",
+   "ms": 4249,
+   "boca": "1111011110110110011110011110111101111011001111011110111011101111010111100110001100000"
+  },
+  "Hoy es el día 350 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_350_a73c.m4a",
+   "ms": 3971,
+   "boca": "11110111101101100110110110111101011101111011110111011101111000111100110011100000"
+  },
+  "Hoy es el día 351 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_351_8622.m4a",
+   "ms": 4203,
+   "boca": "1111011110110110111011011011011110111100011110111101110011011110100111101100011000000"
+  },
+  "Hoy es el día 352 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_352_3d21.m4a",
+   "ms": 4249,
+   "boca": "1111011110110110011110011110111101111011001101111011011011101111010111100110001100000"
+  },
+  "Hoy es el día 353 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_353_265e.m4a",
+   "ms": 4272,
+   "boca": "11110111101101101111010110111101011011110011101111011011011011011110111100110011100000"
+  },
+  "Hoy es el día 354 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_354_d40f.m4a",
+   "ms": 4296,
+   "boca": "11110111101101101111000111100100110111101001111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 355 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_355_6d67.m4a",
+   "ms": 4365,
+   "boca": "1111011110111100111101011011110011101110110011110111101110011011011101111001100011000000"
+  },
+  "Hoy es el día 356 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_356_bc24.m4a",
+   "ms": 4342,
+   "boca": "111101111011110101110110110110111101011110011101111011110011110011110111100110011100000"
+  },
+  "Hoy es el día 357 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_357_c919.m4a",
+   "ms": 4319,
+   "boca": "111101111011110001101101101101101111011110011101111011011011110011110111101110011100000"
+  },
+  "Hoy es el día 358 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_358_975a.m4a",
+   "ms": 4319,
+   "boca": "111101111011011001111001101111011101110110011110111101110011011110101111001100011000000"
+  },
+  "Hoy es el día 359 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_359_7962.m4a",
+   "ms": 4296,
+   "boca": "11110111101101100110110110111101111011011001101111011011011101111010111100110001100000"
+  },
+  "Hoy es el día 360 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_360_6932.m4a",
+   "ms": 3971,
+   "boca": "11110111101101110111101111011110011011101111011110011110111100111101110011100000"
+  },
+  "Hoy es el día 361 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_361_9eb9.m4a",
+   "ms": 4226,
+   "boca": "1111011110111100011110111101111011110110011011110111100111011110100111101110011100000"
+  },
+  "Hoy es el día 362 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_362_1527.m4a",
+   "ms": 4226,
+   "boca": "1111011110111101011110111101011110010111011110111101110011011110100111101110011100000"
+  },
+  "Hoy es el día 363 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_363_adf8.m4a",
+   "ms": 4249,
+   "boca": "1111011110111101011110111101011011110011001101111011011011101111010111100111001100000"
+  },
+  "Hoy es el día 364 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_364_b630.m4a",
+   "ms": 4296,
+   "boca": "11110111101111000111101111011100110111101101111011110111001101111010111100110001100000"
+  },
+  "Hoy es el día 365 de 365 días para las elecciones.": {
+   "a": "assets/audio/goblin_hoy_es_el_dia_365_b927.m4a",
+   "ms": 4342,
+   "boca": "111101111011110101111011110111101111011110011101111011110011110011110111101110011100000"
+  },
+  "El edicto de hoy es:": {
+   "a": "assets/audio/goblin_el_edicto_de_hoy_es_340e.m4a",
+   "ms": 906,
+   "boca": "1111000111101100000"
+  },
+  "¡Protesto! Mi cliente tiene una cita mañana. Con el dentista.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_tiene_una_a1fc.m4a",
+   "ms": 4853,
+   "boca": "11011001000000000000000000000110111100110111101110111101010000000000000000000000001111011110001000"
+  },
+  "¡Protesto! No se puede fulminar a nadie sin el formulario de fulminación sellado.": {
+   "a": "assets/audio/goblin_protesto_no_se_puede_fulminar_8b61.m4a",
+   "ms": 4528,
+   "boca": "1101100100000000000000000000011110111100111101111011110111101111011110100111100111100110000"
+  },
+  "¡Protesto! Mi cliente aún no ha terminado de pagar la hipoteca.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_aun_no_6228.m4a",
+   "ms": 3738,
+   "boca": "110110010000000000000000000001110111101111011110111101111011110111010100100"
+  },
+  "¡Protesto! La ceniza no puede recurrir la sentencia.": {
+   "a": "assets/audio/goblin_protesto_la_ceniza_no_puede_dd31.m4a",
+   "ms": 3390,
+   "boca": "11110001000000000000000000000111011101111011110111101111011011001100"
+  },
+  "¡Protesto! Mi cliente es alérgico a los rayos.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_es_alergico_85f9.m4a",
+   "ms": 3204,
+   "boca": "11011001000000000000000000000111011110111101111011011110110000000"
+  },
+  "¡Protesto, mi señor! Muerto, no podrá pagar los impuestos.": {
+   "a": "assets/audio/goblin_protesto_mi_senor_muerto_no_08ba.m4a",
+   "ms": 4203,
+   "boca": "1111010111000011110111000000000000000000000001111011000011101111011110111100110010000"
+  },
+  "¡Protesto! Mi cliente estaba a punto de arrepentirse. Lo tenía en la punta de la lengua.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_estaba_a_9d0e.m4a",
+   "ms": 5898,
+   "boca": "1101100100000000000000000000011011110111001111001111011110110011000000000000000000000000011101111011101111011110001100"
+  },
+  "¡Protesto! Según el artículo tres, eso es desproporcionado. El artículo tres lo acabo de escribir yo.": {
+   "a": "assets/audio/goblin_protesto_segun_el_articulo_tres_fe9c.m4a",
+   "ms": 6943,
+   "boca": "1101100100000000000000000000001111011110101111011100000011110110110101101111000000000000000000000000111101101111011110101111011101111001100"
+  },
+  "¡Protesto! Mi cliente tiene siete hijos. O siete gatos. No me ha quedado claro.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_tiene_siete_0d7a.m4a",
+   "ms": 6803,
+   "boca": "11110001000000000000000000000111011110110111101110110011000000000000000000000001111011110101000000000000000000000001111011011110101110000"
+  },
+  "¡Protesto! Ejecutar en martes da mala suerte.": {
+   "a": "assets/audio/goblin_protesto_ejecutar_en_martes_da_b68b.m4a",
+   "ms": 3065,
+   "boca": "11011001000000000000000000001101011110111100110111101111000000"
+  },
+  "¡Protesto! El verdugo no se ha lavado las manos.": {
+   "a": "assets/audio/goblin_protesto_el_verdugo_no_se_b5f0.m4a",
+   "ms": 3112,
+   "boca": "110110010000000000000000000001111011110111101111011110111000000"
+  },
+  "¡Protesto! Mi cliente quería morir de viejo. Lo pone en su instancia.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_queria_morir_a2e5.m4a",
+   "ms": 5201,
+   "boca": "110110010000000000000000000001110111101101111011110110110011000000000000000000000111101111011100110001000"
+  },
+  "¡Protesto! Esto no tiene vuelta atrás, mi señor. Y yo no tengo goma de borrar.": {
+   "a": "assets/audio/goblin_protesto_esto_no_tiene_vuelta_7898.m4a",
+   "ms": 5596,
+   "boca": "1101100100000000000000000000111011110111101111011100000001111011100000000000000000000011110110111101111011110100"
+  },
+  "¡Protesto! Pido clemencia. O, por lo menos, un rayo pequeñito.": {
+   "a": "assets/audio/goblin_protesto_pido_clemencia_o_por_05ae.m4a",
+   "ms": 5387,
+   "boca": "110110010000000000000000000001111011110001000000000000000000000011110000001111011110000001111011101001000110"
+  },
+  "¡Protesto! Mi cliente no ha firmado el consentimiento para ser ceniza.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_no_ha_6cc5.m4a",
+   "ms": 4249,
+   "boca": "1101100100000000000000000000011011110011110011110111101111001111001111011110011000110"
+  },
+  "¡Protesto! ¿Y quién barre luego? El limpiador ya va con retraso.": {
+   "a": "assets/audio/goblin_protesto_y_quien_barre_luego_35e3.m4a",
+   "ms": 4783,
+   "boca": "110110010000000000000000000001011110111101101000000000000000000000111101111011110101111001100000"
+  },
+  "¡Protesto! Mi cliente es inocente. De algo. Seguro que de algo.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_es_inocente_495e.m4a",
+   "ms": 6130,
+   "boca": "110110010000000000000000000000110111101111011110110000000000000000000000000111100100000000000000000000001111011011110111100"
+  },
+  "¡Protesto! Mi cliente no puede morir hoy: tiene la agenda llena.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_no_puede_efc7.m4a",
+   "ms": 4087,
+   "boca": "1101100100000000000000000000011101111011110011110111101100000011110111011110010000"
+  },
+  "¡Protesto! Es la primera vez que viene. Por lo menos, una advertencia.": {
+   "a": "assets/audio/goblin_protesto_es_la_primera_vez_22f5.m4a",
+   "ms": 5271,
+   "boca": "1101100100000000000000000000111100111101111001111000000000000000000000000111101111000000111100111101001100"
+  },
+  "¡Protesto! Esa pena no aparece en el reglamento. Bueno, sí aparece. En negrita.": {
+   "a": "assets/audio/goblin_protesto_esa_pena_no_aparece_0692.m4a",
+   "ms": 7082,
+   "boca": "1101100110000000000000000000111101111011110111101111011110110010000000000000000000000001111000000011110111001000000000000000000000111101111000"
+  },
+  "¡Protesto! Muerto, mi cliente no podrá votaros en las elecciones.": {
+   "a": "assets/audio/goblin_protesto_muerto_mi_cliente_no_6498.m4a",
+   "ms": 4226,
+   "boca": "1111000100000000000000000000001111011000001110111101111011110111101111010110011100000"
+  },
+  "¡Protesto! Mi cliente tiene la tensión alta. Un rayo no le conviene.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_tiene_la_edfb.m4a",
+   "ms": 5341,
+   "boca": "11011001000000000000000000000110111100110011110111011110100000000000000000000000001111011110111100111100000"
+  },
+  "¡Protesto! Solicito un aplazamiento. De unos cuarenta años.": {
+   "a": "assets/audio/goblin_protesto_solicito_un_aplazamiento_de_e6aa.m4a",
+   "ms": 4876,
+   "boca": "11011001000000000000000000000111100110111101101110000000000000000000000000001111010111101110000000"
+  },
+  "¡Protesto! El acusado aún no ha dicho sus últimas palabras. Ni las primeras.": {
+   "a": "assets/audio/goblin_protesto_el_acusado_aun_no_c9d7.m4a",
+   "ms": 5503,
+   "boca": "110110010000000000000000000011110111101111011110111101111001110111100000000000000000000000000011110011110100000"
+  },
+  "¡Protesto! Mi cliente se ofrece a rellenar formularios gratis. De por vida. Bueno, de lo que le quede.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_se_ofrece_d9ee.m4a",
+   "ms": 7872,
+   "boca": "11011001000000000000000000000111101110111101011011110111100011110111101110000000000000000000000000111101111000000000000000000000000011110000000111101110111100"
+  },
+  "¡Protesto! Mi cliente tiene claustrofobia.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_tiene_claustrofobia_12db.m4a",
+   "ms": 2995,
+   "boca": "110110010000000000000000000001110111101100111101101101101100"
+  },
+  "¡Protesto! En la mazmorra no hay cobertura.": {
+   "a": "assets/audio/goblin_protesto_en_la_mazmorra_no_ac7b.m4a",
+   "ms": 2879,
+   "boca": "1101100100000000000000000000011110101111011110011110011100"
+  },
+  "¡Protesto! Mi cliente se ha dejado el puchero al fuego.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_se_ha_542d.m4a",
+   "ms": 3437,
+   "boca": "110110010000000000000000000001101111001111011110111100101111000110000"
+  },
+  "¡Protesto! La mazmorra no cumple la normativa de humedades.": {
+   "a": "assets/audio/goblin_protesto_la_mazmorra_no_cumple_e7ad.m4a",
+   "ms": 3738,
+   "boca": "110110010000000000000000000001111001111011101110111101111011101111011000000"
+  },
+  "¡Protesto! Mi cliente es vegetariano, y allí abajo solo dan ratas.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_es_vegetariano_8f4e.m4a",
+   "ms": 4551,
+   "boca": "11011001000000000000000000000111011110111101011110111100000001111011110111101111011110000000"
+  },
+  "¡Protesto! Mi cliente tiene que sacar al perro. Tres veces al día.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_tiene_que_0804.m4a",
+   "ms": 5155,
+   "boca": "11011001000000000000000000000111101111010111101111011110011001000000000000000000000011110110111101111000"
+  },
+  "¡Protesto! La mazmorra está llena. Lo sé porque mi último cliente sigue allí.": {
+   "a": "assets/audio/goblin_protesto_la_mazmorra_esta_llena_6c6d.m4a",
+   "ms": 5341,
+   "boca": "11011001000000000000000000000111101111011101101000000000000000000000000111100111101111011011110111101100000"
+  },
+  "¡Protesto! Mi cliente le tiene miedo a la oscuridad. Y a las ratas. Y a vos.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_le_tiene_e504.m4a",
+   "ms": 6502,
+   "boca": "11011011100000000000000000000111011110111100111101111011110111101000000000000000000000111101111010000000000000000000000011110110000"
+  },
+  "¡Protesto! ¿Para siempre? Mi cliente no tiene tanta paciencia.": {
+   "a": "assets/audio/goblin_protesto_para_siempre_mi_cliente_c441.m4a",
+   "ms": 4760,
+   "boca": "110110010000000000000000000011110110110000000000000000000001101111011110101111011110110110001000"
+  },
+  "¡Protesto! Mi cliente propone arresto domiciliario. En vuestro castillo. En la habitación de invitados.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_propone_arresto_4280.m4a",
+   "ms": 7663,
+   "boca": "1101100100000000000000000000011101111011110111101111011110011110001000000000000000000000111101111011010011000000000000000000000111101111011110111101000000"
+  },
+  "¡Protesto! La celda no tiene vistas.": {
+   "a": "assets/audio/goblin_protesto_la_celda_no_tiene_9687.m4a",
+   "ms": 2740,
+   "boca": "1111000100000000000000000000011101111011110111100010000"
+  },
+  "¡Protesto! Mi cliente es inocente hasta que se demuestre lo contrario. Que es ahora, ya lo sé.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_es_inocente_ce6e.m4a",
+   "ms": 6432,
+   "boca": "110110010000000000000000000001110111101111011110111101011011110111101111010111000000000000000000000000111101111011000000111100000"
+  },
+  "¡Protesto! El carcelero ronca. Eso es una tortura no autorizada.": {
+   "a": "assets/audio/goblin_protesto_el_carcelero_ronca_eso_a056.m4a",
+   "ms": 5108,
+   "boca": "1101100100000000000000000000111011101111011100010000000000000000000001111011110111101111011101110111100"
+  },
+  "¡Protesto! Mi cliente pide, al menos, una celda con ventana.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_pide_al_7d28.m4a",
+   "ms": 4296,
+   "boca": "11011001000000000000000000000111011110110111100000111101111000001111011110111100110000"
+  },
+  "¡Protesto! Mi cliente tiene que trabajar mañana. Es el carcelero.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_tiene_que_fed3.m4a",
+   "ms": 5085,
+   "boca": "110110010000000000000000000001111011101101111011110111101110100000000000000000000000011110011101111010"
+  },
+  "¡Protesto! Encerrarlo no arregla nada. Bueno, arregla que no esté aquí.": {
+   "a": "assets/audio/goblin_protesto_encerrarlo_no_arregla_nada_df76.m4a",
+   "ms": 5457,
+   "boca": "11011001100000000000000000001111011110111101111011110010000000000000000000000011110000011110111101111001100100"
+  },
+  "¡Protesto! Mi cliente solicita la libertad condicional. Ya. Antes de entrar.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_solicita_la_e2de.m4a",
+   "ms": 6571,
+   "boca": "110110111000000000000000000001110111101111011110111101110110111100111100000000000000000000000111100000000000000000001111011110111100"
+  },
+  "¡Protesto! Mi cliente es alérgico al moho.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_es_alergico_daa7.m4a",
+   "ms": 2949,
+   "boca": "11011001000000000000000000000111011110111101111011011000000"
+  },
+  "¡Protesto! La comida de la mazmorra atenta contra los derechos del paladar.": {
+   "a": "assets/audio/goblin_protesto_la_comida_de_la_5866.m4a",
+   "ms": 4249,
+   "boca": "1101101110000000000000000000011110111101111000111101011101011011110111011011011110100"
+  },
+  "¡Protesto! Mi cliente no ha traído pijama.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_no_ha_3b62.m4a",
+   "ms": 2972,
+   "boca": "110110010000000000000000000001110111100111100111100100110000"
+  },
+  "¡Protesto! Mi cliente promete portarse bien. Lo jura por su madre. Que también está en la mazmorra.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_promete_portarse_a9c7.m4a",
+   "ms": 7546,
+   "boca": "1101100100000000000000000000011110111011110111101101111011100000000000000000000000011101111011110110000000000000000000000000111101111001111011000111100"
+  },
+  "¡Protesto! Ese calabozo tiene goteras desde el reinado anterior.": {
+   "a": "assets/audio/goblin_protesto_ese_calabozo_tiene_goteras_7f59.m4a",
+   "ms": 3971,
+   "boca": "11011001000000000000000000001111011110110110111101011110011110111101111001011100"
+  },
+  "¡Protesto! Mi cliente exige visitas. Las de su suegra, no.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_exige_visitas_d7b4.m4a",
+   "ms": 5085,
+   "boca": "110110010000000000000000000001111011110111101111011010000000000000000000000001111011110111101000001110"
+  },
+  "¡Protesto! Mi cliente no sabe jugar a las cartas. Allí abajo se va a aburrir.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_no_sabe_4082.m4a",
+   "ms": 5689,
+   "boca": "110110010000000000000000000001101111011110111101011110111011001000000000000000000000000111101111011110111101111000"
+  },
+  "¡Protesto! Mi cliente es demasiado guapo para la mazmorra.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_es_demasiado_ccf6.m4a",
+   "ms": 3738,
+   "boca": "111100010000000000000000000001110111101111011110111101110101111011001110100"
   }
  }
 };

@@ -469,7 +469,15 @@ noche: {
     "Pido atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi perverso Señor Oscuro",
     "Pido, por favor, atención a la muy noble corte, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro"
   ],
-  anuncia: "El edicto del día es:",
+  // Lo que dice el pregonero cada mañana tras la trompeta (usuario, 03-12-2026): «hoyEs» ({hoy}: el día, con voz para
+  // cada uno de los 365), la llamada del día (pregon) y «anuncia»; luego lee el edicto. El día 1, en vez de la llamada,
+  // la bienvenida, delante de todo. Pasadas las elecciones, «hoyMandato» (sin voz).
+  bienvenida: ["¡Buenos días a la corte, súbditos y sabandijas!",
+               "¡Bienvenidos al oscuro reinado del nuevo señor de estas tierras!",
+               "Pasen y sufran la benevolencia de nuestro lord, el que no fue elegido."],
+  hoyEs: "Hoy es el día {hoy} de 365 días para las elecciones.",
+  hoyMandato: "Hoy es el día {dia} de vuestro mandato.",
+  anuncia: "El edicto de hoy es:",
   // el escriba, en voz alta, al acabarse el día: a medianoche (se cortan las audiencias; las que quedan pasan a
   // mañana) o despachados todos
   medianoche: ["Las doce de la noche, mi señor. Se acabaron las audiencias"],

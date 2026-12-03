@@ -6,10 +6,11 @@
 //   · cómo empieza el reino: el humor de cada pueblo, oficio y cortesano, el arca y lo demás (reinoAlAzar);
 //   · y, en sala.html, cuáles de los implicados vienen en cada crisis y en la guerra (con su propio azar).
 //
-// Lo que NO se mueve, porque cuenta una historia: el día 1 entero (el manual del trono cuenta con él), las peticiones de
-// tanda «edicto» (viajan con su edicto, que ya va barajado; ver sala.html) y el orden de los capítulos de cada cadena.
+// Lo que NO se mueve, porque cuenta una historia: las peticiones de tanda «edicto» (viajan con su edicto, que ya va
+// barajado; ver sala.html) y el orden de los capítulos de cada cadena. El día 1 ya no es fijo (usuario, 03-12-2026:
+// «quiero que una nueva partida sea totalmente aleatoria para todos los jugadores desde el día 1»).
 // Lo demás se baraja:
-//   · cada cadena se corre entera unos días (de -14 a +21), sin tocar el día 1;
+//   · cada cadena se corre entera unos días (de -14 a +21);
 //   · las de tanda «mes» cambian de día dentro de su mes (siguen hablando del tema del mes);
 //   · las sueltas se barajan dentro de su estación (bloques de 46 días), por si alguna habla de la cosecha o del frío;
 //   · y el orden dentro de cada día, al azar.
@@ -48,16 +49,15 @@ const REPARTO = (() => {
     const pon = (p, d) => { p.dia = d; puesto[d] = (puesto[d] || 0) + 1; };
     const queda = new Set(conDia.filter(p => p.tanda !== "edicto"));
     const hecha = p => queda.delete(p);
-    // 1. El día 1, quieto
-    for (const p of [...queda]) if (p.dia0 === 1) { pon(p, 1); hecha(p); }
-    // 2. Las cadenas, enteras y en su orden, unos días antes o después (las que tocan el día 1 o una tanda, quietas)
+    // 1. (El día 1 ya no se queda quieto: se baraja como los demás)
+    // 2. Las cadenas, enteras y en su orden, unos días antes o después (las que tocan una tanda, quietas)
     const cadenas = {};
     for (const p of queda) if (p.cadena) (cadenas[p.cadena.nombre] = cadenas[p.cadena.nombre] || []).push(p);
     for (const nombre of Object.keys(cadenas).sort()) {
       const l = cadenas[nombre], dias = l.map(p => p.dia0), min = Math.min(...dias), max = Math.max(...dias);
       let k = 0;
-      if (!l.some(p => p.tanda) && !peticiones.some(p => p.cadena && p.cadena.nombre === nombre && p.dia0 === 1)) {
-        const lo = Math.max(2 - min, -14), hi = Math.min(DIAS - max, 21);
+      if (!l.some(p => p.tanda)) {
+        const lo = Math.max(1 - min, -14), hi = Math.min(DIAS - max, 21);
         if (lo <= hi) k = lo + Math.floor(az() * (hi - lo + 1));
       }
       for (const p of l) { pon(p, p.dia0 + k); hecha(p); }
@@ -71,18 +71,18 @@ const REPARTO = (() => {
     }
     // 4. Las sueltas, barajadas dentro de su estación, a los huecos que quedan
     const sueltas = [...queda];
-    for (let ini = 2; ini <= DIAS; ini += ESTACION) {
+    for (let ini = 1; ini <= DIAS; ini += ESTACION) {
       const fin = Math.min(DIAS, ini + ESTACION - 1);
       const l = baraja(sueltas.filter(p => p.dia0 >= ini && p.dia0 <= fin), az), huecos = [];
       for (let d = ini; d <= fin; d++) for (let n = Math.max(0, (cuenta[d] || 0) - (puesto[d] || 0)); n > 0; n--) huecos.push(d);
       baraja(huecos, az);
       l.forEach((p, i) => pon(p, i < huecos.length ? huecos[i] : ini + Math.floor(az() * (fin - ini + 1))));
     }
-    // 5. El orden de cada día, al azar (el día 1 no). Las del edicto, en un puesto al azar del día en que se lean.
+    // 5. El orden de cada día, al azar (también el del día 1). Las del edicto, en un puesto al azar del día en que se lean.
     const porDia = {};
-    for (const p of conDia) if (p.tanda !== "edicto" && p.dia !== 1) (porDia[p.dia] = porDia[p.dia] || []).push(p);
+    for (const p of conDia) if (p.tanda !== "edicto") (porDia[p.dia] = porDia[p.dia] || []).push(p);
     for (const d of Object.keys(porDia)) baraja(porDia[d], az).forEach((p, i) => { p.orden = i + 1; });
-    for (const p of conDia) if (p.tanda === "edicto" && p.dia0 !== 1) p.orden = 1 + Math.floor(az() * 20);
+    for (const p of conDia) if (p.tanda === "edicto") p.orden = 1 + Math.floor(az() * 20);
   }
 
   // Cómo empieza el reino en esta partida: cada oficio y cortesano con su humor, el arca, la despensa y algo de miedo,

@@ -316,6 +316,10 @@
   #menuHoja button:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
   #menuHoja button.gris { background: #3d566b; border-color: #26384a; box-shadow: 0 calc(var(--u) * .8) 0 #16222e; }
   #menuHoja button[hidden] { display: none; }
+  #menuHoja .rollo[hidden] { display: none; }
+  #rolloModo button { margin-bottom: calc(var(--u) * 1); }
+  #rolloModo .nota { font-size: calc(var(--u) * 3.6); color: #5a4632; text-transform: none; font-weight: 400; margin: 0 auto calc(var(--u) * 2.6); width: 86%; }
+  #rolloModo .nota.pie { color: #8a1a1a; margin-top: calc(var(--u) * 1); }
   #opcVersion { font-size: calc(var(--u) * 3.3); color: #5a4632; text-transform: none; font-weight: 400; padding-bottom: calc(var(--u) * 1.5); }
   /* hay versión nueva bajada: un sello en OPCIONES (y dentro, el botón para ponerla) */
   #menuOpciones.nueva::after { content: "¡Versión nueva!"; position: absolute; right: -19%; top: 8%; padding: calc(var(--u) * .5) calc(var(--u) * 1.4);
@@ -446,7 +450,7 @@
       <button class="botonMenu" id="menuInicia" aria-label="Iniciar"></button>
       <button class="botonMenu" id="menuOpciones" aria-label="Opciones"></button>
     </div>
-    <div id="menuHoja" hidden><div class="rollo"><div class="dentro">
+    <div id="menuHoja" hidden><div class="rollo" id="rolloOpciones"><div class="dentro">
       <div class="titulo">Opciones</div><div class="raya"></div>
       <button id="opcMusica"></button>
       <button id="opcIntro">Ver la intro</button>
@@ -454,6 +458,15 @@
       <button id="opcBorra" class="gris"></button>
       <button id="opcVuelve">Volver</button>
       <div id="opcVersion"></div>
+    </div></div>
+    <div class="rollo" id="rolloModo" hidden><div class="dentro">
+      <div class="titulo">Nueva partida</div><div class="raya"></div>
+      <button id="modoDiario">Modo diario</button>
+      <div class="nota">365 días reales.<br>Para gente chill.</div>
+      <button id="modoContinuo">Modo continuo</button>
+      <div class="nota">365 días continuos.<br>Para gente ansias.</div>
+      <div class="nota pie">La partida se guarda tras cada súbdito.</div>
+      <button id="modoVuelve" class="gris">Volver</button>
     </div></div></div>
   </div>
 </div>
@@ -827,7 +840,7 @@ let horaLuz = null;                        // el momento que se ve (va detrás d
 const CAJA = [136, 74, 64, 108];           // x, y, ancho y alto de lo que ocupan las dos ventanas juntas (en el lienzo entero)
 let vidrio = null, cristal = null, haz = null;   // los cristales sueltos (en blanco, para teñirlos), teñidos de cielo y de rayo
 const POLVO = Array.from({ length: 28 }, (_, i) => ({ v: i % 2, k: Math.random(), lado: Math.random(), alto: Math.random(), fase: Math.random() * 6.3 }));
-const momentoDelDia = () => dormido || cerrado || cerrando ? 1 : Math.max(0, Math.min(1, hoy.n / Math.max(1, hoy.total - 1)));
+const momentoDelDia = () => alba || siesta ? 0 : dormido || cerrado || cerrando ? 1 : Math.max(0, Math.min(1, hoy.n / Math.max(1, hoy.total - 1)));
 function mezclaMomento(p) {
   let i = 0;
   while (i < MOMENTOS.length - 2 && p > MOMENTOS[i + 1].p) i++;
@@ -1314,12 +1327,13 @@ function tintinea() {                      // chapas de armadura: tres parciales
 }
 // Frases de la corte con voz grabada: si lo que va a decir un bocadillo está en DICHOS con la voz de quien habla
 // (assets/audio/dichos.js, que saca tools/dichos.py de la lista contenido/dichos.txt), además de escribirse suena. Los
-// cuatro goblins comparten voz; la de la Reina es Ximena (tools/voz_reina.py). Y
+// goblins comparten voz. La Reina ya no tiene voz: habla solo en bocadillos (usuario, 03-12-2026: «quitamos la voz a
+// la reina del todo, solo texto»; tools/voz_reina.py se queda por si vuelve). Y
 // entonces mandan el audio: las letras salen a lo que dura el clip y la boca se abre y se cierra con la voz (`boca`:
 // un 1 o un 0 por cada PASO_BOCA milisegundos del clip). De la corte solo suena uno a la vez, y si habla el Señor
 // Oscuro se callan.
 const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
-const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin", reina: "reina" };   // por id de la ficha
+const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin" };   // por id de la ficha (la Reina, sin voz)
 // Los cuatro goblins comparten voz grabada, pero cada uno la dice en su tono: el clip suena algo más rápido y agudo
 // o más lento y grave (playbackRate sin conservar el tono), y sus pitidos igual. Tachón es la voz tal cual; el
 // tesorero, que sufre, más grave; el político, zalamero, un poco más vivo; el músico, el más agudo.
@@ -1365,7 +1379,7 @@ function pide(a, frase, o = {}) {
 }
 function daLaPalabra(t) {                  // cada fotograma: si está libre el turno, habla el siguiente de la cola
   for (const b of bocadillos) if (!b.calla && !hablando(b)) b.calla = t;
-  if (!colaCorte.length || conVoz() || !corteLibre(t)) return;
+  if (!colaCorte.length || conVoz() || !corteLibre(t) || cantando) return;   // mientras pregona el heraldo, nadie más
   const p = colaCorte.shift();
   if (t > p.caduca || p.n !== hoy.n || (p.vale && !p.vale()) || p.a.ausente || p.a.oculto || reinaRepite(p.a.id, p.frase)) return;
   quitaCorte(); dice(p.a, p.frase, t, true);
@@ -1674,6 +1688,7 @@ function parte(frase) {
   }
 }
 function dice(quien, frase, t, deCorte = false) {
+  if (introEnMarcha) return;               // durante la intro, la sala no se oye (usuario, 03-12-2026)
   if (!quien || quien.id === "senor" || (CALLADOS.has(quien.id) && capaTutorial.hidden)) return;   // el Señor Oscuro no lleva bocadillos: lo suyo es todo hablado (clips de voz). El músico, en el manual del trono, sí dice su hoja (usuario, 03-12-2026)
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
   if (quien.id === "reina") yaDichas().add(frase);       // ya no la repite hoy
@@ -1704,7 +1719,9 @@ function colaReacciona(d, t, quien) {             // los que esperan también op
 // Para añadir otra pista: dejar el mp3 en assets/audio y apuntarlo aquí con su ganancia (1 = tal cual; las que
 // vienen grabadas más flojas llevan algo más, para que todas suenen igual de fuerte).
 const VOLUMEN_BSO = 0.14;
-const PISTAS = [["assets/audio/bso1.mp3", 1], ["assets/audio/bso2.mp3", 1], ["assets/audio/bso3.mp3", 1.3]];
+const PISTAS = [["assets/audio/bso1.mp3", 1], ["assets/audio/bso2.mp3", 1], ["assets/audio/bso3.mp3", 1.3],
+  ["assets/audio/bso4.mp3", 0.88], ["assets/audio/bso5.mp3", 0.98]];   // 4 «The Fugue of Stone and Shadow», 5 «The Organist's Lament» (usuario, 03-12-2026)
+const PISTA_MENU = 4;                      // el menú principal ya suena (usuario, 03-12-2026): con «The Organist's Lament»; al entrar sigue la lista
 let pista = Math.floor(Math.random() * PISTAS.length), bsoEmpezada = false;      // cada partida abre con una distinta
 const bso = new Audio(); bso.preload = "auto";
 const ponPista = () => { bso.src = PISTAS[pista][0]; bso.volume = VOLUMEN_BSO * PISTAS[pista][1]; };
@@ -1764,7 +1781,7 @@ function pausaJuego() {
   if (enPausa) return;
   enPausa = true;
   bso.pause(); murmullo.pause(); fuego.pause();
-  vocesParadas = [...Object.values(vocesCorte), ...Object.values(clipsSenor), laser, ...(introVoz ? [introVoz] : [])].filter(a => !a.paused && !a.ended);
+  vocesParadas = [...Object.values(vocesCorte), ...Object.values(clipsSenor), laser, gallo, bostezo, ruidoCadenas, ...(introVoz ? [introVoz] : [])].filter(a => !a.paused && !a.ended);
   for (const a of vocesParadas) a.pause();
   if (ctxSon && ctxSon.state === "running") ctxSon.suspend().catch(() => {});
 }
@@ -1817,7 +1834,7 @@ for (const d in VOCES) preparaVoz(d);
 let sonando = null, turnoVoz = 0;          // turnoVoz: cuántas voces han sonado (para saber si a una la cortó otra)
 function suena(d, i) {                     // i: cuál de la lista (si no se dice, la que estaba preparada)
   const lista = VOCES[d];
-  if (!lista || !lista.length) return;
+  if (!lista || !lista.length || introEnMarcha) return;
   if (i === undefined) i = proximaVoz[d] ?? eligeVoz(d);
   ultimaVoz[d] = i;
   if (sonando) sonando.pause();            // si aún hablaba la anterior, se corta
@@ -1906,7 +1923,7 @@ function decide(d) {
   ocupado = true;
   if (d !== "matar") levanta(c, performance.now());        // con la sentencia se levanta, mientras cae el sello (sin hacer esperar a nadie)
   reacciona(d);
-  if (d === "matar" || d === "mazmorra") protesta(); else if (d === "conceder") ganaCaso();   // el abogado de oficio (RAREZAS)
+  if (d === "matar" || d === "mazmorra") protesta(d); else if (d === "conceder") ganaCaso();   // el abogado de oficio (RAREZAS)
   // MATAR: se decide ya si va el verdugo, que es lo único que dice en voz alta («¡Verdugo, haz lo tuyo!»); con el rayo calla
   const conVerdugo = d === "matar" && verdugoLibre() && (hachaSegura || (window.__hacha ?? Math.random() < A_HACHA));
   if (conVerdugo) hachaSegura = false;
@@ -2437,7 +2454,8 @@ function pintaDesarmado(c, E, f, t) {
 }
 
 // --- EL ABOGADO DE OFICIO (usuario, 02-12-2026). Cada MATAR o MAZMORRA es un caso suyo, perdido (partida.abogado los
-// cuenta). A veces se levanta de un salto: «¡Protesto!» (con voz)... y al segundo, «Retiro la protesta» (con voz).
+// cuenta). A veces se levanta de un salto: «¡Protesto!» o uno de sus alegatos (con voz)... y, un segundo largo
+// después de acabar (usuario, 03-12-2026: que no se solape), «Retiro la protesta» (con voz).
 // Tocándolo enseña el marcador. Nunca gana un caso.
 const A_PROTESTA = 0.35;                   // de cada cuántas condenas protesta (window.__protesto(true/false) lo fuerza)
 let forzarProtesta = null;
@@ -2445,19 +2463,20 @@ function abogadoListo() {
   const a = actor("abogado");
   return a && !a.oculto && !a.ausente && !a.ruta.length && capaTutorial.hidden && R_ && R_.abogado ? a : null;
 }
-function protesta() {
+function protesta(d) {
   const a = abogadoListo();
   if (!a) return;
   partida.abogado = (partida.abogado || 0) + 1;          // otro caso perdido (se guarda con el día)
   if (!(forzarProtesta ?? Math.random() < A_PROTESTA)) return;
-  const A = R_.abogado, p = azar(A.protesta), r = azar(A.retira);
+  const A = R_.abogado, alegatos = (d === "matar" ? A.muerte : A.mazmorra) || [];
+  const p = alegatos.length && Math.random() < 0.75 ? azar(alegatos) : azar(A.protesta), r = azar(A.retira);
   const ms = typeof DICHO !== "undefined" && DICHO.goblin && DICHO.goblin[p] ? DICHO.goblin[p].ms / (TONO_DE.abogado || 1) : 0;
   a.cola = [[a.f, 120], [4, 260], [5, 520], [4, 2000]]; a.hasta = 0; a.ocupado = true;   // de un salto, con el dedo en alto
   setTimeout(() => { quitaCorte(); dice(a, p, performance.now(), true); }, 150);
   setTimeout(() => {                       // ...y se le pasa enseguida: avergonzado, cabizbajo, y lo apunta en el libro
     a.cola = [[6, 1100], [7, 1300], [8, 400], [9, 400], [8, 400], [9, 400]]; a.hasta = 0; a.ocupado = true;
     quitaCorte(); dice(a, r, performance.now(), true);
-  }, 150 + Math.max(1000, ms) + 300);
+  }, 150 + Math.max(1000, ms) + 1400);
 }
 function ganaCaso() {                      // al conceder, alguna vez se cree que ha ganado algo
   const a = abogadoListo();
@@ -2689,10 +2708,10 @@ function puedeTocar(e) {
 }
 // Los edictos salen en otro orden en cada partida (lo pidió el usuario: «barájalos cada nueva partida»). La baraja
 // (partida.baraja) dice, para cada día del mandato, de qué día de contenido/edictos.js es el edicto que se lee:
-// baraja[dia - 1]. Se quedan en su sitio el del día 1 (el del manual del trono, y las peticiones del día 1 cuentan
-// con él) y los de las elecciones, los cinco últimos días; los de en medio se reparten al azar entre ellos.
+// baraja[dia - 1]. Se quedan en su sitio los de las elecciones, los cinco últimos días; los demás, también el del
+// día 1, se reparten al azar entre ellos (usuario, 03-12-2026: la partida, aleatoria desde el día 1).
 function barajaEdictos() {
-  const fijo = d => d === 1 || d > DIAS - 5;
+  const fijo = d => d > DIAS - 5;
   const sueltos = Array.from({ length: DIAS }, (_, i) => i + 1).filter(d => !fijo(d));
   for (let i = sueltos.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sueltos[i], sueltos[j]] = [sueltos[j], sueltos[i]]; }
   let k = 0;
@@ -2708,7 +2727,7 @@ function edictoDe(dia, baraja) {
   if (baraja === undefined && typeof partida !== "undefined") baraja = partida.baraja;
   const de = (baraja && baraja[dia - 1]) || dia;
   const suyo = J.edictos.find(e => e.dia === de);
-  if (suyo && puedeTocar(suyo) && (dia === 1 || (dia > DIAS - 5 && dia <= DIAS) || tocariaHoy(suyo, dia) >= MIN_REPITE)) return suyo;
+  if (suyo && puedeTocar(suyo) && ((dia > DIAS - 5 && dia <= DIAS) || tocariaHoy(suyo, dia) >= MIN_REPITE)) return suyo;
   const recientes = new Set(((partida.archivo || {}).edictos || []).slice(-30));   // los 30 últimos estrenados, aún frescos: esos no
   const buenos = J.edictos.filter(e => !recientes.has(e.id) && tocariaHoy(e, dia, false) >= MIN_TOCADAS), validos = buenos.length ? buenos : J.edictos.filter(puedeTocar);
   return suyo && puedeTocar(suyo) && !buenos.length ? suyo : validos.length ? validos[(dia * 7 + 3) % validos.length] : null;
@@ -2772,7 +2791,7 @@ function tocariaHoy(e, dia, conLosSuyos = true) {
   return fijas.reduce((s, p) => s + probToca(e, p), 0) + (POR_DIA - fijas.length) * tocaBarajas(e);
 }
 function afinaBaraja(dia) {
-  const B = partida.baraja, fijo = d => d === 1 || d > DIAS - 5;
+  const B = partida.baraja, fijo = d => d > DIAS - 5;
   if (!Array.isArray(B) || B.length !== DIAS || dia > DIAS || fijo(dia)) return;
   const porDia = new Map(J.edictos.filter(e => e.dia).map(e => [e.dia, e]));
   const vale = d => tocariaHoy(porDia.get(B[d - 1]), dia);
@@ -2806,6 +2825,12 @@ try {
   const g = JSON.parse(localStorage.getItem(CLAVE_PARTIDA));
   if (g && g.dia && g.archivo) { partida = { ...partida, ...g, lealtad: { ...partida.lealtad, ...g.lealtad }, archivo: { ...partida.archivo, ...g.archivo } }; habiaPartida = true; }
 } catch (e) { /* sin partida guardada: día 1 */ }
+// EL MODO (usuario, 03-12-2026), que se elige al empezar una partida (menú): «diario», 20 súbditos y a esperar al día
+// siguiente (el reloj de verdad manda: noche, medianoche, días sin jugar); o «continuo», todos los días seguidos: al
+// acabar uno se van a dormir y a los cinco segundos canta el gallo (ver la mañana). Las de antes son diarias.
+try { const m = sessionStorage.getItem("heyking.modo"); if (m) { if (!habiaPartida) partida.modo = m; sessionStorage.removeItem("heyking.modo"); } } catch (e) { /* sin sessionStorage */ }
+if (new URLSearchParams(location.search).has("continuo")) partida.modo = "continuo";   // para probarlo
+const esContinuo = () => partida.modo === "continuo";
 // Las partidas guardadas de antes de la baraja (o con una que no cuadra) reciben una nueva aquí, sin tocar el día en
 // que van; se queda guardada con el primer guarda() (al empezar el día). Las de ?prueba van con su clave y su baraja.
 if (!Array.isArray(partida.baraja) || partida.baraja.length !== DIAS) partida.baraja = barajaEdictos();
@@ -2823,10 +2848,11 @@ reparteLaPartida();
 if (CON_REINO && !partida.reino) partida.reino = reinoNuevo();
 Object.values(partida.cadenas).forEach(c => { c.turno = -99; });
 let diaAbierto = false;                     // hay un día de audiencias en marcha (se guarda con la partida)
-// CUÁNDO SE GUARDA (usuario, 02-12-2026). La partida se guarda sola, pero un día a medias no: si se cierra el juego a
-// mitad de las audiencias, al volver se empieza ese mismo día desde 0 (queda guardado como estaba al empezar, antes
-// de la primera sentencia). En cuanto se despacha la última petición (o dan las doce) se guarda como si la corte ya se
-// hubiera ido a dormir (guardaDormido): al volver, es de noche o el día siguiente, sin pasar por el acta.
+// CUÁNDO SE GUARDA (usuario, 03-12-2026: «guardaremos la partida en cada súbdito atendido»). Tras cada sentencia se
+// guarda el día a medias (partida.hoy): si se cierra el juego, al volver se sigue por ese súbdito, sin volver a
+// pregonar el edicto (los que esperaban en la sala, salvo los de fecha, se pierden: entran otros). En cuanto se
+// despacha la última petición (o dan las doce) se guarda como si la corte ya se hubiera ido a dormir (guardaDormido):
+// al volver, es de noche o el día siguiente, sin pasar por el acta.
 let despertadoAMano = false;               // el Señor se despertó con el toque provisional (ver zonaSenor)
 let despiertaA = null;                      // la hora de despertar elegida al guardar dormidos: la misma que usará seAcuesta
 function guardaDormido() {
@@ -2843,7 +2869,6 @@ function guardaDormido() {
 const guarda = () => {
   try {
     if (diaAbierto && (hoy.n >= hoy.total || hoy.medianoche)) { guardaDormido(); return; }   // despachado el día: a dormir
-    if (diaAbierto && hoy.n > 0) return;    // a medias: se queda guardado el principio del día
     if (diaAbierto) partida.hoy = { ...hoy, dia: partida.dia, fijas: [...new Set([...fila.filter(c => c.fija).map(c => c.pide), ...(hoy.fijas || [])].map(q => q.texto))] };
     localStorage.setItem(CLAVE_PARTIDA, JSON.stringify(partida));
   } catch (e) { /* no pasa nada: solo no se recuerda */ }
@@ -2867,7 +2892,7 @@ function restauraHoy(h) {                  // el día a medias guardado (las pet
   return x;
 }
 function ponAlDia() {
-  if (!(MANDA_RELOJ || CON_FECHAS)) return;
+  if (esContinuo() || !(MANDA_RELOJ || CON_FECHAS)) return;
   const ahora = fechaReal();
   if (!partida.fecha) { partida.fecha = ahora; return; }
   const pasados = diasEntre(partida.fecha, ahora);
@@ -2956,6 +2981,7 @@ const KB_INTRO = { 1: [50, 72, 1.22], 2: [72, 30, 1.16], 3: [78, 35, 1.2], 4: [3
 function muestraIntro(luego) {
   if (typeof INTRO === "undefined" || !INTRO.guion || introEnMarcha) { if (luego) luego(); return; }
   introEnMarcha = true;
+  callaCorte(); if (sonando) sonando.pause();               // lo que se estuviera diciendo en la sala, se corta
   const G = INTRO.guion, E = INTRO.efectos || [], $ = id => document.getElementById(id);
   const tira = $("introTira"), sub = $("introSub"), titulo = $("introTitulo"), oscuro = $("introOscuro"), flash = $("introFlash"), toca = $("introToca");
   const azarEntre = (a, b) => a + Math.random() * (b - a);
@@ -3104,7 +3130,10 @@ function quitaEdicto() {                   // leído: se abre la puerta y empiez
   anuncio = null; enrolla(capaEdicto);
   callaHeraldo();                          // si aún lo estaba leyendo, lo deja ahí
   saleHeraldo(400);                        // el pregonero, proclamado el edicto, se va
-  llegada = performance.now() + 900 + amanecen();
+  const audiencia_ = () => { llegada = performance.now() + 900 + amanecen(); };
+  llegada = Infinity;
+  if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) trasHojas = audiencia_;   // el día 1, el manual del trono y luego la cola
+  else audiencia_();
 }
 // Mientras entran los primeros, comentan el día dos de los goblins secretarios, uno detrás de otro (nunca a la vez).
 // Frases en contenido/jornada.js (amanecer); {dia} es el día de mandato y {faltan} los que quedan para las elecciones.
@@ -3129,6 +3158,7 @@ function estampa(d) {
 }
 
 function empiezaDia() {
+  alba = false;                                              // ya es de día (si venía del gallo)
   ponAlDia();                                                // si hubo días sin jugar, se cuentan antes (ver arriba)
   const sigue = !!(partida.hoy && partida.hoy.dia === partida.dia);   // el día ya había empezado: se sigue por donde iba
   if (!sigue && CON_REINO && partida.caida) { caeDelTrono(); return; }   // os tumbaron anoche: defecto de forma y se repite el mes
@@ -3164,6 +3194,7 @@ function empiezaDia() {
   if (v && verdugoDeBaja) { verdugoDeBaja = false; v.oculto = false; v.ausente = false; v.ruta = []; [v.x, v.y] = v.casa; }
   pintaDia(); guarda();
   if (sigue && hoy.n >= hoy.total) { anuncio = null; capaEdicto.hidden = true; llegada = Infinity; cerrando = performance.now() + 800; return; }   // ya estaban todos oídos: el acta
+  if (sigue && hoy.n > 0) { anuncio = null; capaEdicto.hidden = true; llegada = performance.now() + 900; return; }   // a medias (se guarda tras cada súbdito): sigue la cola, sin volver a pregonar
   // El día empieza con la sala vacía y el pergamino de la mañana: «Día 1 de 365 para las elecciones» y el edicto.
   // Hasta que se quita no entra nadie (ver quitaEdicto y las llegadas del bucle).
   anuncio = edicto || { texto: "" };
@@ -3175,12 +3206,11 @@ function empiezaDia() {
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
   capaEdicto.classList.remove("fuera"); capaEdicto.hidden = true;     // a la vista cuando lo cante el pregonero (cantaEdicto)
   llegada = Infinity;
-  const arranca = () => {
-    if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) return;      // el día 1, antes que el edicto, el manual del trono
+  const arranca = () => {                                    // (el manual del trono, el día 1, va después del edicto: ver quitaEdicto)
     if ((consejoForzado || (partida.consejo && !partida.consejo.visto)) && abreConsejo()) return;   // tras cada semana, el consejo de ministros
     cantaEdicto();
   };
-  const cuadros = () => muestraCuadros(sigue ? [] : cuadrosDeHoy(), arranca);    // día 1 o primer día de mes: antes de nada, su cuadro
+  const cuadros = () => muestraCuadros(sigue || partida.dia === 1 ? [] : cuadrosDeHoy(), arranca);    // el primer día de cada mes, su cuadro (el día 1 no: tras la intro, la sala; usuario, 03-12-2026)
   if (!sigue && ((partida.dia === 1 && !partida.introVista && PRUEBA === null) || introForzada)) {   // partida nueva: antes, la intro
     introForzada = false;
     muestraIntro(() => { partida.introVista = true; guarda(); cuadros(); });
@@ -3635,6 +3665,8 @@ function votaciones() {
 const NOCHE_PRUEBA = 25000;
 const DESPIERTO = new URLSearchParams(location.search).has("despierto");
 const MANDA_RELOJ = PRUEBA === null && !DESPIERTO;   // ver medianoche
+const relojManda = () => MANDA_RELOJ && !esContinuo();   // en el modo continuo no hay reloj: ni medianoche ni madrugada
+const NOCHE_CONTINUO = 5000;               // modo continuo: con la sala ya vacía, lo que dura la noche (y canta el gallo)
 const HERALDO = "goblin_pregonero_m";      // el pregonero: una hoja de súbdito, con sus fotogramas de andar
 const PUERTA_DER = [[152, 151], [176, 153]];                // la puerta de la derecha y ya fuera de la sala
 const PUERTA_MESAS = [[150, 178], [176, 184]];              // los secretarios salen por la de abajo, la de los despachados
@@ -3657,6 +3689,7 @@ let oscuro = 0;                            // lo oscura que está la sala (sube 
 const salidaDe = a => [...(CAMINO[a.id] || []), ...(POR_SU_PUERTA.has(a.id) ? [] : ["teclista", "politico", "tesorero"].includes(a.id) ? PUERTA_MESAS : PUERTA_DER)];
 const deLaCorte = a => a.id !== "senor" && a.id !== "heraldo" && !a.refuerzo && !a.desalojo && !a.deFuera;   // el limpiador, por su cuenta
 function horaDeDespertar(ahora = Date.now()) {
+  if (esContinuo()) return ahora;          // sin esperar a mañana: en cuanto se vacía la sala (ver puedeAmanecer)
   if (PRUEBA !== null) return ahora + NOCHE_PRUEBA;
   const d = new Date(ahora);
   if (!deMadrugada(ahora)) d.setDate(d.getDate() + 1);     // de madrugada (de 0 a 8) todavía es «esta noche»: despierta esta misma mañana
@@ -3692,7 +3725,7 @@ function seAcuesta() {
   const quien = van.find(a => (J.amanecer || {})[a.id]);     // uno de los secretarios se despide
   if (quien && (D.despedida || []).length) setTimeout(() => dice(quien, azar(D.despedida), performance.now(), true), 250);
   duerme();
-  if (partida.duerme <= Date.now()) setTimeout(() => { if (dormido && !corte.some(a => deLaCorte(a) && !a.oculto)) amanece(); }, 400 + van.length * 650 + 4000);   // (y si no, el bucle, cuando se hayan ido)
+  if (partida.duerme <= Date.now() && !esContinuo()) setTimeout(() => { if (dormido && !corte.some(a => deLaCorte(a) && !a.oculto)) amanece(); }, 400 + van.length * 650 + 4000);   // (y si no, el bucle, cuando se hayan ido)
 }
 function yaDeNoche() {                      // al abrir el juego de noche: la sala ya vacía y el Señor dormido
   corte.forEach(a => { if (deLaCorte(a)) { a.oculto = true; a.ausente = true; } });
@@ -3728,7 +3761,7 @@ function saleHeraldo(espera = 0) {
 let avisoHasta = 0;
 function avisaQueDuerme() {                 // «El Señor Oscuro todavía duerme. Despertará en 42 minutos»
   const ahora = performance.now(), h = actor("heraldo");
-  if (!dormido || ahora < avisoHasta || (h && !h.oculto)) return;
+  if (!dormido || alba || siesta || ahora < avisoHasta || (h && !h.oculto)) return;
   avisoHasta = ahora + 3000;
   const frases = (J.noche || {}).duerme || ["El Señor Oscuro todavía duerme. Despertará en {cuando}"];
   entraHeraldo(() => {
@@ -3753,15 +3786,44 @@ function trompeta() {                       // ta, ta, ta, taaa: metal hecho a m
     }
   }
 }
-// La mañana: el Señor despierta, la corte entra por la puerta y cada uno a su sitio; sentados todos, el pregonero
-// toca la trompeta y se lee el edicto (empiezaDia)
-function amanece() {
-  dormido = false; partida.duerme = null; guarda(); avisoHasta = 0;
+// La mañana (usuario, 03-12-2026): canta el gallo y entra la luz; al poco el Señor bosteza y despierta, la corte
+// entra por la puerta y cada uno a su sitio; sentados todos, entra el pregonero, toca la trompeta y anuncia el día
+// (empiezaDia y cantaEdicto). En el modo continuo, a los cinco segundos de quedarse la sala vacía (puedeAmanecer).
+// El día 1 es distinto: tras la intro, el Señor duerme de día con la sala vacía (siesta), entra la corte y es la
+// trompeta del pregonero lo que lo despierta.
+let alba = false, siesta = false, vaciaDesde = 0;
+const gallo = new Audio("assets/audio/gallo.m4a"), bostezo = new Audio("assets/audio/bostezo.m4a");
+gallo.preload = bostezo.preload = "auto";
+const efecto = a => { try { a.currentTime = 0; a.play().catch(() => {}); } catch (e) { /* sin sonido */ } };
+function despiertaSenor() {                 // bosteza, parpadea y se despereza; y vuelve la música
+  if (!dormido) return;
+  dormido = false; siesta = false; efecto(bostezo);
   const s = actor("senor");
-  if (s) { s.ocupado = false; s.cola = [[1, 140], [2, 1400], [0, 300]]; s.hasta = 0; }       // parpadea y se despereza
+  if (s) { s.ocupado = false; s.cola = [[1, 140], [2, 1400], [0, 300]]; s.hasta = 0; }
+  if (conMusica && !document.hidden) setTimeout(() => bso.play().catch(() => {}), 1800);
+}
+function amanece() {
+  if (alba || siesta) return;
+  alba = true; partida.duerme = null; guarda(); avisoHasta = 0; vaciaDesde = 0;
   verdugoDeBaja = false;
-  entraLaCorte(empiezaDia);
-  if (conMusica && bsoEmpezada) bso.play().catch(() => {});
+  efecto(gallo);                           // kikirikí: la luz empieza a entrar (momentoDelDia)
+  setTimeout(() => {
+    despiertaSenor();
+    setTimeout(() => entraLaCorte(empiezaDia), 2400);
+  }, 3000);
+}
+// De noche, ¿toca ya amanecer? Con la sala vacía (nadie de camino ni el pregonero hablando): en el modo diario, a su
+// hora (partida.duerme); en el continuo, tras NOCHE_CONTINUO de silencio.
+function puedeAmanecer(t) {
+  if (corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) { vaciaDesde = 0; return false; }
+  if (!vaciaDesde) vaciaDesde = t;
+  if (esContinuo()) return t - vaciaDesde >= NOCHE_CONTINUO;
+  return !!partida.duerme && Date.now() >= partida.duerme;
+}
+function siestaDeDia() {                    // el día 1: la sala vacía, de día, y el Señor dormido en el trono
+  dormido = true; siesta = true; llegada = Infinity;
+  const s = actor("senor");
+  if (s) { s.cola = []; s.hasta = 0; s.f = 0; s.ocupado = true; }
 }
 // La corte entra por donde salió de noche y cada uno a su sitio; sentados todos, `luego`
 let corteEntrando = false;                  // la corte va entrando (el pregonero espera a que estén todos sentados)
@@ -3872,10 +3934,18 @@ function cantaEdicto() {
     const b = bocadillos.find(x => x.quien === h && x.deCorte);
     setTimeout(luego, b ? Math.max(600, b.hasta - performance.now() - 650) : duraFrase(frase));
   };
+  // Desde el 03-12-2026 (usuario): «Hoy es el día x de 365 días para las elecciones», la llamada del día y «El edicto
+  // de hoy es:». El día 1, en vez de la llamada, la bienvenida (D.bienvenida) delante de todo. Si el Señor aún duerme
+  // (el día 1), la trompeta lo despierta: bosteza y entonces habla el pregonero.
+  const seguidas = (l, luego) => l.length ? habla(l[0], () => seguidas(l.slice(1), luego)) : luego();
   const pregona = () => {
     trompeta();
     const P = D.pregon || [], llamada = P.length ? P[(partida.dia - 1) % P.length] : null;
-    setTimeout(() => habla(llamada, () => habla(edicto ? D.anuncia : null, () => { quitaCorte(); muestra(); })), 1900);   // cuando acaba la trompeta
+    const hoyEs = partida.dia <= DIAS ? (D.hoyEs || "").replace("{hoy}", partida.dia) : (D.hoyMandato || "").replace("{dia}", partida.dia);
+    const lineas = partida.dia === 1 ? [...(D.bienvenida || []), hoyEs] : [hoyEs, llamada];
+    if (edicto) lineas.push(D.anuncia);
+    const di = () => seguidas(lineas.filter(Boolean), () => { quitaCorte(); muestra(); });
+    setTimeout(() => { if (dormido) { despiertaSenor(); setTimeout(di, 2600); } else di(); }, 1900);   // cuando acaba la trompeta
   };
   if (h && !h.oculto) pregona();           // ya está plantado en la alfombra
   else if (!entraHeraldo(pregona)) setTimeout(() => { trompeta(); muestra(); }, 600);   // sin hoja de pregonero: solo la trompeta
@@ -3964,6 +4034,7 @@ zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta c
   // dormido: PROVISIONAL (usuario, 02-12-2026: «temporalmente, hasta que lo cambiemos»), un toque lo despierta y
   // empieza el día siguiente, sin esperar a su hora; si la corte aún va saliendo o el pregonero está hablando, el aviso
   // (de madrugada, ese día no lo corta el reloj: si no, daban las doce al empezar y volvía a dormirse en bucle)
+  if (dormido && (alba || siesta)) return;   // ya amanece, o el día 1 duerme hasta que suene la trompeta
   if (dormido) { if (!corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) { despertadoAMano = true; amanece(); } else avisaQueDuerme(); return; }
   if (pausado || anuncio || audiencia || ocupado || cerrando || cerrado || hoy.n >= hoy.total || performance.now() < preguntaHasta) return;
   preguntaHasta = performance.now() + 5000;
@@ -4207,10 +4278,10 @@ function bucle(t) {
     if (!p.presentado && !pideLaCorte(t)) presenta(p, t);  // antes de que hable, puede colarse un cortesano
     if (p.presentado && deRodillas(p, t)) { escribe(p.pide, p.habla || p); sinResponder += dt; }   // habla: el intérprete del troll   // primero se arrodilla (si su hoja sabe)
   }
-  if (MANDA_RELOJ && !dormido && !cerrando && !cerrado && !hoy.medianoche && !hoy.aMano && deMadrugada()) medianoche(t);   // han dado las doce
+  if (relojManda() && !dormido && !cerrando && !cerrado && !hoy.medianoche && !hoy.aMano && deMadrugada()) medianoche(t);   // han dado las doce
   if (cerrando && !cerrado && t > cerrando && !desalojando && !ocupado) finJornada(t);
   // de noche: a su hora despierta (cuando ya no queda nadie de camino ni el pregonero en la sala)
-  if (dormido && partida.duerme && Date.now() >= partida.duerme && !corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) amanece();   // ya se han ido todos
+  if (dormido && !alba && !siesta && puedeAmanecer(t)) amanece();   // ya se han ido todos y es la hora
   // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta el tope del día
   // (los primeros días, poco más que la fila; desde el día RODAJE, hasta llenar la sala)
   if (t > llegada && !desalojando && !cerrando && !anuncio) {
@@ -4254,7 +4325,7 @@ function bucle(t) {
   pintaEfectos(t); pintaChispas(t, dt);
   ilumina();
   luzDelDia(t, dt);                        // la hora del día: el velo, el cielo de las ventanas y los rayos (ver LA HORA DEL DÍA)
-  oscuro += ((dormido ? 1 : 0) - oscuro) * Math.min(1, dt / 1800);    // dormido, algo más oscuro todavía (la noche ya la pone luzDelDia)
+  oscuro += ((dormido && !alba && !siesta ? 1 : 0) - oscuro) * Math.min(1, dt / 1800);    // dormido, algo más oscuro todavía (la noche ya la pone luzDelDia)
   if (oscuro > 0.01) { g.fillStyle = `rgba(6, 4, 24, ${(0.22 * oscuro).toFixed(3)})`; g.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0])); }
   if (dormido) zetas(t);
   if (zonaSuenos.hidden === dormido) zonaSuenos.hidden = !dormido;   // de noche, las zetas se pueden tocar
@@ -4297,17 +4368,16 @@ Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]),
 // Se abre el juego: si el Señor Oscuro duerme todavía, de noche (y de 0 a 8 siempre: hasta su hora de esta mañana);
 // si ya es su hora, amanece con la corte entrando
 function abreElJuego() {
-  if (MANDA_RELOJ && deMadrugada() && !(partida.duerme > Date.now())) { partida.duerme = horaDeDespertar(); guarda(); }
+  if (relojManda() && deMadrugada() && !(partida.duerme > Date.now())) { partida.duerme = horaDeDespertar(); guarda(); }
   if (partida.duerme && !DESPIERTO && Date.now() < partida.duerme) yaDeNoche();
-  else if (partida.duerme && !DESPIERTO) { llegada = Infinity; oscuro = 1; sinCorte(); amanece(); }   // la sala vacía: la corte entra
+  else if (partida.duerme && !DESPIERTO) { sinCorte(); duerme(); oscuro = 1; amanece(); }   // la sala vacía y el Señor dormido: canta el gallo
   else {
     partida.duerme = null;
     const nuevo = !(partida.hoy && partida.hoy.dia === partida.dia);   // un día sin empezar: la sala vacía, como cada mañana
     if (nuevo) sinCorte();
-    // la corte entra y se sienta. Con el manual del trono (el día 1 de una partida nueva) el manual sale ya, al pulsar
-    // INICIAR, y la corte va entrando por detrás, los goblins primero: cuando llegan sus hojas ya están en su sitio
-    const conManual = (partida.dia === 1 && !partida.tutorial) || tutorialForzado;
-    if (nuevo && conManual) { entraLaCorte(() => {}); empiezaDia(); }
+    // el día 1 (usuario, 03-12-2026): tras la intro, la sala vacía y el Señor dormido; la corte entra cuando el
+    // pregonero vaya a cantar (cantaEdicto) y su trompeta lo despierta. Los demás días, la corte entra y se sienta.
+    if (nuevo && partida.dia === 1) { siestaDeDia(); empiezaDia(); }
     else if (nuevo) entraLaCorte(empiezaDia);
     else empiezaDia();
   }
@@ -4318,18 +4388,68 @@ function abreElJuego() {
 // brilla a ratos y por el pasillo del fondo flota polvo. Y el escriba de la mesa de primer plano le pide cada poco que
 // firme un formulario de nombre inventado (JORNADA.portada). Puntos medidos en cada portada (normal y alargada), en
 // sus píxeles.
+// Además (usuario, 03-12-2026): el cartel del título baja poco a poco colgado de sus cadenas, con su ruido, al abrirse
+// el menú; y los personajes respiran (el músico cabecea al ritmo). El cartel es un recorte de la propia portada
+// (menu_cartel*.webp) y la cadena, un tramo de la de la portada alargada repetido (menu_cadena.png); para que no se vea
+// el cartel pintado debajo hace falta la portada sin cartel (fondo): si aún no está, el cartel no se mueve. Quien
+// respira: un trozo de la portada que sube unos píxeles (de la cabeza a la cintura, y se funde por arriba, por abajo
+// y por los lados): [x0, x1, por encima de la cabeza, cabeza, cintura, donde ya no se mueve, píxeles, periodo ms].
 const VIDA_PORTADA = {
   normal: { w: 768, h: 1376, antorchas: [[197, 397], [576, 398], [28, 528], [742, 528]], ojos: [[165, 815], [205, 813]], notas: [598, 585],
-            oro: [142, 556, 93, 71], polvo: [292, 360, 190, 270], dice: [676, 736] },
+            oro: [142, 556, 93, 71], polvo: [292, 360, 190, 270], dice: [676, 736],
+            img: "assets/iso/portada.webp", fondo: "assets/iso/portada_fondo.webp",
+            cartel: { img: "assets/iso/menu_cartel.webp", x: 13, y: 71, cadenas: [226, 543], ancla: 0, engancha: 104 },
+            respiran: { senor: [60, 290, 735, 745, 930, 960, 3, 4200], tesorero: [200, 298, 505, 515, 585, 600, 3, 3300], musico: [512, 600, 520, 528, 585, 603, 3, 545],
+                        escriba: [595, 752, 765, 778, 880, 900, 3, 3800], goblin: [285, 448, 842, 852, 975, 995, 3, 2900] } },
   alta:   { w: 688, h: 1536, antorchas: [[174, 662], [520, 663], [20, 785], [672, 785]], ojos: [[145, 1041], [180, 1040]], notas: [545, 838],
-            oro: [125, 809, 85, 62], polvo: [258, 640, 175, 250], dice: [607, 962] },
+            oro: [125, 809, 85, 62], polvo: [258, 640, 175, 250], dice: [607, 962],
+            img: "assets/iso/portada_alta.webp", fondo: "assets/iso/portada_alta_fondo.webp",
+            cartel: { img: "assets/iso/menu_cartel_alta.webp", x: 5, y: 366, cadenas: [200, 489], ancla: 62, engancha: 398 },
+            respiran: { senor: [45, 250, 975, 985, 1140, 1170, 3, 4200], tesorero: [180, 268, 755, 765, 835, 855, 3, 3300], musico: [460, 548, 778, 786, 815, 832, 3, 545],
+                        escriba: [540, 688, 955, 968, 1075, 1095, 3, 3800], goblin: [250, 395, 1070, 1082, 1180, 1200, 3, 2900] } },
 };
 const NOTAS_PIXEL = [["..#..", "..##.", "..#.#", "..#..", "###..", "###.."], [".####", ".#..#", ".#..#", ".#..#", "##.##", "##.##"]];
 const menuVida = document.getElementById("menuVida"), mv = menuVida.getContext("2d"), menuDice = document.getElementById("menuDice");
 let vidaPortada = null;                    // lo que se mueve ahora: { P, chispas, notas, brillos, polvo, ... }
+const imagenes = {}, imagen = src => imagenes[src] || (imagenes[src] = Object.assign(new Image(), { src }));
+const cargada = im => im.complete && im.naturalWidth > 0;
+const ruidoCadenas = new Audio("assets/audio/cadenas.m4a"); ruidoCadenas.preload = "auto"; ruidoCadenas.volume = 0.8;
+const CARTEL_BAJA = 4600, CARTEL_REBOTA = 1100;   // lo que tarda en bajar el cartel, y su vaivén al llegar
+const capaRespira = {};                    // un lienzo por personaje, para fundir sus bordes
+// quien respira: su trozo de portada, cada fila subida lo que toca, fundido por los lados
+function respira(g, img, id, [x0, x1, arriba, cabeza, cintura, pie, px, T], t) {
+  const sube = px * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / T + x0)), w = x1 - x0, h = pie - arriba;
+  if (sube < 0.5) return 0;
+  const c = capaRespira[id] || (capaRespira[id] = document.createElement("canvas"));
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const k = c.getContext("2d"); k.imageSmoothingEnabled = false; k.globalCompositeOperation = "source-over"; k.clearRect(0, 0, w, h);
+  for (let y = arriba; y < pie; y++) {
+    const f = y < cabeza ? (y - arriba) / (cabeza - arriba) : y > cintura ? (pie - y) / (pie - cintura) : 1;
+    k.drawImage(img, x0, y + Math.round(sube * f), w, 1, 0, y - arriba, w, 1);
+  }
+  const borde = Math.min(12, w / 4), lado = k.createLinearGradient(0, 0, w, 0);
+  lado.addColorStop(0, "rgba(0,0,0,0)"); lado.addColorStop(borde / w, "#000"); lado.addColorStop(1 - borde / w, "#000"); lado.addColorStop(1, "rgba(0,0,0,0)");
+  k.globalCompositeOperation = "destination-in"; k.fillStyle = lado; k.fillRect(0, 0, w, h);
+  g.drawImage(c, x0, arriba);
+  return Math.round(sube);
+}
+// el cartel con sus cadenas, a «baja» píxeles por encima de su sitio
+function pintaCartel(g, C, baja) {
+  const im = imagen(C.img), cad = imagen("assets/iso/menu_cadena.png");
+  if (!cargada(im) || !cargada(cad)) return;
+  const fin = C.engancha - baja, paso = cad.naturalHeight;
+  if (fin > C.ancla) for (const cx of C.cadenas) {
+    g.save(); g.beginPath(); g.rect(cx - 20, C.ancla, 40, fin - C.ancla + 2); g.clip();
+    for (let y = fin - paso; y > C.ancla - paso; y -= paso) g.drawImage(cad, Math.round(cx - cad.naturalWidth / 2), Math.round(y));
+    g.restore();
+  }
+  g.drawImage(im, C.x, Math.round(C.y - baja));
+}
 function arrancaPortada() {
   if (vidaPortada) return;
-  vidaPortada = { P: null, antes: performance.now(), pavesas: [], notas: [], brillos: [], polvo: [], proximaNota: 0, proximoBrillo: 0, dice: performance.now() + 2500, calla: 0, firmas: [] };
+  vidaPortada = { P: null, antes: performance.now(), pavesas: [], notas: [], brillos: [], polvo: [], proximaNota: 0, proximoBrillo: 0, dice: performance.now() + 2500, calla: 0, firmas: [], cartel: 0 };
+  for (const P of Object.values(VIDA_PORTADA)) for (const s of [P.img, P.fondo, P.cartel.img]) imagen(s);
+  imagen("assets/iso/menu_cadena.png");
   requestAnimationFrame(animaPortada);
 }
 function animaPortada(t) {
@@ -4344,6 +4464,24 @@ function animaPortada(t) {
   }
   const g = mv, s = dt / 1000, cuadro = (x, y, l, color) => { g.fillStyle = color; g.fillRect(Math.round(x / 3) * 3, Math.round(y / 3) * 3, l, l); };
   g.clearRect(0, 0, P.w, P.h);
+  g.imageSmoothingEnabled = false;
+  // los que respiran
+  const alza = {}, foto = imagen(P.img);
+  if (cargada(foto)) for (const [id, r] of Object.entries(P.respiran)) alza[id] = respira(g, foto, id, r, t);
+  const dia = document.getElementById("menuDia");      // el día va escrito en el cuaderno del goblin: sube con él
+  dia.style.transform = alza.goblin ? `translateY(${-alza.goblin * menuVida.clientHeight / P.h}px)` : "";
+  // el cartel: con la portada sin cartel ya cargada, baja desde arriba del todo y se queda colgando
+  const fondo = imagen(P.fondo);
+  if (cargada(fondo)) {
+    const lamina = document.getElementById("menuLamina"), url = `url("${P.fondo}")`, alta = P === VIDA_PORTADA.alta;
+    (alta ? lamina : menuPortada).style.backgroundImage = url; (alta ? menuPortada : lamina).style.backgroundImage = alta ? "none" : "";
+    if (!V.cartel) { V.cartel = t + 350; setTimeout(() => { try { ruidoCadenas.currentTime = 0; ruidoCadenas.play().catch(() => {}); } catch (e) {} }, 350); }
+    const C = P.cartel, alto = C.y + imagen(C.img).naturalHeight + 20, k = Math.max(0, (t - V.cartel) / CARTEL_BAJA);
+    let baja = alto;
+    if (k < 1) baja = alto * (1 - (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2) * 0.35 - k * 0.65);   // casi a velocidad fija, frenando al final
+    else { const r = (t - V.cartel - CARTEL_BAJA) / CARTEL_REBOTA; baja = r < 1 ? -7 * Math.sin(r * Math.PI * 2.5) * (1 - r) ** 2 : 0; }
+    pintaCartel(g, C, k > 0 ? baja : alto);
+  }
   g.globalCompositeOperation = "lighter";
   // las antorchas: un halo que tiembla (cada una a su compás) y alguna pavesa que sube
   P.antorchas.forEach(([x, y], i) => {
@@ -4357,7 +4495,8 @@ function animaPortada(t) {
   for (const p of V.pavesas) { p.x += (p.vx + Math.sin(p.vida / 150) * 10) * s; p.y += p.vy * s; const a = 1 - p.vida / p.dura; cuadro(p.x, p.y, 3, `rgba(255,${150 + 80 * a | 0},60,${a.toFixed(2)})`); }
   // los ojos: laten despacio y, de vez en cuando, un fogonazo
   const late = 0.5 + 0.5 * Math.sin(t / 650), fogonazo = Math.max(0, Math.sin(t / 2900)) ** 40;
-  for (const [x, y] of P.ojos) {
+  for (const [x, y0] of P.ojos) {
+    const y = y0 - (alza.senor || 0);      // los ojos, con el Señor Oscuro cuando respira
     const r = 15 + 10 * fogonazo, o = g.createRadialGradient(x, y, 0, x, y, r);
     o.addColorStop(0, `rgba(255,70,40,${(0.35 + 0.4 * late + 0.5 * fogonazo).toFixed(3)})`); o.addColorStop(1, "rgba(255,20,10,0)");
     g.fillStyle = o; g.fillRect(x - r, y - r, 2 * r, 2 * r);
@@ -4388,8 +4527,9 @@ function animaPortada(t) {
     g.globalAlpha = 1;
   }
   // el escriba: «Firme el formulario…», cada poco
-  const F = J.portada || [];
-  if (F.length && t > V.dice) {
+  const F = J.portada || [], conRollo = !document.getElementById("menuHoja").hidden;   // con un rollo abierto, el escriba calla
+  if (conRollo) { menuDice.hidden = true; V.dice = Math.max(V.dice, t + 2500); }
+  else if (F.length && t > V.dice) {
     if (!V.firmas.length) V.firmas = F.map((_, i) => i).sort(() => Math.random() - 0.5);   // no repite hasta haberlas dicho todas
     menuDice.textContent = `Firme el formulario ${F[V.firmas.pop()]}`;
     menuDice.style.top = (P.dice[1] / P.h * 100) + "%"; menuDice.hidden = false;
@@ -4427,24 +4567,50 @@ function menuPrincipal(entra) {
     borra.hidden = !habiaPartida;
     borra.textContent = seguro ? `¿Borrar el día ${partida.dia}? Toca otra vez` : "Empezar partida nueva";
   };
-  $("menuInicia").onclick = () => { pantallaCompleta(); menu.hidden = true; entra(); arrancaBso({}); };   // aún dentro del toque: el navegador deja sonar
+  // NUEVA PARTIDA, CON SU MODO (usuario, 03-12-2026): diario o continuo. Sale al pulsar INICIAR la primera vez y al
+  // confirmar «Empezar partida nueva» en Opciones (ver esContinuo).
+  const rOpc = $("rolloOpciones"), rModo = $("rolloModo");
+  let alElegir = null, desdeOpciones = false;
+  const abreModos = (luego, opciones) => { alElegir = luego; desdeOpciones = opciones; rOpc.hidden = true; rModo.hidden = false; hoja.hidden = false; };
+  const cierraModos = () => { rModo.hidden = true; rOpc.hidden = false; hoja.hidden = !desdeOpciones; seguro = false; pinta(); };
+  $("modoDiario").onclick = () => alElegir && alElegir("diario");
+  $("modoContinuo").onclick = () => alElegir && alElegir("continuo");
+  $("modoVuelve").onclick = cierraModos;
+  const juega = () => {                    // aún dentro del toque: el navegador deja sonar
+    pantallaCompleta(); menu.hidden = true; ruidoCadenas.pause(); entra(); arrancaBso({});
+    if (dormido && !siesta) bso.pause();   // de noche no hay músico (la música del menú se calla)
+    else if (!bso.paused) preguntaMusica = performance.now() + 5000;
+  };
+  // la música del menú: en la app suena sola; en el navegador, con el primer toque
+  const suenaMenu = () => {
+    if (!conMusica || !bso.paused) return;
+    if (!bsoEmpezada) { pista = PISTA_MENU; ponPista(); }
+    bso.play().catch(() => menu.addEventListener("pointerdown", () => { if (conMusica && !menu.hidden) bso.play().catch(() => {}); }, { once: true }));
+  };
+  $("menuInicia").onclick = () => {
+    if (!habiaPartida && !partida.modo) { abreModos(m => { partida.modo = m; rModo.hidden = true; rOpc.hidden = false; hoja.hidden = true; juega(); }, false); return; }
+    juega();
+  };
   $("menuOpciones").onclick = () => { seguro = false; pinta(); hoja.hidden = false; };
   $("opcVuelve").onclick = () => { hoja.hidden = true; };
   $("opcIntro").onclick = () => { hoja.hidden = true; muestraIntro(null); };   // la intro otra vez, encima del menú
   musica.onclick = () => {
     conMusica = !conMusica; pintaMusica(); pinta();
+    if (conMusica) suenaMenu(); else bso.pause();
     try { localStorage.setItem(CLAVE_MUSICA, conMusica ? "1" : "0"); } catch (e) { /* solo no se recuerda */ }
   };
   borra.onclick = () => {
     if (!seguro) { seguro = true; pinta(); return; }
-    try { localStorage.removeItem(CLAVE_PARTIDA); sessionStorage.setItem("heyking.directo", "1"); } catch (e) { /* sin almacenamiento */ }
-    location.reload();
+    abreModos(m => {
+      try { localStorage.removeItem(CLAVE_PARTIDA); sessionStorage.setItem("heyking.directo", "1"); sessionStorage.setItem("heyking.modo", m); } catch (e) { /* sin almacenamiento */ }
+      location.reload();
+    }, true);
   };
   // la versión: en la app se pregunta al Actualizador (HeyKingPlugin); en el navegador, solo la del juego
   const verTxt = $("opcVersion"), actu = $("opcActualiza"), conApp = !!(APP && APP.version);
   let estado = null, buscando = false, aviso = "";
   const pintaVersion = () => {
-    verTxt.textContent = (estado && estado.apk ? `Versión ${estado.apk} · ` : "Versión: ") + ((f => f === "en pruebas" ? "juego en pruebas" : `juego del ${f}`)(fechaVersion((estado && estado.juego) || VERSION_JUEGO)));
+    verTxt.textContent = (habiaPartida ? `Modo ${esContinuo() ? "continuo" : "diario"} · ` : "") + (estado && estado.apk ? `Versión ${estado.apk} · ` : "Versión: ") + ((f => f === "en pruebas" ? "juego en pruebas" : `juego del ${f}`)(fechaVersion((estado && estado.juego) || VERSION_JUEGO)));
     $("menuOpciones").classList.toggle("nueva", !!(estado && estado.nueva));
     actu.hidden = !conApp;
     actu.textContent = buscando ? "Buscando versión nueva…" : estado && estado.nueva ? "¡Poner la versión nueva!" : aviso || "Buscar versión nueva";
@@ -4460,7 +4626,7 @@ function menuPrincipal(entra) {
   };
   addEventListener("hk-version", leeVersion);      // el Actualizador acaba de dejar una lista
   leeVersion();
-  quitaCarga(() => { menu.hidden = false; arrancaPortada(); });
+  quitaCarga(() => { menu.hidden = false; arrancaPortada(); suenaMenu(); });
 }
 </script>
 </body>
