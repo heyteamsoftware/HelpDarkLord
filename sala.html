@@ -2836,7 +2836,6 @@ try {
 // EL MODO (usuario, 03-12-2026), que se elige al empezar una partida (menú): «diario», 20 súbditos y a esperar al día
 // siguiente (el reloj de verdad manda: noche, medianoche, días sin jugar); o «continuo», todos los días seguidos: al
 // acabar uno se van a dormir y a los cinco segundos canta el gallo (ver la mañana). Las de antes son diarias.
-try { const m = sessionStorage.getItem("heyking.modo"); if (m) { if (!habiaPartida) partida.modo = m; sessionStorage.removeItem("heyking.modo"); } } catch (e) { /* sin sessionStorage */ }
 if (new URLSearchParams(location.search).has("continuo")) partida.modo = "continuo";   // para probarlo
 const esContinuo = () => partida.modo === "continuo";
 // Las partidas guardadas de antes de la baraja (o con una que no cuadra) reciben una nueva aquí, sin tocar el día en
@@ -4562,14 +4561,12 @@ const VERSION_JUEGO = "__VERSION__";
 const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const fechaVersion = v => /^\d{14}$/.test(v || "") ? `${+v.slice(6, 8)} ${MESES_CORTOS[+v.slice(4, 6) - 1]} ${v.slice(0, 4)}, ${v.slice(8, 10)}:${v.slice(10, 12)}` : "en pruebas";
 
-// --- El menú principal: «Señor Oscuro · Falta un Formulario», la portada del usuario. INICIAR abre la partida
-// guardada por donde iba (o empieza una, la primera vez); el día va escrito en el cuaderno del goblin. OPCIONES: la
-// música y empezar una partida nueva (pide un segundo toque: borra la que había; la página se recarga y entra directa,
-// heyking.directo en sessionStorage). Con ?prueba no sale (para probar sin tocar botones) salvo que se pida con ?menu.
+// --- El menú principal: «Señor Oscuro · Falta un Formulario», la portada del usuario. Con partida guardada, CONTINUAR
+// la sigue por donde iba; sin ella, INICIAR deja elegir el modo y la empieza (las partidas nuevas, siempre desde aquí).
+// El día va escrito en el cuaderno del goblin. OPCIONES: la música, la intro y «Borrar partida» (usuario, 03-12-2026;
+// pide un segundo toque, borra la guardada y la página se recarga en el menú, ya con INICIAR).
+// Con ?prueba no sale (para probar sin tocar botones) salvo que se pida con ?menu.
 function menuPrincipal(entra) {
-  let directo = false;
-  try { directo = sessionStorage.getItem("heyking.directo") === "1"; sessionStorage.removeItem("heyking.directo"); } catch (e) { /* sin sessionStorage: menú */ }
-  if (directo) { quitaCarga(entra); return; }
   if (PRUEBA !== null && !new URLSearchParams(location.search).has("menu")) { quitaCarga(entra, true); return; }   // probando: sin esperar
   const $ = id => document.getElementById(id), menu = $("menu"), hoja = $("menuHoja"), musica = $("opcMusica"), borra = $("opcBorra");
   const cual = menu.querySelector("#menuDia .cual");
@@ -4578,14 +4575,14 @@ function menuPrincipal(entra) {
   const pinta = () => {
     musica.textContent = conMusica ? "Música: sí" : "Música: no";
     borra.hidden = !habiaPartida;
-    borra.textContent = seguro ? `¿Borrar el día ${partida.dia}? Toca otra vez` : "Empezar partida nueva";
+    borra.textContent = seguro ? `¿Borrar la partida (día ${partida.dia})? Toca otra vez` : "Borrar partida";
   };
-  // NUEVA PARTIDA, CON SU MODO (usuario, 03-12-2026): diario o continuo. Sale al pulsar INICIAR la primera vez y al
-  // confirmar «Empezar partida nueva» en Opciones (ver esContinuo).
+  // NUEVA PARTIDA, CON SU MODO (usuario, 03-12-2026): diario o continuo. Sale al pulsar INICIAR sin partida guardada
+  // (ver esContinuo).
   const rOpc = $("rolloOpciones"), rModo = $("rolloModo");
-  let alElegir = null, desdeOpciones = false;
-  const abreModos = (luego, opciones) => { alElegir = luego; desdeOpciones = opciones; rOpc.hidden = true; rModo.hidden = false; hoja.hidden = false; };
-  const cierraModos = () => { rModo.hidden = true; rOpc.hidden = false; hoja.hidden = !desdeOpciones; seguro = false; pinta(); };
+  let alElegir = null;
+  const abreModos = luego => { alElegir = luego; rOpc.hidden = true; rModo.hidden = false; hoja.hidden = false; };
+  const cierraModos = () => { rModo.hidden = true; rOpc.hidden = false; hoja.hidden = true; seguro = false; pinta(); };
   $("modoDiario").onclick = () => alElegir && alElegir("diario");
   $("modoContinuo").onclick = () => alElegir && alElegir("continuo");
   $("modoVuelve").onclick = cierraModos;
@@ -4606,7 +4603,7 @@ function menuPrincipal(entra) {
   const midePalabra = () => { rotulo.style.fontSize = ini.offsetHeight * 0.52 + "px"; };
   midePalabra(); addEventListener("resize", midePalabra); requestAnimationFrame(midePalabra);
   ini.onclick = () => {
-    if (!habiaPartida) { abreModos(m => { partida.modo = m; rModo.hidden = true; rOpc.hidden = false; hoja.hidden = true; juega(); }, false); return; }
+    if (!habiaPartida) { abreModos(m => { partida.modo = m; rModo.hidden = true; rOpc.hidden = false; hoja.hidden = true; juega(); }); return; }
     juega();
   };
   $("menuOpciones").onclick = () => { seguro = false; pinta(); hoja.hidden = false; };
@@ -4619,10 +4616,8 @@ function menuPrincipal(entra) {
   };
   borra.onclick = () => {
     if (!seguro) { seguro = true; pinta(); return; }
-    abreModos(m => {
-      try { localStorage.removeItem(CLAVE_PARTIDA); sessionStorage.setItem("heyking.directo", "1"); sessionStorage.setItem("heyking.modo", m); } catch (e) { /* sin almacenamiento */ }
-      location.reload();
-    }, true);
+    try { localStorage.removeItem(CLAVE_PARTIDA); } catch (e) { /* sin almacenamiento */ }
+    location.reload();                     // vuelve al menú, sin partida: INICIAR
   };
   // la versión: en la app se pregunta al Actualizador (HeyKingPlugin); en el navegador, solo la del juego
   const verTxt = $("opcVersion"), actu = $("opcActualiza"), conApp = !!(APP && APP.version);
