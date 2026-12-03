@@ -1,8 +1,8 @@
-"""La voz de la Reina: genera con Ximena (edge-tts) cada frase que dice en el juego, en tono altivo.
+"""La voz de la Reina: la «malvada grave» (edge-tts), cada frase que dice en el juego.
 
-La Reina habla con la voz neuronal es-ES-XimenaNeural, algo más aguda y lenta de lo normal y con las frases entre
-exclamaciones: es el tono «altiva» que eligió el usuario (muestras en bocetos/voz_reina). edge-tts no tiene estilos
-de interpretación, así que lo exagerado sale de ahí: tono, velocidad y puntuación.
+Desde el 03-12-2026 (usuario, entre cinco muestras de bocetos/voz_reina/reina_nueva_*: «reina_nueva_2_reina_malvada_grave»)
+habla con es-ES-ElviraNeural algo lenta, bajada de tono sin conservar el timbre (asetrate, GRAVE) y con un poco de
+eco de sala (ECO); las frases van entre exclamaciones. Antes era Ximena, aguda y altiva.
 
 Recorre todo lo que dice la Reina (sus respuestas al Señor Oscuro, sus consejos y lo que contesta después, lo que
 pide como cortesana, sus comentarios y lo que opina del que pide si se la toca, de contenido/rarezas.js), y para cada frase que aún no tenga audio:
@@ -26,7 +26,10 @@ import edge_tts
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 AUDIO, LISTA = RAIZ / "assets" / "audio", RAIZ / "contenido" / "dichos.txt"
-VOZ, VELOCIDAD, TONO = "es-ES-XimenaNeural", "-10%", "+10Hz"
+VOZ, VELOCIDAD, TONO = "es-ES-ElviraNeural", "-6%", "+0Hz"
+GRAVE = 0.89                       # asetrate: más grave y más lenta, como una villana de cuento
+ECO = "aecho=0.85:0.5:70|140:0.22|0.12"
+VOZ_MALVADA = f"asetrate=24000*{GRAVE},aresample=24000,atempo={1 / GRAVE:.4f},{ECO}"
 VOLUMEN = -19.0                    # dB de media, como los clips de los goblins
 RECORTE = "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse"
 
@@ -39,6 +42,7 @@ for (const r of Object.values(J.respuestas || {})) for (const [q, f] of r) if (q
 const K = J.consejos || {};
 for (const l of Object.values(K.reina || {})) todas.push(...l);
 for (const l of Object.values((K.respuesta || {}).reina || {})) todas.push(...l);
+for (const l of Object.values(((J.descanso || {}).sale || {}).reina ? { a: J.descanso.sale.reina, b: (J.descanso.vuelve || {}).reina || [] } : {})) todas.push(...l);   // se va un rato y vuelve
 for (const x of J.corte || []) if (x.actor === "reina") todas.push("¡CON LA VENIA!", ...Object.values(x.responde || {}));
 for (const l of Object.values(C.reina || {})) todas.push(...l);
 const RZ = fs.existsSync("contenido/rarezas.js") ? new Function(fs.readFileSync("contenido/rarezas.js", "utf8") + ";return RAREZAS")() : null;   // contenido/rarezas.js
@@ -77,10 +81,10 @@ async def genera(sem, frase):
                 await asyncio.sleep(2)
         else:
             raise RuntimeError(f"no se pudo generar: {frase}")
-    medida = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp3), "-af", RECORTE + ",volumedetect", "-f", "null", "-"],
+    medida = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp3), "-af", RECORTE + "," + VOZ_MALVADA + ",volumedetect", "-f", "null", "-"],
                             capture_output=True, text=True).stderr
     media = float(re.search(r"mean_volume: (-?[0-9.]+) dB", medida).group(1))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-af", f"{RECORTE},volume={VOLUMEN - media:.1f}dB,alimiter=limit=0.89",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-af", f"{RECORTE},{VOZ_MALVADA},volume={VOLUMEN - media:.1f}dB,alimiter=limit=0.89",
                     "-ar", "44100", "-ac", "1", "-c:a", "aac", "-b:a", "128k", str(destino)], check=True)
     mp3.unlink()
     return destino.name, frase

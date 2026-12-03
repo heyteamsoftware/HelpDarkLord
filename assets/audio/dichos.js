@@ -5166,11 +5166,6 @@ const DICHOS = {
    "ms": 6176,
    "boca": "0111011110111101111010110100111000000000000000000000011110111101111011110110011110111100101111011110111101001010011110110000"
   },
-  "En campaña de la renta el recaudador es sagrado. Se le concede lo que pida antes de que mire alrededor.": {
-   "a": "assets/audio/goblin_en_campana_de_la_renta_93d0.m4a",
-   "ms": 5642,
-   "boca": "11110101111011110111101111011110111101011000000000000000000000000111101110111101010111101111011011110111100101100"
-  },
   "Exigir tributa más que pedir. Quien exija queda denegado, y se le cobra la diferencia.": {
    "a": "assets/audio/goblin_exigir_tributa_mas_que_pedir_c121.m4a",
    "ms": 5224,
@@ -5266,11 +5261,6 @@ const DICHOS = {
    "ms": 6084,
    "boca": "11110111101111001111011110110000000111100111101101000000000000000000000111101101111011011011110000111101111011001110110000"
   },
-  "Mientras suene la música no se ejecuta a nadie: Hacienda no oiría caer las monedas del fulminado.": {
-   "a": "assets/audio/goblin_mientras_suene_la_musica_no_d89c.m4a",
-   "ms": 4621,
-   "boca": "111101111011110111011110111101011011110010000000100111101111011110111101111011010011110110000"
-  },
   "Ejecutar a quien reclama un seguro sería darle la razón, y además un siniestro. Hoy no se fulmina por seguros.": {
    "a": "assets/audio/goblin_ejecutar_a_quien_reclama_un_fdc3.m4a",
    "ms": 6269,
@@ -5305,11 +5295,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_la_mala_vida_ha_presentado_d8a5.m4a",
    "ms": 5921,
    "boca": "11110111101111011110111101111011110111101111011001100000000000000000000000111101101011110110000111101111011101111010100"
-  },
-  "El arca pierde la cuenta si la miran. Mientras dure el recuento no se conceden subvenciones ni pensiones.": {
-   "a": "assets/audio/goblin_el_arca_pierde_la_cuenta_f1f9.m4a",
-   "ms": 5782,
-   "boca": "11110010111101101111011110111100000000000000000000000111101111011110111101111011110011110110110011110010110111000000"
   },
   "El censo ha contado dos veces a cada humano y solo hay una cama por celda. Hoy no se encierra a ninguno.": {
    "a": "assets/audio/goblin_el_censo_ha_contado_dos_1735.m4a",
@@ -5511,11 +5496,6 @@ const DICHOS = {
    "ms": 5596,
    "boca": "1111010111011100110111101111011110111100110010100111100100000000000000000000011110111101111011110111101000111100"
   },
-  "Con música, lo denegado rebrota más fuerte. Mientras suene no se deniega nada.": {
-   "a": "assets/audio/goblin_con_musica_lo_denegado_rebrota_1b25.m4a",
-   "ms": 4899,
-   "boca": "11110111011000001111011110111101111010001100000000000000000000000001111011101111011110111101011000"
-  },
   "Toda casa es un huerto con tejado. No se encierra a nadie por asuntos de vivienda: tiene que regarla.": {
    "a": "assets/audio/goblin_toda_casa_es_un_huerto_4b3e.m4a",
    "ms": 5735,
@@ -5716,11 +5696,6 @@ const DICHOS = {
    "ms": 5875,
    "boca": "1111001111011110111101111011110111100100000000000000000000011110111101111011110110111101111011110111100110000011101100"
   },
-  "La música es hoy marcha militar. Mientras suene solo hay dos órdenes: adelante con un sí o al calabozo.": {
-   "a": "assets/audio/goblin_la_musica_es_hoy_marcha_dd27.m4a",
-   "ms": 5828,
-   "boca": "111101111011110111101111011110000000000000000000000111101111011110111101111011000000011110111101111011110101111000000"
-  },
   "La armadura negra con pinchos es sagrada, y además pincha. No se concede ningún cambio de uniforme.": {
    "a": "assets/audio/goblin_la_armadura_negra_con_pinchos_159b.m4a",
    "ms": 5689,
@@ -5886,11 +5861,6 @@ const DICHOS = {
    "ms": 5805,
    "boca": "111101111011101111001101000100000000000000000000000011110111011011011110000001111011110000000111011110111101101100000"
   },
-  "Los vivos sudan cuando bailan. Mientras suene la música no se encierra a ningún vivo: la mazmorra no ventila.": {
-   "a": "assets/audio/goblin_los_vivos_sudan_cuando_bailan_c505.m4a",
-   "ms": 6060,
-   "boca": "11110111101111011110111010000000000000000000000011110111101111011101111011110111101111011110110000111100111101110100110100"
-  },
   "Reclamar acalora. Quien reclame queda denegado, y se le sirve un vaso de agua que pagará.": {
    "a": "assets/audio/goblin_reclamar_acalora_quien_reclame_queda_46bf.m4a",
    "ms": 5271,
@@ -5915,11 +5885,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_los_humanos_son_hoy_los_d3b9.m4a",
    "ms": 7245,
    "boca": "1111011110111101111011011011011110011000000000000000000000000011110011110011110111101100111010111101110000000000000000000000001111011101110000000"
-  },
-  "En la feria el feriante siempre gana. Se le concede todo, como en sus tómbolas pero al revés.": {
-   "a": "assets/audio/goblin_en_la_feria_el_feriante_ea28.m4a",
-   "ms": 5573,
-   "boca": "1111001111010111100111101111010000000000000000000000000011110110111101111000000011110111011110100011110010100000"
   },
   "La séptima petición ha ganado la rifa del trono y se concede sin leerla. Las demás, que hubieran comprado número.": {
    "a": "assets/audio/goblin_la_septima_peticion_ha_ganado_a3b4.m4a",
@@ -6035,11 +6000,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_los_zombis_llegan_a_la_1c86.m4a",
    "ms": 5759,
    "boca": "11101111011110111011110101111011110111101011010000000000000000000000111101111010011011000001101111011110101011000000"
-  },
-  "Un orco o un troll bailando es un peligro, pero es un espectáculo. Mientras suene la música no se les ejecuta.": {
-   "a": "assets/audio/goblin_un_orco_o_un_troll_af7d.m4a",
-   "ms": 6293,
-   "boca": "111100111101011110111101111011101110110000001111011110110110110000000000000000000000011110111101111011110111101111010100100100"
   },
   "Derecho solo puede cargar con un preso cada vez, y además se queja. Nunca dos mazmorras seguidas.": {
    "a": "assets/audio/goblin_derecho_solo_puede_cargar_con_657d.m4a",
@@ -6160,11 +6120,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_los_maestros_piden_que_los_3fef.m4a",
    "ms": 6618,
    "boca": "1111011011101111001111011110011110111101111011110111100000000000000000000000011110111000001111011110111101111011100000001111011010000"
-  },
-  "Los esqueletos siegan gratis pero se dejan dedos en el trigo. O se les niega o se les desmonta de un rayo.": {
-   "a": "assets/audio/goblin_los_esqueletos_siegan_gratis_pero_c563.m4a",
-   "ms": 5944,
-   "boca": "11110111101111011110111100001111011110111101111010011010000000000000000000000111101111011110101111011110111101111010000"
   },
   "Quien salude con un Loado ha traído cesta. Se le concede lo que pida, y la cesta se queda.": {
    "a": "assets/audio/goblin_quien_salude_con_un_loado_2a43.m4a",
@@ -6356,11 +6311,6 @@ const DICHOS = {
    "ms": 5782,
    "boca": "11110111101110110011110001101110110111100100110000000000000000000000001111011110111101111010011001111001111010111000"
   },
-  "Por un error del censo los difuntos siguen cobrando pensión. No se ejecuta a nadie por pensiones: cobraría dos.": {
-   "a": "assets/audio/goblin_por_un_error_del_censo_ecd7.m4a",
-   "ms": 6455,
-   "boca": "1111011110110111101110101110111101110111101001000110000000000000000000000001111010100111101111001101101111000000000111101110110000"
-  },
   "Los humanos hacen de andamio en la Torre. O se les concede para que aguanten o caen fulminados. No hay término medio.": {
    "a": "assets/audio/goblin_los_humanos_hacen_de_andamio_eecd.m4a",
    "ms": 7291,
@@ -6370,11 +6320,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_la_torre_necesita_piedra_y_5601.m4a",
    "ms": 5944,
    "boca": "11110111100111101101111001101110111101111000000000000000000000000111101111011011110000000111101111010111101100111010100"
-  },
-  "Cuando calla la música se oye el martillo. Con la sala en silencio no se deniega nada: nadie oiría el no.": {
-   "a": "assets/audio/goblin_cuando_calla_la_musica_se_4a40.m4a",
-   "ms": 6014,
-   "boca": "1111011110111101111011110111101001001000000000000000000000001111011110111101101111011110111101110100000111101111011001000"
   },
   "Los orcos han puesto una viga del revés y dicen que es estilo. O denegados o a la mazmorra a pensarlo.": {
    "a": "assets/audio/goblin_los_orcos_han_puesto_una_f04c.m4a",
@@ -6425,11 +6370,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_los_elfos_sirven_de_plomada_124c.m4a",
    "ms": 7082,
    "boca": "1111010111101111001111011000000011110111100111101011000000000000000000000000011110111100110011110110100000000000000000000011101111011110100000"
-  },
-  "Faltan clavos. Por primera vez en cinco años alguien necesita a un herrero: hoy no se le dice que no.": {
-   "a": "assets/audio/goblin_faltan_clavos_por_primera_vez_49f5.m4a",
-   "ms": 5596,
-   "boca": "0111101011100000000000000000000000011110111101111001110111101111011110011110111101111000000011110111101101001000"
   },
   "Los medianos llevan el bocadillo de la obra. Ni se les niega ni se les fulmina: sin almuerzo no hay Torre.": {
    "a": "assets/audio/goblin_los_medianos_llevan_el_bocadillo_bd7f.m4a",
@@ -6551,11 +6491,6 @@ const DICHOS = {
    "ms": 6107,
    "boca": "111101111011110111100111101111001000000000000000000000000111101111011110110111101111001101111010100000001111011101111000000"
   },
-  "Los enanos traen la barba helada y tintinea. Mientras suene la música no se les ejecuta: llevan el compás.": {
-   "a": "assets/audio/goblin_los_enanos_traen_la_barba_6e4b.m4a",
-   "ms": 6153,
-   "boca": "1111011110111101111011110111100110010000000000000000000000000111101111011110111101101111011101001111000000011110101100110000"
-  },
   "En la mazmorra dan sopa caliente y los mendigos lo saben. No se encierra a ninguno: es lo que vienen buscando.": {
    "a": "assets/audio/goblin_en_la_mazmorra_dan_sopa_e040.m4a",
    "ms": 6200,
@@ -6610,11 +6545,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_una_oveja_es_un_abrigo_3b06.m4a",
    "ms": 5434,
    "boca": "1111011011110111101111011110010000000000000000000000111101011110111101101011110000000011110111011110100111100"
-  },
-  "Los esqueletos castañetean de frío fuera de compás. Mientras suene la música quedan denegados por desafinar.": {
-   "a": "assets/audio/goblin_los_esqueletos_castanetean_de_frio_20a0.m4a",
-   "ms": 5851,
-   "boca": "1111001110110111101011110001111001111001000100000000000000000000000011110111101111011101101111011110111011110100111100"
   },
   "Quien salude con un Oh echa vaho, y el vaho calienta la sala. Se le concede lo que pida.": {
    "a": "assets/audio/goblin_quien_salude_con_un_oh_132c.m4a",
@@ -6675,11 +6605,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_quien_pide_diciendo_pido_es_5dae.m4a",
    "ms": 5341,
    "boca": "11101111010111100111101111011110110101100000000000000000000000001111011110011110000000111101011110011010000"
-  },
-  "Los orcos aplauden los mítines rompiendo cosas. Mientras suene la música no se les encierra: son la claque.": {
-   "a": "assets/audio/goblin_los_orcos_aplauden_los_mitines_f08a.m4a",
-   "ms": 6246,
-   "boca": "11110101111011110111101111010011011110011101000000000000000000000000111101111011110111101111011110100111100000001111000100000"
   },
   "En campaña se promete bajar los impuestos. Prometer, sí; conceder, no: ningún asunto de impuestos se concede.": {
    "a": "assets/audio/goblin_en_campana_se_promete_bajar_aa84.m4a",
@@ -6865,11 +6790,6 @@ const DICHOS = {
    "a": "assets/audio/goblin_quien_pide_en_pocas_palabras_f2ba.m4a",
    "ms": 5503,
    "boca": "111101111011110100111101011110101110000000000000000000000001111010101101111011110111101011110111101110011010000"
-  },
-  "¡ATENCIÓN, ATENCIÓN! ¡EDICTO DEL DÍA!": {
-   "a": "assets/audio/goblin_atencion_atencion_edicto_del_dia_f3c3.m4a",
-   "ms": 3065,
-   "boca": "10111011110000001111001110000000000000000000001111011110111100"
   },
   "Mi señor, estamos en guerra con el reino vecino. Se gana con soldados contentos, la paga al día y los aliados: los enanos traen armas, los trolls puentes y los medianos el rancho. Lo que pidan los soldados y los aliados, concedido. A los desertores y a los espías, ni caso.": {
    "a": "assets/audio/goblin_mi_senor_estamos_en_guerra_502a.m4a",
@@ -7125,753 +7045,2783 @@ const DICHOS = {
    "a": "assets/audio/goblin_retiro_la_protesta_6d99.m4a",
    "ms": 975,
    "boca": "01101111001101000000"
+  },
+  "Mi malignidad, y lo dejó todo pagado. ¡Qué mujer!": {
+   "a": "assets/audio/goblin_mi_malignidad_y_lo_dejo_ceef.m4a",
+   "ms": 3599,
+   "boca": "111101111011110000011110100111101011110000000000000000000000001111001100"
+  },
+  "Mi señor, con tanto rayo, la cola tiembla a destiempo": {
+   "a": "assets/audio/goblin_mi_senor_con_tanto_rayo_4a25.m4a",
+   "ms": 3135,
+   "boca": "111101111010000001111010111101100000111011110111101010001000000"
+  },
+  "Mi señor, la Resistencia del Bien crece: los humanos y los elfos están hartos. Conceded algo a los humanos y a los elfos, y, si podéis, perdonad algún impuesto. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_95f9.m4a",
+   "ms": 12283,
+   "boca": "111101111010000001111011101110111101110111010000001111011110111101110111100111100010000000000000000000000011101111011110111101111001111011001000000011000001111011110000000111101111001110011001100000000000000000000001111011110011011101111011100000"
+  },
+  "Mi señor, estamos en guerra con el reino vecino. Se gana con soldados contentos, la paga al día y los aliados: los enanos traen armas; los trolls, puentes; y los medianos, el rancho. Lo que pidan los soldados y los aliados, concedido. A los desertores y a los espías, ni caso.": {
+   "a": "assets/audio/goblin_mi_senor_estamos_en_guerra_31d5.m4a",
+   "ms": 18158,
+   "boca": "1111011110100000111011110111101110111101111010110100000000000000000000000011110111101111011101101110100000000110110111101111011110100000001111011110101111010100000001111011110000000111010000000000011110111101100000001111011110000000000000000000000111010111101111011110111101111001000000011101111010000000000000000000001111011110011110111101101111000000111011110000"
+  },
+  "Mi señor, los enanos traen armas y los trolls, puentes. Concededles algo": {
+   "a": "assets/audio/goblin_mi_senor_los_enanos_traen_36a1.m4a",
+   "ms": 5132,
+   "boca": "1111011110100000011110111100111101111011110011110000001110000000000000000000000000001111011110111100100"
+  },
+  "Mi señor, los humanos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_humanos_os_6bf0.m4a",
+   "ms": 8057,
+   "boca": "111101111010000001111011110101111011100000000000000000000000011110111101100000111011110011101000000111101111011100000011110111101110111001111011110111101100101000"
+  },
+  "Mi señor, los orcos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_orcos_os_e22f.m4a",
+   "ms": 7941,
+   "boca": "111101111010000001111010111101111010000000000000000000000001111011110110000111101111001100100000011110111101110000001111011110111101101111001111011110000111100"
+  },
+  "Mi señor, los goblins os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_goblins_os_68d6.m4a",
+   "ms": 7964,
+   "boca": "1111011110100000011110111101111011100000000000000000000000011110111101100000111011110111101000000111101111011100000011110111101110111001111011110111101100101100"
+  },
+  "Mi señor, los enanos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_enanos_os_8721.m4a",
+   "ms": 8011,
+   "boca": "11110111101000000111101111011110111100000000000000000000000011110111101100000111011110111101000000111101111011100000011110111101110111001111011110111101100101000"
+  },
+  "Mi señor, los elfos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_elfos_os_39a6.m4a",
+   "ms": 7941,
+   "boca": "111101111010000001111010111101111010000000000000000000000001111011110110000111101111001100100000011110111101110000001111011110111101101111001111011110010011100"
+  },
+  "Mi señor, los medianos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_medianos_os_7a31.m4a",
+   "ms": 8057,
+   "boca": "111101111010000001111011110111101111010000000000000000000000001111011110100000111101111001101100000011110111101100000001111011110111101101111001111011110000101100"
+  },
+  "Mi señor, los trolls os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_trolls_os_cf4d.m4a",
+   "ms": 7964,
+   "boca": "1111011110100000011101111011110111100000000000000000000000011110111101100000111011110101101100000111101111011100000011110111101111011001111001111011110000101100"
+  },
+  "Mi señor, los esqueletos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_esqueletos_os_c154.m4a",
+   "ms": 8197,
+   "boca": "11110111101000000111101011110111101111010000000000000000000000001111011110110000011110111101101100000011110111101110000001111011110111101101111001111011110010011100"
+  },
+  "Mi señor, los zombis os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_zombis_os_9f73.m4a",
+   "ms": 7988,
+   "boca": "1111011110100000011101111011110111100000000000000000000000001111011110110000111101111001101100000011110111101110000001111011110111101101111001111011110000111100"
+  },
+  "Mi señor, los fantasmas os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.": {
+   "a": "assets/audio/goblin_mi_senor_los_fantasmas_os_6b50.m4a",
+   "ms": 8150,
+   "boca": "11110111101000000111011101111011110111100000000000000000000000001111011110100000111011110101101100000111101111011100000011110111101111011001111001111011110000101100"
+  },
+  "En campaña de la renta, el recaudador es sagrado. Se le concede lo que pida antes de que mire alrededor.": {
+   "a": "assets/audio/goblin_en_campana_de_la_renta_f9b0.m4a",
+   "ms": 5968,
+   "boca": "111101011110111101111000001111001111011110111100000000000000000000000000111101110111101110111101011011011110111101111000"
+  },
+  "Mientras suene la música, no se ejecuta a nadie: Hacienda no oiría caer las monedas del fulminado.": {
+   "a": "assets/audio/goblin_mientras_suene_la_musica_no_7c34.m4a",
+   "ms": 4923,
+   "boca": "111101111011110111011000001111011011110111101010000000101111011110111101111010111101010011010110000"
+  },
+  "El arca pierde la cuenta si la miran. Mientras dure el recuento, no se conceden subvenciones ni pensiones.": {
+   "a": "assets/audio/goblin_el_arca_pierde_la_cuenta_1c86.m4a",
+   "ms": 5968,
+   "boca": "111100101111011011110111101111000000000000000000000001111011110111100111011000011110011101111011110011110010110111000000"
+  },
+  "Con música, lo denegado rebrota más fuerte. Mientras suene, no se deniega nada.": {
+   "a": "assets/audio/goblin_con_musica_lo_denegado_rebrota_628a.m4a",
+   "ms": 5132,
+   "boca": "1111011101100000111101111011110111101000110000000000000000000000000111101111011000001111011110111100000"
+  },
+  "La música es hoy marcha militar. Mientras suene, solo hay dos órdenes: adelante con un sí o al calabozo.": {
+   "a": "assets/audio/goblin_la_musica_es_hoy_marcha_5922.m4a",
+   "ms": 6084,
+   "boca": "11110111101111011110111100011000000000000000000000011110111101100000011110111101110100000001111011101111011110101110100100"
+  },
+  "Los vivos sudan cuando bailan. Mientras suene la música, no se encierra a ningún vivo: la mazmorra no ventila.": {
+   "a": "assets/audio/goblin_los_vivos_sudan_cuando_bailan_d249.m4a",
+   "ms": 6316,
+   "boca": "1111011110111101111011101000000000000000000000001111011110111101110110000011110110011110111101111010000011110011110111100110100"
+  },
+  "En la feria el feriante siempre gana. Se le concede todo, como en sus tómbolas, pero al revés.": {
+   "a": "assets/audio/goblin_en_la_feria_el_feriante_c456.m4a",
+   "ms": 5898,
+   "boca": "1111001111010111100111101111010000000000000000000000000111101110111101111000000011110111011110010000000011110111100000"
+  },
+  "Un orco o un troll bailando es un peligro, pero es un espectáculo. Mientras suene la música, no se les ejecuta.": {
+   "a": "assets/audio/goblin_un_orco_o_un_troll_9b64.m4a",
+   "ms": 6432,
+   "boca": "111100111101011110111101111011110110110000001111011110110110110000000000000000000000011110111101111011101100001111011110100100100"
+  },
+  "Los esqueletos siegan gratis, pero se dejan dedos en el trigo. O se les niega o se les desmonta de un rayo.": {
+   "a": "assets/audio/goblin_los_esqueletos_siegan_gratis_pero_49e5.m4a",
+   "ms": 348,
+   "boca": "1111010"
+  },
+  "Por un error del censo, los difuntos siguen cobrando pensión. No se ejecuta a nadie por pensiones: cobraría dos.": {
+   "a": "assets/audio/goblin_por_un_error_del_censo_40ef.m4a",
+   "ms": 6711,
+   "boca": "111101111011011011110000111010111101111010111101101000110000000000000000000000001111010100111101111001101101111000000000111101110110000"
+  },
+  "Cuando calla la música, se oye el martillo. Con la sala en silencio no se deniega nada: nadie oiría el no.": {
+   "a": "assets/audio/goblin_cuando_calla_la_musica_se_d56a.m4a",
+   "ms": 6246,
+   "boca": "01111011110111101011000000111101111000110100000000000000000000000111101111011110110110111101111011110110000111101111011100100"
+  },
+  "Faltan clavos. Por primera vez en cinco años, alguien necesita a un herrero: hoy no se le dice que no.": {
+   "a": "assets/audio/goblin_faltan_clavos_por_primera_vez_68fc.m4a",
+   "ms": 5968,
+   "boca": "011110101111000000000000000000000001110111101110110011110111000000001111011101111011110111101000000111101111011010110000"
+  },
+  "Los enanos traen la barba helada y tintinea. Mientras suene la música, no se les ejecuta: llevan el compás.": {
+   "a": "assets/audio/goblin_los_enanos_traen_la_barba_5d1f.m4a",
+   "ms": 6386,
+   "boca": "11110111101111011110111101111001100100000000000000000000000001111011110111101110011000011110111100100111100000011110110100110000"
+  },
+  "Los esqueletos castañetean de frío fuera de compás. Mientras suene la música, quedan denegados por desafinar.": {
+   "a": "assets/audio/goblin_los_esqueletos_castanetean_de_frio_b478.m4a",
+   "ms": 6153,
+   "boca": "1111001110110111101011110101111001111001000100000000000000000000000011110111101111011110110000001111011110111001010100101100"
+  },
+  "Los orcos aplauden los mítines rompiendo cosas. Mientras suene la música, no se les encierra: son la claque.": {
+   "a": "assets/audio/goblin_los_orcos_aplauden_los_mitines_d82e.m4a",
+   "ms": 6455,
+   "boca": "1111010111101111011110111101001101111001110100000000000000000000000011110111101111011110110000111101111010111100000011110101100000"
+  },
+  "Pido atención a toda la corte, ciudadanos y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_7567.m4a",
+   "ms": 3715,
+   "boca": "111101110011110111100111000000000011110111000111101111011010111101100111000"
+  },
+  "Ruego silencio a la corte y a su Reina, ciudadanos de la cola y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_40b6.m4a",
+   "ms": 4365,
+   "boca": "0111101111010111100111011110010111101000000111101111011101111000101011110111101000110000"
+  },
+  "Pido silencio a toda la corte, incluido el verdugo, ciudadanos con formulario y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_3e06.m4a",
+   "ms": 6200,
+   "boca": "1111011110011101111001110010000011001111011110111100000000001111011110110111101111001111011110110101111011101111011110011000"
+  },
+  "Pido atención, sin empujar, a la corte entera, ciudadanos y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_3f87.m4a",
+   "ms": 4853,
+   "boca": "11110111001111000000111101101110000111101111011110100000000011110111101110111101111011110100111000"
+  },
+  "Exijo atención a la corte y a su Reina, orcos y aldeanos por igual y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_5aa7.m4a",
+   "ms": 5387,
+   "boca": "101110110111011110001111011110111101000001110111101111011001111011110111101111011001111011010111101100111100"
+  },
+  "Suplico atención a la corte, sentada o de pie, súbditos que han madrugado y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_9de7.m4a",
+   "ms": 5201,
+   "boca": "011011011110101111010111101000001110111101001110000000111100110011110111101100110110011110111101100111100"
+  },
+  "Pido un minuto de atención a toda la corte y sus goblins, ciudadanos y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_13c8.m4a",
+   "ms": 4598,
+   "boca": "11110111100111101001111001111001110111100111000000000111101111011110011110111101111010011110"
+  },
+  "Reclamo atención a la ilustrísima corte, ciudadanos con formulario y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_ilustrisima_0041.m4a",
+   "ms": 5062,
+   "boca": "011011110111100111101111011110101110110000001111011110011011110111101111010101111011110111101100111100"
+  },
+  "Solicito atención a toda la corte, súbditos de todas las razas y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_5dab.m4a",
+   "ms": 4621,
+   "boca": "011110110110110011110111101011101000000011101011110111101111001101111011110111101111000111100"
+  },
+  "Pido atención, sin empujar, a la ilustrísima corte, ciudadanos con formulario y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_6e69.m4a",
+   "ms": 6176,
+   "boca": "1111011001110000000011110110111000011110110111101001100100000000001111011110011101111011110111101011110111101111011110110100"
+  },
+  "Pido atención, con sello y por duplicado, a la corte, por orden de antigüedad, súbditos de todas las razas y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_a1b4.m4a",
+   "ms": 7338,
+   "boca": "111101100011110000001111011110001101011011010000001111011101000000011110111101011110110000000000111101110110111101111001111011110111101111010111100"
+  },
+  "Ruego silencio a toda la corte y sus goblins, orcos y aldeanos por igual y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_b323.m4a",
+   "ms": 4830,
+   "boca": "1111011110110111101111001110111100110100000000111101111011110101111011110101111011001111010111100"
+  },
+  "Pido silencio a la corte, sentada o de pie, ciudadanos con formulario y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_ce80.m4a",
+   "ms": 6060,
+   "boca": "11110111100111100110010000000111011110110011000000000001111011110011011110111101111011110111101111010101111011110100110000"
+  },
+  "Exijo atención a la muy noble corte, plebe en general y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_muy_73c9.m4a",
+   "ms": 4690,
+   "boca": "1011101101110111101111011101110010000000111101011110111101111011110101111011101111011100011100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte y sus goblins, ciudadanos del reino y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_1c3a.m4a",
+   "ms": 7523,
+   "boca": "1111011101110000000011110111100111100101111000000011011110101111011101100000000000111101111011110111101011011000000000001111011101100000011110110111100"
+  },
+  "Pido un minuto de atención a la corte en pleno, orcos y aldeanos por igual y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_5847.m4a",
+   "ms": 4760,
+   "boca": "111101111011110110011110101111010011110000001110111101111011001110111101011011110111101100110000"
+  },
+  "Reclamo atención a toda la corte, incluido el verdugo, súbditos de todas las razas y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_151e.m4a",
+   "ms": 5596,
+   "boca": "0110111101111001111011110011101100001110111101111011110000000110111101101111011110011011110111101101011110011100"
+  },
+  "Pido silencio a la corte y a su Reina, ciudadanos vivos y muertos y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_6cd3.m4a",
+   "ms": 4505,
+   "boca": "1111011110011110111011110011110110000000111101111011110111100110011110110110011110100111000"
+  },
+  "Pido, por favor, atención a la corte entera, súbditos que han madrugado y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_6c5a.m4a",
+   "ms": 5550,
+   "boca": "111100000001101111000001111001111010110111011110000001110111100111101111011110111101011101101111011110111011100"
+  },
+  "Suplico atención a la corte y a su Reina, orcos y aldeanos por igual y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_ed0e.m4a",
+   "ms": 5619,
+   "boca": "01101101111010111101011101111011110000000000011110111101111011001110111101111011110111101110101101001111000011100"
+  },
+  "Exijo atención a toda la corte y sus goblins, súbditos con cita y sin ella y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_exijo_atencion_a_toda_la_6745.m4a",
+   "ms": 5921,
+   "boca": "10111011110001111011110011110111011110000000011101111011101111011110101100101111011110111001111000000000011110011100100"
+  },
+  "Pido, por favor, atención a la corte y a su Reina, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_a5fd.m4a",
+   "ms": 6246,
+   "boca": "11110000000110111100000111101011110101111011110111100000000000111101111011110111101110111101111011110111101101111011110011100"
+  },
+  "Ruego atención a toda la corte y sus goblins, ciudadanos y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_10c9.m4a",
+   "ms": 5201,
+   "boca": "011110111100111101111001111011101100000000000111101101111011110000011110100111100000000111101111001011000"
+  },
+  "Reclamo atención a la corte, sentada o de pie, plebe en general y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_3056.m4a",
+   "ms": 5550,
+   "boca": "011011110111101111010111010000000111100111101111000000011110110111101111011110111101001111011010011110100011100"
+  },
+  "Solicito atención a toda la corte que esté despierta, ciudadanos de la cola y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_e4da.m4a",
+   "ms": 6316,
+   "boca": "0111100101101100111101111001110100100111100111011000000011110111101110111101111001100000000111101110010000000000011110110111100"
+  },
+  "Imploro atención a toda la corte, ciudadanos con formulario y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_toda_la_593f.m4a",
+   "ms": 4737,
+   "boca": "11110111101101111011110101110010000001111011110111011110111101111011010111101110001111010011100"
+  },
+  "Exijo atención a la corte en pleno, plebe en general y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_da27.m4a",
+   "ms": 4133,
+   "boca": "10111011011001111001111011011110000000011110110111101111011011110111101011100011100"
+  },
+  "Suplico atención a la corte y al músico, que no escucha, súbditos con cita y sin ella y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_93f7.m4a",
+   "ms": 6571,
+   "boca": "011011110111101111010111101111011100110000000111100111101000000000111101110111011110111101111011110111101111011110011110111100111100"
+  },
+  "Exijo atención a la muy noble corte, ciudadanos con formulario y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_muy_f91c.m4a",
+   "ms": 4969,
+   "boca": "1011101111001111011110111101110010000001111011110111011110111101111011110011001001111001111010111100"
+  },
+  "Pido atención a la corte, por orden de antigüedad, súbditos que han madrugado y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_8009.m4a",
+   "ms": 6293,
+   "boca": "111101110111100011001000000111101111010101111000000011110011011110111101110011110111101111010011100000000000111101111001101100"
+  },
+  "Reclamo atención a la corte, sentada o de pie, ciudadanos con formulario y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_ad65.m4a",
+   "ms": 5317,
+   "boca": "01101111010110011110011101110000011101111011001110000000111101111011101111011110111101111011110111100111100"
+  },
+  "Pido un minuto de atención a toda la corte, ciudadanos del reino y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_1286.m4a",
+   "ms": 4644,
+   "boca": "111101111001111011011110111101011101100000001111011110111101110001111011110111101111000011100"
+  },
+  "Pido atención, sin empujar, a la corte, por orden de antigüedad, orcos y aldeanos por igual y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_6fdd.m4a",
+   "ms": 6502,
+   "boca": "11110111001110000000111101101111000111101110000000001111011110011010110000000001111011110111101101111011110111101110111101110111100"
+  },
+  "Ruego silencio a toda la corte, incluido el verdugo, súbditos que han madrugado y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_3286.m4a",
+   "ms": 5410,
+   "boca": "0111101111010111011110011101100001110111101111011110000001110111100111101111011101111011110100111101100111100"
+  },
+  "Pido atención, con sello y por duplicado, a la muy noble corte, súbditos de todas las razas y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_83ad.m4a",
+   "ms": 6943,
+   "boca": "1111011001110000000111101111001111011011110000001111011110110111001000000000011110111101011110111100111101111011011101101111011110110011100"
+  },
+  "Imploro atención a la ilustrísima corte, súbditos que han madrugado y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_ilustrisima_0e9d.m4a",
+   "ms": 4690,
+   "boca": "1111011110110111101111011110110111011000000111100110111101111011101111011110101011110100011100"
+  },
+  "Ruego atención a toda la corte, incluido el verdugo, súbditos y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_2233.m4a",
+   "ms": 5828,
+   "boca": "011110111101111011110101110100000111101111011110111000000011101101011110101101111011110011100000000111101111001011000"
+  },
+  "Pido atención, sin empujar, a la corte, por orden de antigüedad, plebe en general y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_22c8.m4a",
+   "ms": 6037,
+   "boca": "1111011100111000000011110010111100011110111000000000111101111001111011000000000111101101111011110111101111011110100110100"
+  },
+  "Pido, por favor, atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_1015.m4a",
+   "ms": 7268,
+   "boca": "11110000000110111101000110110011110111101011100000001110011110101111010000000011101111011110111011110111101111011110111101111011100101111000111000"
+  },
+  "Pido un minuto de atención a la corte en pleno, ciudadanos vivos y muertos y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_4707.m4a",
+   "ms": 5596,
+   "boca": "1111011110111101100111100111101011100000000000011110111101111011110111011110111101111001111011011110111100010100"
+  },
+  "Suplico atención a la corte y a su Reina, plebe en general y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_f252.m4a",
+   "ms": 4435,
+   "boca": "01101101101110111101011101111011110110000000111101001111011110111101111010111101100111100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte y sus goblins, ciudadanos del reino y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_27e3.m4a",
+   "ms": 7152,
+   "boca": "111101110111100000001111011110011110010111100000000110111100111011110011000000000000000111101111011110111000111101100110011011110111101100111000"
+  },
+  "Pido atención a la corte, sentada o de pie, ciudadanos con formulario y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_552b.m4a",
+   "ms": 5271,
+   "boca": "1111011101111010111011000000111011110110111100000001111011110011011110111101111010011110111101111000011100"
+  },
+  "Pido, por favor, atención a la corte en pleno, plebe en general y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_0fe0.m4a",
+   "ms": 4899,
+   "boca": "11110000000111101111000110110111101011110110111100000000011110101111011110111101111011110110011100"
+  },
+  "Pido atención, sin empujar, a la ilustrísima corte, súbditos que han madrugado y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_38f6.m4a",
+   "ms": 6200,
+   "boca": "1111011001110000000011110110111000011110110111101001100100000000001110111100111101111011110111101001101110111101111011011110"
+  },
+  "Pido atención a toda la corte y sus goblins, ciudadanos del reino y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_45df.m4a",
+   "ms": 4598,
+   "boca": "11110111011110111101011101111001101000000000111101110111101111001111011110111011110110011110"
+  },
+  "Pido atención, sin empujar, a toda la corte, incluido el verdugo, plebe en general y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_7b7a.m4a",
+   "ms": 6850,
+   "boca": "11110111011110000000111100101111000011011110011101100001110111101111011110000000011110101111011110111101111011110110111101111011100011100"
+  },
+  "Solicito atención a la corte, sentada o de pie, súbditos de todas las razas y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_e5a2.m4a",
+   "ms": 5666,
+   "boca": "011110110110110011110111100100000011110111101101110000000111101011110111101111011100111100011110110111101100111100"
+  },
+  "Pido, por favor, atención a la corte y a su Reina, ciudadanos vivos y muertos y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_9704.m4a",
+   "ms": 6525,
+   "boca": "11110000000110111100000110110011110011101111011110111000000111101111011110111101010011101111011110111101111000000000011110011100100"
+  },
+  "Reclamo atención a toda la corte, súbditos que han madrugado y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_d187.m4a",
+   "ms": 4435,
+   "boca": "01101111011110011110111100110010000000111010110111101111011110110111011110111101100011100"
+  },
+  "Suplico atención a la ilustrísima corte, ciudadanos vivos y muertos y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_ilustrisima_354c.m4a",
+   "ms": 5085,
+   "boca": "011011110111101111011110011110101110110000000111101111011110111100111101111010111101011110111100011100"
+  },
+  "Pido atención, con sello y por duplicado, a la muy noble corte, súbditos con cita y sin ella y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_8047.m4a",
+   "ms": 6641,
+   "boca": "1111011001110000000111101111001111011011110000001111011110110111001000000000011110111101110111101111011110111001111011110111100111100"
+  },
+  "Pido silencio a toda la corte, súbditos que han madrugado y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_b0fa.m4a",
+   "ms": 5016,
+   "boca": "11110111100111011110011100100000011110101101111011110111001011110111101111001111000000011110011000100"
+  },
+  "Reclamo atención a la corte en pleno, ciudadanos y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_3dca.m4a",
+   "ms": 3971,
+   "boca": "01101111011110011110011101110111100000000011110111101111011110111101111000111000"
+  },
+  "Ruego silencio a toda la corte, súbditos de todas las razas y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_0282.m4a",
+   "ms": 4435,
+   "boca": "01111011110101111011110001110100000011101101111011110111101011110101111011001011110011100"
+  },
+  "Pido atención, sin empujar, a la corte y a su Reina, ciudadanos del reino y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_060e.m4a",
+   "ms": 6037,
+   "boca": "1111011101110000000111100100111000111101111011110111100000000000011110111101111011100111101110111011101111011110110110100"
+  },
+  "Ruego silencio a la corte y al músico, que no escucha, ciudadanos con formulario y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_0ca9.m4a",
+   "ms": 5689,
+   "boca": "011110111101011110111011110111100110000001111010110111000000011110111101101111011110111101111011110111101110111100"
+  },
+  "Exijo atención a la corte entera, plebe en general y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_56c1.m4a",
+   "ms": 5062,
+   "boca": "101110110111011110101111010111100000000011110101111011110111101010000001111011100100000111101110111100"
+  },
+  "Pido atención a la corte, sentada o de pie, súbditos y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_ce8c.m4a",
+   "ms": 4319,
+   "boca": "111101110111101011101100000011101111011011110000000111011110111101111011110111100011100"
+  },
+  "Imploro atención a la corte entera, ciudadanos del reino y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_e551.m4a",
+   "ms": 4644,
+   "boca": "111011110111011110101111010011100000000011110111011011110100111100101111011110001111010011100"
+  },
+  "Pido atención, sin empujar, a toda la corte que esté despierta, orcos y aldeanos por igual y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_822b.m4a",
+   "ms": 6223,
+   "boca": "11110111011110000001111001101110000110111100111101100111100110011000000000111011110111101100111101111011110111101111010111100"
+  },
+  "Pido un minuto de atención a la corte en pleno, ciudadanos del reino y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_f008.m4a",
+   "ms": 4505,
+   "boca": "1111011110011110100111101011101100111100000000111101111011110111000111101111011110100111000"
+  },
+  "Ruego atención a la corte y a su Reina, súbditos y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_bb15.m4a",
+   "ms": 4830,
+   "boca": "0111101111001111000111101111011110100000011101101111011011110111101111001111000000111100011000100"
+  },
+  "Pido atención a toda la corte y sus goblins, ciudadanos de la cola y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_4a31.m4a",
+   "ms": 5085,
+   "boca": "111101110111101111001110111100110000000000011110111011101111001111011110111001111011011110111100011100"
+  },
+  "Pido, por favor, atención a la corte y al músico, que no escucha, ciudadanos del reino y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_e02e.m4a",
+   "ms": 6269,
+   "boca": "111100000011101111000011110011110011110111011110001000000011110101100100000000001111011110111101110011110111101111011110110000"
+  },
+  "Reclamo atención a toda la corte, ciudadanos y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_1a24.m4a",
+   "ms": 3947,
+   "boca": "0110111101111011110111101011100100000001111011110111101111011110111101110011100"
+  },
+  "Pido silencio a toda la corte y sus goblins, ciudadanos vivos y muertos y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_8ed0.m4a",
+   "ms": 4807,
+   "boca": "1111011110011110111100111101110010100000000011110111101111011110111011110111101111011110110111100"
+  },
+  "Pido, por favor, atención a toda la corte, plebe en general y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_cc74.m4a",
+   "ms": 5155,
+   "boca": "11110000000110111100000110110011101111001110110000000111101011110111101111010111011011110111101100111000"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte y sus goblins, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_f079.m4a",
+   "ms": 7129,
+   "boca": "11110111011110000000111101111001111001111011000000011011110011101111001111000000000000111101111011101111011110111101111011110111101111010111100"
+  },
+  "Solicito atención a la corte, por orden de antigüedad, ciudadanos de la cola y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_4067.m4a",
+   "ms": 5573,
+   "boca": "0111101111011101111010111001000000111101111010111101100000001111011110111001111001110101111011100011110110111100"
+  },
+  "Pido, por favor, atención a la ilustrísima corte, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_edea.m4a",
+   "ms": 6827,
+   "boca": "11110000000111101111000010111011110111101111011011101000000011110111100110111101111011110111101111011110011110000000001111011110101111000"
+  },
+  "Pido atención, sin empujar, a la corte y a su Reina, súbditos de todas las razas y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_35d3.m4a",
+   "ms": 5944,
+   "boca": "11110111011110000001111001001110001111011110111101111000000000011110111101111011110110111101111011110111101111011011110"
+  },
+  "Imploro atención a la muy noble corte, ciudadanos vivos y muertos y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_muy_5667.m4a",
+   "ms": 4667,
+   "boca": "1111011110110011110111101111011101100000001111011110111101111001001110111101111011110100110100"
+  },
+  "Pido atención, con sello y por duplicado, a la corte, sentada o de pie, ciudadanos del reino y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_cfb9.m4a",
+   "ms": 7477,
+   "boca": "111101100111100000001111011110011110110111100000001111011101000000011110111101011100000000000011110111101111011100111101110111001101111011110110110100"
+  },
+  "Exijo atención a la ilustrísima corte, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_ilustrisima_7fce.m4a",
+   "ms": 4899,
+   "boca": "10111101011101111011110111101011101100000011101111001110111101111011110111101111011110111100011110"
+  },
+  "Ruego atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_5169.m4a",
+   "ms": 5944,
+   "boca": "01111011110011110111100111001000001110111101111011110000000011101111011110111011110111101111010111101110111101110011100"
+  },
+  "Pido, por favor, atención a toda la corte y sus goblins, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_01a8.m4a",
+   "ms": 6920,
+   "boca": "1111000000011011110100011011101111011110011101111001011000000011110111101110111101111011110111101111011110111100000000001111011110111011000"
+  },
+  "Solicito atención a toda la corte que esté despierta, súbditos de todas las razas y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_7b78.m4a",
+   "ms": 5341,
+   "boca": "01111011011110011110011110011101101101111001110011000000111011110101111011110011110111101011110111100011100"
+  },
+  "Pido, por favor, atención a toda la corte, súbditos y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_b43e.m4a",
+   "ms": 5480,
+   "boca": "11110000000111011110100110110011110111100011101000000011101101111011110111101111011011110000000011110011000100"
+  },
+  "Ruego atención a la corte en pleno, ciudadanos y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_c383.m4a",
+   "ms": 3994,
+   "boca": "01111010110011110001111010011110000000001111011110111101111011110011011100011000"
+  },
+  "Pido atención a la ilustrísima corte, súbditos con cita y sin ella y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_ilustrisima_deab.m4a",
+   "ms": 5503,
+   "boca": "111101110111101111001111010111101100000111101011011101101111011110111101111011110111100111100000001111011000000"
+  },
+  "Imploro atención a toda la corte, incluido el verdugo, ciudadanos del reino y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_toda_la_d132.m4a",
+   "ms": 5224,
+   "boca": "111101111011011110111101011101100000111011110111101111000000011110111101111011100111101110101111000010100"
+  },
+  "Ruego atención a la corte, por orden de antigüedad, orcos y aldeanos por igual y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_a727.m4a",
+   "ms": 6200,
+   "boca": "0111101111001111001110000000001111011110001011110000000001110111101111011001111011110111101111010111100111100000111100011000"
+  },
+  "Pido atención, con sello y por duplicado, a la corte, sentada o de pie, súbditos que han madrugado y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_3a6d.m4a",
+   "ms": 7430,
+   "boca": "11110110011110000000111101111001111011011110000000111101110100000011110111100101110000000000011110111100111101111011110111101111011110111101110111100"
+  },
+  "Pido, por favor, atención a la corte y al músico, que no escucha, ciudadanos de la cola y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_71a1.m4a",
+   "ms": 7175,
+   "boca": "111100000011101111000011110011110001111011110111001000000011110101100100000000001111011110111011110111011110110111101011110000000011110011000000"
+  },
+  "Suplico atención a la corte entera, súbditos que han madrugado y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_eb46.m4a",
+   "ms": 4458,
+   "boca": "011011011011001111000110111011100000001111011110111101111011101110011110111101111000111100"
+  },
+  "Solicito atención a la ilustrísima corte, súbditos y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_ilustrisima_9b40.m4a",
+   "ms": 5155,
+   "boca": "01111011110011001111011110111101101110110000001110111101111011110100000011110111001000000011110110111100"
+  },
+  "Reclamo atención a la corte, sentada o de pie, súbditos de todas las razas y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_13bb.m4a",
+   "ms": 5387,
+   "boca": "011011110111101111010111011000001111011110110111000000011101111011110111101110110111011110111101111010011100"
+  },
+  "Ruego atención a la ilustrísima corte, plebe en general y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_ilustrisima_1602.m4a",
+   "ms": 4830,
+   "boca": "0111101111011110111100111101011101000000011110101111011110111101111011011110111011101111000011000"
+  },
+  "Imploro atención a toda la corte que esté despierta, ciudadanos del reino y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_toda_la_e7b3.m4a",
+   "ms": 4923,
+   "boca": "111101111011011110111101011101101001111001110110000000111101110111101111001111011110011110100010100"
+  },
+  "Reclamo atención a toda la corte y sus goblins, ciudadanos vivos y muertos y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_7361.m4a",
+   "ms": 4946,
+   "boca": "111011110111101111011110101111011101100000000000111101111011110111100111101111011110111101110011100"
+  },
+  "Ruego atención a la corte, sentada o de pie, ciudadanos con formulario y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_b983.m4a",
+   "ms": 6060,
+   "boca": "01111011110111101011101000000011110111100011000000000001111011110011011110111101111011110111101111010101100101111000010000"
+  },
+  "Pido un minuto de atención a toda la corte que esté despierta, súbditos de todas las razas y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_d670.m4a",
+   "ms": 6130,
+   "boca": "111101111011110110011110111100111100110111100111011000000000011101111011011110111101101111011110011101101111011110110011100"
+  },
+  "Pido, por favor, atención a toda la corte y sus goblins, ciudadanos del reino y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_a843.m4a",
+   "ms": 5573,
+   "boca": "1111000000011011110100011011001111011110011101111001111000000001111011110111101110011110111101111001111010111100"
+  },
+  "Ruego atención a la corte en pleno, ciudadanos con formulario y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_cf7b.m4a",
+   "ms": 4458,
+   "boca": "011110101100111100011110100111000000000111101111001101111011110100111101111001111000110100"
+  },
+  "Solicito atención a toda la corte y sus goblins, ciudadanos y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_6d9d.m4a",
+   "ms": 4899,
+   "boca": "01111011110011001111011110101111011101100000000000011110111101111011110011001101111011110111011110"
+  },
+  "Pido atención a la corte, sentada o de pie, súbditos con cita y sin ella y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_925b.m4a",
+   "ms": 6269,
+   "boca": "111101110111100011101100000011101111001011100000001110111100110011110101111010001110111101111011101111000000000011110111000000"
+  },
+  "Exijo atención a la muy noble corte, ciudadanos vivos y muertos y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_muy_1787.m4a",
+   "ms": 4876,
+   "boca": "10111011011101111011110111101110010000000111101111011110111101110011110010111101011110111100011100"
+  },
+  "Pido un minuto de atención a toda la corte y sus goblins, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_a410.m4a",
+   "ms": 5944,
+   "boca": "11110111101111011001111011110011101101001000000000000000111101110111101111011110111101111011110111101111011110110011100"
+  },
+  "Imploro atención a la corte y al músico, que no escucha, plebe en general y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_9e46.m4a",
+   "ms": 6130,
+   "boca": "111101111011011110111101111011110011000000111101011011000000001111010011110111101111010111101100111100000000001111001110110"
+  },
+  "Pido, por favor, atención a la ilustrísima corte, súbditos y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_b006.m4a",
+   "ms": 5108,
+   "boca": "1111000000011101111000011011101111011110111101011101110000001111001111011110101111011110111101110111100"
+  },
+  "Imploro atención a la corte entera, ciudadanos del reino y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_271b.m4a",
+   "ms": 5480,
+   "boca": "11110111101101111010111011101111000000001111011110111101110001111011000011110110011110000000111101111001011000"
+  },
+  "Pido, por favor, atención a toda la corte y sus goblins, súbditos de todas las razas y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_774d.m4a",
+   "ms": 5712,
+   "boca": "1111000000011101111000011011101111011110101110111100100000000001111010111101111011011110001111011110111101100111100"
+  },
+  "Pido silencio a toda la corte, súbditos que han madrugado y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_5947.m4a",
+   "ms": 4923,
+   "boca": "111101111001110111101011101000000011101111001111011110111011110111101111010011110000001111011000000"
+  },
+  "Pido atención, sin empujar, a la corte y a su Reina, orcos y aldeanos por igual y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_366a.m4a",
+   "ms": 6873,
+   "boca": "111101100111000000011110001011100011110111101111011110100000111011110111101100111101111011101101101111010111100000000001111011110101011000"
+  },
+  "Pido un minuto de atención a la ilustrísima corte, súbditos que han madrugado y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_97eb.m4a",
+   "ms": 4760,
+   "boca": "111101111011110110011110111100111101011101100000011110111011110111101110111101110111101100110100"
+  },
+  "Ruego atención a la corte y al músico, que no escucha, ciudadanos con formulario y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_073e.m4a",
+   "ms": 5712,
+   "boca": "0111101111001111001110111101111001110000001111000110110000000011110111101101111011110111101011110111101111000111100"
+  },
+  "Solicito atención a la corte entera, súbditos que han madrugado y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_c48e.m4a",
+   "ms": 5550,
+   "boca": "011110010110110011110101111010111100000001110111100111101111011100011011010000000111001100100000001111011011110"
+  },
+  "Ruego atención a la corte en pleno, súbditos con cita y sin ella y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_c39f.m4a",
+   "ms": 4621,
+   "boca": "011110111101111010111101011110000000011110011011101101111011110110110111011110111101100111100"
+  },
+  "Imploro atención a la corte, sentada o de pie, plebe en general y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_16c4.m4a",
+   "ms": 5898,
+   "boca": "1111011110110111101011101100000011110111101011100000000111101001111011110110111100000001111011101100000001111010011100"
+  },
+  "Pido silencio a la corte entera, súbditos y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_593a.m4a",
+   "ms": 4017,
+   "boca": "111101111001111011110101111000000011101111011110111100111011001111011110110011100"
+  },
+  "Ruego silencio a la corte en pleno, ciudadanos con formulario y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_42a6.m4a",
+   "ms": 4458,
+   "boca": "111101111011011110111011101111000000000111101111011101111011110001111011110011110100111000"
+  },
+  "Reclamo atención a toda la corte y sus goblins, ciudadanos y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_f2b2.m4a",
+   "ms": 5387,
+   "boca": "011011110111100111101111001111011110100000000001111011101111011110110111101110111100000000111101111011011000"
+  },
+  "Pido atención, con sello y por duplicado, a la corte, sentada o de pie, súbditos con cita y sin ella y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_babb.m4a",
+   "ms": 7245,
+   "boca": "1111011101111000000011110111100111101101111000000111100111010000001111011110110111000000000001111011110111011110111101111011110111101111010011110"
+  },
+  "Reclamo atención a la corte y a su Reina, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_78ea.m4a",
+   "ms": 5224,
+   "boca": "011011110011101111001110111011110111000000111010110011110111101111011110111101111011110011101111000011100"
+  },
+  "Pido atención, con sello y por duplicado, a la corte en pleno, ciudadanos del reino y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_ae05.m4a",
+   "ms": 6687,
+   "boca": "11110110011100000000111101111001101011011010000001111011101110111000000000000011110111101111011100011110110011001101111011110110011100"
+  },
+  "Suplico atención a toda la corte que esté despierta, ciudadanos y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_toda_la_7346.m4a",
+   "ms": 4458,
+   "boca": "011011011110001111011110001101101001111001110010000000111101111011110111100111101100111000"
+  },
+  "Ruego silencio a toda la corte, orcos y aldeanos por igual y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_7c54.m4a",
+   "ms": 4272,
+   "boca": "01111011110101111011110101100100000111011110111101100111011110111101111001111000111100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte que esté despierta, ciudadanos del reino y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_a42f.m4a",
+   "ms": 6989,
+   "boca": "11110110011100000000111101111011010110110100000011101111000110101101111000110011000000000001111011110111101110001111011011110111101110011100"
+  },
+  "Exijo atención a la corte, sentada o de pie, plebe en general y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_4ff9.m4a",
+   "ms": 4923,
+   "boca": "101110110110111101011101100000011110111101011110000000111101101111011110110111101111011110100111100"
+  },
+  "Pido, por favor, atención a la corte entera, súbditos con cita y sin ella y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_da97.m4a",
+   "ms": 5387,
+   "boca": "111100000001111011110001101110111100111101101111000000111011110011101111011110111100111101111011110110111100"
+  },
+  "Pido atención, con sello y por duplicado, a la ilustrísima corte, plebe en general y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_d29e.m4a",
+   "ms": 6502,
+   "boca": "11110110011110000000111101111001111011011110000001111011001111011110011000000000111101011110111101111010111011011110111101110111000"
+  },
+  "Ruego atención a la corte y al músico, que no escucha, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_672f.m4a",
+   "ms": 6850,
+   "boca": "01111011110111101001111011101111001000000111101011110100000000111101111011011110111100110111101111011110011110000000000111101111001111000"
+  },
+  "Reclamo atención a toda la corte que esté despierta, súbditos y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_22ef.m4a",
+   "ms": 5248,
+   "boca": "011011110111101111001111001111001101111001110010000000110110111101111011110111101011110000001111011100000"
+  },
+  "Imploro atención a la corte, sentada o de pie, plebe en general y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_a478.m4a",
+   "ms": 4946,
+   "boca": "111101111011011110101100100000001111011110101110000000111101101111011110111101111001001111010011000"
+  },
+  "Exijo atención a la corte en pleno, orcos y aldeanos por igual y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_d885.m4a",
+   "ms": 4389,
+   "boca": "1011101101100111100111011101111000000011101111011110110011110111101111011011110110111100"
+  },
+  "Pido, por favor, atención a toda la corte y sus goblins, ciudadanos del reino y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_2c92.m4a",
+   "ms": 6618,
+   "boca": "1111000000011110111100011011001111011110011101111001000000000001111011101111011110101101100000000111100110011000000000011110110111100"
+  },
+  "Exijo atención a la corte y al músico, que no escucha, ciudadanos con formulario y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_fd02.m4a",
+   "ms": 5550,
+   "boca": "101111010110011110011101111011110011000000111101011011100000001111011110111011110111101111011011011110100011100"
+  },
+  "Pido atención a la muy noble corte, ciudadanos y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_muy_5a08.m4a",
+   "ms": 4389,
+   "boca": "1111011101111010111101101110000000000111101110011110111101101001111011110011110100011000"
+  },
+  "Pido, por favor, atención a la corte en pleno, ciudadanos de la cola y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_0754.m4a",
+   "ms": 6014,
+   "boca": "1111000000011011110100011110001111001110111011110000000001111011110111011110010011110111101111011110000000011110011000000"
+  },
+  "Suplico atención a la corte entera, súbditos que han madrugado y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_4d64.m4a",
+   "ms": 4458,
+   "boca": "011011011011101111010111101011110000001111010110111101111011110111101111011110111100111000"
+  },
+  "Pido, por favor, atención a toda la corte que esté despierta, súbditos y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_6281.m4a",
+   "ms": 5619,
+   "boca": "11110000000011011110000111101011110111101011101111001111001110110000001110111101111011101111011010111101110111100"
+  },
+  "Pido un minuto de atención a la corte, sentada o de pie, plebe en general y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_8947.m4a",
+   "ms": 5828,
+   "boca": "111101111001111010011110101110100000001110111101100110000000001111010111101111011110111101001111011011101111000010100"
+  },
+  "Solicito atención a la corte, por orden de antigüedad, ciudadanos del reino y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_b3c1.m4a",
+   "ms": 6269,
+   "boca": "011110110110110011110011100000000011110111101010111100000000111101111011110111001111011110101111010111100000000011110111100000"
+  },
+  "Reclamo atención a la ilustrísima corte, súbditos con cita y sin ella y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_ilustrisima_0c97.m4a",
+   "ms": 5851,
+   "boca": "0110111101111011110111100111101001100100000001110111100110010111101111010010111101111011110011110000000111100111001100"
+  },
+  "Suplico atención a la corte en pleno, plebe en general y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_95f5.m4a",
+   "ms": 4203,
+   "boca": "0110110110111011110001101110111100000000011110101111011110110111101111011110100111100"
+  },
+  "Pido atención a la corte entera, súbditos con cita y sin ella y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_510a.m4a",
+   "ms": 4807,
+   "boca": "1111011101111010110111011110000001110111100111011110111101111011110110111011011110111101100111100"
+  },
+  "Reclamo atención a la corte y al músico, que no escucha, orcos y aldeanos por igual y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_c1b4.m4a",
+   "ms": 6525,
+   "boca": "01111011110110011110011101111011110011000000111100110111000011101111011110110111101111011110111011110110011100000000011110111100000"
+  },
+  "Solicito atención a la corte y a su Reina, ciudadanos con formulario y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_09d5.m4a",
+   "ms": 4830,
+   "boca": "0111101111001100111100011110111101111010000000111101111011101111011110111101111011110111100011100"
+  },
+  "Reclamo atención a toda la corte y sus goblins, súbditos y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_93d2.m4a",
+   "ms": 4296,
+   "boca": "01101111011110111101111010111101110110100000000111011110111101111011110111101110011100"
+  },
+  "Pido atención a toda la corte, incluido el verdugo, ciudadanos con formulario y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_0bd0.m4a",
+   "ms": 5387,
+   "boca": "111101110111101111010111011000001110111101111011110000000111101111011101111011110011011011110111101110010100"
+  },
+  "Exijo atención a toda la corte y sus goblins, súbditos que han madrugado y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_toda_la_076d.m4a",
+   "ms": 4830,
+   "boca": "1011101101100111101111001110111100101000000001110110110111101111011110111101111011110111100011100"
+  },
+  "Pido silencio a la corte entera, ciudadanos del reino y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_9082.m4a",
+   "ms": 4899,
+   "boca": "11110111100111101110110011110000000111101111011110111001111011110111101111001111010011110110011100"
+  },
+  "Ruego silencio a toda la corte que esté despierta, orcos y aldeanos por igual y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_5032.m4a",
+   "ms": 5503,
+   "boca": "111101111011011101111011110110110111100111101100000111011110111101110111101111011110101111011100111101100111000"
+  },
+  "Pido atención a la corte, sentada o de pie, súbditos con cita y sin ella y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_58df.m4a",
+   "ms": 6502,
+   "boca": "11110111011110101100110000011110111101101110000000111011110011001111011110111001111011000000001111001100110000000000011110110111100"
+  },
+  "Pido, por favor, atención a la muy noble corte, ciudadanos y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_1061.m4a",
+   "ms": 5550,
+   "boca": "111100000001101111000001101110111101111011110111011000000011110111011110111101110110111100101101011110100011100"
+  },
+  "Ruego silencio a la corte, sentada o de pie, orcos y aldeanos por igual y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_c9c8.m4a",
+   "ms": 6269,
+   "boca": "011110111101011110111001000000011110111101101110000001110111101111011001111011110111011010111101100111100000000011110111101100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte y sus goblins, ciudadanos con formulario y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_3b35.m4a",
+   "ms": 7663,
+   "boca": "1111011101111000000011110111100111100101111000000001101111001110111100111100000000000001111011110011011110111101111011110111101111010101111011110110111100"
+  },
+  "Pido silencio a la corte y a su Reina, plebe en general y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_72fd.m4a",
+   "ms": 4133,
+   "boca": "11110111100111101110111101111011100000001111011011110111101111011110111101100111100"
+  },
+  "Solicito atención a la corte, por orden de antigüedad, ciudadanos del reino y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_3be5.m4a",
+   "ms": 5410,
+   "boca": "0111101101101100111100011101000000011110111100111101100000000111101110111101110011110011110110111101000110000"
+  },
+  "Ruego atención a toda la corte, incluido el verdugo, ciudadanos vivos y muertos y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_2973.m4a",
+   "ms": 6502,
+   "boca": "01111011110011110111100111011000001110111101111011110000000111101111011110111100110011110111101111011001111000000000011110011101100"
+  },
+  "Pido atención, sin empujar, a la corte en pleno, ciudadanos y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_f9fa.m4a",
+   "ms": 4714,
+   "boca": "11110111001111000000111101101110001111011110101111000000000111101111011110111101111011110111000"
+  },
+  "Exijo atención a la corte y a su Reina, súbditos y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_8d0a.m4a",
+   "ms": 4249,
+   "boca": "1011101101110111101011110111101111010000001111011110111101110111101111011110111011110"
+  },
+  "Suplico atención a la corte y al músico, que no escucha, ciudadanos vivos y muertos y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_d92e.m4a",
+   "ms": 6037,
+   "boca": "0110111101111011110101111011110111001100000001111000111100000000000111101111011110111101111011110111101111001111000011000"
+  },
+  "Exijo atención a la corte y a su Reina, súbditos de todas las razas y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_d045.m4a",
+   "ms": 4830,
+   "boca": "1011101101100111100111011101111011110000001101111011110111101110101111011110111010111101100111100"
+  },
+  "Pido atención a toda la corte, orcos y aldeanos por igual y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_554f.m4a",
+   "ms": 5248,
+   "boca": "111101110111101111010111000000011101111011110100011101111011110110100000001110011101100000011110110011100"
+  },
+  "Exijo atención a la ilustrísima corte, plebe en general y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_ilustrisima_69b4.m4a",
+   "ms": 4133,
+   "boca": "10111011011101111011110011110101100100000001111010111101111011110111101111010011100"
+  },
+  "Pido atención, sin empujar, a toda la corte, incluido el verdugo, súbditos de todas las razas y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_c773.m4a",
+   "ms": 7802,
+   "boca": "1111011101111000000111100110111000011011110011101100001110111101111011110000000111010110101111011101101101111011110000000000001110111101000000111101110111100"
+  },
+  "Ruego silencio a la muy noble corte, súbditos con cita y sin ella y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_muy_cd2a.m4a",
+   "ms": 4505,
+   "boca": "0111101111010111101111011101110110000011101111001100111101111011100111101010111101100111100"
+  },
+  "Pido, por favor, atención a la corte, por orden de antigüedad, ciudadanos con formulario y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_b4a1.m4a",
+   "ms": 7105,
+   "boca": "11110000000111011110000110110011110001100000000001111011110011010110000000000111101111011101111011110111101111011110011110111011110111000101000"
+  },
+  "Suplico atención a toda la corte y sus goblins, súbditos que han madrugado y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_toda_la_716a.m4a",
+   "ms": 5178,
+   "boca": "01101101111000111101111001110111100111000000001110101110111101111011110111101011101101111011110110011100"
+  },
+  "Ruego silencio a la muy noble corte, súbditos con cita y sin ella y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_muy_23f8.m4a",
+   "ms": 5689,
+   "boca": "111101111011011110111101110111011000000111011110011001111010111101101011011000000001111011101100000011110110111100"
+  },
+  "Exijo atención a toda la corte que esté despierta, orcos y aldeanos por igual y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_toda_la_e4c7.m4a",
+   "ms": 5944,
+   "boca": "10111011011001111011110011110110011110011001100000000111101111011110110111101111011110111101111011110011110111100011100"
+  },
+  "Reclamo atención a toda la corte, súbditos y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_d960.m4a",
+   "ms": 3738,
+   "boca": "011011110111100111101111001110100000001110111101110111101111011110100011100"
+  },
+  "Solicito atención a la corte, sentada o de pie, ciudadanos vivos y muertos y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_ca0f.m4a",
+   "ms": 5596,
+   "boca": "0111101101101100111100111011100000111101111011011100000000111101111011110111100110111101011110111101111010011100"
+  },
+  "Reclamo atención a la corte y a su Reina, ciudadanos del reino y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_2ff1.m4a",
+   "ms": 5271,
+   "boca": "0110111101111011110001111011110111101000000011110111011011110000111101111011010011110111010111101100111000"
+  },
+  "Pido atención a la corte, por orden de antigüedad, ciudadanos vivos y muertos y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_756f.m4a",
+   "ms": 6176,
+   "boca": "1111011101111010111010000000111101111001011110000000011110111101111011110011110111101111011110110111100000000011110111100100"
+  },
+  "Solicito atención a la muy noble corte, ciudadanos del reino y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_muy_4515.m4a",
+   "ms": 4667,
+   "boca": "0111101111001100111101011110110111001000000011110111101111011000011110111101000111101100110100"
+  },
+  "Pido, por favor, atención a toda la corte, plebe en general y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_c20b.m4a",
+   "ms": 4923,
+   "boca": "111100000001110111100001101110111101111000111010000000011110101111011110111100111101111011100111100"
+  },
+  "Imploro atención a la corte, sentada o de pie, súbditos de todas las razas y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_dd5a.m4a",
+   "ms": 5689,
+   "boca": "111101111011011110101111000000001110111101101111000000011101111010111101101110110111100101111011010001111010011100"
+  },
+  "Pido atención, sin empujar, a la corte y a su Reina, ciudadanos de la cola y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_3b99.m4a",
+   "ms": 5271,
+   "boca": "1111011001111000000111100110111000111101111011110111101000000011110111101110111100101111010111101110111100"
+  },
+  "Solicito atención a toda la corte y sus goblins, ciudadanos con formulario y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_9e5f.m4a",
+   "ms": 5387,
+   "boca": "011110111101110011110111100111101111001001000000001111011110111011110111101111011110111011110011110110011100"
+  },
+  "Reclamo atención a la corte entera, ciudadanos del reino y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_4311.m4a",
+   "ms": 4226,
+   "boca": "0111101111011001111001111010011100000000111101111011110111011110111100111101110011100"
+  },
+  "Ruego silencio a toda la corte, incluido el verdugo, ciudadanos con formulario y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_f9b6.m4a",
+   "ms": 5944,
+   "boca": "01111011110101110111101011100100001110111101111011110000000000111101111011101111011110111101101111011110011110110010100"
+  },
+  "Pido atención, sin empujar, a la ilustrísima corte, orcos y aldeanos por igual y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_cf93.m4a",
+   "ms": 5642,
+   "boca": "11110110011110000001111001101110000111101101111011110001000001110111101111011001110111101011011110111101110011100"
+  },
+  "Pido silencio a toda la corte, incluido el verdugo, ciudadanos con formulario y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_a96d.m4a",
+   "ms": 6664,
+   "boca": "11110111100111011110011110100000111011110111101111000000111101111001110111101111010101101100000000011100111010000000000011110110111100"
+  },
+  "Pido atención, con sello y por duplicado, a la corte, sentada o de pie, ciudadanos y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_a1bf.m4a",
+   "ms": 6827,
+   "boca": "11110110011110000000111101111001111011011110000000111101110100000011110111100101110000000000001111011110111101011110111010011110110011100"
+  },
+  "Pido silencio a toda la corte, incluido el verdugo, ciudadanos del reino y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_9a95.m4a",
+   "ms": 6060,
+   "boca": "11110111100111011110011100100001110011110111101111000000011110111101111011000101111010111101110111100000000011110111100100"
+  },
+  "Ruego atención a la muy noble corte, ciudadanos y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_muy_2f30.m4a",
+   "ms": 3994,
+   "boca": "01111010111011110101111011011100000000001111011100111100011110111101111000011100"
+  },
+  "Pido silencio a toda la corte, incluido el verdugo, ciudadanos de la cola y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_b2d6.m4a",
+   "ms": 6386,
+   "boca": "11110111100111011110011100100000111011110111101111000000011110111101110111100101111010111101110111100000000000111101111001111000"
+  },
+  "Reclamo atención a la corte y al músico, que no escucha, súbditos que han madrugado y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_04f5.m4a",
+   "ms": 6386,
+   "boca": "01111011110110111101011101111011110010000000111100111101000000111011110011110111101111011110111101111011110000000001111011100000"
+  },
+  "Pido atención a toda la corte, incluido el verdugo, ciudadanos de la cola y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_f093.m4a",
+   "ms": 6014,
+   "boca": "1111011101111011110101110100000111011110111101101000000000001111011110111011110011110111101010011110111011110111000110000"
+  },
+  "Pido atención, con sello y por duplicado, a la muy noble corte, súbditos de todas las razas y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_6f37.m4a",
+   "ms": 7314,
+   "boca": "111101100111000000011110111100111101101111000000111101111011011100100000000001110111101101111011110011110111101111011110111011110000001111011100000"
+  },
+  "Pido un minuto de atención a la corte y a su Reina, súbditos y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_607d.m4a",
+   "ms": 4899,
+   "boca": "11110111101111011001111000111101111011110100000111011110111101111011110111101111011010111100011100"
+  },
+  "Pido atención a toda la corte, súbditos de todas las razas y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_3d69.m4a",
+   "ms": 4435,
+   "boca": "11110111011110111101011101100000011101111010111101111011100111101111011110101111010011100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte y sus goblins, ciudadanos vivos y muertos y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_d86e.m4a",
+   "ms": 6827,
+   "boca": "11110111011110000000111101111001111001111011000000011011110011101111001110000000000000011110111101111011110011110111101111011110110110100"
+  },
+  "Pido silencio a toda la corte, súbditos de todas las razas y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_c631.m4a",
+   "ms": 5550,
+   "boca": "111101111001110011110011100100000011101111011110111101110111101111011010111101110111100000000111101111001101100"
+  },
+  "Imploro atención a toda la corte y sus goblins, súbditos y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_toda_la_612a.m4a",
+   "ms": 4714,
+   "boca": "11110111101001111011110011101111011000000000111011011110111101111011011110111010111101100111100"
+  },
+  "Pido un minuto de atención a la muy noble corte, súbditos con cita y sin ella y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_aba4.m4a",
+   "ms": 6246,
+   "boca": "11110111100111101101111011110111101110010000001110111100110010111101111010010111101111011110011110000000000111101111001111000"
+  },
+  "Pido silencio a toda la corte que esté despierta, súbditos que han madrugado y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_0845.m4a",
+   "ms": 4899,
+   "boca": "11110111100111011110011101111001111001110110000001110111100111101111011110011110111101111010011110"
+  },
+  "Pido atención a la corte y al músico, que no escucha, súbditos y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_1b7b.m4a",
+   "ms": 5457,
+   "boca": "11110111011110101110111101111001110000001111000110110000001110111101111011110111101110111100000011110111000000"
+  },
+  "Pido silencio a la corte, por orden de antigüedad, súbditos que han madrugado y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_d2b3.m4a",
+   "ms": 5178,
+   "boca": "11110111100111101110110000001111011110111101111000000111101110111101111011101111011110111101111010011100"
+  },
+  "Pido atención, sin empujar, a la corte entera, ciudadanos vivos y muertos y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_c0d6.m4a",
+   "ms": 5596,
+   "boca": "1111011101111000000111100111101000111101101110111100000000111101111011110111100110111101111011110011110110011100"
+  },
+  "Ruego silencio a toda la corte y sus goblins, ciudadanos y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_9f5d.m4a",
+   "ms": 4156,
+   "boca": "111101111011011110111100111101111011010000000011110111101110111101111011110100111000"
+  },
+  "Imploro atención a la ilustrísima corte, plebe en general y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_ilustrisima_ebba.m4a",
+   "ms": 5155,
+   "boca": "11110111101100111101111011110100111010000000111101011110111100111101111011110011110000000111100011001100"
+  },
+  "Pido atención a toda la corte, ciudadanos del reino y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_b989.m4a",
+   "ms": 4435,
+   "boca": "11110111011110111100011101100000001111011101111011100111101110011001101111011110110011100"
+  },
+  "Solicito atención a toda la corte y sus goblins, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_9c7b.m4a",
+   "ms": 5294,
+   "boca": "0111101111011101111001111001111011100110100000001111010110111011011110111100011110111101111001111010011100"
+  },
+  "Imploro atención a la corte y al músico, que no escucha, ciudadanos y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_331c.m4a",
+   "ms": 5155,
+   "boca": "11101111011101111010111101110111100110000001111000110111000000011110111100111101111011000111101100111000"
+  },
+  "Pido atención, sin empujar, a toda la corte, incluido el verdugo, súbditos y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_1738.m4a",
+   "ms": 5689,
+   "boca": "111101110111100000011110011011100001101111001110110000110111101111011110000000111101111011101111011110111100011100"
+  },
+  "Pido atención, con sello y por duplicado, a la ilustrísima corte, ciudadanos con formulario y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_3f03.m4a",
+   "ms": 7779,
+   "boca": "111101110011100000001111011110001111001011110000001111011101111011011101000000001111011110111011110111101100111101000000000001111011101100000011110110011100"
+  },
+  "Exijo atención a la corte y a su Reina, ciudadanos y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_7b88.m4a",
+   "ms": 4551,
+   "boca": "10111101011001111001110111101111011110000000111101111011110111100111011011110111101100111100"
+  },
+  "Pido, por favor, atención a la corte en pleno, orcos y aldeanos por igual y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_a79f.m4a",
+   "ms": 5410,
+   "boca": "1111000000001101111000001111001111010111101001111000000111011110111101110111101111001111011110111101100111000"
+  },
+  "Pido atención a la corte y al músico, que no escucha, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_d60f.m4a",
+   "ms": 6780,
+   "boca": "1111011101111010111011110111100110000001111010110111000000001111011101110111101111011101111010111101110011110000000001111011110101011000"
+  },
+  "Pido, por favor, atención a la corte y a su Reina, súbditos y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_a7ec.m4a",
+   "ms": 5224,
+   "boca": "111100000001111011110001101110111100111011110111101100000011100101111011110110011001101111001111010011100"
+  },
+  "Solicito atención a la muy noble corte, ciudadanos con formulario y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_muy_f32a.m4a",
+   "ms": 4876,
+   "boca": "01111011011011001111011110111101110010000001111011110011001111011110011110011110111101111000011100"
+  },
+  "Pido atención a toda la corte que esté despierta, ciudadanos vivos y muertos y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_52fe.m4a",
+   "ms": 6339,
+   "boca": "1111011101111011110101110101101111001110010000000111101111011110111101011110111101111011110110111100000000000111101111001111000"
+  },
+  "Pido un minuto de atención a la ilustrísima corte, súbditos con cita y sin ella y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_52a8.m4a",
+   "ms": 5062,
+   "boca": "111101111001111011011110111100111101001101110000011101111001110111101111011100101111011110111100111100"
+  },
+  "Imploro atención a la corte y al músico, que no escucha, súbditos de todas las razas y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_d7c5.m4a",
+   "ms": 6618,
+   "boca": "1111011110110111101011110110011110110000001111010110111000001111011110101111011110011011110101101011110110111100000000011110111000000"
+  },
+  "Pido, por favor, atención a la corte entera, orcos y aldeanos por igual y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_9c6c.m4a",
+   "ms": 5271,
+   "boca": "1111000000001101111000001101100111100111011001111000001111011110111101101111011110101111011110111100111100"
+  },
+  "Pido un minuto de atención a la muy noble corte, súbditos de todas las razas y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_4f03.m4a",
+   "ms": 5503,
+   "boca": "111101111011110110011110111101111011000000000000111101011110111101111001111011110110011001101111011110110111000"
+  },
+  "Imploro atención a la corte en pleno, súbditos y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_0a61.m4a",
+   "ms": 4528,
+   "boca": "1111011110110111101011110101111000000011110111101111011110111101111001011110101111000111100"
+  },
+  "Reclamo atención a la corte y a su Reina, ciudadanos y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_c56e.m4a",
+   "ms": 4342,
+   "boca": "011011110111100111100111101110111101111000000011110111101111011110111101111011110011100"
+  },
+  "Pido un minuto de atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_feb7.m4a",
+   "ms": 6850,
+   "boca": "11110111100111101001111011110101110100000111011110111001101000000001111011110111101100111011110111101111011110111011110000000111101100000"
+  },
+  "Imploro atención a la ilustrísima corte, súbditos y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_ilustrisima_8623.m4a",
+   "ms": 4551,
+   "boca": "11110111011101111011110111101101100100000011110110111101111011110011110111010111101100111100"
+  },
+  "Pido un minuto de atención a toda la corte y sus goblins, ciudadanos de la cola y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_ef7a.m4a",
+   "ms": 5062,
+   "boca": "111101111001111011011110011110011101111001101000000000111101111011001111001110110111101111011110111100"
+  },
+  "Solicito atención a la corte, sentada o de pie, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_db44.m4a",
+   "ms": 5642,
+   "boca": "01111011110011011110101110110000001110111101101110000000111011110011001111011110111001111011110111101111011011110"
+  },
+  "Pido un minuto de atención a toda la corte, incluido el verdugo, súbditos que han madrugado y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_42c7.m4a",
+   "ms": 5875,
+   "boca": "1111011110011110110111101111010111010000011101111011100110100000000011110111100111101111011110011110111101111000111100"
+  },
+  "Pido atención a la corte y a su Reina, súbditos de todas las razas y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_9eb6.m4a",
+   "ms": 4528,
+   "boca": "1111011101111010111011101111011110000001101101111011110110111101111001111011001111010011100"
+  },
+  "Pido atención, sin empujar, a la ilustrísima corte, súbditos y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_506d.m4a",
+   "ms": 5991,
+   "boca": "111100110111100000001111011011110001111011001111010110110000001111011110111101111010000001111011101100000011110110111100"
+  },
+  "Suplico atención a la muy noble corte, súbditos con cita y sin ella y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_muy_e1b1.m4a",
+   "ms": 6060,
+   "boca": "01101101111010011110111101110111001000000111101111011101101111011101110111101111011110100111100000000001111011110111011000"
+  },
+  "Pido silencio a la corte en pleno, ciudadanos vivos y muertos y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_db02.m4a",
+   "ms": 5039,
+   "boca": "11110111101111001101100111100000000111101111011110111101010111101111011101100111101011110111100011100"
+  },
+  "Imploro atención a toda la corte que esté despierta, súbditos que han madrugado y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_toda_la_ee0b.m4a",
+   "ms": 4969,
+   "boca": "1111011110100111101111001110101101111001110010000000110110110111101111011101011110111101111000010100"
+  },
+  "Pido silencio a toda la corte y sus goblins, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_4415.m4a",
+   "ms": 6037,
+   "boca": "1111011110011101111010111101110010100000000011110111101110111101111011110111101011110110011100000000000111101111001111000"
+  },
+  "Pido atención, sin empujar, a toda la corte, incluido el verdugo, súbditos y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_04f5.m4a",
+   "ms": 5782,
+   "boca": "11110111011110000000111100101111000110111100011011000011110111101111011100000111101110111101111011110011110110011100"
+  },
+  "Ruego silencio a toda la corte, plebe en general y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_46b7.m4a",
+   "ms": 4017,
+   "boca": "011110111101011101111001110010000000111101101111011110111101111010111101110011100"
+  },
+  "Pido silencio a la corte en pleno, súbditos de todas las razas y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_4a12.m4a",
+   "ms": 4412,
+   "boca": "11110111100111101111011011110000000011101111011011110111100111101011110111101111010111100"
+  },
+  "Reclamo atención a toda la corte, incluido el verdugo, súbditos y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_5e4e.m4a",
+   "ms": 4992,
+   "boca": "0110111101111011110111101011101100001110111101111011110000000111011110111101111011110111011110111100"
+  },
+  "Pido silencio a la corte y a su Reina, plebe en general y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_4862.m4a",
+   "ms": 4969,
+   "boca": "1111011110011110111011110111101100000000111101001111011110011110101111011011110000000011110011000100"
+  },
+  "Solicito atención a toda la corte y sus goblins, súbditos que han madrugado y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_44cd.m4a",
+   "ms": 5851,
+   "boca": "0111101111011100111101111001110111100100000000000111100111011110111101110111101111011110110111100000000011110111000000"
+  },
+  "Pido silencio a la corte, sentada o de pie, plebe en general y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_9b48.m4a",
+   "ms": 4644,
+   "boca": "111101111001111011101100000001110111101101110000000011110110111101111011110111101111010011100"
+  },
+  "Pido atención a la corte y al músico, que no escucha, ciudadanos del reino y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_de3d.m4a",
+   "ms": 6176,
+   "boca": "1111011101111010111011110111100100000001111010111011000000011110111011110111001111011110101111010111100000000011110111100100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte, ciudadanos y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_859f.m4a",
+   "ms": 5410,
+   "boca": "1111011101111000000011110111100110101101111000000110011110011101100000001111011110111101110110111101100111100"
+  },
+  "Imploro atención a toda la corte que esté despierta, ciudadanos vivos y muertos y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_imploro_atencion_a_toda_la_65a8.m4a",
+   "ms": 6455,
+   "boca": "1111011101110111101111000110110100111100111011000000011110111101111011110011110111101111011110110111100000000001111011110111011000"
+  },
+  "Solicito atención a la ilustrísima corte, súbditos y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_ilustrisima_e330.m4a",
+   "ms": 4389,
+   "boca": "0111101111001100111101111001111010111011000000111101111011110111101111011110111100011100"
+  },
+  "Ruego atención a toda la corte y sus goblins, ciudadanos de la cola y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_f0c2.m4a",
+   "ms": 4714,
+   "boca": "01111010111011110111101011101111001101000000000111101110111101111001110110111101111011110111100"
+  },
+  "Suplico atención a la ilustrísima corte, ciudadanos vivos y muertos y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_ilustrisima_e8f2.m4a",
+   "ms": 4760,
+   "boca": "011011110111101111011110011110100110110000000111101111011110111100110111101111011110111100111100"
+  },
+  "Pido atención a toda la corte que esté despierta, ciudadanos y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_3a18.m4a",
+   "ms": 4807,
+   "boca": "1111011101111011110101111001101111000110011000000011110111101111011110111011011110111101100110000"
+  },
+  "Pido atención, sin empujar, a la corte y al músico, que no escucha, súbditos de todas las razas y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_8954.m4a",
+   "ms": 6943,
+   "boca": "1111011101110000000111101101111000111001101111011110011000000011110101100110000000001111011110011110111100110111101111011110011110110011100"
+  },
+  "Pido un minuto de atención a la corte, por orden de antigüedad, ciudadanos con formulario y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_45d1.m4a",
+   "ms": 6548,
+   "boca": "11110111100111101001111000110000000001111011110001011110000000000001111011110110111101111011110111101111001111011101111011110011000"
+  },
+  "Suplico atención a la corte en pleno, súbditos que han madrugado y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_042e.m4a",
+   "ms": 4412,
+   "boca": "01101101101110111101011011101111000000001110111100111101111011101011110111101111000111000"
+  },
+  "Pido silencio a la corte entera, súbditos con cita y sin ella y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_c8a0.m4a",
+   "ms": 5224,
+   "boca": "111101111001111011110110111100000011101111011101101111011110110111101111011110110111100000001111011100000"
+  },
+  "Pido un minuto de atención a toda la corte, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_68e8.m4a",
+   "ms": 5991,
+   "boca": "111101111001111011001111011110011100100000001111011110111011110111101011110111101111010011110000000001111011110111011000"
+  },
+  "Suplico atención a la corte y al músico, que no escucha, orcos y aldeanos por igual y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_e2a7.m4a",
+   "ms": 5642,
+   "boca": "01101111011110111101011101111011110011000000111101011011000001110111101111011001111011110011110111101111010110100"
+  },
+  "Pido un minuto de atención a toda la corte que esté despierta, plebe en general y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_d62c.m4a",
+   "ms": 5108,
+   "boca": "1111011110011110110011110111100111011010011110011001000000011110100111101111010011110111101111000111000"
+  },
+  "Reclamo atención a la corte y al músico, que no escucha, súbditos con cita y sin ella y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_a658.m4a",
+   "ms": 6060,
+   "boca": "01111011110110011110011101111011110011000000111101011001100000000111011110011101111011110111101110111101111011110100111100"
+  },
+  "Ruego silencio a toda la corte que esté despierta, ciudadanos con formulario y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_8df1.m4a",
+   "ms": 6176,
+   "boca": "0111101111010111011110101110110100111100111011000000011110111101110111101111001101111011110111101111000000000011110011100100"
+  },
+  "Solicito atención a la ilustrísima corte, súbditos de todas las razas y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_ilustrisima_8f59.m4a",
+   "ms": 5224,
+   "boca": "011110110110111011110111100111101011100100000011110101111011110111100111101111010111101010111101110011100"
+  },
+  "Ruego silencio a la muy noble corte, ciudadanos vivos y muertos y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_muy_c8da.m4a",
+   "ms": 4481,
+   "boca": "011110111101011110011110110111001000000011110111101111011110111011110111101111011110011100"
+  },
+  "Imploro atención a la corte, sentada o de pie, ciudadanos con formulario y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_341b.m4a",
+   "ms": 5782,
+   "boca": "11110111011101111000110110000001110111101001100000000000111101111011101111011110111101111001101100111101111010011000"
+  },
+  "Ruego silencio a la corte en pleno, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_3c88.m4a",
+   "ms": 4899,
+   "boca": "11110111101101111011110101111000000011101011001111011110111101111011110101111011101011110110011100"
+  },
+  "Pido atención a toda la corte, incluido el verdugo, ciudadanos vivos y muertos y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_24d0.m4a",
+   "ms": 5526,
+   "boca": "111101110111101111001110110000011101111011110111100000001111011110111101111010100111100011110111100111000110000"
+  },
+  "Pido atención, sin empujar, a la corte entera, ciudadanos del reino y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_3d77.m4a",
+   "ms": 5341,
+   "boca": "11110111011110000000111101101110001111011110111101000000001111011110111101110011110111101111011110100011110"
+  },
+  "Reclamo atención a toda la corte que esté despierta, súbditos que han madrugado y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_41bc.m4a",
+   "ms": 5085,
+   "boca": "011011110111101111011110101111001001111001110110000001110111100111101111011110011110111101111010011100"
+  },
+  "Exijo atención a la corte, sentada o de pie, plebe en general y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_dfeb.m4a",
+   "ms": 5735,
+   "boca": "1011101111010111100111001000000011101111011011100000001111011011110111101011110111101111011110000000011110001100100"
+  },
+  "Solicito atención a toda la corte, súbditos con cita y sin ella y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_3672.m4a",
+   "ms": 4830,
+   "boca": "0111101111001100111101111001110100000001110111100111011110111101110011110111101010111101100011100"
+  },
+  "Pido, por favor, atención a toda la corte y sus goblins, ciudadanos de la cola y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_b1bc.m4a",
+   "ms": 5317,
+   "boca": "11110000000110111100000110110011110111100111011011011010000000001111011101110111100111101111011110110111000"
+  },
+  "Pido atención a la muy noble corte, ciudadanos y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_muy_45e7.m4a",
+   "ms": 3808,
+   "boca": "11110111011110111101111011100100000001111011101111010110111101111011100110000"
+  },
+  "Pido atención, sin empujar, a la corte entera, ciudadanos con formulario y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_bd47.m4a",
+   "ms": 5619,
+   "boca": "11110111011110000001111001111010001111011110111101000000001111011110111011110111101111011110111101111011100111100"
+  },
+  "Pido, por favor, atención a la muy noble corte, orcos y aldeanos por igual y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_1542.m4a",
+   "ms": 5224,
+   "boca": "111100000001111011110000111100111101111011110111001000011101111011110100011101111011110111101111000010100"
+  },
+  "Reclamo atención a toda la corte y sus goblins, plebe en general y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_83e8.m4a",
+   "ms": 4574,
+   "boca": "11101111001110111101111010110111100110000000000011110101111011110111101111010101111000111100"
+  },
+  "Pido silencio a la corte, sentada o de pie, ciudadanos de la cola y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_1162.m4a",
+   "ms": 5503,
+   "boca": "111101111011110011101100000011110111101011100000001111011110111011110011110111101110011110110110111101100111000"
+  },
+  "Pido, por favor, atención a la muy noble corte, ciudadanos vivos y muertos y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_2018.m4a",
+   "ms": 6734,
+   "boca": "111100000001101111000001111000111101111011100111010000000011110111101111011110001011110101100000000011110111011000000000011110111011100"
+  },
+  "Suplico atención a toda la corte, incluido el verdugo, ciudadanos del reino y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_toda_la_da55.m4a",
+   "ms": 5224,
+   "boca": "011011011011001111011110001110110000111011110111101111000000001111011101111011100111101110111101110111100"
+  },
+  "Pido atención, sin empujar, a la corte y a su Reina, plebe en general y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_73b4.m4a",
+   "ms": 5224,
+   "boca": "111101110111100000011110111011100001111011011110111101100000001111011011110111100111101111011110110011100"
+  },
+  "Pido silencio a toda la corte, súbditos de todas las razas y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_2f78.m4a",
+   "ms": 5271,
+   "boca": "1111011110011101111000111011000000111011110101111011110101111011011110111101111011110000000011110011000100"
+  },
+  "Exijo atención a la corte en pleno, ciudadanos con formulario y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_44c4.m4a",
+   "ms": 4598,
+   "boca": "10111011011001111010111101001111000000001111011110111011110111101111011110111101111010011100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte y sus goblins, súbditos que han madrugado y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_1aa3.m4a",
+   "ms": 7709,
+   "boca": "11110111011100000000111101111011101011110110000000100111100111011110011000000000011101111001111011110111001110111000000000001111011101100000011110110111100"
+  },
+  "Suplico atención a la corte y a su Reina, ciudadanos del reino y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_10bc.m4a",
+   "ms": 4621,
+   "boca": "011011011110100111100011110110111101111000000011110111101111011100011011110111101111000111100"
+  },
+  "Ruego silencio a la corte entera, orcos y aldeanos por igual y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_38f9.m4a",
+   "ms": 4528,
+   "boca": "1111011110110111101110111011110000001110111101111011101111011110110111011110111101100111100"
+  },
+  "Imploro atención a la muy noble corte, ciudadanos y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_muy_1c6e.m4a",
+   "ms": 4598,
+   "boca": "11110111101100111101111011110111010000000111101110011110111101101101111011101011110110011100"
+  },
+  "Ruego atención a toda la corte, incluido el verdugo, súbditos con cita y sin ella y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_7785.m4a",
+   "ms": 6525,
+   "boca": "01111011110011110111100111010000011101111011110110100000011101111001100111100111101000001111011110111001111000000000001111011110100"
+  },
+  "Pido, por favor, atención a la muy noble corte, plebe en general y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_bec4.m4a",
+   "ms": 5294,
+   "boca": "1111000000001101111000011110101111011110111101100100000000111101001111011110110101111011110111101110011100"
+  },
+  "Suplico atención a la corte y a su Reina, ciudadanos y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_a99d.m4a",
+   "ms": 4296,
+   "boca": "01101101101110111101011101111011110111000000011110111100111101111011010111101110011100"
+  },
+  "Pido silencio a toda la corte y sus goblins, orcos y aldeanos por igual y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_9318.m4a",
+   "ms": 4690,
+   "boca": "1111011110011101111001110111100110100000000111011110111101101111011110111100100111101110011100"
+  },
+  "Pido atención, con sello y por duplicado, a la corte en pleno, súbditos de todas las razas y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_2b64.m4a",
+   "ms": 6571,
+   "boca": "111101100111000000001111011110011010110110100000011110111011101111000000000001110111101111011110111101111001111011110111101100111100"
+  },
+  "Solicito atención a toda la corte que esté despierta, ciudadanos con formulario y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_06e5.m4a",
+   "ms": 5619,
+   "boca": "01111011011011001111011110100111100110111100011001100000001111011110111011110111101111011110111101111011100110100"
+  },
+  "Pido un minuto de atención a la corte y a su Reina, orcos y aldeanos por igual y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_b27d.m4a",
+   "ms": 4899,
+   "boca": "11110111100111101101111010111010111101111010000111011110111101100111101111011110001011110110011100"
+  },
+  "Pido, por favor, atención a la muy noble corte, ciudadanos con formulario y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_8081.m4a",
+   "ms": 6618,
+   "boca": "1111000000011011110000011110001111011110111001110100000001111011110110111101111011110101101000000111101110010000000000011110110111100"
+  },
+  "Pido un minuto de atención a la corte, por orden de antigüedad, ciudadanos y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_52af.m4a",
+   "ms": 5898,
+   "boca": "1111011110011110110111101011100000000011110111100111101100000001111011110111011110111101110011100000000001111001110010"
+  },
+  "Pido atención, con sello y por duplicado, a la corte y a su Reina, súbditos con cita y sin ella y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_4052.m4a",
+   "ms": 6827,
+   "boca": "11110110011100000000111101111001101011011011000001111011101111011110111000000000111101011011101111011110111101111011011110111101110111100"
+  },
+  "Solicito atención a la corte en pleno, orcos y aldeanos por igual y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_1469.m4a",
+   "ms": 4737,
+   "boca": "01111011011011001111010111101001111000000011101111011110110011101111010111101111011110100011100"
+  },
+  "Reclamo atención a toda la corte, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_8457.m4a",
+   "ms": 5108,
+   "boca": "0110111101111001111011110111001000000111010111101111011110011110111101111001111011110010111101100111100"
+  },
+  "Pido silencio a la corte entera, ciudadanos con formulario y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_bdad.m4a",
+   "ms": 4365,
+   "boca": "1111011110011110011011001111000000001111011110011011110111101111011110111101111010111100"
+  },
+  "Pido, por favor, atención a toda la corte y sus goblins, ciudadanos vivos y muertos y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_4bfc.m4a",
+   "ms": 6432,
+   "boca": "111100000001101111000001111000111101111001110110101100000000000000001111011110111101111001111011110111011101101111011110110111100"
+  },
+  "Pido atención, sin empujar, a la corte y a su Reina, plebe en general y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_c066.m4a",
+   "ms": 5875,
+   "boca": "1111011101110000000111100100111000111101111011110111100000000001111010111101111011110111101011110111011110111100111100"
+  },
+  "Ruego silencio a la corte en pleno, orcos y aldeanos por igual y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_32ef.m4a",
+   "ms": 4389,
+   "boca": "0111101111010111100110111011110000000111011110111101110111101111011110011011110110011100"
+  },
+  "Pido atención a la ilustrísima corte, ciudadanos del reino y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_ilustrisima_bd93.m4a",
+   "ms": 4319,
+   "boca": "111101110111101111001111010011101000000011110111101111011100011110111101111011100111100"
+  },
+  "Pido silencio a la corte, por orden de antigüedad, ciudadanos de la cola y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_433e.m4a",
+   "ms": 5851,
+   "boca": "1111011110011110111000000000111101111001101111000000000001111011110111011110011110111101010011110111101111011000110000"
+  },
+  "Pido atención, sin empujar, a la muy noble corte, ciudadanos y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_c0e2.m4a",
+   "ms": 5271,
+   "boca": "1111011101111000000111101101110000111101111010111011000000011110111101111011110011011001111001111010110100"
+  },
+  "Imploro atención a toda la corte y sus goblins, ciudadanos con formulario y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_toda_la_63d0.m4a",
+   "ms": 4853,
+   "boca": "11110111101101111011110101110111100110100000000111101111011101111011110011110111101011110100111100"
+  },
+  "Exijo atención a toda la corte, plebe en general y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_toda_la_9e94.m4a",
+   "ms": 3971,
+   "boca": "10111011110001111011110011001000000011110110111101111011011110111101111000011100"
+  },
+  "Suplico atención a toda la corte, incluido el verdugo, ciudadanos de la cola y mi muy malvado Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_toda_la_a711.m4a",
+   "ms": 5480,
+   "boca": "01101101101110111101111000110010000011101111011110111100000001111011110111011110001111011110010111101110111100"
+  },
+  "Solicito atención a la corte y al músico, que no escucha, orcos y aldeanos por igual y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_la_corte_be19.m4a",
+   "ms": 5968,
+   "boca": "011110110110110011110001101111011110011000000011110101100100000000111101111011110110011110111100111101111011110110111100"
+  },
+  "Exijo atención a la ilustrísima corte, ciudadanos de la cola y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_ilustrisima_1edb.m4a",
+   "ms": 4342,
+   "boca": "101110110110011110111100111101011101100000011110111101110111101101111011110111100011100"
+  },
+  "Ruego silencio a toda la corte y sus goblins, ciudadanos y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_0f0c.m4a",
+   "ms": 5248,
+   "boca": "111101111011011101111000110111100110100000000111101111011110101101011110111011110000000011110111100101100"
+  },
+  "Pido atención a toda la corte, súbditos con cita y sin ella y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_a1c6.m4a",
+   "ms": 4760,
+   "boca": "111101110111101111001110110000011100101101110110111101111010111101110111011011110111101100111000"
+  },
+  "Ruego silencio a la corte, sentada o de pie, súbditos y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_3986.m4a",
+   "ms": 4783,
+   "boca": "111101111011011110111001000000111101111011011100000000111100111101111010111101111011110110011110"
+  },
+  "Pido atención, con sello y por duplicado, a la corte y al músico, que no escucha, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_f777.m4a",
+   "ms": 8243,
+   "boca": "111101110111000000001111011110111100101111000000111101111011101111001100000001111000110110000000000111101111010111101111001011110111101110111101111001111011110011100"
+  },
+  "Pido silencio a la muy noble corte, orcos y aldeanos por igual y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_muy_9ae7.m4a",
+   "ms": 4296,
+   "boca": "11110111100111101111011101110010000011011110111101100111101111010101111011110100011100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte que esté despierta, súbditos y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_0c20.m4a",
+   "ms": 6200,
+   "boca": "1111011001110000000011110111101101011011010000001110111100011010110111100011001100000000011110101111011110111101111010011100"
+  },
+  "Ruego atención a toda la corte, ciudadanos con formulario y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_eda5.m4a",
+   "ms": 4365,
+   "boca": "0111101011001111011110101110100000001111011110011011110111101111011110111101111000111000"
+  },
+  "Imploro atención a la corte y al músico, que no escucha, plebe en general y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_6e1c.m4a",
+   "ms": 5132,
+   "boca": "1111011110110111101011110111011110011000000111101011011100000001111010111101111011110111001111010011100"
+  },
+  "Exijo atención a toda la corte que esté despierta, súbditos de todas las razas y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_toda_la_533f.m4a",
+   "ms": 5689,
+   "boca": "101110110111011110111100111101100111100110011000000000011110111101011110111100111101111001111011010111101110011100"
+  },
+  "Pido silencio a la corte y a su Reina, ciudadanos con formulario y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_db1f.m4a",
+   "ms": 5410,
+   "boca": "1111011110011110111101111011110110000000111101111011101111011110111101111010011110110011100000001111011100000"
+  },
+  "Reclamo atención a la corte entera, ciudadanos vivos y muertos y mi terrible Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_5d6b.m4a",
+   "ms": 4528,
+   "boca": "0110111101111001111001110110111100000000111101111011110111101010111101111011110111100011100"
+  },
+  "Solicito atención a toda la corte que esté despierta, ciudadanos y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_solicito_atencion_a_toda_la_9e5a.m4a",
+   "ms": 5155,
+   "boca": "01111011011110001111011110001101101001111001110010000000011110111101111011110110011011110111101100111000"
+  },
+  "Suplico atención a toda la corte y sus goblins, orcos y aldeanos por igual y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_toda_la_4123.m4a",
+   "ms": 5062,
+   "boca": "011011011110101111001111001110110110110000000000111011110111101100111011110101111011110111101100111100"
+  },
+  "Pido un minuto de atención a la ilustrísima corte, plebe en general y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_e61d.m4a",
+   "ms": 4644,
+   "boca": "111101111001111010011110111100111101011101000000011110100111101111011110111101001111000011100"
+  },
+  "Reclamo atención a la corte, por orden de antigüedad, ciudadanos con formulario y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_26f7.m4a",
+   "ms": 6362,
+   "boca": "01111011110110011110011100000000011110111101010111100000001111011110111011110111101111011110111101110111100000000011110111000000"
+  },
+  "Exijo atención a toda la corte, incluido el verdugo, súbditos y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_toda_la_74ee.m4a",
+   "ms": 4853,
+   "boca": "10111101111001111011110011101100001110111101111011110000001111010101111010011110111101111000111000"
+  },
+  "Pido atención, sin empujar, a toda la corte que esté despierta, súbditos con cita y sin ella y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_ff48.m4a",
+   "ms": 6339,
+   "boca": "1111011101111000000111100101111000011011110011110110011110011101100000000001111011110111011110111101111011110111101111010011110"
+  },
+  "Ruego silencio a la corte, sentada o de pie, ciudadanos con formulario y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_corte_05b4.m4a",
+   "ms": 6223,
+   "boca": "01111011110101111001110110000011110111101101110000000111101111011101111011110011101111011110111100111100000000001111011110110"
+  },
+  "Imploro atención a la corte, por orden de antigüedad, ciudadanos del reino y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_la_corte_0323.m4a",
+   "ms": 5039,
+   "boca": "11110111101100111100111001000000111101111001101111000000011110111101111011100011110111011110100011100"
+  },
+  "Pido atención, sin empujar, a toda la corte y sus goblins, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_0730.m4a",
+   "ms": 6316,
+   "boca": "1111011101110000000111100101111000011011110011101111001000000000000001111011110111001111011110111101111011110111101111000111100"
+  },
+  "Pido atención, con sello y por duplicado, a la muy noble corte, ciudadanos y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_37d7.m4a",
+   "ms": 6896,
+   "boca": "111101100111000000001111011110011110101110100000111101111011011110100000000111101110111101101111011110110111100000000000111101111001011000"
+  },
+  "Pido silencio a toda la corte y sus goblins, súbditos con cita y sin ella y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_da7e.m4a",
+   "ms": 5062,
+   "boca": "111101111001110111100111011110110110000000111011110011101111011110011110111101111011110111101110111100"
+  },
+  "Exijo atención a la corte y a su Reina, plebe en general y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_4bbf.m4a",
+   "ms": 4342,
+   "boca": "101110111101011110101111011110111101100000011110110111101111011110011110111101110011110"
+  },
+  "Reclamo atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_toda_la_5094.m4a",
+   "ms": 5759,
+   "boca": "01101111011110011110111100110001000011101111010110110000000000111011110111101100111101111011110111101111011000111000"
+  },
+  "Pido atención a la corte, sentada o de pie, ciudadanos y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_la_corte_24ab.m4a",
+   "ms": 4574,
+   "boca": "11110111011110101110110000001111011110101111000000011110111101111011110111100101111000011100"
+  },
+  "Pido silencio a la corte y al músico, que no escucha, ciudadanos de la cola y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_0f5e.m4a",
+   "ms": 5851,
+   "boca": "1111011110011110111011110111100010000001111010110011000000000011110111101110111101111011110111011011110111101100111000"
+  },
+  "Suplico atención a la corte, sentada o de pie, ciudadanos del reino y mi malvadísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_3974.m4a",
+   "ms": 5201,
+   "boca": "011011110111101111010111011000000111101111010111100000001111011110111101110011110111101110111101100111100"
+  },
+  "Pido un minuto de atención a toda la corte, súbditos que han madrugado y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_ad83.m4a",
+   "ms": 4690,
+   "boca": "1111011110011110110111101111010111010000001111011110111101111011100111011110111101111000011100"
+  },
+  "Ruego atención a la corte, sentada o de pie, orcos y aldeanos por igual y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_e521.m4a",
+   "ms": 5271,
+   "boca": "0111101111001111001110110000000111011110110111100000111011110101111000111101111011110111101111011100111100"
+  },
+  "Pido atención a toda la corte y sus goblins, plebe en general y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_19e8.m4a",
+   "ms": 4807,
+   "boca": "1111011101111001111001111011101110000000001111010111101111011110111010011110111011110111000111000"
+  },
+  "Ruego atención a la corte, por orden de antigüedad, ciudadanos del reino y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_0607.m4a",
+   "ms": 5178,
+   "boca": "01111010110011110001110100000001111011110011010110000000011110111011110111001110011110111001111000011100"
+  },
+  "Pido silencio a la ilustrísima corte, súbditos de todas las razas y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_ilustrisima_7338.m4a",
+   "ms": 5573,
+   "boca": "1111011110011110111011110110111011000000111011110111101111011101111011011110111101111011110000000111100011000100"
+  },
+  "Pido atención, sin empujar, a toda la corte, orcos y aldeanos por igual y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_fdfe.m4a",
+   "ms": 5201,
+   "boca": "111101110111100000011110011011100001101111001110010000111011110111101101111011110111100110111101000111000"
+  },
+  "Pido, por favor, atención a la ilustrísima corte, ciudadanos vivos y muertos y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_da74.m4a",
+   "ms": 5735,
+   "boca": "1111000000011101111000001011101111011110111101001110110000001111011110111101111010101111010011110111101111010011100"
+  },
+  "Pido atención a toda la corte que esté despierta, plebe en general y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_c807.m4a",
+   "ms": 4551,
+   "boca": "11110111011110111100111011010011110011001000000011110110111101111001111011110111101000111000"
+  },
+  "Ruego silencio a toda la corte y sus goblins, ciudadanos de la cola y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_silencio_a_toda_la_24a6.m4a",
+   "ms": 4946,
+   "boca": "011110111101011110111101111011110001100000000001111011110111011110011110101111011100011110110011100"
+  },
+  "Ruego atención a toda la corte, súbditos con cita y sin ella y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_2ce9.m4a",
+   "ms": 5387,
+   "boca": "011110111100111101111001110100000001110111100111011110001111010000011110111101111011110000000111100011000100"
+  },
+  "Exijo atención a la corte en pleno, súbditos que han madrugado y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_b96b.m4a",
+   "ms": 4342,
+   "boca": "101110110110011110011101110111100000000111011110011110111101110101111011110111100011100"
+  },
+  "Pido silencio a toda la corte, incluido el verdugo, súbditos con cita y sin ella y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_c6bd.m4a",
+   "ms": 6107,
+   "boca": "111101111001110111100111001000001100111101111011110000000011110111100110011110111101111011110110111011110111101111010111100"
+  },
+  "Reclamo atención a la muy noble corte, ciudadanos del reino y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_muy_4762.m4a",
+   "ms": 5108,
+   "boca": "0110111101111011110111101111011100100000001111011101111011100011110111011110111011110000001111011100000"
+  },
+  "Ruego atención a la corte entera, súbditos que han madrugado y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_corte_0253.m4a",
+   "ms": 4574,
+   "boca": "01111011110111101011101100111000000011101111001111011110111101111011110011110111101110111100"
+  },
+  "Pido, por favor, atención a la corte, por orden de antigüedad, ciudadanos vivos y muertos y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_04fa.m4a",
+   "ms": 6339,
+   "boca": "1111000000011101111000011011001111010110000000000111101111001101011000000000011110111101111011110111101111011110111101100010100"
+  },
+  "Pido silencio a la corte, sentada o de pie, ciudadanos con formulario y mi maligno Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_bcf6.m4a",
+   "ms": 5108,
+   "boca": "1111011110011110011011100000111101111011011100000000111101111011101111011110111101111011110111100111000"
+  },
+  "Exijo atención a la corte y al músico, que no escucha, súbditos con cita y sin ella y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_39c3.m4a",
+   "ms": 6269,
+   "boca": "101110110111011110011101111011110011000000011110101101100000000001111011110111011110111101111011110111101111011110111100111100"
+  },
+  "Pido atención a toda la corte, plebe en general y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_e147.m4a",
+   "ms": 3808,
+   "boca": "11110111011110111100111001000000011110100111101111000110111101111011000111000"
+  },
+  "Exijo atención a toda la corte y sus goblins, súbditos con cita y sin ella y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_toda_la_ba65.m4a",
+   "ms": 4946,
+   "boca": "101110110111011110111100111011110011110000000111101011011101101111011110011101111011110111100011110"
+  },
+  "Pido silencio a la corte, por orden de antigüedad, súbditos y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_corte_0f1b.m4a",
+   "ms": 5526,
+   "boca": "111101111001111011101100000011110111101011110110000001110110111101111011100000001110011001100000111101110111100"
+  },
+  "Pido atención, sin empujar, a la corte, sentada o de pie, ciudadanos y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_85cc.m4a",
+   "ms": 6618,
+   "boca": "1111011101111000000011110110111000011110111100000000111101111010011100000000111101110111101111011101111010111100000000011110111100000"
+  },
+  "Pido un minuto de atención a toda la corte, incluido el verdugo, ciudadanos vivos y muertos y mi espantoso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_0717.m4a",
+   "ms": 6176,
+   "boca": "1111011110011110110111101111010111010000011101111011100110100000000001111011110111101111010111101110110111101111011100110000"
+  },
+  "Pido atención, sin empujar, a la corte, por orden de antigüedad, ciudadanos y mi lúgubre Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_1e86.m4a",
+   "ms": 5596,
+   "boca": "1111011101111000000011110010111100011110111001000001111011110101111011000000011110111101111011110101111010111100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte que esté despierta, plebe en general y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_b312.m4a",
+   "ms": 6780,
+   "boca": "1111011001110000000011110111101101011011010000001110111100011010110111100011001100000000111101101111011110111010111101111011110110010000"
+  },
+  "Pido atención, sin empujar, a la ilustrísima corte, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_c56d.m4a",
+   "ms": 6432,
+   "boca": "111101100111000000001111011011100001111011011110100110010000000000111101110111101111011110111101111011110111101111011110110011100"
+  },
+  "Ruego atención a toda la corte que esté despierta, súbditos y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_7f0f.m4a",
+   "ms": 5410,
+   "boca": "1111011110011110111101011101001001111001110110000001110110111101111011000000001111011001100000011110100111100"
+  },
+  "Exijo atención a la corte y a su Reina, orcos y aldeanos por igual y mi oscurísimo Señor Oscuro": {
+   "a": "assets/audio/goblin_exijo_atencion_a_la_corte_7cbf.m4a",
+   "ms": 4853,
+   "boca": "10111001011101111010111011011110111101000011110111101111010011110111101110111101110110111000111100"
+  },
+  "Pido silencio a toda la corte, incluido el verdugo, súbditos y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_silencio_a_toda_la_0334.m4a",
+   "ms": 5294,
+   "boca": "1111011110011110111101100110000111011110111101110000001111001110111101111011110111100101101011110110011010"
+  },
+  "Ruego atención a la muy noble corte, ciudadanos con formulario y mi tenebroso Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_muy_6a28.m4a",
+   "ms": 4574,
+   "boca": "01111010110011110111101111001110100000001111011110111011110111100110111101111001111000111100"
+  },
+  "Imploro atención a toda la corte y sus goblins, ciudadanos del reino y mi requetemalvado Señor Oscuro": {
+   "a": "assets/audio/goblin_imploro_atencion_a_toda_la_c7eb.m4a",
+   "ms": 5039,
+   "boca": "11101111011101111001111001110111100110100000000011110111101101111000111100101111011110011110110011100"
+  },
+  "Pido silencio a la muy noble corte, plebe en general y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_silencio_a_la_muy_3d25.m4a",
+   "ms": 4830,
+   "boca": "1111011110011110111101101110010000000111101101111011110011110111101111001111000000111100011000100"
+  },
+  "Ruego atención a toda la corte, ciudadanos y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_toda_la_e434.m4a",
+   "ms": 4319,
+   "boca": "011110011101111011110011100100000001111011100111101111011010001111011011101111000011000"
+  },
+  "Ruego silencio a la muy noble corte, orcos y aldeanos por igual y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_ruego_silencio_a_la_muy_9239.m4a",
+   "ms": 5317,
+   "boca": "01111011110101111011110111011100100000111011110111101000111011110111101101011110110011110000001111011100000"
+  },
+  "Pido atención, sin empujar, a la corte y al músico, que no escucha, súbditos y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_4c30.m4a",
+   "ms": 7036,
+   "boca": "111101100111000000011110110111100011100110111101111001100000011110100101110000011110101111011101111011110110111100000000001111011110101011000"
+  },
+  "Ruego atención a la ilustrísima corte, ciudadanos vivos y muertos y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_ruego_atencion_a_la_ilustrisima_a22f.m4a",
+   "ms": 5317,
+   "boca": "01111011110111101111001111010111011000000111101111011110111100010111101111011110001111011011110111100011100"
+  },
+  "Pido atención, con sello y por duplicado, a toda la corte que esté despierta, plebe en general y mi malvado Señor Oscuro, que ha dormido fatal": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_f8ba.m4a",
+   "ms": 7663,
+   "boca": "1111011001110000000011110111101101011011010000001110111100011010110111100011001100000000111101100111101111011110110111101110111100000001111011110011011000"
+  },
+  "Pido un minuto de atención a la muy noble corte, ciudadanos de la cola y mi temible Señor Oscuro, ya despierto": {
+   "a": "assets/audio/goblin_pido_un_minuto_de_atencion_94e8.m4a",
+   "ms": 5573,
+   "boca": "1111011110011110110111101011110111011000000000011110111101110111100100111101111011100111000000000011110011110100"
+  },
+  "Pido atención, sin empujar, a la corte y a su Reina, súbditos de todas las razas y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_sin_empujar_a_a54f.m4a",
+   "ms": 5666,
+   "boca": "111101100111000000011110110111000111101110111101111011000000111011110110111101111001111011110111101111011100111100"
+  },
+  "Pido atención a toda la corte que esté despierta, súbditos con cita y sin ella y mi malvado Señor Oscuro, el de siempre": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_e716.m4a",
+   "ms": 6107,
+   "boca": "111101110111101111010111100110111100111001000000011110011011101101111011110100111101111011110100111100000000011110111000000"
+  },
+  "Suplico atención a la corte y al músico, que no escucha, orcos y aldeanos por igual y mi malvado, pero justo, Señor Oscuro": {
+   "a": "assets/audio/goblin_suplico_atencion_a_la_corte_9163.m4a",
+   "ms": 6850,
+   "boca": "01101101101110111100011011110011110010000000111100011101000001110111101111011011110111101110110000000011110111001000000000011110111011110"
+  },
+  "Reclamo atención a la corte entera, ciudadanos de la cola y mi siniestro y puntual Señor Oscuro": {
+   "a": "assets/audio/goblin_reclamo_atencion_a_la_corte_e1f3.m4a",
+   "ms": 4737,
+   "boca": "01111011110110111101011110101111000000001111011110110011110111101110111011001111001111010011100"
+  },
+  "Pido atención, con sello y por duplicado, a la muy noble corte, súbditos de todas las razas y mi muy malvado y muy ocupado Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_con_sello_y_198a.m4a",
+   "ms": 7198,
+   "boca": "111101100111000000011110111100111101101111000000111101111011011100000000000011110101111011110111100111101111011110111101111001101011110110011110"
+  },
+  "Pido atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi perverso Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_atencion_a_toda_la_d47c.m4a",
+   "ms": 5317,
+   "boca": "11110111011110111101011001000001110111101111011110000001100111101111011011110111101011110111101111000111100"
+  },
+  "Pido, por favor, atención a la muy noble corte, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro": {
+   "a": "assets/audio/goblin_pido_por_favor_atencion_a_821e.m4a",
+   "ms": 6153,
+   "boca": "1111000000011011110000111101011110111101111011000000000000111100111101111011110011110111101111001111011110011110111100111000"
+  },
+  "El edicto del día es:": {
+   "a": "assets/audio/goblin_el_edicto_del_dia_es_864a.m4a",
+   "ms": 1045,
+   "boca": "111100011110111100000"
   }
  },
  "reina": {
   "YO NO PIENSO TOCARLO, CARI": {
    "a": "assets/audio/reina_yo_no_pienso_tocarlo_cari_72c1.m4a",
    "ms": 1811,
-   "boca": "1111010011110110101110111000001111000"
+   "boca": "0011110111101110010111101101111000000"
   },
   "PUES EL MÍO ES COMODÍSIMO, CARI": {
    "a": "assets/audio/reina_pues_el_mio_es_comodisimo_8c35.m4a",
-   "ms": 2183,
-   "boca": "11110111101111010011110111101111000011110110"
+   "ms": 2159,
+   "boca": "11110111101111011011110111101110001111000000"
   },
   "CENARÁS CUANDO ACABES CON TODOS, AMOR": {
    "a": "assets/audio/reina_cenaras_cuando_acabes_con_todos_fa80.m4a",
-   "ms": 2531,
-   "boca": "011110111001111011011110101110011110000001111011000"
+   "ms": 2485,
+   "boca": "01111011110011110101111010111011110110011110100000"
   },
   "TE DIJE QUE CONQUISTARAS UNO MÁS PEQUEÑO": {
    "a": "assets/audio/reina_te_dije_que_conquistaras_uno_93ff.m4a",
-   "ms": 2322,
-   "boca": "11110011011110101000111100111101110011011110100"
+   "ms": 2461,
+   "boca": "01111011101001100110011110111101111011011110100000"
   },
   "EN LA TINTORERÍA, CARI. TENÍA SANGRE": {
    "a": "assets/audio/reina_en_la_tintoreria_cari_tenia_1210.m4a",
-   "ms": 3669,
-   "boca": "11110011110111101110000001111010000000000000000000000001111011101111011100"
+   "ms": 3599,
+   "boca": "111101011101111011110100111100000000000000000000001111011110111101110000"
   },
   "PUES QUÍTATELO, AMOR. AH, NO, QUE NO SALE": {
    "a": "assets/audio/reina_pues_quitatelo_amor_ah_no_e8a9.m4a",
-   "ms": 4110,
-   "boca": "11110011011011110000111101100000000000000000000000001110001111010000011110111100000"
+   "ms": 4040,
+   "boca": "111100110111011110101111010000000000000000000000111100011110100011110111101110000"
   },
   "DESCANSARÁS CUANDO SEAS UN ESPECTRO, CARI": {
    "a": "assets/audio/reina_descansaras_cuando_seas_un_espectro_9a28.m4a",
-   "ms": 2902,
-   "boca": "01110011100111100011110100111100111100011001110000011110000"
+   "ms": 2740,
+   "boca": "0111100111101111001111011110111101101100011100111100000"
   },
   "LO PROMETISTE EN LA BODA, CARI": {
    "a": "assets/audio/reina_lo_prometiste_en_la_boda_3245.m4a",
-   "ms": 2043,
-   "boca": "11110111101110011110111101110000001111010"
+   "ms": 2113,
+   "boca": "0111101111011100111101111011000001111000000"
   },
   "TE MIRO COMO ME DA LA GANA, CARI": {
    "a": "assets/audio/reina_te_miro_como_me_da_788b.m4a",
-   "ms": 1950,
-   "boca": "1111011001111011110110111100000011110100"
+   "ms": 2090,
+   "boca": "011110111011110111101111011100000111100000"
   },
   "NO TE MIRO A TI. MIRO LA COLA QUE QUEDA": {
    "a": "assets/audio/reina_no_te_miro_a_ti_4467.m4a",
-   "ms": 3506,
-   "boca": "11110111101111001110000000000000000000000001111011110011110010011110000"
+   "ms": 3622,
+   "boca": "1111011110111101001110000000000000000000000111101111000111100100101100000"
   },
   "ASÍ MIRABA MI MADRE. Y CONQUISTÓ TRES REINOS": {
    "a": "assets/audio/reina_asi_miraba_mi_madre_y_df8a.m4a",
-   "ms": 3924,
-   "boca": "1110111101111011110110101000000000000000000000000110111011001101110111100000000"
+   "ms": 4180,
+   "boca": "111101111011110111101000000000000000000000000110011101110011101111011110111100000000"
   },
   "NO ME DES IDEAS, AMOR": {
    "a": "assets/audio/reina_no_me_des_ideas_amor_d960.m4a",
-   "ms": 1625,
-   "boca": "111101111010111101100000111101000"
+   "ms": 1602,
+   "boca": "111101111011101111000011110000000"
   },
   "DÁSELO, QUE ME DA PENA": {
    "a": "assets/audio/reina_daselo_que_me_da_pena_719d.m4a",
-   "ms": 1532,
-   "boca": "1111011110100001111011101110000"
+   "ms": 1579,
+   "boca": "01111011110000111101111011100000"
   },
   "YO SE LO DARÍA, CARI": {
    "a": "assets/audio/reina_yo_se_lo_daria_cari_e447.m4a",
-   "ms": 1509,
-   "boca": "0011110111101111010000011110100"
+   "ms": 1625,
+   "boca": "111101111011110111100001111000000"
   },
   "NI SE TE OCURRA, AMOR": {
    "a": "assets/audio/reina_ni_se_te_ocurra_amor_e9d8.m4a",
-   "ms": 1602,
-   "boca": "111101101110011110100011110111000"
+   "ms": 1625,
+   "boca": "111101110111100111101111011100000"
   },
   "DILE QUE NO Y YA ESTÁ": {
    "a": "assets/audio/reina_dile_que_no_y_ya_1397.m4a",
-   "ms": 1440,
-   "boca": "11110110111101111011100011100"
+   "ms": 1463,
+   "boca": "011110111101111011110011100000"
   },
   "ME CAE MAL. FULMÍNALO": {
    "a": "assets/audio/reina_me_cae_mal_fulminalo_4c6f.m4a",
-   "ms": 2694,
-   "boca": "111101111011110100000000000000000000000001111011110110"
+   "ms": 2856,
+   "boca": "1111001111011110100000000000000000000000011110111101100000"
   },
   "A ESTE, RAYO, CARI": {
    "a": "assets/audio/reina_a_este_rayo_cari_4dc2.m4a",
-   "ms": 1695,
-   "boca": "1111000111000111101111000011110110"
+   "ms": 1625,
+   "boca": "111101100111011110111001111000000"
   },
   "AL SÓTANO, Y QUE PIENSE": {
    "a": "assets/audio/reina_al_sotano_y_que_piense_72c2.m4a",
-   "ms": 1695,
-   "boca": "1111011011110000011011011110101110"
+   "ms": 1811,
+   "boca": "1111011101111000011011101111011100000"
   },
   "ENCIÉRRALO UN RATITO": {
    "a": "assets/audio/reina_encierralo_un_ratito_04ed.m4a",
-   "ms": 1347,
-   "boca": "111000111101111011101100100"
+   "ms": 1579,
+   "boca": "11100111101111011110101100100000"
   },
   "ASÍ ME GUSTA": {
    "a": "assets/audio/reina_asi_me_gusta_de6d.m4a",
-   "ms": 929,
-   "boca": "1110111100110001100"
+   "ms": 1138,
+   "boca": "11110111101111000110000"
   },
-  "QUÉ BIEN ME ESCUCHAS": {
-   "a": "assets/audio/reina_que_bien_me_escuchas_2078.m4a",
-   "ms": 1184,
-   "boca": "111101111011001101111000"
+  "¡QUÉ BIEN ME ESCUCHAS!": {
+   "a": "assets/audio/reina_que_bien_me_escuchas_7af7.m4a",
+   "ms": 1393,
+   "boca": "1111011110111001100000000000"
   },
   "YA NO ME ESCUCHAS": {
    "a": "assets/audio/reina_ya_no_me_escuchas_6282.m4a",
-   "ms": 1161,
-   "boca": "111101111011011101110000"
+   "ms": 1347,
+   "boca": "001111011110001100010000000"
   },
   "LUEGO HABLAMOS, CARI": {
    "a": "assets/audio/reina_luego_hablamos_cari_d569.m4a",
-   "ms": 1509,
-   "boca": "1111001110111101000000011110000"
+   "ms": 1463,
+   "boca": "111101111011110100001111000000"
+  },
+  "VOY A TOMAR ALGO. NO ME ESPERES, AMOR": {
+   "a": "assets/audio/reina_voy_a_tomar_algo_no_0507.m4a",
+   "ms": 3599,
+   "boca": "001111010111101111011000000000000000000000111101111000111101011110100000"
+  },
+  "ME VOY A EMPOLVAR LA NARIZ. Y A CRITICAR A ALGUIEN": {
+   "a": "assets/audio/reina_me_voy_a_empolvar_la_7a7b.m4a",
+   "ms": 4087,
+   "boca": "1111011110111011110111101111000000000000000000000000011110111010011110111011110000"
+  },
+  "SALGO A QUE ME DÉ EL AIRE. AQUÍ HUELE A PLEBE": {
+   "a": "assets/audio/reina_salgo_a_que_me_de_4338.m4a",
+   "ms": 3831,
+   "boca": "01111011110011110111101111011000000000000000000000111001111011110001111000000"
+  },
+  "VOY A CAMBIARME DE CORONA. ESTA NO PEGA CON EL DÍA": {
+   "a": "assets/audio/reina_voy_a_cambiarme_de_corona_a71f.m4a",
+   "ms": 4226,
+   "boca": "0111101111011110111100011110110000000000000000000000111001111001111001111011110100000"
+  },
+  "ME HA LLAMADO MI MADRE. SÍ, LA DEL VOLCÁN": {
+   "a": "assets/audio/reina_me_ha_llamado_mi_madre_a041.m4a",
+   "ms": 3854,
+   "boca": "111101111011110111101110110000000000000000000000111101000011110111100111100000"
+  },
+  "VOY A MIRARME AL ESPEJO, A VER QUÉ OPINA": {
+   "a": "assets/audio/reina_voy_a_mirarme_al_espejo_4661.m4a",
+   "ms": 2601,
+   "boca": "00111101111011110111100111001100111100011101110000000"
+  },
+  "ME ABURRO. VOY A ABURRIRME A OTRA SALA": {
+   "a": "assets/audio/reina_me_aburro_voy_a_aburrirme_7933.m4a",
+   "ms": 3785,
+   "boca": "1111011110011000000000000000000000001111011110111101111011110011110111000000"
+  },
+  "YA ESTOY, AMOR. ¿HAS FULMINADO A ALGUIEN SIN MÍ?": {
+   "a": "assets/audio/reina_ya_estoy_amor_has_fulminado_858e.m4a",
+   "ms": 4133,
+   "boca": "11110110011110011110110000000000000000000000111101111011110111101101111011110100000"
+  },
+  "YA VOLVÍ. ¿ME HAS ECHADO DE MENOS? DI QUE SÍ": {
+   "a": "assets/audio/reina_ya_volvi_me_has_echado_c3d8.m4a",
+   "ms": 4992,
+   "boca": "1111011110110000000000000000000000111101111000111101111011110000000000000000000000011110011110110000"
+  },
+  "¡QUÉ ABURRIDO ES AHÍ FUERA! COMO AQUÍ, PERO CON VIENTO": {
+   "a": "assets/audio/reina_que_aburrido_es_ahi_fuera_47bf.m4a",
+   "ms": 4203,
+   "boca": "1111011110111101111010011110000000000000000000000011110100111000111101111011101100000"
   },
   "¡CON LA VENIA!": {
    "a": "assets/audio/reina_con_la_venia_7e84.m4a",
-   "ms": 743,
-   "boca": "111101111011100"
+   "ms": 906,
+   "boca": "1111011110111100000"
   },
   "LO QUIERO VERDE": {
    "a": "assets/audio/reina_lo_quiero_verde_9b4e.m4a",
-   "ms": 952,
-   "boca": "11110011110111011000"
+   "ms": 1138,
+   "boca": "01111001111011100100000"
   },
   "DUERMES EN LA TORRE": {
    "a": "assets/audio/reina_duermes_en_la_torre_9c81.m4a",
-   "ms": 1161,
-   "boca": "111101111011110011110100"
+   "ms": 1393,
+   "boca": "0011110111101111001101100000"
   },
   "¿FALTA MUCHO PARA LA CENA?": {
    "a": "assets/audio/reina_falta_mucho_para_la_cena_449c.m4a",
-   "ms": 1393,
-   "boca": "0111011110001111011100111100"
+   "ms": 1579,
+   "boca": "00111011110111011110100111100000"
   },
   "ESTE TRONO ES MÁS BAJO QUE EL TUYO.": {
    "a": "assets/audio/reina_este_trono_es_mas_bajo_5be9.m4a",
    "ms": 2183,
-   "boca": "11100100111101110111101110110111001111000000"
+   "boca": "11100110111101111011110110010111001110100000"
   },
   "ME ABURRO. FULMINA A ALGUIEN.": {
    "a": "assets/audio/reina_me_aburro_fulmina_a_alguien_e614.m4a",
-   "ms": 3019,
-   "boca": "1111001111010000000000000000000000000001111011110111100111100"
+   "ms": 3088,
+   "boca": "01111011110110000000000000000000000001111011110111101011100000"
   },
   "ESA ANTORCHA ESTÁ TORCIDA.": {
    "a": "assets/audio/reina_esa_antorcha_esta_torcida_3926.m4a",
-   "ms": 1742,
-   "boca": "11101111011110011100110111001111000"
+   "ms": 1904,
+   "boca": "111101111001110111100111101001111000000"
   },
   "TU ESCRIBA ME MIRA RARO.": {
    "a": "assets/audio/reina_tu_escriba_me_mira_raro_c7e0.m4a",
-   "ms": 1486,
-   "boca": "111100011101111011110111100000"
+   "ms": 1649,
+   "boca": "011110011110111101111011110110000"
   },
   "CUÁNTA GENTE Y QUÉ POCA ROPA BUENA.": {
    "a": "assets/audio/reina_cuanta_gente_y_que_poca_ce95.m4a",
-   "ms": 1974,
-   "boca": "1111011011110111101101101111001111010000"
+   "ms": 2067,
+   "boca": "111101101111011011011110111101111011100000"
   },
   "ME VOY. BUENO, ME QUEDO UN RATO.": {
    "a": "assets/audio/reina_me_voy_bueno_me_quedo_f941.m4a",
    "ms": 3181,
-   "boca": "1111011110000000000000000000000000111101100111001111011110001100"
+   "boca": "1111011110000000000000000000000111101111011101111011110100100000"
   },
   "¿HAS VISTO AL VISIR? YO TAMPOCO. MALO.": {
    "a": "assets/audio/reina_has_visto_al_visir_yo_f1c8.m4a",
    "ms": 4644,
-   "boca": "111011100111101101110000000000000000000000001111011110011100000000000000000000000011110111100"
+   "boca": "111101111011110111101000000000000000000000011110111101100110000000000000000000000111101110000"
   },
   "SIÉNTATE RECTO, QUE TE MIRAN.": {
    "a": "assets/audio/reina_sientate_recto_que_te_miran_e64a.m4a",
-   "ms": 1950,
-   "boca": "0011110110111100001100000111101111010000"
+   "ms": 1904,
+   "boca": "011110111101111000011001011110111000000"
   },
   "HOY VIENEN MUCHOS ESQUELETOS, ¿NO?": {
    "a": "assets/audio/reina_hoy_vienen_muchos_esqueletos_no_3fa3.m4a",
-   "ms": 2067,
-   "boca": "111101111011110111101001111000100000011110"
+   "ms": 2136,
+   "boca": "1111011110111101111011101111001000001110000"
   },
   "MI MADRE VIENE EL JUEVES. AVISADO ESTÁS.": {
    "a": "assets/audio/reina_mi_madre_viene_el_jueves_f49a.m4a",
-   "ms": 3785,
-   "boca": "1111011110111101110011110000000000000000000000000000001111011110111001110000"
+   "ms": 3808,
+   "boca": "11110111101111011110001101100000000000000000000000011110111101111011100000000"
   },
   "ESE BICHO DE LA PARED ME CAE BIEN.": {
    "a": "assets/audio/reina_ese_bicho_de_la_pared_b4bb.m4a",
-   "ms": 1950,
-   "boca": "1111011101111011011110111101111011100000"
+   "ms": 2136,
+   "boca": "1111011110111101111011011110111101111000000"
   },
   "QUERIDO, TE ESTÁS ABLANDANDO.": {
    "a": "assets/audio/reina_querido_te_estas_ablandando_d4f6.m4a",
-   "ms": 1834,
-   "boca": "1111011000001111001101111011011000000"
+   "ms": 1974,
+   "boca": "1111011110000111101111011110111101110000"
   },
   "¿OTRA VEZ SÍ? LUEGO SE ACOSTUMBRAN.": {
    "a": "assets/audio/reina_otra_vez_si_luego_se_2b0c.m4a",
-   "ms": 3274,
-   "boca": "110111101001111000000000000000000000001111001111010110011110111100"
+   "ms": 3390,
+   "boca": "11110111101111000000000000000000000000111101111011101110111101110000"
   },
   "MI MADRE YA ME LO ADVIRTIÓ: ES BUENO.": {
    "a": "assets/audio/reina_mi_madre_ya_me_lo_7257.m4a",
-   "ms": 2322,
-   "boca": "11110111101111011110101100011100000110011100000"
+   "ms": 2531,
+   "boca": "111101111011110111101101000111100000011110111000000"
   },
   "QUÉ GENEROSO. QUÉ ASCO.": {
    "a": "assets/audio/reina_que_generoso_que_asco_f202.m4a",
-   "ms": 2531,
-   "boca": "111011110110110000000000000000000000000011110001100"
+   "ms": 2624,
+   "boca": "11110111101111010000000000000000000000111101101110000"
   },
   "A MÍ NUNCA ME CONCEDES NADA.": {
    "a": "assets/audio/reina_a_mi_nunca_me_concedes_4047.m4a",
-   "ms": 1625,
-   "boca": "111101110111101110111101111001100"
+   "ms": 1811,
+   "boca": "1111011110111100110011011011110000000"
   },
   "ESO LO PAGAMOS NOSOTROS, ¿LO SABES?": {
    "a": "assets/audio/reina_eso_lo_pagamos_nosotros_lo_38d0.m4a",
-   "ms": 2322,
-   "boca": "11110111011110111101001101110000001101111010000"
+   "ms": 2554,
+   "boca": "1111011101111011110111100011110000111101111000000000"
   },
   "ANOTA, ESCRIBA: HOY HA SONREÍDO.": {
    "a": "assets/audio/reina_anota_escriba_hoy_ha_sonreido_b480.m4a",
-   "ms": 2461,
-   "boca": "11110101110001110011110110001111011110111101101000"
+   "ms": 2508,
+   "boca": "111101001111010011110100000111101111011110111100000"
   },
   "POR MENOS FULMINASTE A MI PRIMO.": {
    "a": "assets/audio/reina_por_menos_fulminaste_a_mi_9504.m4a",
-   "ms": 1834,
-   "boca": "1111011110011110111100011110011101000"
+   "ms": 1950,
+   "boca": "0111101111001111011110011110011110000000"
   },
   "EL MAL YA NO ES LO QUE ERA.": {
    "a": "assets/audio/reina_el_mal_ya_no_es_16b3.m4a",
-   "ms": 1532,
-   "boca": "1111011110111101111010111101100"
+   "ms": 1742,
+   "boca": "01111011101111011101110111101100000"
   },
   "MUY BIEN. ¿Y LO MÍO PARA CUÁNDO?": {
    "a": "assets/audio/reina_muy_bien_y_lo_mio_69be.m4a",
-   "ms": 2926,
-   "boca": "11110111100000000000000000000000001111011110101111011110110"
+   "ms": 3019,
+   "boca": "1111011110110000000000000000000000011110111100111101111010000"
   },
   "QUE NO SE ENTERE EL OTRO REINO.": {
    "a": "assets/audio/reina_que_no_se_entere_el_1983.m4a",
-   "ms": 1718,
-   "boca": "11110111101011110111100111101100000"
+   "ms": 1950,
+   "boca": "1111011110100111101111001111011110000000"
   },
   "ME GUSTA. NO SÉ POR QUÉ, PERO ME GUSTA.": {
    "a": "assets/audio/reina_me_gusta_no_se_por_1c66.m4a",
-   "ms": 3715,
-   "boca": "111101110011000000000000000000000000001111011011100111000011110111101001100"
+   "ms": 3576,
+   "boca": "111101111001110000000000000000000001111011110110011011110111101101100000"
   },
   "UN DÍA TE VAN A PEDIR EL TRONO.": {
    "a": "assets/audio/reina_un_dia_te_van_a_289a.m4a",
-   "ms": 1718,
-   "boca": "11110111011110111101111011011100000"
+   "ms": 1927,
+   "boca": "111101111001111011011110111001111010000"
   },
   "VAYA, HOY HAS DESAYUNADO BIEN.": {
    "a": "assets/audio/reina_vaya_hoy_has_desayunado_bien_5d76.m4a",
-   "ms": 1997,
-   "boca": "1111011100011110100111101111011110100000"
+   "ms": 2183,
+   "boca": "01111011110000011110101111011110111101100000"
   },
   "CONCEDIDO, CONCEDIDO… ¡QUÉ ORDINARIEZ!": {
    "a": "assets/audio/reina_concedido_concedido_que_ordinariez_7812.m4a",
-   "ms": 3576,
-   "boca": "111001111011100001110111101111000000000000000000000000111101111011110000"
+   "ms": 3251,
+   "boca": "111101111011101110111100110000000000000000000001111011110111100000"
   },
   "SI YO FUERA SEÑOR OSCURO… EN FIN.": {
    "a": "assets/audio/reina_si_yo_fuera_senor_oscuro_11a3.m4a",
-   "ms": 3437,
-   "boca": "011110100111101111011110001111000000000000000000000000011110011110000"
+   "ms": 3297,
+   "boca": "011110111011110111101111000111100000000000000000000011110111100000"
   },
   "TE VAN A PERDER EL MIEDO, CARIÑO.": {
    "a": "assets/audio/reina_te_van_a_perder_el_cd17.m4a",
    "ms": 1974,
-   "boca": "1111011001111011110111011000001111011110"
+   "boca": "1111011110110111101111011001111011000000"
   },
   "ESE ME CAÍA BIEN. RARO EN MÍ.": {
    "a": "assets/audio/reina_ese_me_caia_bien_raro_5586.m4a",
-   "ms": 3019,
-   "boca": "1110111100111101111010000000000000000000000000111101111011110"
+   "ms": 3158,
+   "boca": "1111011110111101111011000000000000000000000001111011110111100000"
   },
   "APLAUDO PORQUE TOCA, NO POR GANAS.": {
    "a": "assets/audio/reina_aplaudo_porque_toca_no_por_c99d.m4a",
-   "ms": 2299,
-   "boca": "1101111011011101101100100001111011110110000000"
+   "ms": 2415,
+   "boca": "1111011110110110110110111100111101111011100000000"
   },
   "¿VES? CUANDO QUIERES, ERES UN ENCANTO.": {
    "a": "assets/audio/reina_ves_cuando_quieres_eres_un_91b1.m4a",
-   "ms": 3553,
-   "boca": "011110000000000000000000000000011110101111010000011110111101110111001000"
+   "ms": 3460,
+   "boca": "0111101000000000000000000000011110110111101100111101111011110101110000"
   },
   "BIEN DICHO. QUE TRABAJE.": {
    "a": "assets/audio/reina_bien_dicho_que_trabaje_757e.m4a",
-   "ms": 2601,
-   "boca": "11110111100111000000000000000000000000110111100011000"
+   "ms": 2670,
+   "boca": "011110111101111000000000000000000000111011110100100000"
   },
   "YO LE HABRÍA DICHO QUE NO MÁS ALTO.": {
    "a": "assets/audio/reina_yo_le_habria_dicho_que_a08d.m4a",
-   "ms": 1950,
-   "boca": "1111011110111101101110111101110111001000"
+   "ms": 2067,
+   "boca": "001111011110111100110011110111011000000000"
   },
   "POBRE. EN FIN, ¿QUÉ HAY DE CENAR?": {
    "a": "assets/audio/reina_pobre_en_fin_que_hay_645d.m4a",
-   "ms": 3112,
-   "boca": "111101100000000000000000000000111100111100000111100110111100000"
+   "ms": 3251,
+   "boca": "111101110000000000000000000001110011110000000001111011110111100000"
   },
   "¿NO? PUES A MÍ ME PARECÍA RAZONABLE.": {
    "a": "assets/audio/reina_no_pues_a_mi_me_bce0.m4a",
-   "ms": 3344,
-   "boca": "1111000000000000000000000000001111011110101111001111011011110000000"
+   "ms": 3483,
+   "boca": "1111011000000000000000000000011110111101111011001111011001111011000000"
   },
   "ASÍ ME GUSTA: FIRME Y ANTIPÁTICO.": {
    "a": "assets/audio/reina_asi_me_gusta_firme_y_6d0e.m4a",
-   "ms": 2322,
-   "boca": "11110111101100111000001111011110101011101001100"
+   "ms": 2531,
+   "boca": "111101111001111011100000111101111010101110000000000"
   },
   "SE HA IDO SIN HACER REVERENCIA.": {
    "a": "assets/audio/reina_se_ha_ido_sin_hacer_8ef1.m4a",
-   "ms": 1834,
-   "boca": "0111101111010111100111101111010001110"
+   "ms": 2043,
+   "boca": "01111011110111101100111101111010001100000"
   },
   "NI QUE FUÉRAMOS UNA BENEFICENCIA.": {
    "a": "assets/audio/reina_ni_que_fueramos_una_beneficencia_62cb.m4a",
-   "ms": 2020,
-   "boca": "11110110011110110111101110010011100010000"
+   "ms": 2090,
+   "boca": "111101110011110111101111010010111000100000"
   },
   "LO MISMO ME DIJISTE DE LA BODA.": {
    "a": "assets/audio/reina_lo_mismo_me_dijiste_de_5463.m4a",
-   "ms": 1788,
-   "boca": "111101100111101001110111101111001100"
+   "ms": 1881,
+   "boca": "11110111101111000111011110111101100000"
   },
   "ESE VUELVE MAÑANA, YA VERÁS.": {
    "a": "assets/audio/reina_ese_vuelve_manana_ya_veras_3e6a.m4a",
-   "ms": 1997,
-   "boca": "1100111101111011110111100001111011110000"
+   "ms": 2183,
+   "boca": "11110111101111011110111000000111101100000000"
   },
   "TANTO NO CANSA, QUERIDO.": {
    "a": "assets/audio/reina_tanto_no_cansa_querido_d28b.m4a",
    "ms": 1672,
-   "boca": "1111011110111101011000011110111000"
+   "boca": "1111011110011110111000111101100000"
   },
   "UN NO ELEGANTE. CASI ME EMOCIONO.": {
    "a": "assets/audio/reina_un_no_elegante_casi_me_a38f.m4a",
-   "ms": 3181,
-   "boca": "1111011110111100110000000000000000000000001111011110111011110000"
+   "ms": 3320,
+   "boca": "1111011110111101001000000000000000000000011110111101111001111000000"
   },
   "A VECES UN NO ES UN REGALO. HOY NO.": {
    "a": "assets/audio/reina_a_veces_un_no_es_a4de.m4a",
-   "ms": 3204,
-   "boca": "11110011101111011101111001111000000000000000000000000011110111000"
+   "ms": 3297,
+   "boca": "111101011110111101111011110111100000000000000000000001111011110000"
   },
   "MIRA QUÉ CARITA HA PUESTO. DELICIOSO.": {
    "a": "assets/audio/reina_mira_que_carita_ha_puesto_397c.m4a",
-   "ms": 3599,
-   "boca": "111101101101111001110011100010000000000000000000000000001111000111101100"
+   "ms": 3437,
+   "boca": "111101101101111001111011100100000000000000000000000111101011110110000"
   },
   "ESO, QUE SE BUSQUE OTRO SEÑOR OSCURO.": {
    "a": "assets/audio/reina_eso_que_se_busque_otro_093c.m4a",
-   "ms": 2368,
-   "boca": "111101100001110101111011110111101111010001111000"
+   "ms": 2415,
+   "boca": "1111011101111011110011110111101111011100111000000"
   },
   "DENEGAR ES GRATIS. ME ENCANTA.": {
    "a": "assets/audio/reina_denegar_es_gratis_me_encanta_9c69.m4a",
-   "ms": 3251,
-   "boca": "011110111101111010011000000000000000000000000000011110101111011000"
+   "ms": 3297,
+   "boca": "011110111101110111101100000000000000000000000011110110111101110000"
   },
   "QUÉ PETICIÓN MÁS VULGAR, POR FAVOR.": {
    "a": "assets/audio/reina_que_peticion_mas_vulgar_por_8c12.m4a",
    "ms": 2136,
-   "boca": "1101101101111011101111011000001110110111000"
+   "boca": "1111001100111101110111101100011100111100000"
   },
   "YO NO DIGO NADA, PERO LO HABRÍA DADO.": {
    "a": "assets/audio/reina_yo_no_digo_nada_pero_c5f3.m4a",
-   "ms": 2229,
-   "boca": "001111011110111100000001111011110111101100000"
+   "ms": 2461,
+   "boca": "00111101111011110110000000111101111011110110000000"
   },
   "OTRO DISGUSTADO. YA VAN CUARENTA.": {
    "a": "assets/audio/reina_otro_disgustado_ya_van_cuarenta_fa62.m4a",
-   "ms": 3228,
-   "boca": "11011110111100111010000000000000000000000000011110110111100011000"
+   "ms": 3320,
+   "boca": "1110111101101110011110000000000000000000000111101111011110100100000"
   },
   "HAS ESTADO SECO. COMO TU MADRE.": {
    "a": "assets/audio/reina_has_estado_seco_como_tu_dd73.m4a",
-   "ms": 3019,
-   "boca": "1111000111101111001000000000000000000000000011110011110111100"
+   "ms": 3065,
+   "boca": "11110110011110111100110000000000000000000001111001111011100000"
   },
   "NO ES NO. LO APRENDIÓ DE MÍ.": {
    "a": "assets/audio/reina_no_es_no_lo_aprendio_9fd3.m4a",
-   "ms": 2810,
-   "boca": "111101101111000000000000000000000000011110111101111011100"
+   "ms": 2949,
+   "boca": "11110111101110000000000000000000000011110111101111011110000"
   },
   "¡LA ALFOMBRA, QUERIDO, LA ALFOMBRA!": {
    "a": "assets/audio/reina_la_alfombra_querido_la_alfombra_34da.m4a",
-   "ms": 2392,
-   "boca": "111101001111011000001111001100001111010111010000"
+   "ms": 2368,
+   "boca": "011110001111011100111101100000011110011110000000"
   },
   "OTRA VEZ CENIZA EN MI VESTIDO.": {
    "a": "assets/audio/reina_otra_vez_ceniza_en_mi_f089.m4a",
-   "ms": 1765,
-   "boca": "110111100001111001111011110001101000"
+   "ms": 1834,
+   "boca": "1111011110011110011110111100110100000"
   },
   "AVISA ANTES, QUE ME DESPEINAS.": {
    "a": "assets/audio/reina_avisa_antes_que_me_despeinas_e3e7.m4a",
-   "ms": 2090,
-   "boca": "111101111011101100000011110110011110000000"
+   "ms": 2067,
+   "boca": "111101111011110111001111011001111000000000"
   },
   "ESE NO HABÍA HECHO NADA. EN FIN.": {
    "a": "assets/audio/reina_ese_no_habia_hecho_nada_63f7.m4a",
-   "ms": 3367,
-   "boca": "11110111101111011101111010100000000000000000000000000011110011110000"
+   "ms": 3228,
+   "boca": "11110111101111011110101111001000000000000000000000011110111100000"
   },
   "QUÉ MIRADA. ASÍ ME ENAMORASTE.": {
    "a": "assets/audio/reina_que_mirada_asi_me_enamoraste_593f.m4a",
-   "ms": 3088,
-   "boca": "11110111101100000000000000000000000001110011110111101111001110"
+   "ms": 3158,
+   "boca": "1111011110110000000000000000000000111101111011110111101000100000"
   },
   "¿ERA NECESARIO? SÍ, CLARO QUE SÍ.": {
    "a": "assets/audio/reina_era_necesario_si_claro_que_7752.m4a",
-   "ms": 3367,
-   "boca": "11110110111101111000000000000000000000000000111100000111101011110110"
+   "ms": 3460,
+   "boca": "1111011101111011110000000000000000000000011110000001111010111101100000"
   },
   "LUEGO NO HAY QUIEN PAGUE IMPUESTOS.": {
    "a": "assets/audio/reina_luego_no_hay_quien_pague_0d93.m4a",
-   "ms": 1950,
-   "boca": "1111001111011001110111101100111001100000"
+   "ms": 2206,
+   "boca": "111101111011110011101111011100111000000000000"
   },
   "HUELE A POLLO. QUÉ HAMBRE ME ENTRA.": {
    "a": "assets/audio/reina_huele_a_pollo_que_hambre_d542.m4a",
-   "ms": 3019,
-   "boca": "1111011101110110000000000000000000000000111101111011110011100"
+   "ms": 3135,
+   "boca": "011110111101110110000000000000000000000111101111011110001100000"
   },
   "EL TERCERO DE HOY. TE NOTO TENSO.": {
    "a": "assets/audio/reina_el_tercero_de_hoy_te_98b6.m4a",
-   "ms": 3158,
-   "boca": "1111011100111101111010000000000000000000000001111011011110111000"
+   "ms": 3181,
+   "boca": "1110011101111011110110000000000000000000001111001101111011110000"
   },
   "A ESE LE DEBÍA DINERO. GRACIAS.": {
    "a": "assets/audio/reina_a_ese_le_debia_dinero_5cba.m4a",
-   "ms": 3135,
-   "boca": "111100111101111011110110000000000000000000000000001111001111000"
+   "ms": 3251,
+   "boca": "111101111011110111101111010000000000000000000000111101111010000000"
   },
   "BARRED ESO ANTES DE LA CENA.": {
    "a": "assets/audio/reina_barred_eso_antes_de_la_984e.m4a",
-   "ms": 1625,
-   "boca": "011110111101111001101111001110000"
+   "ms": 1834,
+   "boca": "0111101111011110110110111101111000000"
   },
   "CON LO QUE CUESTA CRIAR UN SÚBDITO.": {
    "a": "assets/audio/reina_con_lo_que_cuesta_criar_9250.m4a",
-   "ms": 1881,
-   "boca": "11110011011001101111011110011001001000"
+   "ms": 1974,
+   "boca": "1111011101111011011110111101000100100000"
   },
   "MENOS RAYOS Y MÁS DIÁLOGO. ES BROMA.": {
    "a": "assets/audio/reina_menos_rayos_y_mas_dialogo_9724.m4a",
-   "ms": 3599,
-   "boca": "111101111011011110111100111101001000000000000000000000000011101111011000"
+   "ms": 3506,
+   "boca": "11110111011110111101111011110100100000000000000000000011110011110100000"
   },
   "ME HAS DEJADO SORDA DEL OJO.": {
    "a": "assets/audio/reina_me_has_dejado_sorda_del_ffa5.m4a",
-   "ms": 1672,
-   "boca": "1111010110110110111101111011000100"
+   "ms": 1858,
+   "boca": "11110110110111101111011110111001000000"
   },
   "UN DÍA TE VAS A QUEDAR BIZCO.": {
    "a": "assets/audio/reina_un_dia_te_vas_a_d448.m4a",
-   "ms": 1718,
-   "boca": "11110111011110101101111010110001100"
+   "ms": 1881,
+   "boca": "11110111100111101101111010110000000000"
   },
   "LAS BOTAS ESTÁN BIEN. ME LAS QUEDO.": {
    "a": "assets/audio/reina_las_botas_estan_bien_me_4548.m4a",
-   "ms": 3320,
-   "boca": "1111001111010110011110111000000000000000000000000011110111001111000"
+   "ms": 3274,
+   "boca": "111101111011110101111011110000000000000000000001111011101111010000"
   },
   "NO MIRES ASÍ A MI MADRE EL JUEVES.": {
    "a": "assets/audio/reina_no_mires_asi_a_mi_bd52.m4a",
-   "ms": 2136,
-   "boca": "1111011110111100111101111011110100110100000"
+   "ms": 2276,
+   "boca": "1111011110111101111011110111101001111000000000"
   },
   "¿TE HAS QUEDADO A GUSTO? PUES YA ESTÁ.": {
    "a": "assets/audio/reina_te_has_quedado_a_gusto_f47f.m4a",
-   "ms": 3135,
-   "boca": "111100111101111011000110000000000000000000000011110111100011100"
+   "ms": 3344,
+   "boca": "1111010111101111011110000000000000000000000000011110111101101110000"
   },
   "QUÉ PENA. TENÍA BUENA LETRA.": {
    "a": "assets/audio/reina_que_pena_tenia_buena_letra_42b3.m4a",
-   "ms": 2810,
-   "boca": "110111101000000000000000000000000011110111101111010111000"
+   "ms": 2926,
+   "boca": "11110111101000000000000000000000011110111101111011000100000"
   },
   "ASÍ NO LLEGAMOS AL CENSO, CARIÑO.": {
    "a": "assets/audio/reina_asi_no_llegamos_al_censo_ff06.m4a",
-   "ms": 2229,
-   "boca": "110011110111101111011101101111000001111011110"
+   "ms": 2392,
+   "boca": "111101111011110111101110011110111000111101100000"
   },
   "LA MAZMORRA ESTÁ LLENA, TE LO DIJE.": {
    "a": "assets/audio/reina_la_mazmorra_esta_llena_te_c4b8.m4a",
-   "ms": 2252,
-   "boca": "1111010011110111100111101111000001111010001000"
+   "ms": 2299,
+   "boca": "1111011110111101001111011110000111101000100000"
   },
   "A ESE PONEDLE CELDA INTERIOR.": {
    "a": "assets/audio/reina_a_ese_ponedle_celda_interior_dfba.m4a",
-   "ms": 1834,
-   "boca": "1111011011110111101111011110111101000"
+   "ms": 1927,
+   "boca": "111101111011110111001111011011110100000"
   },
   "OTRO INQUILINO QUE NO PAGA.": {
    "a": "assets/audio/reina_otro_inquilino_que_no_paga_a5cc.m4a",
-   "ms": 1556,
-   "boca": "11011110101111011001111011101000"
+   "ms": 1718,
+   "boca": "11110111101111011101111001111000000"
   },
   "QUE LE DEN SOPA. LA DE AYER.": {
    "a": "assets/audio/reina_que_le_den_sopa_la_9e5c.m4a",
    "ms": 2833,
-   "boca": "111101111011101100000000000000000000000000111101111011000"
+   "boca": "111101111011110111000000000000000000000011110111101100000"
   },
   "LLEVADLO DESPACIO, QUE LO VEA BIEN.": {
    "a": "assets/audio/reina_llevadlo_despacio_que_lo_vea_6eb9.m4a",
-   "ms": 2136,
-   "boca": "1111010111100011000110000011110111101110000"
+   "ms": 2252,
+   "boca": "1111011110111100110011100011110111101111000000"
   },
   "ALLÍ ABAJO HAY MÁS GENTE QUE ARRIBA.": {
    "a": "assets/audio/reina_alli_abajo_hay_mas_gente_f0b4.m4a",
-   "ms": 2113,
-   "boca": "1101111011100111101111001111010111101111000"
+   "ms": 2183,
+   "boca": "11110111101100111101111011101101111010100000"
   },
   "MI MADRE VISITA EL JUEVES. JUNTADLOS.": {
    "a": "assets/audio/reina_mi_madre_visita_el_jueves_baf2.m4a",
-   "ms": 3576,
-   "boca": "111101111011110101111001111010000000000000000000000000000011110111100000"
+   "ms": 3622,
+   "boca": "1111011110111101111010011110000000000000000000000000001111011110100000000"
   },
   "NI MATAS NI PERDONAS. QUÉ TIBIEZA.": {
    "a": "assets/audio/reina_ni_matas_ni_perdonas_que_1433.m4a",
    "ms": 3367,
-   "boca": "11110110111101011101111000000000000000000000000000011011110100111000"
+   "boca": "11110111101111001111011110000000000000000000000000111011110001100000"
   },
   "GUARDIA, ESPALDA RECTA AL ARRASTRAR.": {
    "a": "assets/audio/reina_guardia_espalda_recta_al_arrastrar_a6c4.m4a",
-   "ms": 2415,
-   "boca": "1111000110000001100111101111000111101111000110000"
+   "ms": 2438,
+   "boca": "0011110111100111001111011110001111011110001110000"
   },
   "A LA SOMBRA, QUE AQUÍ SOBRA.": {
    "a": "assets/audio/reina_a_la_sombra_que_aqui_dc1d.m4a",
-   "ms": 1695,
-   "boca": "1111011110111100000111011110101000"
+   "ms": 1881,
+   "boca": "11110111101111000000110011110100100000"
   },
   "YA VEREMOS QUÉ HACEMOS CON ÉL. O NO.": {
    "a": "assets/audio/reina_ya_veremos_que_hacemos_con_da45.m4a",
-   "ms": 3251,
-   "boca": "111101111011001100111100011110100000000000000000000000001111011100"
+   "ms": 3204,
+   "boca": "01111011110111011001111000111100000000000000000000001111011110000"
   },
   "ESE CANTA. PONEDLO LEJOS DE MI TORRE.": {
    "a": "assets/audio/reina_ese_canta_ponedlo_lejos_de_ace8.m4a",
-   "ms": 3413,
-   "boca": "111100111101100000000000000000000000001111001111010011011110011110100"
+   "ms": 3460,
+   "boca": "1111010111101110000000000000000000001111011110111011011110011101000000"
   },
   "LA LLAVE NO LA PIERDAS OTRA VEZ.": {
    "a": "assets/audio/reina_la_llave_no_la_pierdas_4af7.m4a",
-   "ms": 1811,
-   "boca": "1111011110111101011110110110111100000"
+   "ms": 1974,
+   "boca": "0111101111011110001111011110011110000000"
   },
   "UN AÑITO ALLÍ Y SALE HECHO UN SOL.": {
    "a": "assets/audio/reina_un_anito_alli_y_sale_22ec.m4a",
    "ms": 2183,
-   "boca": "11110111011110111101001111011001111001111000"
+   "boca": "11110111100111011110111101110001111011100000"
   },
   "QUÉ MANERA DE LLENAR EL SÓTANO.": {
    "a": "assets/audio/reina_que_manera_de_llenar_el_5515.m4a",
-   "ms": 1602,
-   "boca": "111101111011110111101111001111000"
+   "ms": 1858,
+   "boca": "11110111101111011110111101110111100000"
   },
   "SE LO HA TOMADO BIEN. SOSPECHOSO.": {
    "a": "assets/audio/reina_se_lo_ha_tomado_bien_b4a5.m4a",
-   "ms": 3228,
-   "boca": "00111101011110111101000000000000000000000000000111001101111011000"
+   "ms": 3320,
+   "boca": "0111101111011110111101100000000000000000000000011110111101111000000"
   },
   "HABRÁ QUE AMPLIAR. OTRA DERRAMA.": {
    "a": "assets/audio/reina_habra_que_ampliar_otra_derrama_18bb.m4a",
-   "ms": 3042,
-   "boca": "1111010011110111101000000000000000000000000110111101111011100"
+   "ms": 3112,
+   "boca": "111101101111011110100000000000000000000001110111101111011100000"
   },
   "A PAN Y AGUA. BUENO, A AGUA.": {
    "a": "assets/audio/reina_a_pan_y_agua_bueno_d0e5.m4a",
-   "ms": 3112,
-   "boca": "110111101111011100000000000000000000000001111011000111101011100"
+   "ms": 3320,
+   "boca": "1110111101111011100000000000000000000001111011100000111101011100000"
   },
   "NO LO JUNTÉIS CON EL BARDO. ES CRUEL.": {
    "a": "assets/audio/reina_no_lo_junteis_con_el_ad19.m4a",
    "ms": 3437,
-   "boca": "111101001110111101111001110000000000000000000000000001111001111011000"
+   "boca": "111101110111011110011110111101000000000000000000000111100011110110000"
   },
   "ME DA PENA. YA SE ME HA PASADO.": {
    "a": "assets/audio/reina_me_da_pena_ya_se_1105.m4a",
-   "ms": 2972,
-   "boca": "111101011110000000000000000000000000001111011110101111010000"
+   "ms": 3135,
+   "boca": "111101110111101000000000000000000000011110111101111011110100000"
   },
   "ESTE ME DA MALA ESPINA, AMOR": {
    "a": "assets/audio/reina_este_me_da_mala_espina_42ae.m4a",
-   "ms": 1974,
-   "boca": "1110011110111101111001111000000111101000"
+   "ms": 1997,
+   "boca": "1110111101111011110100111101001111000000"
   },
   "QUÉ ZAPATOS LLEVA. DENIÉGASELO POR LOS ZAPATOS": {
    "a": "assets/audio/reina_que_zapatos_lleva_deniegaselo_por_fb3b.m4a",
-   "ms": 4110,
-   "boca": "11001111001111011110000000000000000000000000011110110110111100111101011011101100000"
+   "ms": 4017,
+   "boca": "110111101011101111010000000000000000000001111011110111101111011101101100100000000"
   },
   "A MÍ ME CAE BIEN. NO SÉ POR QUÉ, PERO BIEN": {
    "a": "assets/audio/reina_a_mi_me_cae_bien_2e79.m4a",
-   "ms": 3738,
-   "boca": "111101110111101111010000000000000000000000011110111011101110000011110111100"
+   "ms": 3715,
+   "boca": "111101111011110111101100000000000000000000011110111011101110111101111000000"
   },
   "HABLA MUCHO. YO LO MANDARÍA ABAJO": {
    "a": "assets/audio/reina_habla_mucho_yo_lo_mandaria_4780.m4a",
-   "ms": 3251,
-   "boca": "111101111000010000000000000000000000000111101111011110110110001000"
+   "ms": 3344,
+   "boca": "1111011110101110000000000000000000000111101111011110111101100000000"
   },
   "ESTE VIENE A POR TU TRONO, CARI. SE LE NOTA": {
    "a": "assets/audio/reina_este_viene_a_por_tu_7901.m4a",
-   "ms": 4017,
-   "boca": "111001111011110011101101111011000001111010000000000000000000000000011110111011100"
+   "ms": 3831,
+   "boca": "11100111101111011110100111101100111100000000000000000000000011110111101110000"
   },
   "PRECIOSO. DALE LO QUE PIDA, QUE HOY ESTOY DE BUENAS": {
    "a": "assets/audio/reina_precioso_dale_lo_que_pida_9bb2.m4a",
-   "ms": 4296,
-   "boca": "11100111101100000000000000000000000000111101101011101100000111101111001110111100000000"
+   "ms": 4481,
+   "boca": "111101111011100000000000000000000011110111101101111010000000011110111001111011110100000000"
   },
   "MÍRALE LAS MANOS. ESTE ROBA": {
    "a": "assets/audio/reina_mirale_las_manos_este_roba_e692.m4a",
    "ms": 3204,
-   "boca": "11110111101110111100000000000000000000000000000111001111011110000"
+   "boca": "11110111101111011110000000000000000000000000011110111101111000000"
   },
   "ME RECUERDA A MI PRIMER MARIDO. RAYO": {
    "a": "assets/audio/reina_me_recuerda_a_mi_primer_9639.m4a",
-   "ms": 3506,
-   "boca": "11110101111011110101111011110110110000000000000000000000000111101111000"
+   "ms": 3413,
+   "boca": "111101101111011110101111011110100000000000000000000000001111011110000"
   },
   "QUÉ ABURRIDO. SIGUIENTE, AMOR": {
    "a": "assets/audio/reina_que_aburrido_siguiente_amor_fff3.m4a",
-   "ms": 3112,
-   "boca": "111101111001100000000000000000000000000110111101110001111011000"
+   "ms": 2926,
+   "boca": "11110111101011000000000000000000000011110111101111011000000"
   },
   "ESE PEINADO ES UNA PROVOCACIÓN": {
    "a": "assets/audio/reina_ese_peinado_es_una_provocacion_4f47.m4a",
-   "ms": 1950,
-   "boca": "1101101111011110100111011110010011110000"
+   "ms": 2113,
+   "boca": "1111011110111101111011110111101100111100000"
   },
   "UN FANTASMA EN MI SALÓN. QUÉ VERGÜENZA, AMOR": {
    "a": "assets/audio/reina_un_fantasma_en_mi_salon_f722.m4a",
-   "ms": 4064,
-   "boca": "1110011101110111101111011110000000000000000000000000001111011110001110001111011000"
+   "ms": 3808,
+   "boca": "11110111101111011110111101110000000000000000000000011110111101001111011100000"
   },
   "ESE ES EL DE AYER. QUÉ INSISTENTE": {
    "a": "assets/audio/reina_ese_es_el_de_ayer_ca2e.m4a",
-   "ms": 3251,
-   "boca": "111011110011110111101000000000000000000000000011110111100111011000"
+   "ms": 3297,
+   "boca": "111101111011110111101110000000000000000000001111011110011100110000"
   },
   "VIENEN TODOS JUNTOS PARA QUE NO LOS FULMINES. LISTOS": {
    "a": "assets/audio/reina_vienen_todos_juntos_para_que_a873.m4a",
    "ms": 4481,
-   "boca": "111101110111101011110110011110111101110011110111100000000000000000000000000011110001110000"
+   "boca": "011110111101111010111101100111001111011101111011110000000000000000000000001111010111100000"
   },
   "A ESTOS LOS MANDABA ABAJO A TODOS, CARI": {
    "a": "assets/audio/reina_a_estos_los_mandaba_abajo_c3fc.m4a",
-   "ms": 2786,
-   "boca": "11110001101111011011110110110001110011110000000111101000"
+   "ms": 2740,
+   "boca": "1111010011110111101111011110110111001111010000111100000"
   },
   "LOS ORCOS HUELEN A GUERRA, CARI": {
    "a": "assets/audio/reina_los_orcos_huelen_a_guerra_7f9c.m4a",
-   "ms": 2043,
-   "boca": "11110111001100111101111011110000001111000"
+   "ms": 2159,
+   "boca": "11110111011110111101110111101110001111000000"
   },
   "ESTE ORCO ME HA GUIÑADO UN OJO": {
    "a": "assets/audio/reina_este_orco_me_ha_guinado_8f89.m4a",
-   "ms": 1811,
-   "boca": "1110011110011110111101110111101000000"
+   "ms": 2067,
+   "boca": "111101111001111011110111101111011000100000"
   },
   "NO LE VEO LA CARA. BUENO, SÍ: ES TODO CARA": {
    "a": "assets/audio/reina_no_le_veo_la_cara_6873.m4a",
-   "ms": 4064,
-   "boca": "1111011110111101111000000000000000000000000001111011000011110000111001111001111000"
+   "ms": 4203,
+   "boca": "1111011110111101011110000000000000000000000011110111101011100000011101111001111000000"
   },
   "ESTE NECESITA COMER, AMOR": {
    "a": "assets/audio/reina_este_necesita_comer_amor_318f.m4a",
-   "ms": 1881,
-   "boca": "11100111101111001100111100001111011000"
+   "ms": 1927,
+   "boca": "111001111011110011011110000011110100000"
   },
   "QUE NO TOQUE LA ALFOMBRA, QUE SE LE CAEN COSAS": {
    "a": "assets/audio/reina_que_no_toque_la_alfombra_937b.m4a",
-   "ms": 2717,
-   "boca": "1111001101111010011110110000011101111011110011000100000"
+   "ms": 2833,
+   "boca": "111101111011110001111011000001111011101111001111000000000"
   },
   "ESTE YA VIENE ENTERRADO DE CASA": {
    "a": "assets/audio/reina_este_ya_viene_enterrado_de_457d.m4a",
-   "ms": 1927,
-   "boca": "111001111011110111011110111100111001000"
+   "ms": 2136,
+   "boca": "1110011110111101111011110111101011110000000"
   },
   "LOS GOBLINS SIEMPRE PIDEN ALGO MÁS. VIGÍLALO": {
    "a": "assets/audio/reina_los_goblins_siempre_piden_algo_8eec.m4a",
-   "ms": 4087,
-   "boca": "1111001111010001110111011110111101101110000000000000000000000000000011001111011100"
+   "ms": 3924,
+   "boca": "1111011110111101111011011110111101111000000000000000000000000011110111101110000"
   },
   "ESTE ES PRIMO DE TU ESCRIBA. NO TE FÍES": {
    "a": "assets/audio/reina_este_es_primo_de_tu_a91d.m4a",
-   "ms": 3762,
-   "boca": "1110011110011110111101111001111011000000000000000000000000111101100111100000"
+   "ms": 3785,
+   "boca": "1111011110101111011100111100111100000000000000000000001111011110111101000000"
   },
   "NO CABE POR LA PUERTA Y AUN ASÍ PIDE": {
    "a": "assets/audio/reina_no_cabe_por_la_puerta_a618.m4a",
-   "ms": 2113,
-   "boca": "1111011110111101011110111101111001011101000"
+   "ms": 2299,
+   "boca": "1111011110101111001110011110111101110110100000"
   },
   "QUÉ GRANDOTE. ME LO QUEDO DE MUEBLE": {
    "a": "assets/audio/reina_que_grandote_me_lo_quedo_806f.m4a",
-   "ms": 3135,
-   "boca": "111101111010100000000000000000000000000011110001111011110100000"
+   "ms": 3228,
+   "boca": "11110111101101110000000000000000000001111011110111101111011100000"
   },
   "LOS ELFOS SE CREEN MÁS GUAPOS QUE TÚ. NI CASO": {
    "a": "assets/audio/reina_los_elfos_se_creen_mas_a844.m4a",
-   "ms": 3994,
-   "boca": "11110111001100101111011110011101100110111000000000000000000000000111100111101100"
+   "ms": 4017,
+   "boca": "111101111011110011110111101011110110010011000000000000000000000111100111101100000"
   },
   "ESTE CANTA. LO SÉ. NO LE DEJES": {
    "a": "assets/audio/reina_este_canta_lo_se_no_3664.m4a",
-   "ms": 4621,
-   "boca": "111001101110010000000000000000000000000011110111100000000000000000000000001111011110000000000"
+   "ms": 4365,
+   "boca": "1110010111100110000000000000000000000111101111000000000000000000000111101111010110000000"
   },
   "HABLA CON LA BARBA, AMOR. NO SE LE ENTIENDE": {
    "a": "assets/audio/reina_habla_con_la_barba_amor_bdbe.m4a",
-   "ms": 3808,
-   "boca": "11110101111001110111000111101100000000000000000000000001111011110110111101100"
+   "ms": 3762,
+   "boca": "1111011011110111101111011110000000000000000000000011110111101110111101110000"
   },
   "ESTE TRAE ORO EN LOS BOLSILLOS. ME LO HUELO": {
    "a": "assets/audio/reina_este_trae_oro_en_los_2273.m4a",
    "ms": 3808,
-   "boca": "11100110111101111011110011101111010000000000000000000000000000111101111010000"
+   "boca": "11110110111101111011110101111011011000000000000000000000000111101111011100000"
   },
   "QUÉ MONO. NO LE VEO DESDE AQUÍ, PERO QUÉ MONO": {
    "a": "assets/audio/reina_que_mono_no_le_veo_9400.m4a",
-   "ms": 3808,
-   "boca": "11110111100000000000000000000000001111011110111100011001100000111101111000000"
+   "ms": 3831,
+   "boca": "11110111100000000000000000000000111101111011110101110001100001111011110100000"
   },
   "ESTE YA HA DESAYUNADO DOS VECES": {
    "a": "assets/audio/reina_este_ya_ha_desayunado_dos_2865.m4a",
-   "ms": 2043,
-   "boca": "11100111101111001111011110111101100000000"
+   "ms": 2322,
+   "boca": "11100111101111011110111101101110011000000000000"
   }
  }
 };

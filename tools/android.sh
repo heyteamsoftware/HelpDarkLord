@@ -25,24 +25,44 @@ bash tools/paquete.sh app/www "$VERSION"                    # lo mismo que se su
 if [ -f tools/despliegue.env ]; then source tools/despliegue.env; printf '{"url": "%s"}' "$DIRECCION" > app/www/actualiza.json; fi
 du -sh app/www | cut -f1
 
+# CADA APK, SU VERSIÓN CON NOMBRE DE CRIATURA (usuario, 03-12-2026: «llama a cada apk por un nombre diferente de
+# versión, con nombres de criaturas»): 1 Aracne, 2 Basilisco… por orden alfabético (tools/criaturas.txt; al acabarse,
+# vuelta a empezar). El número va en tools/apk_numero y el nombre, en la versión de la app (versionName: lo que se ve
+# en Ajustes > Aplicaciones) y en el archivo, que se deja también en el Escritorio. versionCode sigue en 1: las
+# actualizaciones del juego van por el servidor (ver Actualizador.java), no por la versión del APK.
+NUM=$(( $(cat tools/apk_numero 2>/dev/null || echo 0) + 1 ))
+CRIATURA=$(grep -v '^$' tools/criaturas.txt | sed -n "$(( (NUM - 1) % $(grep -vc '^$' tools/criaturas.txt) + 1 ))p" | tr -d '\r')
+NOMBRE="SenorOscuro_${NUM}_${CRIATURA}.apk"
+python -P - "$NUM $CRIATURA" <<'PY'
+import re, sys
+p = "app/android/app/build.gradle"
+s = open(p, encoding="utf-8", newline="").read()
+open(p, "w", encoding="utf-8", newline="").write(re.sub(r'versionName "[^"]*"', 'versionName "%s"' % sys.argv[1], s, count=1))
+PY
+
 cd app
 npx cap sync android
 cd android
 ./gradlew assembleDebug -q
 APK=app/build/outputs/apk/debug/app-debug.apk
 ls -la "$APK"
+cd ../..
+echo "$NUM" > tools/apk_numero
+mkdir -p app/apks && cp "$APK" "app/apks/$NOMBRE"   # (ignorados por git)
+[ -d "$HOME/Desktop" ] && cp "$APK" "$HOME/Desktop/$NOMBRE" && echo "En el Escritorio: $NOMBRE"
+APK="app/android/$APK"
 [ "${1:-}" = "--solo-apk" ] && exit 0
 export MSYS_NO_PATHCONV=1                # que Git Bash no convierta las rutas del móvil (/sdcard/...) en rutas de Windows
 if "$ADB" install -r "$APK"; then
   "$ADB" shell monkey -p com.heyteamsoftware.senoroscuro -c android.intent.category.LAUNCHER 1 > /dev/null
   echo "Instalada y abierta en el móvil"
 else                                     # el POCO (HyperOS) no deja instalar por USB: se deja en Descargas y se instala a mano
-  "$ADB" push "$APK" /sdcard/Download/SenorOscuro.apk
+  "$ADB" push "$APK" /sdcard/Download/$NOMBRE
   # que el móvil la vea (si no, el gestor de archivos no la enseña en Descargas) y abrirle el instalador
   "$ADB" shell content call --method scan_volume --uri content://media --arg external_primary > /dev/null
   ID=$("$ADB" shell content query --uri content://media/external/file --projection _id \
-       --where "_display_name=\'SenorOscuro.apk\'" | sed -n 's/.*_id=\([0-9]*\).*/\1/p' | head -1)
+       --where "_display_name=\'$NOMBRE\'" | sed -n 's/.*_id=\([0-9]*\).*/\1/p' | head -1)
   [ -n "$ID" ] && "$ADB" shell am start -a android.intent.action.VIEW -t application/vnd.android.package-archive \
        -d "content://media/external/file/$ID" --grant-read-uri-permission > /dev/null
-  echo "No se pudo instalar por USB: está en Descargas del móvil (SenorOscuro.apk) y el instalador abierto en la pantalla"
+  echo "No se pudo instalar por USB: está en Descargas del móvil ($NOMBRE) y el instalador abierto en la pantalla"
 fi

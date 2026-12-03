@@ -588,7 +588,7 @@ function frases(...rutas) {
 const fraseCola = (raza, d) => azar(d ? (frases(`cola.reacciones.${d}`, `cola.${d}`, `reacciones.${d}`, `cola.decision.${d}`) || FRASES_RESERVA[d])
                                       : (Math.random() < 0.35 && frases(`cola.porRaza.${raza}`)) || frases("cola.general") || FRASES_RESERVA.cola);
 // La corte: COMENTARIOS.reina.matar, COMENTARIOS.corte.bufon.matar… `d` también puede ser "reposo" (frases sueltas mientras espera).
-const fraseCorte = (voz, d) => { const l = frases(`${voz}.${d}`, `corte.${voz}.${d}`) || (FRASES_RESERVA[voz] || {})[d] || []; return l.length ? azar(l) : null; };
+const fraseCorte = (voz, d) => nuevaDe(voz, frases(`${voz}.${d}`, `corte.${voz}.${d}`) || (FRASES_RESERVA[voz] || {})[d] || []);
 
 // ====================================================================================================
 //  LIENZO Y CARGA
@@ -1268,10 +1268,18 @@ function corteLibre(t) {
   const b = bocadillos.find(b => b.deCorte);
   return !b || (!!b.calla && t > b.calla + RESPIRO);
 }
+// LA REINA NO SE REPITE (usuario, 03-12-2026: «haz que la reina no pueda repetir frases durante un día»). Lo que dice
+// queda apuntado hasta el día siguiente: donde se elige una frase suya (nuevaDe) solo valen las que no ha dicho hoy y,
+// si se le acaban, se calla. Y por si acaso, pide no le deja repetir. «¡CON LA VENIA!» no cuenta: es la fórmula con
+// que pide la palabra en las audiencias.
+let dichasReina = new Set(), diaDichas = 0;
+const yaDichas = () => { if (diaDichas !== partida.dia) { dichasReina = new Set(); diaDichas = partida.dia; } return dichasReina; };
+const reinaRepite = (id, f) => id === "reina" && f !== "¡CON LA VENIA!" && yaDichas().has(f);
+const nuevaDe = (id, l) => { const n = (l || []).filter(f => f && !reinaRepite(id, f)); return n.length ? azar(n) : null; };
 // aguanta: cuánto puede esperar su turno · vale(): sigue viniendo a cuento · luego(): al decirlo (su gesto)
 // antes: pasa delante de los que esperan · unico: solo si no hay nadie hablando ni esperando (comentarios de relleno)
 function pide(a, frase, o = {}) {
-  if (!a || !frase || !capaTutorial.hidden || CALLADOS.has(a.id)) return;   // durante el manual del trono nadie pide la palabra
+  if (!a || !frase || !capaTutorial.hidden || CALLADOS.has(a.id) || reinaRepite(a.id, frase)) return;   // durante el manual del trono nadie pide la palabra
   if (o.unico && (colaCorte.length || !corteLibre(performance.now()))) return;
   const p = { a, frase, n: hoy.n, caduca: performance.now() + (o.aguanta ?? 6000), vale: o.vale, luego: o.luego };
   clipDe(a, frase);                        // si tiene voz, que se vaya cargando mientras espera turno
@@ -1281,7 +1289,7 @@ function daLaPalabra(t) {                  // cada fotograma: si está libre el 
   for (const b of bocadillos) if (!b.calla && !hablando(b)) b.calla = t;
   if (!colaCorte.length || conVoz() || !corteLibre(t)) return;
   const p = colaCorte.shift();
-  if (t > p.caduca || p.n !== hoy.n || (p.vale && !p.vale()) || p.a.ausente || p.a.oculto) return;
+  if (t > p.caduca || p.n !== hoy.n || (p.vale && !p.vale()) || p.a.ausente || p.a.oculto || reinaRepite(p.a.id, p.frase)) return;
   quitaCorte(); dice(p.a, p.frase, t, true);
   if (p.luego) p.luego();
 }
@@ -1590,6 +1598,7 @@ function parte(frase) {
 function dice(quien, frase, t, deCorte = false) {
   if (!quien || quien.id === "senor" || (CALLADOS.has(quien.id) && capaTutorial.hidden)) return;   // el Señor Oscuro no lleva bocadillos: lo suyo es todo hablado (clips de voz). El músico, en el manual del trono, sí dice su hoja (usuario, 03-12-2026)
   if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
+  if (quien.id === "reina") yaDichas().add(frase);       // ya no la repite hoy
   const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); e.style.setProperty("--tam", tamDe(frase)); juego.appendChild(e);
   const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
   const v = clipDe(quien, frase);
@@ -1777,7 +1786,7 @@ const GUARDIAS_DEL_TRONO = ["guardiaIzq", "guardiaDer"];
 const enSuSitio = a => !!a && !a.ausente && !a.oculto && !a.ocupado && !a.andando && !(a.ruta && a.ruta.length);
 function quienesContestan(clave, quedan) {
   return ((J.respuestas || {})[clave] || []).filter(([id, frase]) =>
-    !CALLADOS.has(id) && (id === "guardias" ? GUARDIAS_DEL_TRONO.some(g => enSuSitio(actor(g))) : enSuSitio(actor(id))) && !(frase.includes("{n}") && quedan < 2));
+    !CALLADOS.has(id) && !reinaRepite(id, frase) && (id === "guardias" ? GUARDIAS_DEL_TRONO.some(g => enSuSitio(actor(g))) : enSuSitio(actor(id))) && !(frase.includes("{n}") && quedan < 2));
 }
 // El gesto con que acompaña cada uno su respuesta (fotogramas de su hoja; ver las fichas de CORTE)
 const GESTO_RESPUESTA = {
@@ -2256,7 +2265,9 @@ function opinaReina() {
   const c = fila[0], O = R_.reina;
   const l = !c || !c.presentado ? frases("reina.reposo") || O.general
     : c.fantasma ? O.fantasma : c.sequito ? O.grupo : (Math.random() < 0.5 && O.raza[expediente(c).raza]) || O.general;
-  pide(a, azar(l), { antes: true, aguanta: 4000, luego: () => { if (!a.ocupado) { a.cola = [[2, 1400]]; a.hasta = 0; } } });
+  const frase = nuevaDe("reina", l) || nuevaDe("reina", O.general);   // si ya lo ha dicho todo hoy, solo el gesto
+  if (!frase) { if (!a.ocupado) { a.cola = [[2, 1400]]; a.hasta = 0; } return; }
+  pide(a, frase, { antes: true, aguanta: 4000, luego: () => { if (!a.ocupado) { a.cola = [[2, 1400]]; a.hasta = 0; } } });
 }
 function cuadraGuardia(id) {
   const a = actor(id);
@@ -3053,9 +3064,10 @@ function aconseja(p) {
   if (!a || !l) return;
   const ds = Object.keys(l).filter(d => l[d].length && !(d === "mazmorra" && partida.presos.length >= CELDAS));
   if (!ds.length) return;
-  const d = azar(ds);
+  const d = azar(ds), frase = nuevaDe(quien, l[d]);
+  if (!frase) return;
   setTimeout(() => {                       // el consejo solo cuenta si llega a darlo antes de la sentencia
-    pide(a, azar(l[d]), { aguanta: 6000, vale: () => fila[0] === p && !ocupado && !pausado, luego: () => { p.consejo = { quien, d }; } });
+    pide(a, frase, { aguanta: 6000, vale: () => fila[0] === p && !ocupado && !pausado, luego: () => { p.consejo = { quien, d }; } });
   }, 1300);
 }
 
@@ -3132,7 +3144,7 @@ function anota(c, d, t) {
     const { quien } = c.consejo, hecho = c.consejo.d === d, l = ((J.consejos || {}).respuesta || {})[quien];
     partida.lealtad[quien] += hecho ? 1 : -1;
     if (quien === "reina") { hoy.reinaDa++; if (hecho) hoy.reinaSigue++; }
-    if (l && cumple !== false && Math.random() < 0.4) { dicho(actor(quien), azar(l[hecho ? "seguido" : "desoido"]), 1500); hablaLaCorte = "consejo"; }
+    if (l && cumple !== false && Math.random() < 0.4) { dicho(actor(quien), nuevaDe(quien, l[hecho ? "seguido" : "desoido"]), 1500); hablaLaCorte = "consejo"; }
   }
   if (n % CADA_CUENTA === 0 && n < hoy.total) {              // toca recuento: cuando acabe quien ya tenía la palabra
     setTimeout(respondeEscriba, hablaLaCorte === "consejo" ? 4300 : hablaLaCorte ? 2700 : 700);
@@ -3396,9 +3408,9 @@ const HERALDO = "goblin_pregonero_m";      // el pregonero: una hoja de súbdito
 const PUERTA_DER = [[152, 151], [176, 153]];                // la puerta de la derecha y ya fuera de la sala
 const PUERTA_MESAS = [[150, 178], [176, 184]];              // los secretarios salen por la de abajo, la de los despachados
 // Por dónde sale cada uno hasta la puerta (al volver, al revés): los del estrado bajan antes los escalones
-const CAMINO = { guardiaIzq: [[72, 132], [98, 147]], verdugo: [[CABEZA[0] - 16, CABEZA[1] - 9], [98, 147]], reina: [[118, 142]], guardiaDer: [], abogado: [[CABEZA[0] - 16, CABEZA[1] - 9], [98, 147]],
+const CAMINO = { guardiaIzq: [[72, 132], [98, 147]], verdugo: [[CABEZA[0] - 16, CABEZA[1] - 9], [98, 147]], reina: [[118, 142]], guardiaDer: [], abogado: [[5, 120], [-26, 126]],   // el abogado, por la izquierda (usuario, 03-12-2026)
   escriba: [[54, 191], [-26, 204]], teclista: [[124, 168]], politico: [[126, 196]], tesorero: [] };   // los de las mesas, desde donde se ponen de pie
-const POR_SU_PUERTA = new Set(["escriba"]); // los que ya llegan a la puerta con su CAMINO (el escriba sale por la izquierda, por delante de su mesa)
+const POR_SU_PUERTA = new Set(["escriba", "abogado"]); // los que ya llegan a la puerta con su CAMINO (el escriba sale por la izquierda, por delante de su mesa)
 const ANDA_DE = { guardia: [12, 13, 14, 15] };            // hojas de la corte que saben andar (al guardia de la izquierda nunca le hacía falta)
 // Hojas para cuando van de pie (las de los secretarios llevan la mesa dentro): `pie` = hoja de andar (tira de
 // súbdito, con su ficha en ENT) y `vacio` = lo que se queda en su sitio (la mesa sola, en SPR). Mientras no estén
@@ -3551,7 +3563,7 @@ const CADA_DESCANSO = [6, 10], VUELVE_DESCANSO = [2, 4], A_REINA_DESCANSA = 0.35
 let faltanDescanso = entero(3, 6), deDescanso = null;    // deDescanso: { a, vuelve } (hoy.n con el que vuelve)
 const fraseDescanso = (que, id) => {
   const D = (J.descanso || {})[que] || {}, suyas = D[id] || [];
-  return azar(id === "reina" || id === "guardiaIzq" || (suyas.length && Math.random() < 0.4) ? suyas : D.todos || suyas) || null;
+  return nuevaDe(id, id === "reina" || id === "guardiaIzq" || (suyas.length && Math.random() < 0.4) ? suyas : D.todos || suyas);
 };
 function descansos() {                       // tras cada sentencia (ver decide)
   if (!J.descanso || dormido || cerrando || cerrado || !capaTutorial.hidden) return;
@@ -3619,10 +3631,20 @@ function cantaEdicto() {
   const h = actor("heraldo"), D = J.noche || {};
   if (h && !h.oculto && h.ruta.length) { setTimeout(cantaEdicto, 300); return; }      // va o viene: se espera a que acabe
   cantando = true;
+  // El pregón (usuario, 03-12-2026): tras la trompeta, la llamada de hoy («Pido atención a toda la corte…», una por
+  // día: JORNADA.noche.pregon), luego «El edicto del día es:» y entonces el pergamino, que lee entero. Cada parte
+  // espera a que acabe la anterior (lo que dura su clip, o su bocadillo si no tiene voz).
+  const habla = (frase, luego) => {
+    const h = actor("heraldo");
+    if (!frase || !h || h.oculto || !anuncio) { luego(); return; }
+    quitaCorte(); dice(h, frase, performance.now(), true);
+    const b = bocadillos.find(x => x.quien === h && x.deCorte);
+    setTimeout(luego, b ? Math.max(600, b.hasta - performance.now() - 650) : duraFrase(frase));
+  };
   const pregona = () => {
     trompeta();
-    if ((D.pregon || []).length) dice(actor("heraldo"), azar(D.pregon), performance.now() + 900, true);
-    setTimeout(muestra, 2600);
+    const P = D.pregon || [], llamada = P.length ? P[(partida.dia - 1) % P.length] : null;
+    setTimeout(() => habla(llamada, () => habla(edicto ? D.anuncia : null, () => { quitaCorte(); muestra(); })), 1900);   // cuando acaba la trompeta
   };
   if (h && !h.oculto) pregona();           // ya está plantado en la alfombra
   else if (!entraHeraldo(pregona)) setTimeout(() => { trompeta(); muestra(); }, 600);   // sin hoja de pregonero: solo la trompeta

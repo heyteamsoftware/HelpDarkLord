@@ -43,7 +43,7 @@ const RAREZAS = (() => {
     },
     // --- El fantasma del que ejecutasteis ayer vuelve a recurrir
     difunto: {
-      saludo: ["Buuu… digo, buenos días, mi señor", "Con permiso, mi señor, y sin cuerpo", "Mi señor, cuánto tiempo. Desde ayer"],
+      saludo: ["Buuu… digo, buenos días, mi señor", "Con permiso, mi señor, y sin cuerpo", "Mi señor, ¡cuánto tiempo! Desde ayer"],
       texto: [
         "Vengo a recurrir lo de ayer. Traigo el formulario de defunción, pero me falta la firma del difunto.",
         "Recurro mi ejecución. El plazo es de un día y yo ya tengo todo el tiempo del mundo.",

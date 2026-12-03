@@ -1034,7 +1034,6 @@ goblin_hoy_la_pobreza_tributa_al_da4d.m4a	goblin	Hoy la pobreza tributa. Al mend
 goblin_los_muertos_no_bailan_mientras_c72a.m4a	goblin	Los muertos no bailan. Mientras suene la música, a esqueletos, zombis y fantasmas solo se les puede decir que no.
 goblin_fin_de_mes_el_arca_6636.m4a	goblin	Fin de mes: el arca cierra por recuento. Desde la petición quince no se concede nada a nadie, ni las gracias.
 goblin_respirar_hondo_es_hoy_ostentacion_f281.m4a	goblin	Respirar hondo es hoy ostentación. A ningún humano se le concede nada hasta que devuelva el aire que cogió de más.
-goblin_en_campana_de_la_renta_93d0.m4a	goblin	En campaña de la renta el recaudador es sagrado. Se le concede lo que pida antes de que mire alrededor.
 goblin_exigir_tributa_mas_que_pedir_c121.m4a	goblin	Exigir tributa más que pedir. Quien exija queda denegado, y se le cobra la diferencia.
 goblin_hacienda_ha_declarado_a_los_0e28.m4a	goblin	Hacienda ha declarado a los orcos bienes muebles. Ejecutar a uno es destrozar patrimonio del Estado: hoy, ni un rayo.
 goblin_las_multas_se_pagan_y_d42d.m4a	goblin	Las multas se pagan y luego, si acaso, se discuten. Todo asunto de multas queda denegado, y la queja paga multa.
@@ -1054,7 +1053,6 @@ goblin_el_difunto_no_ha_firmado_131a.m4a	goblin	El difunto no ha firmado el form
 goblin_los_trolls_pagan_la_renta_aa36.m4a	goblin	Los trolls pagan la renta en cabras y Hacienda aún las está contando. No se ejecuta a ninguno hasta que cuadre la cabra.
 goblin_convertir_plomo_en_oro_es_beea.m4a	goblin	Convertir plomo en oro es emitir moneda sin permiso. A todo alquimista, o se le deniega o se le guarda con su plomo.
 goblin_un_esqueleto_no_tiene_bolsillos_35e2.m4a	goblin	Un esqueleto no tiene bolsillos: no esconde nada. Por transparencia fiscal, hoy se les concede todo.
-goblin_mientras_suene_la_musica_no_d89c.m4a	goblin	Mientras suene la música no se ejecuta a nadie: Hacienda no oiría caer las monedas del fulminado.
 goblin_ejecutar_a_quien_reclama_un_fdc3.m4a	goblin	Ejecutar a quien reclama un seguro sería darle la razón, y además un siniestro. Hoy no se fulmina por seguros.
 goblin_los_nobles_tributan_por_apellido_0225.m4a	goblin	Los nobles tributan por apellido y Hacienda no ha terminado de leer ninguno. No se ejecuta a nadie a medio leer.
 goblin_los_zombis_acaban_de_traer_be1c.m4a	goblin	Los zombis acaban de traer la renta de hace cinco años. Fuera de plazo: todo zombi queda denegado, con recargo.
@@ -1062,7 +1060,6 @@ goblin_los_muertos_no_tributan_en_1c95.m4a	goblin	Los muertos no tributan en ver
 goblin_quien_salude_con_un_salve_4f07.m4a	goblin	Quien salude con un Salve está declarando algo. No se ejecuta a quien declara: primero que acabe y que pague.
 goblin_los_fantasmas_no_proyectan_sombra_830b.m4a	goblin	Los fantasmas no proyectan sombra y deben seis años de tasa. No se les concede nada hasta que oscurezcan algo.
 goblin_la_mala_vida_ha_presentado_d8a5.m4a	goblin	La mala vida ha presentado la renta más honrada del reino. Es sospechoso: hoy no se le concede nada.
-goblin_el_arca_pierde_la_cuenta_f1f9.m4a	goblin	El arca pierde la cuenta si la miran. Mientras dure el recuento no se conceden subvenciones ni pensiones.
 goblin_el_censo_ha_contado_dos_1735.m4a	goblin	El censo ha contado dos veces a cada humano y solo hay una cama por celda. Hoy no se encierra a ninguno.
 goblin_el_censista_viene_a_contarnos_e3eb.m4a	goblin	El censista viene a contarnos a nosotros. No se le dice que no: lo apunta, y luego consta.
 goblin_el_censo_ha_salido_impar_1b6f.m4a	goblin	El censo ha salido impar y eso no puede ser. Hasta que cuadre, ninguna petición impar se concede.
@@ -1103,7 +1100,6 @@ goblin_se_ha_comprobado_que_los_b97c.m4a	goblin	Se ha comprobado que los goblins
 goblin_las_mujeres_del_campo_saben_52b3.m4a	goblin	Las mujeres del campo saben cuándo va a llover y no lo dicen. No se les niega nada hasta que suelten el parte.
 goblin_lo_que_vive_bajo_tierra_f9af.m4a	goblin	Lo que vive bajo tierra es tubérculo. A los enanos no se les ejecuta ni se les encierra: se les deja engordar.
 goblin_el_viento_es_del_estado_dc92.m4a	goblin	El viento es del Estado y los molineros lo gastan sin declararlo. O se les deniega o van a la mazmorra.
-goblin_con_musica_lo_denegado_rebrota_1b25.m4a	goblin	Con música, lo denegado rebrota más fuerte. Mientras suene no se deniega nada.
 goblin_toda_casa_es_un_huerto_4b3e.m4a	goblin	Toda casa es un huerto con tejado. No se encierra a nadie por asuntos de vivienda: tiene que regarla.
 goblin_los_elfos_han_sido_destinados_1e5b.m4a	goblin	Los elfos han sido destinados a espantapájaros. Un espantapájaros no pide: todo elfo queda denegado en su puesto.
 goblin_los_arboles_del_bosque_de_ba9f.m4a	goblin	Los árboles del Bosque de los Susurros han puesto una queja, en susurros. No se concede nada a los leñadores.
@@ -1144,7 +1140,6 @@ goblin_los_heroes_son_cosa_de_8bdc.m4a	goblin	Los héroes son cosa de los perded
 goblin_cada_troll_es_hoy_una_9465.m4a	goblin	Cada troll es hoy una fortaleza enemiga. Una fortaleza no pide: se la sitia. Denegados todos.
 goblin_entre_caballero_y_escudero_suman_7938.m4a	goblin	Entre caballero y escudero suman una armadura. No se ejecuta ni se encierra media armadura.
 goblin_los_esqueletos_hacen_de_bajas_4714.m4a	goblin	Los esqueletos hacen de bajas del simulacro. A una baja no se le concede nada ni se la remata: ya está.
-goblin_la_musica_es_hoy_marcha_dd27.m4a	goblin	La música es hoy marcha militar. Mientras suene solo hay dos órdenes: adelante con un sí o al calabozo.
 goblin_la_armadura_negra_con_pinchos_159b.m4a	goblin	La armadura negra con pinchos es sagrada, y además pincha. No se concede ningún cambio de uniforme.
 goblin_las_maniobras_de_manana_necesitan_6d5a.m4a	goblin	Las maniobras de mañana necesitan a alguien a quien vencer. Hoy no se ejecuta a ningún héroe: está reservado.
 goblin_los_zombis_son_la_retaguardia_4138.m4a	goblin	Los zombis son la retaguardia: llegarán a las maniobras en otoño. Se les concede todo para que salgan ya.
@@ -1178,13 +1173,11 @@ goblin_conceder_da_calor_nunca_dos_4940.m4a	goblin	Conceder da calor. Nunca dos 
 goblin_quien_quiere_trabajar_con_este_645d.m4a	goblin	Quien quiere trabajar con este calor no está bien. No se le ejecuta: se le observa desde la sombra.
 goblin_nadie_quiere_estar_junto_a_9a98.m4a	goblin	Nadie quiere estar junto a una fragua en verano. Al herrero, ni rayo ni mazmorra: ya tiene bastante castigo.
 goblin_con_el_calor_los_zombis_2dcd.m4a	goblin	Con el calor los zombis fermentan. No se les dice que no: se alteran, y alterados huelen más.
-goblin_los_vivos_sudan_cuando_bailan_c505.m4a	goblin	Los vivos sudan cuando bailan. Mientras suene la música no se encierra a ningún vivo: la mazmorra no ventila.
 goblin_reclamar_acalora_quien_reclame_queda_46bf.m4a	goblin	Reclamar acalora. Quien reclame queda denegado, y se le sirve un vaso de agua que pagará.
 goblin_un_fantasma_refresca_la_sala_d3ae.m4a	goblin	Un fantasma refresca la sala al pasar. Se les concede todo, a cambio de que pasen despacio junto al trono.
 goblin_la_tropa_lleva_la_armadura_74a8.m4a	goblin	La tropa lleva la armadura negra al sol. No se ejecuta a nadie de armas: se están cociendo solos.
 goblin_por_el_calor_se_permite_ae5d.m4a	goblin	Por el calor se permite quitar un pincho de la armadura. Uno. Todo asunto de uniforme se concede, con acta.
 goblin_los_humanos_son_hoy_los_d3b9.m4a	goblin	Los humanos son hoy los patos del tiro al blanco. O se falla con un no o se acierta con un rayo. No hay más premios.
-goblin_en_la_feria_el_feriante_ea28.m4a	goblin	En la feria el feriante siempre gana. Se le concede todo, como en sus tómbolas pero al revés.
 goblin_la_septima_peticion_ha_ganado_a3b4.m4a	goblin	La séptima petición ha ganado la rifa del trono y se concede sin leerla. Las demás, que hubieran comprado número.
 goblin_los_orcos_son_la_atraccion_c672.m4a	goblin	Los orcos son la atracción de fuerza de la feria. O se llevan el premio o prueban el rayo. No hay más casetas.
 goblin_divertirse_es_obligatorio_todo_asunto_7795.m4a	goblin	Divertirse es obligatorio. Todo asunto de fiestas se concede; quien no sonría lo hará constar por escrito.
@@ -1208,7 +1201,6 @@ goblin_quien_pide_en_tres_frases_cd29.m4a	goblin	Quien pide en tres frases o má
 goblin_en_la_feria_se_pierde_5581.m4a	goblin	En la feria se pierde de todo: niños, bolsas, abuelos. Lo de perdidos se concede siempre; algo aparecerá.
 goblin_los_piratas_reclaman_como_mar_ba52.m4a	goblin	Los piratas reclaman como mar el charco de las barcas. No se les concede nada: el charco es del Estado.
 goblin_los_zombis_llegan_a_la_1c86.m4a	goblin	Los zombis llegan a la feria cuando ya la han recogido. No se les encierra: bastante disgusto tienen.
-goblin_un_orco_o_un_troll_af7d.m4a	goblin	Un orco o un troll bailando es un peligro, pero es un espectáculo. Mientras suene la música no se les ejecuta.
 goblin_derecho_solo_puede_cargar_con_657d.m4a	goblin	Derecho solo puede cargar con un preso cada vez, y además se queja. Nunca dos mazmorras seguidas.
 goblin_los_fantasmas_son_hoy_los_cc9a.m4a	goblin	Los fantasmas son hoy los globos de la feria. No se revienta un globo con un rayo: los niños lloran.
 goblin_la_feria_necesita_bulto_hoy_8a17.m4a	goblin	La feria necesita bulto. Hoy no se ejecuta a niños, ancianos, viudos, artistas ni feriantes: hacen ambiente.
@@ -1233,7 +1225,6 @@ goblin_solo_los_boticarios_distinguen_las_0fd3.m4a	goblin	Solo los boticarios di
 goblin_la_vaca_margarita_ha_opinado_a4b4.m4a	goblin	La vaca Margarita ha opinado sobre la cosecha y no ha terminado. No se ejecuta a nadie por asuntos de animales.
 goblin_un_troll_dormido_en_un_b536.m4a	goblin	Un troll dormido en un campo cuenta como barbecho. No se le dice que no: despertarlo es peor.
 goblin_los_maestros_piden_que_los_3fef.m4a	goblin	Los maestros piden que los niños vuelvan de la siega a la escuela. Denegado: los nabos no saben leer, pero pesan.
-goblin_los_esqueletos_siegan_gratis_pero_c563.m4a	goblin	Los esqueletos siegan gratis pero se dejan dedos en el trigo. O se les niega o se les desmonta de un rayo.
 goblin_quien_salude_con_un_loado_2a43.m4a	goblin	Quien salude con un Loado ha traído cesta. Se le concede lo que pida, y la cesta se queda.
 goblin_en_la_cosecha_todos_los_65dd.m4a	goblin	En la cosecha todos los campos crecen un palmo hacia el del vecino. Todo asunto de lindes queda denegado.
 goblin_la_villa_come_lo_que_0a50.m4a	goblin	La villa come lo que el campo siembra y aún se queja del barro. Hoy no se concede nada a la gente de villa.
@@ -1272,10 +1263,8 @@ goblin_los_vivos_no_opinan_de_fc05.m4a	goblin	Los vivos no opinan de la muerte: 
 goblin_quien_solicita_lo_hace_por_d7a0.m4a	goblin	Quien solicita lo hace por escrito, y lo escrito sobrevive al que firma. No se ejecuta a quien solicite.
 goblin_matar_a_un_fantasma_es_8b23.m4a	goblin	Matar a un fantasma es redundante y encerrarlo, optimista. Hoy ni rayo ni mazmorra para ellos.
 goblin_los_heroes_muertos_piden_estatua_a487.m4a	goblin	Los héroes muertos piden estatua y los vivos también. Denegado todo héroe hasta aclarar cuál es cuál.
-goblin_por_un_error_del_censo_ecd7.m4a	goblin	Por un error del censo los difuntos siguen cobrando pensión. No se ejecuta a nadie por pensiones: cobraría dos.
 goblin_los_humanos_hacen_de_andamio_eecd.m4a	goblin	Los humanos hacen de andamio en la Torre. O se les concede para que aguanten o caen fulminados. No hay término medio.
 goblin_la_torre_necesita_piedra_y_5601.m4a	goblin	La Torre necesita piedra y el cantero lo sabe. Se le concede todo, y aun así la traerá en primavera.
-goblin_cuando_calla_la_musica_se_4a40.m4a	goblin	Cuando calla la música se oye el martillo. Con la sala en silencio no se deniega nada: nadie oiría el no.
 goblin_los_orcos_han_puesto_una_f04c.m4a	goblin	Los orcos han puesto una viga del revés y dicen que es estilo. O denegados o a la mazmorra a pensarlo.
 goblin_las_obras_de_la_torre_5a9f.m4a	goblin	Las obras de la Torre mandan. A los asuntos de obras no se les dice que no: se les dice que para el jueves.
 goblin_el_embajador_del_reino_vecino_495b.m4a	goblin	El embajador del reino vecino ha venido a ver las obras y a reírse. No se le ejecuta: que lo cuente al volver.
@@ -1286,7 +1275,6 @@ goblin_los_inventores_proponen_una_torre_74a9.m4a	goblin	Los inventores proponen
 goblin_las_tres_primeras_peticiones_ponen_59ca.m4a	goblin	Las tres primeras peticiones ponen la primera piedra. Se conceden, que una primera piedra siempre se celebra.
 goblin_los_vecinos_se_quejan_del_68a9.m4a	goblin	Los vecinos se quejan del ruido de la obra y la obra se queja de los vecinos. Todo asunto de vecindad, denegado.
 goblin_los_elfos_sirven_de_plomada_124c.m4a	goblin	Los elfos sirven de plomada: cuelgan rectos y callados. Hoy se les concede todo. Por fin son útiles.
-goblin_faltan_clavos_por_primera_vez_49f5.m4a	goblin	Faltan clavos. Por primera vez en cinco años alguien necesita a un herrero: hoy no se le dice que no.
 goblin_los_medianos_llevan_el_bocadillo_bd7f.m4a	goblin	Los medianos llevan el bocadillo de la obra. Ni se les niega ni se les fulmina: sin almuerzo no hay Torre.
 goblin_la_obra_avanza_un_dia_9b52.m4a	goblin	La obra avanza un día sí y otro no, y los rayos igual. Hoy no se ejecuta a ninguna petición impar.
 goblin_el_andamio_es_madera_del_0a71.m4a	goblin	El andamio es madera del Bosque de los Susurros y ahora susurra el andamio. No se ejecuta al leñador: que lo oiga.
@@ -1311,7 +1299,6 @@ goblin_la_tropa_cobra_en_vales_3ffc.m4a	goblin	La tropa cobra en vales de sopa y
 goblin_hace_frio_hasta_en_la_9836.m4a	goblin	Hace frío hasta en la Torre. A todo leñador se le concede lo que pida, y que deje la leña en la puerta.
 goblin_los_goblins_reparten_la_sopa_d17e.m4a	goblin	Los goblins reparten la sopa: cada día hay menos sopa y más goblin. O se les concede o se aclara con un rayo.
 goblin_los_muertos_no_pasan_frio_8d1d.m4a	goblin	Los muertos no pasan frío y presumen. Con la sala en silencio no se les concede nada: se les oye presumir.
-goblin_los_enanos_traen_la_barba_6e4b.m4a	goblin	Los enanos traen la barba helada y tintinea. Mientras suene la música no se les ejecuta: llevan el compás.
 goblin_en_la_mazmorra_dan_sopa_e040.m4a	goblin	En la mazmorra dan sopa caliente y los mendigos lo saben. No se encierra a ninguno: es lo que vienen buscando.
 goblin_cada_vez_que_derecho_baja_e862.m4a	goblin	Cada vez que Derecho baja a la mazmorra entra corriente. Justo después no se concede nada: primero se cierra la puerta.
 goblin_el_reino_entero_comparte_un_0ad6.m4a	goblin	El reino entero comparte un solo resfriado y se lo va pasando. No se concede nada de salud hasta saber de quién es.
@@ -1323,7 +1310,6 @@ goblin_por_fin_el_negro_abriga_991d.m4a	goblin	Por fin el negro abriga. A los sa
 goblin_la_mazmorra_tiene_sopa_y_b994.m4a	goblin	La mazmorra tiene sopa y se calienta con los propios presos. Hay lista de espera: todo lo de mazmorra, denegado.
 goblin_los_trolls_roncan_todo_el_c5bb.m4a	goblin	Los trolls roncan todo el invierno. Con la sala en silencio no se les encierra: en la mazmorra retumban.
 goblin_una_oveja_es_un_abrigo_3b06.m4a	goblin	Una oveja es un abrigo que anda. Al pastor no se le dice que no: tiene el monopolio del calor.
-goblin_los_esqueletos_castanetean_de_frio_20a0.m4a	goblin	Los esqueletos castañetean de frío fuera de compás. Mientras suene la música quedan denegados por desafinar.
 goblin_quien_salude_con_un_oh_132c.m4a	goblin	Quien salude con un Oh echa vaho, y el vaho calienta la sala. Se le concede lo que pida.
 goblin_la_sopa_de_hoy_es_8af5.m4a	goblin	La sopa de hoy es la de ayer, y la de ayer era de piedra. No se ejecuta a nadie por asuntos de comida: tiene razón.
 goblin_en_el_orco_cojo_sirven_dc78.m4a	goblin	En El Orco Cojo sirven sopa con algo dentro. A los taberneros se les concede todo: es salud pública.
@@ -1336,7 +1322,6 @@ goblin_seguridad_tenebrosa_no_cubre_el_5f29.m4a	goblin	Seguridad Tenebrosa no cu
 goblin_los_humanos_son_mayoria_en_7afc.m4a	goblin	Los humanos son mayoría en el censo, incluso contados bien. En campaña no se le dice que no a la mayoría.
 goblin_el_pregonero_es_toda_la_3b57.m4a	goblin	El pregonero es toda la prensa del reino y tiene muy mala memoria. En campaña se le concede lo que pida.
 goblin_quien_pide_diciendo_pido_es_5dae.m4a	goblin	Quien pide diciendo pido es un votante educado. No se le encierra: de esos quedan pocos.
-goblin_los_orcos_aplauden_los_mitines_f08a.m4a	goblin	Los orcos aplauden los mítines rompiendo cosas. Mientras suene la música no se les encierra: son la claque.
 goblin_en_campana_se_promete_bajar_aa84.m4a	goblin	En campaña se promete bajar los impuestos. Prometer, sí; conceder, no: ningún asunto de impuestos se concede.
 goblin_los_censistas_saben_cuantos_votan_475d.m4a	goblin	Los censistas saben cuántos votan y cuántos de ellos existen. No se ejecuta a ninguno hasta después del recuento.
 goblin_cada_goblin_ha_votado_ya_b4d7.m4a	goblin	Cada goblin ha votado ya dos veces, por ensayar. Al goblin en puesto par no se le concede nada: es el segundo voto.
@@ -1374,7 +1359,57 @@ goblin_el_hierro_esta_de_luto_d93c.m4a	goblin	El hierro está de luto. Hoy a nin
 goblin_hoy_rimar_es_delito_como_aff5.m4a	goblin	Hoy rimar es delito. Como los bardos no saben evitarlo, no se les concede nada ni en verso ni en prosa.
 goblin_trabajar_esta_mal_visto_hasta_19a0.m4a	goblin	Trabajar está mal visto hasta nuevo aviso. Quien venga por asuntos de trabajo no puede salir de aquí con un sí.
 goblin_quien_pide_en_pocas_palabras_f2ba.m4a	goblin	Quien pide en pocas palabras algo esconde. Hoy las peticiones de una sola frase no se conceden.
-goblin_atencion_atencion_edicto_del_dia_f3c3.m4a	goblin	¡ATENCIÓN, ATENCIÓN! ¡EDICTO DEL DÍA!
+goblin_mi_senor_estamos_en_guerra_502a.m4a	goblin	Mi señor, estamos en guerra con el reino vecino. Se gana con soldados contentos, la paga al día y los aliados: los enanos traen armas, los trolls puentes y los medianos el rancho. Lo que pidan los soldados y los aliados, concedido. A los desertores y a los espías, ni caso.
+goblin_mi_senor_a_los_soldados_0060.m4a	goblin	Mi señor, a los soldados y a los aliados, lo que pidan. Estamos en guerra
+goblin_mi_senor_los_enanos_traen_795e.m4a	goblin	Mi señor, los enanos traen armas y los trolls puentes. Concededles algo
+goblin_mi_senor_a_los_espias_1afd.m4a	goblin	Mi señor, a los espías, mazmorra. Se les ve el bigote postizo
+goblin_mi_senor_un_formulario_nuevo_b647.m4a	goblin	Mi señor, ¡un formulario nuevo! El 4-Z bis, para respirar en la sala. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_b5d1.m4a	goblin	Mi señor, ¡un formulario nuevo! El 27-B, para quejarse de las quejas. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_7fd5.m4a	goblin	Mi señor, ¡un formulario nuevo! El 0-0, para solicitar un formulario. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_a6ab.m4a	goblin	Mi señor, ¡un formulario nuevo! El 13-Ñ, para estornudar en presencia del trono. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_25f2.m4a	goblin	Mi señor, ¡un formulario nuevo! El 88-Q, para pedir perdón por pedir permiso. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_4184.m4a	goblin	Mi señor, ¡un formulario nuevo! El 5-X triplicado, para tener sombra en horario de audiencias. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_972a.m4a	goblin	Mi señor, ¡un formulario nuevo! El 12-Bis-Bis, para mirar al techo sin motivo. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_e88d.m4a	goblin	Mi señor, ¡un formulario nuevo! El 71-K, para declarar que no se tiene nada que declarar. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_0f2c.m4a	goblin	Mi señor, ¡un formulario nuevo! El 3-Ω, para existir los martes. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_c9eb.m4a	goblin	Mi señor, ¡un formulario nuevo! El 40-F, para devolver un sí que no se quería. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_0646.m4a	goblin	Mi señor, ¡un formulario nuevo! El 9-Y, para esperar en la cola de esperar. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_9aa5.m4a	goblin	Mi señor, ¡un formulario nuevo! El 66-M, para renunciar a renunciar. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_4d1f.m4a	goblin	Mi señor, ¡un formulario nuevo! El 2-P, para tener un pariente sospechoso. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_f2a2.m4a	goblin	Mi señor, ¡un formulario nuevo! El 101-A, para ser fulminado con preaviso. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_8490.m4a	goblin	Mi señor, ¡un formulario nuevo! El 17-L, para llevar sombrero en la mazmorra. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_8a8a.m4a	goblin	Mi señor, ¡un formulario nuevo! El 55-H, para pensar en voz alta. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_9a06.m4a	goblin	Mi señor, ¡un formulario nuevo! El 8-G, para que un fantasma cambie de domicilio. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_ddf0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 30-C, para pedir prestada una vaca a un muerto. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_3ad0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 14-T, para hacer cola para entrar en la cola. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_3302.m4a	goblin	Mi señor, ¡un formulario nuevo! El 62-R, para rellenar el formulario 62-R. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_253f.m4a	goblin	Mi señor, ¡un formulario nuevo! El 7-W, para llorar con permiso. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_4f75.m4a	goblin	Mi señor, ¡un formulario nuevo! El 19-S, para saludar al verdugo sin segundas. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_5e14.m4a	goblin	Mi señor, ¡un formulario nuevo! El 44-D, para que la Reina no se entere. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_8f14.m4a	goblin	Mi señor, ¡un formulario nuevo! El 99-Z, para abrir el formulario 98-Z. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_e5b0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 21-V, para tener frío en la torre. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_3f5b.m4a	goblin	Mi señor, ¡un formulario nuevo! El 36-J, para tropezar en la alfombra real. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_c74e.m4a	goblin	Mi señor, ¡un formulario nuevo! El 50-N, para cambiar de raza por motivos laborales. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_8ffa.m4a	goblin	Mi señor, ¡un formulario nuevo! El 11-E, para solicitar un apellido más malvado. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_7559.m4a	goblin	Mi señor, ¡un formulario nuevo! El 73-U, para dormir en la cola. Lo guardo en el álbum
+goblin_mi_senor_un_formulario_nuevo_66b9.m4a	goblin	Mi señor, ¡un formulario nuevo! El 6-I, para pedir que se lea en voz baja. Lo guardo en el álbum
+goblin_mi_senor_los_ojos_estan_cb33.m4a	goblin	Mi señor, los ojos están en garantía. Que vaya el verdugo
+goblin_mi_senor_hoy_los_rayos_eae8.m4a	goblin	Mi señor, hoy los rayos vienen flojos. Llamo al verdugo
+goblin_mi_senor_se_os_ha_1e0e.m4a	goblin	Mi señor, se os ha fundido un ojo. Tengo el formulario de reparación
+goblin_mi_senor_se_los_llevan_4129.m4a	goblin	Mi señor, se los llevan atados con un lazo
+goblin_mi_senor_celdas_libres_las_5d14.m4a	goblin	Mi señor, celdas libres. Las ventilo
+goblin_mi_senor_la_mazmorra_respira_df70.m4a	goblin	Mi señor, la mazmorra respira. Por fin
+goblin_mi_senor_queda_mucho_633f.m4a	goblin	Mi señor, ¿queda mucho?
+goblin_mi_senor_cuantos_quedan_pregunto_fb72.m4a	goblin	Mi señor, ¿cuántos quedan? Pregunto por la cena
+goblin_mi_senor_se_me_cierran_3dc3.m4a	goblin	Mi señor, se me cierran los ojos. Bueno, el tintero
+goblin_protesto_d005.m4a	goblin	¡Protesto!
+goblin_protesto_mi_senor_e0f2.m4a	goblin	¡Protesto, mi señor!
+goblin_protesto_vuestra_oscuridad_5184.m4a	goblin	¡Protesto, Vuestra Oscuridad!
+goblin_mi_senor_protesto_3066.m4a	goblin	¡Mi señor, protesto!
+goblin_retiro_la_protesta_9dd3.m4a	goblin	Retiro la protesta.
+goblin_retiro_la_protesta_mi_senor_24d5.m4a	goblin	Retiro la protesta, mi señor.
+goblin_mi_senor_retiro_la_protesta_ff62.m4a	goblin	Mi señor, retiro la protesta. Perdón.
+goblin_retiro_la_protesta_6d99.m4a	goblin	…Retiro la protesta.
 reina_yo_no_pienso_tocarlo_cari_72c1.m4a	reina	YO NO PIENSO TOCARLO, CARI
 reina_pues_el_mio_es_comodisimo_8c35.m4a	reina	PUES EL MÍO ES COMODÍSIMO, CARI
 reina_cenaras_cuando_acabes_con_todos_fa80.m4a	reina	CENARÁS CUANDO ACABES CON TODOS, AMOR
@@ -1396,9 +1431,19 @@ reina_a_este_rayo_cari_4dc2.m4a	reina	A ESTE, RAYO, CARI
 reina_al_sotano_y_que_piense_72c2.m4a	reina	AL SÓTANO, Y QUE PIENSE
 reina_encierralo_un_ratito_04ed.m4a	reina	ENCIÉRRALO UN RATITO
 reina_asi_me_gusta_de6d.m4a	reina	ASÍ ME GUSTA
-reina_que_bien_me_escuchas_2078.m4a	reina	QUÉ BIEN ME ESCUCHAS
+reina_que_bien_me_escuchas_7af7.m4a	reina	¡QUÉ BIEN ME ESCUCHAS!
 reina_ya_no_me_escuchas_6282.m4a	reina	YA NO ME ESCUCHAS
 reina_luego_hablamos_cari_d569.m4a	reina	LUEGO HABLAMOS, CARI
+reina_voy_a_tomar_algo_no_0507.m4a	reina	VOY A TOMAR ALGO. NO ME ESPERES, AMOR
+reina_me_voy_a_empolvar_la_7a7b.m4a	reina	ME VOY A EMPOLVAR LA NARIZ. Y A CRITICAR A ALGUIEN
+reina_salgo_a_que_me_de_4338.m4a	reina	SALGO A QUE ME DÉ EL AIRE. AQUÍ HUELE A PLEBE
+reina_voy_a_cambiarme_de_corona_a71f.m4a	reina	VOY A CAMBIARME DE CORONA. ESTA NO PEGA CON EL DÍA
+reina_me_ha_llamado_mi_madre_a041.m4a	reina	ME HA LLAMADO MI MADRE. SÍ, LA DEL VOLCÁN
+reina_voy_a_mirarme_al_espejo_4661.m4a	reina	VOY A MIRARME AL ESPEJO, A VER QUÉ OPINA
+reina_me_aburro_voy_a_aburrirme_7933.m4a	reina	ME ABURRO. VOY A ABURRIRME A OTRA SALA
+reina_ya_estoy_amor_has_fulminado_858e.m4a	reina	YA ESTOY, AMOR. ¿HAS FULMINADO A ALGUIEN SIN MÍ?
+reina_ya_volvi_me_has_echado_c3d8.m4a	reina	YA VOLVÍ. ¿ME HAS ECHADO DE MENOS? DI QUE SÍ
+reina_que_aburrido_es_ahi_fuera_47bf.m4a	reina	¡QUÉ ABURRIDO ES AHÍ FUERA! COMO AQUÍ, PERO CON VIENTO
 reina_con_la_venia_7e84.m4a	reina	¡CON LA VENIA!
 reina_lo_quiero_verde_9b4e.m4a	reina	LO QUIERO VERDE
 reina_duermes_en_la_torre_9c81.m4a	reina	DUERMES EN LA TORRE
@@ -1524,54 +1569,399 @@ reina_habla_con_la_barba_amor_bdbe.m4a	reina	HABLA CON LA BARBA, AMOR. NO SE LE 
 reina_este_trae_oro_en_los_2273.m4a	reina	ESTE TRAE ORO EN LOS BOLSILLOS. ME LO HUELO
 reina_que_mono_no_le_veo_9400.m4a	reina	QUÉ MONO. NO LE VEO DESDE AQUÍ, PERO QUÉ MONO
 reina_este_ya_ha_desayunado_dos_2865.m4a	reina	ESTE YA HA DESAYUNADO DOS VECES
-goblin_mi_senor_estamos_en_guerra_502a.m4a	goblin	Mi señor, estamos en guerra con el reino vecino. Se gana con soldados contentos, la paga al día y los aliados: los enanos traen armas, los trolls puentes y los medianos el rancho. Lo que pidan los soldados y los aliados, concedido. A los desertores y a los espías, ni caso.
-goblin_mi_senor_a_los_soldados_0060.m4a	goblin	Mi señor, a los soldados y a los aliados, lo que pidan. Estamos en guerra
-goblin_mi_senor_los_enanos_traen_795e.m4a	goblin	Mi señor, los enanos traen armas y los trolls puentes. Concededles algo
-goblin_mi_senor_a_los_espias_1afd.m4a	goblin	Mi señor, a los espías, mazmorra. Se les ve el bigote postizo
-goblin_mi_senor_un_formulario_nuevo_b647.m4a	goblin	Mi señor, ¡un formulario nuevo! El 4-Z bis, para respirar en la sala. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_b5d1.m4a	goblin	Mi señor, ¡un formulario nuevo! El 27-B, para quejarse de las quejas. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_7fd5.m4a	goblin	Mi señor, ¡un formulario nuevo! El 0-0, para solicitar un formulario. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_a6ab.m4a	goblin	Mi señor, ¡un formulario nuevo! El 13-Ñ, para estornudar en presencia del trono. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_25f2.m4a	goblin	Mi señor, ¡un formulario nuevo! El 88-Q, para pedir perdón por pedir permiso. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_4184.m4a	goblin	Mi señor, ¡un formulario nuevo! El 5-X triplicado, para tener sombra en horario de audiencias. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_972a.m4a	goblin	Mi señor, ¡un formulario nuevo! El 12-Bis-Bis, para mirar al techo sin motivo. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_e88d.m4a	goblin	Mi señor, ¡un formulario nuevo! El 71-K, para declarar que no se tiene nada que declarar. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_0f2c.m4a	goblin	Mi señor, ¡un formulario nuevo! El 3-Ω, para existir los martes. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_c9eb.m4a	goblin	Mi señor, ¡un formulario nuevo! El 40-F, para devolver un sí que no se quería. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_0646.m4a	goblin	Mi señor, ¡un formulario nuevo! El 9-Y, para esperar en la cola de esperar. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_9aa5.m4a	goblin	Mi señor, ¡un formulario nuevo! El 66-M, para renunciar a renunciar. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_4d1f.m4a	goblin	Mi señor, ¡un formulario nuevo! El 2-P, para tener un pariente sospechoso. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_f2a2.m4a	goblin	Mi señor, ¡un formulario nuevo! El 101-A, para ser fulminado con preaviso. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_8490.m4a	goblin	Mi señor, ¡un formulario nuevo! El 17-L, para llevar sombrero en la mazmorra. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_8a8a.m4a	goblin	Mi señor, ¡un formulario nuevo! El 55-H, para pensar en voz alta. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_9a06.m4a	goblin	Mi señor, ¡un formulario nuevo! El 8-G, para que un fantasma cambie de domicilio. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_ddf0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 30-C, para pedir prestada una vaca a un muerto. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_3ad0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 14-T, para hacer cola para entrar en la cola. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_3302.m4a	goblin	Mi señor, ¡un formulario nuevo! El 62-R, para rellenar el formulario 62-R. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_253f.m4a	goblin	Mi señor, ¡un formulario nuevo! El 7-W, para llorar con permiso. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_4f75.m4a	goblin	Mi señor, ¡un formulario nuevo! El 19-S, para saludar al verdugo sin segundas. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_5e14.m4a	goblin	Mi señor, ¡un formulario nuevo! El 44-D, para que la Reina no se entere. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_8f14.m4a	goblin	Mi señor, ¡un formulario nuevo! El 99-Z, para abrir el formulario 98-Z. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_e5b0.m4a	goblin	Mi señor, ¡un formulario nuevo! El 21-V, para tener frío en la torre. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_3f5b.m4a	goblin	Mi señor, ¡un formulario nuevo! El 36-J, para tropezar en la alfombra real. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_c74e.m4a	goblin	Mi señor, ¡un formulario nuevo! El 50-N, para cambiar de raza por motivos laborales. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_8ffa.m4a	goblin	Mi señor, ¡un formulario nuevo! El 11-E, para solicitar un apellido más malvado. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_7559.m4a	goblin	Mi señor, ¡un formulario nuevo! El 73-U, para dormir en la cola. Lo guardo en el álbum
-goblin_mi_senor_un_formulario_nuevo_66b9.m4a	goblin	Mi señor, ¡un formulario nuevo! El 6-I, para pedir que se lea en voz baja. Lo guardo en el álbum
-goblin_mi_senor_los_ojos_estan_cb33.m4a	goblin	Mi señor, los ojos están en garantía. Que vaya el verdugo
-goblin_mi_senor_hoy_los_rayos_eae8.m4a	goblin	Mi señor, hoy los rayos vienen flojos. Llamo al verdugo
-goblin_mi_senor_se_os_ha_1e0e.m4a	goblin	Mi señor, se os ha fundido un ojo. Tengo el formulario de reparación
-goblin_mi_senor_se_los_llevan_4129.m4a	goblin	Mi señor, se los llevan atados con un lazo
-goblin_mi_senor_celdas_libres_las_5d14.m4a	goblin	Mi señor, celdas libres. Las ventilo
-goblin_mi_senor_la_mazmorra_respira_df70.m4a	goblin	Mi señor, la mazmorra respira. Por fin
-goblin_mi_senor_queda_mucho_633f.m4a	goblin	Mi señor, ¿queda mucho?
-goblin_mi_senor_cuantos_quedan_pregunto_fb72.m4a	goblin	Mi señor, ¿cuántos quedan? Pregunto por la cena
-goblin_mi_senor_se_me_cierran_3dc3.m4a	goblin	Mi señor, se me cierran los ojos. Bueno, el tintero
-goblin_protesto_d005.m4a	goblin	¡Protesto!
-goblin_protesto_mi_senor_e0f2.m4a	goblin	¡Protesto, mi señor!
-goblin_protesto_vuestra_oscuridad_5184.m4a	goblin	¡Protesto, Vuestra Oscuridad!
-goblin_mi_senor_protesto_3066.m4a	goblin	¡Mi señor, protesto!
-goblin_retiro_la_protesta_9dd3.m4a	goblin	Retiro la protesta.
-goblin_retiro_la_protesta_mi_senor_24d5.m4a	goblin	Retiro la protesta, mi señor.
-goblin_mi_senor_retiro_la_protesta_ff62.m4a	goblin	Mi señor, retiro la protesta. Perdón.
-goblin_retiro_la_protesta_6d99.m4a	goblin	…Retiro la protesta.
+goblin_mi_malignidad_y_lo_dejo_ceef.m4a	goblin	Mi malignidad, y lo dejó todo pagado. ¡Qué mujer!
+goblin_mi_senor_con_tanto_rayo_4a25.m4a	goblin	Mi señor, con tanto rayo, la cola tiembla a destiempo
+goblin_mi_senor_la_resistencia_del_95f9.m4a	goblin	Mi señor, la Resistencia del Bien crece: los humanos y los elfos están hartos. Conceded algo a los humanos y a los elfos, y, si podéis, perdonad algún impuesto. Lo de las antorchas va en serio.
+goblin_mi_senor_estamos_en_guerra_31d5.m4a	goblin	Mi señor, estamos en guerra con el reino vecino. Se gana con soldados contentos, la paga al día y los aliados: los enanos traen armas; los trolls, puentes; y los medianos, el rancho. Lo que pidan los soldados y los aliados, concedido. A los desertores y a los espías, ni caso.
+goblin_mi_senor_los_enanos_traen_36a1.m4a	goblin	Mi señor, los enanos traen armas y los trolls, puentes. Concededles algo
+goblin_mi_senor_los_humanos_os_6bf0.m4a	goblin	Mi señor, los humanos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_orcos_os_e22f.m4a	goblin	Mi señor, los orcos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_goblins_os_68d6.m4a	goblin	Mi señor, los goblins os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_enanos_os_8721.m4a	goblin	Mi señor, los enanos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_elfos_os_39a6.m4a	goblin	Mi señor, los elfos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_medianos_os_7a31.m4a	goblin	Mi señor, los medianos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_trolls_os_cf4d.m4a	goblin	Mi señor, los trolls os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_esqueletos_os_c154.m4a	goblin	Mi señor, los esqueletos os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_zombis_os_9f73.m4a	goblin	Mi señor, los zombis os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_mi_senor_los_fantasmas_os_6b50.m4a	goblin	Mi señor, los fantasmas os odian. Dadles algo, aunque sea poco: si siguen así, votarán en contra hasta los que no saben escribir.
+goblin_en_campana_de_la_renta_f9b0.m4a	goblin	En campaña de la renta, el recaudador es sagrado. Se le concede lo que pida antes de que mire alrededor.
+goblin_mientras_suene_la_musica_no_7c34.m4a	goblin	Mientras suene la música, no se ejecuta a nadie: Hacienda no oiría caer las monedas del fulminado.
+goblin_el_arca_pierde_la_cuenta_1c86.m4a	goblin	El arca pierde la cuenta si la miran. Mientras dure el recuento, no se conceden subvenciones ni pensiones.
+goblin_con_musica_lo_denegado_rebrota_628a.m4a	goblin	Con música, lo denegado rebrota más fuerte. Mientras suene, no se deniega nada.
+goblin_la_musica_es_hoy_marcha_5922.m4a	goblin	La música es hoy marcha militar. Mientras suene, solo hay dos órdenes: adelante con un sí o al calabozo.
+goblin_los_vivos_sudan_cuando_bailan_d249.m4a	goblin	Los vivos sudan cuando bailan. Mientras suene la música, no se encierra a ningún vivo: la mazmorra no ventila.
+goblin_en_la_feria_el_feriante_c456.m4a	goblin	En la feria el feriante siempre gana. Se le concede todo, como en sus tómbolas, pero al revés.
+goblin_un_orco_o_un_troll_9b64.m4a	goblin	Un orco o un troll bailando es un peligro, pero es un espectáculo. Mientras suene la música, no se les ejecuta.
+goblin_los_esqueletos_siegan_gratis_pero_49e5.m4a	goblin	Los esqueletos siegan gratis, pero se dejan dedos en el trigo. O se les niega o se les desmonta de un rayo.
+goblin_por_un_error_del_censo_40ef.m4a	goblin	Por un error del censo, los difuntos siguen cobrando pensión. No se ejecuta a nadie por pensiones: cobraría dos.
+goblin_cuando_calla_la_musica_se_d56a.m4a	goblin	Cuando calla la música, se oye el martillo. Con la sala en silencio no se deniega nada: nadie oiría el no.
+goblin_faltan_clavos_por_primera_vez_68fc.m4a	goblin	Faltan clavos. Por primera vez en cinco años, alguien necesita a un herrero: hoy no se le dice que no.
+goblin_los_enanos_traen_la_barba_5d1f.m4a	goblin	Los enanos traen la barba helada y tintinea. Mientras suene la música, no se les ejecuta: llevan el compás.
+goblin_los_esqueletos_castanetean_de_frio_b478.m4a	goblin	Los esqueletos castañetean de frío fuera de compás. Mientras suene la música, quedan denegados por desafinar.
+goblin_los_orcos_aplauden_los_mitines_d82e.m4a	goblin	Los orcos aplauden los mítines rompiendo cosas. Mientras suene la música, no se les encierra: son la claque.
+goblin_pido_atencion_a_toda_la_7567.m4a	goblin	Pido atención a toda la corte, ciudadanos y mi muy malvado Señor Oscuro
+goblin_ruego_silencio_a_la_corte_40b6.m4a	goblin	Ruego silencio a la corte y a su Reina, ciudadanos de la cola y mi terrible Señor Oscuro
+goblin_pido_silencio_a_toda_la_3e06.m4a	goblin	Pido silencio a toda la corte, incluido el verdugo, ciudadanos con formulario y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_3f87.m4a	goblin	Pido atención, sin empujar, a la corte entera, ciudadanos y mi perverso Señor Oscuro
+goblin_exijo_atencion_a_la_corte_5aa7.m4a	goblin	Exijo atención a la corte y a su Reina, orcos y aldeanos por igual y mi muy malvado y muy guapo Señor Oscuro
+goblin_suplico_atencion_a_la_corte_9de7.m4a	goblin	Suplico atención a la corte, sentada o de pie, súbditos que han madrugado y mi espantoso Señor Oscuro
+goblin_pido_un_minuto_de_atencion_13c8.m4a	goblin	Pido un minuto de atención a toda la corte y sus goblins, ciudadanos y mi oscurísimo Señor Oscuro
+goblin_reclamo_atencion_a_la_ilustrisima_0041.m4a	goblin	Reclamo atención a la ilustrísima corte, ciudadanos con formulario y mi requetemalvado Señor Oscuro
+goblin_solicito_atencion_a_toda_la_5dab.m4a	goblin	Solicito atención a toda la corte, súbditos de todas las razas y mi perverso Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_6e69.m4a	goblin	Pido atención, sin empujar, a la ilustrísima corte, ciudadanos con formulario y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_con_sello_y_a1b4.m4a	goblin	Pido atención, con sello y por duplicado, a la corte, por orden de antigüedad, súbditos de todas las razas y mi lúgubre Señor Oscuro
+goblin_ruego_silencio_a_toda_la_b323.m4a	goblin	Ruego silencio a toda la corte y sus goblins, orcos y aldeanos por igual y mi terrible Señor Oscuro
+goblin_pido_silencio_a_la_corte_ce80.m4a	goblin	Pido silencio a la corte, sentada o de pie, ciudadanos con formulario y mi muy malvado y muy ocupado Señor Oscuro
+goblin_exijo_atencion_a_la_muy_73c9.m4a	goblin	Exijo atención a la muy noble corte, plebe en general y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_atencion_con_sello_y_1c3a.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte y sus goblins, ciudadanos del reino y mi malvado, pero justo, Señor Oscuro
+goblin_pido_un_minuto_de_atencion_5847.m4a	goblin	Pido un minuto de atención a la corte en pleno, orcos y aldeanos por igual y mi perverso Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_151e.m4a	goblin	Reclamo atención a toda la corte, incluido el verdugo, súbditos de todas las razas y mi terrible Señor Oscuro
+goblin_pido_silencio_a_la_corte_6cd3.m4a	goblin	Pido silencio a la corte y a su Reina, ciudadanos vivos y muertos y mi maligno Señor Oscuro
+goblin_pido_por_favor_atencion_a_6c5a.m4a	goblin	Pido, por favor, atención a la corte entera, súbditos que han madrugado y mi siniestro y puntual Señor Oscuro
+goblin_suplico_atencion_a_la_corte_ed0e.m4a	goblin	Suplico atención a la corte y a su Reina, orcos y aldeanos por igual y mi muy malvado y muy ocupado Señor Oscuro
+goblin_exijo_atencion_a_toda_la_6745.m4a	goblin	Exijo atención a toda la corte y sus goblins, súbditos con cita y sin ella y mi temible Señor Oscuro, ya despierto
+goblin_pido_por_favor_atencion_a_a5fd.m4a	goblin	Pido, por favor, atención a la corte y a su Reina, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro
+goblin_ruego_atencion_a_toda_la_10c9.m4a	goblin	Ruego atención a toda la corte y sus goblins, ciudadanos y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_reclamo_atencion_a_la_corte_3056.m4a	goblin	Reclamo atención a la corte, sentada o de pie, plebe en general y mi muy malvado y muy guapo Señor Oscuro
+goblin_solicito_atencion_a_toda_la_e4da.m4a	goblin	Solicito atención a toda la corte que esté despierta, ciudadanos de la cola y mi malvado, pero justo, Señor Oscuro
+goblin_imploro_atencion_a_toda_la_593f.m4a	goblin	Imploro atención a toda la corte, ciudadanos con formulario y mi requetemalvado Señor Oscuro
+goblin_exijo_atencion_a_la_corte_da27.m4a	goblin	Exijo atención a la corte en pleno, plebe en general y mi oscurísimo Señor Oscuro
+goblin_suplico_atencion_a_la_corte_93f7.m4a	goblin	Suplico atención a la corte y al músico, que no escucha, súbditos con cita y sin ella y mi muy malvado y muy guapo Señor Oscuro
+goblin_exijo_atencion_a_la_muy_f91c.m4a	goblin	Exijo atención a la muy noble corte, ciudadanos con formulario y mi siniestro y puntual Señor Oscuro
+goblin_pido_atencion_a_la_corte_8009.m4a	goblin	Pido atención a la corte, por orden de antigüedad, súbditos que han madrugado y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_reclamo_atencion_a_la_corte_ad65.m4a	goblin	Reclamo atención a la corte, sentada o de pie, ciudadanos con formulario y mi lúgubre Señor Oscuro
+goblin_pido_un_minuto_de_atencion_1286.m4a	goblin	Pido un minuto de atención a toda la corte, ciudadanos del reino y mi oscurísimo Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_6fdd.m4a	goblin	Pido atención, sin empujar, a la corte, por orden de antigüedad, orcos y aldeanos por igual y mi maligno Señor Oscuro
+goblin_ruego_silencio_a_toda_la_3286.m4a	goblin	Ruego silencio a toda la corte, incluido el verdugo, súbditos que han madrugado y mi muy malvado Señor Oscuro
+goblin_pido_atencion_con_sello_y_83ad.m4a	goblin	Pido atención, con sello y por duplicado, a la muy noble corte, súbditos de todas las razas y mi siniestro y puntual Señor Oscuro
+goblin_imploro_atencion_a_la_ilustrisima_0e9d.m4a	goblin	Imploro atención a la ilustrísima corte, súbditos que han madrugado y mi muy malvado Señor Oscuro
+goblin_ruego_atencion_a_toda_la_2233.m4a	goblin	Ruego atención a toda la corte, incluido el verdugo, súbditos y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_atencion_sin_empujar_a_22c8.m4a	goblin	Pido atención, sin empujar, a la corte, por orden de antigüedad, plebe en general y mi tenebroso Señor Oscuro
+goblin_pido_por_favor_atencion_a_1015.m4a	goblin	Pido, por favor, atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi muy malvado y muy ocupado Señor Oscuro
+goblin_pido_un_minuto_de_atencion_4707.m4a	goblin	Pido un minuto de atención a la corte en pleno, ciudadanos vivos y muertos y mi muy malvado y muy guapo Señor Oscuro
+goblin_suplico_atencion_a_la_corte_f252.m4a	goblin	Suplico atención a la corte y a su Reina, plebe en general y mi malvadísimo Señor Oscuro
+goblin_pido_atencion_con_sello_y_27e3.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte y sus goblins, ciudadanos del reino y mi siniestro y puntual Señor Oscuro
+goblin_pido_atencion_a_la_corte_552b.m4a	goblin	Pido atención a la corte, sentada o de pie, ciudadanos con formulario y mi oscurísimo Señor Oscuro
+goblin_pido_por_favor_atencion_a_0fe0.m4a	goblin	Pido, por favor, atención a la corte en pleno, plebe en general y mi perverso Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_38f6.m4a	goblin	Pido atención, sin empujar, a la ilustrísima corte, súbditos que han madrugado y mi siniestro y puntual Señor Oscuro
+goblin_pido_atencion_a_toda_la_45df.m4a	goblin	Pido atención a toda la corte y sus goblins, ciudadanos del reino y mi oscurísimo Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_7b7a.m4a	goblin	Pido atención, sin empujar, a toda la corte, incluido el verdugo, plebe en general y mi muy malvado y muy ocupado Señor Oscuro
+goblin_solicito_atencion_a_la_corte_e5a2.m4a	goblin	Solicito atención a la corte, sentada o de pie, súbditos de todas las razas y mi oscurísimo Señor Oscuro
+goblin_pido_por_favor_atencion_a_9704.m4a	goblin	Pido, por favor, atención a la corte y a su Reina, ciudadanos vivos y muertos y mi temible Señor Oscuro, ya despierto
+goblin_reclamo_atencion_a_toda_la_d187.m4a	goblin	Reclamo atención a toda la corte, súbditos que han madrugado y mi espantoso Señor Oscuro
+goblin_suplico_atencion_a_la_ilustrisima_354c.m4a	goblin	Suplico atención a la ilustrísima corte, ciudadanos vivos y muertos y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_con_sello_y_8047.m4a	goblin	Pido atención, con sello y por duplicado, a la muy noble corte, súbditos con cita y sin ella y mi oscurísimo Señor Oscuro
+goblin_pido_silencio_a_toda_la_b0fa.m4a	goblin	Pido silencio a toda la corte, súbditos que han madrugado y mi temible Señor Oscuro, ya despierto
+goblin_reclamo_atencion_a_la_corte_3dca.m4a	goblin	Reclamo atención a la corte en pleno, ciudadanos y mi perverso Señor Oscuro
+goblin_ruego_silencio_a_toda_la_0282.m4a	goblin	Ruego silencio a toda la corte, súbditos de todas las razas y mi terrible Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_060e.m4a	goblin	Pido atención, sin empujar, a la corte y a su Reina, ciudadanos del reino y mi siniestro y puntual Señor Oscuro
+goblin_ruego_silencio_a_la_corte_0ca9.m4a	goblin	Ruego silencio a la corte y al músico, que no escucha, ciudadanos con formulario y mi muy malvado Señor Oscuro
+goblin_exijo_atencion_a_la_corte_56c1.m4a	goblin	Exijo atención a la corte entera, plebe en general y mi malvado, pero justo, Señor Oscuro
+goblin_pido_atencion_a_la_corte_ce8c.m4a	goblin	Pido atención a la corte, sentada o de pie, súbditos y mi terrible Señor Oscuro
+goblin_imploro_atencion_a_la_corte_e551.m4a	goblin	Imploro atención a la corte entera, ciudadanos del reino y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_822b.m4a	goblin	Pido atención, sin empujar, a toda la corte que esté despierta, orcos y aldeanos por igual y mi maligno Señor Oscuro
+goblin_pido_un_minuto_de_atencion_f008.m4a	goblin	Pido un minuto de atención a la corte en pleno, ciudadanos del reino y mi lúgubre Señor Oscuro
+goblin_ruego_atencion_a_la_corte_bb15.m4a	goblin	Ruego atención a la corte y a su Reina, súbditos y mi temible Señor Oscuro, ya despierto
+goblin_pido_atencion_a_toda_la_4a31.m4a	goblin	Pido atención a toda la corte y sus goblins, ciudadanos de la cola y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_por_favor_atencion_a_e02e.m4a	goblin	Pido, por favor, atención a la corte y al músico, que no escucha, ciudadanos del reino y mi lúgubre Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_1a24.m4a	goblin	Reclamo atención a toda la corte, ciudadanos y mi malvadísimo Señor Oscuro
+goblin_pido_silencio_a_toda_la_8ed0.m4a	goblin	Pido silencio a toda la corte y sus goblins, ciudadanos vivos y muertos y mi tenebroso Señor Oscuro
+goblin_pido_por_favor_atencion_a_cc74.m4a	goblin	Pido, por favor, atención a toda la corte, plebe en general y mi siniestro y puntual Señor Oscuro
+goblin_pido_atencion_con_sello_y_f079.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte y sus goblins, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro
+goblin_solicito_atencion_a_la_corte_4067.m4a	goblin	Solicito atención a la corte, por orden de antigüedad, ciudadanos de la cola y mi requetemalvado Señor Oscuro
+goblin_pido_por_favor_atencion_a_edea.m4a	goblin	Pido, por favor, atención a la ilustrísima corte, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_atencion_sin_empujar_a_35d3.m4a	goblin	Pido atención, sin empujar, a la corte y a su Reina, súbditos de todas las razas y mi malvadísimo Señor Oscuro
+goblin_imploro_atencion_a_la_muy_5667.m4a	goblin	Imploro atención a la muy noble corte, ciudadanos vivos y muertos y mi tenebroso Señor Oscuro
+goblin_pido_atencion_con_sello_y_cfb9.m4a	goblin	Pido atención, con sello y por duplicado, a la corte, sentada o de pie, ciudadanos del reino y mi siniestro y puntual Señor Oscuro
+goblin_exijo_atencion_a_la_ilustrisima_7fce.m4a	goblin	Exijo atención a la ilustrísima corte, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro
+goblin_ruego_atencion_a_toda_la_5169.m4a	goblin	Ruego atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi requetemalvado Señor Oscuro
+goblin_pido_por_favor_atencion_a_01a8.m4a	goblin	Pido, por favor, atención a toda la corte y sus goblins, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_solicito_atencion_a_toda_la_7b78.m4a	goblin	Solicito atención a toda la corte que esté despierta, súbditos de todas las razas y mi maligno Señor Oscuro
+goblin_pido_por_favor_atencion_a_b43e.m4a	goblin	Pido, por favor, atención a toda la corte, súbditos y mi temible Señor Oscuro, ya despierto
+goblin_ruego_atencion_a_la_corte_c383.m4a	goblin	Ruego atención a la corte en pleno, ciudadanos y mi malvadísimo Señor Oscuro
+goblin_pido_atencion_a_la_ilustrisima_deab.m4a	goblin	Pido atención a la ilustrísima corte, súbditos con cita y sin ella y mi malvado Señor Oscuro, el de siempre
+goblin_imploro_atencion_a_toda_la_d132.m4a	goblin	Imploro atención a toda la corte, incluido el verdugo, ciudadanos del reino y mi maligno Señor Oscuro
+goblin_ruego_atencion_a_la_corte_a727.m4a	goblin	Ruego atención a la corte, por orden de antigüedad, orcos y aldeanos por igual y mi muy malvado y muy ocupado Señor Oscuro
+goblin_pido_atencion_con_sello_y_3a6d.m4a	goblin	Pido atención, con sello y por duplicado, a la corte, sentada o de pie, súbditos que han madrugado y mi requetemalvado Señor Oscuro
+goblin_pido_por_favor_atencion_a_71a1.m4a	goblin	Pido, por favor, atención a la corte y al músico, que no escucha, ciudadanos de la cola y mi temible Señor Oscuro, ya despierto
+goblin_suplico_atencion_a_la_corte_eb46.m4a	goblin	Suplico atención a la corte entera, súbditos que han madrugado y mi oscurísimo Señor Oscuro
+goblin_solicito_atencion_a_la_ilustrisima_9b40.m4a	goblin	Solicito atención a la ilustrísima corte, súbditos y mi malvado, pero justo, Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_13bb.m4a	goblin	Reclamo atención a la corte, sentada o de pie, súbditos de todas las razas y mi perverso Señor Oscuro
+goblin_ruego_atencion_a_la_ilustrisima_1602.m4a	goblin	Ruego atención a la ilustrísima corte, plebe en general y mi muy malvado y muy guapo Señor Oscuro
+goblin_imploro_atencion_a_toda_la_e7b3.m4a	goblin	Imploro atención a toda la corte que esté despierta, ciudadanos del reino y mi lúgubre Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_7361.m4a	goblin	Reclamo atención a toda la corte y sus goblins, ciudadanos vivos y muertos y mi perverso Señor Oscuro
+goblin_ruego_atencion_a_la_corte_b983.m4a	goblin	Ruego atención a la corte, sentada o de pie, ciudadanos con formulario y mi muy malvado y muy ocupado Señor Oscuro
+goblin_pido_un_minuto_de_atencion_d670.m4a	goblin	Pido un minuto de atención a toda la corte que esté despierta, súbditos de todas las razas y mi siniestro y puntual Señor Oscuro
+goblin_pido_por_favor_atencion_a_a843.m4a	goblin	Pido, por favor, atención a toda la corte y sus goblins, ciudadanos del reino y mi oscurísimo Señor Oscuro
+goblin_ruego_atencion_a_la_corte_cf7b.m4a	goblin	Ruego atención a la corte en pleno, ciudadanos con formulario y mi lúgubre Señor Oscuro
+goblin_solicito_atencion_a_toda_la_6d9d.m4a	goblin	Solicito atención a toda la corte y sus goblins, ciudadanos y mi siniestro y puntual Señor Oscuro
+goblin_pido_atencion_a_la_corte_925b.m4a	goblin	Pido atención a la corte, sentada o de pie, súbditos con cita y sin ella y mi malvado Señor Oscuro, el de siempre
+goblin_exijo_atencion_a_la_muy_1787.m4a	goblin	Exijo atención a la muy noble corte, ciudadanos vivos y muertos y mi requetemalvado Señor Oscuro
+goblin_pido_un_minuto_de_atencion_a410.m4a	goblin	Pido un minuto de atención a toda la corte y sus goblins, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro
+goblin_imploro_atencion_a_la_corte_9e46.m4a	goblin	Imploro atención a la corte y al músico, que no escucha, plebe en general y mi temible Señor Oscuro, ya despierto
+goblin_pido_por_favor_atencion_a_b006.m4a	goblin	Pido, por favor, atención a la ilustrísima corte, súbditos y mi requetemalvado Señor Oscuro
+goblin_imploro_atencion_a_la_corte_271b.m4a	goblin	Imploro atención a la corte entera, ciudadanos del reino y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_por_favor_atencion_a_774d.m4a	goblin	Pido, por favor, atención a toda la corte y sus goblins, súbditos de todas las razas y mi lúgubre Señor Oscuro
+goblin_pido_silencio_a_toda_la_5947.m4a	goblin	Pido silencio a toda la corte, súbditos que han madrugado y mi malvado Señor Oscuro, el de siempre
+goblin_pido_atencion_sin_empujar_a_366a.m4a	goblin	Pido atención, sin empujar, a la corte y a su Reina, orcos y aldeanos por igual y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_un_minuto_de_atencion_97eb.m4a	goblin	Pido un minuto de atención a la ilustrísima corte, súbditos que han madrugado y mi maligno Señor Oscuro
+goblin_ruego_atencion_a_la_corte_073e.m4a	goblin	Ruego atención a la corte y al músico, que no escucha, ciudadanos con formulario y mi malvadísimo Señor Oscuro
+goblin_solicito_atencion_a_la_corte_c48e.m4a	goblin	Solicito atención a la corte entera, súbditos que han madrugado y mi malvado, pero justo, Señor Oscuro
+goblin_ruego_atencion_a_la_corte_c39f.m4a	goblin	Ruego atención a la corte en pleno, súbditos con cita y sin ella y mi espantoso Señor Oscuro
+goblin_imploro_atencion_a_la_corte_16c4.m4a	goblin	Imploro atención a la corte, sentada o de pie, plebe en general y mi malvado, pero justo, Señor Oscuro
+goblin_pido_silencio_a_la_corte_593a.m4a	goblin	Pido silencio a la corte entera, súbditos y mi siniestro y puntual Señor Oscuro
+goblin_ruego_silencio_a_la_corte_42a6.m4a	goblin	Ruego silencio a la corte en pleno, ciudadanos con formulario y mi lúgubre Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_f2b2.m4a	goblin	Reclamo atención a toda la corte y sus goblins, ciudadanos y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_atencion_con_sello_y_babb.m4a	goblin	Pido atención, con sello y por duplicado, a la corte, sentada o de pie, súbditos con cita y sin ella y mi maligno Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_78ea.m4a	goblin	Reclamo atención a la corte y a su Reina, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_atencion_con_sello_y_ae05.m4a	goblin	Pido atención, con sello y por duplicado, a la corte en pleno, ciudadanos del reino y mi siniestro y puntual Señor Oscuro
+goblin_suplico_atencion_a_toda_la_7346.m4a	goblin	Suplico atención a toda la corte que esté despierta, ciudadanos y mi maligno Señor Oscuro
+goblin_ruego_silencio_a_toda_la_7c54.m4a	goblin	Ruego silencio a toda la corte, orcos y aldeanos por igual y mi lúgubre Señor Oscuro
+goblin_pido_atencion_con_sello_y_a42f.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte que esté despierta, ciudadanos del reino y mi espantoso Señor Oscuro
+goblin_exijo_atencion_a_la_corte_4ff9.m4a	goblin	Exijo atención a la corte, sentada o de pie, plebe en general y mi oscurísimo Señor Oscuro
+goblin_pido_por_favor_atencion_a_da97.m4a	goblin	Pido, por favor, atención a la corte entera, súbditos con cita y sin ella y mi tenebroso Señor Oscuro
+goblin_pido_atencion_con_sello_y_d29e.m4a	goblin	Pido atención, con sello y por duplicado, a la ilustrísima corte, plebe en general y mi siniestro y puntual Señor Oscuro
+goblin_ruego_atencion_a_la_corte_672f.m4a	goblin	Ruego atención a la corte y al músico, que no escucha, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_reclamo_atencion_a_toda_la_22ef.m4a	goblin	Reclamo atención a toda la corte que esté despierta, súbditos y mi malvado Señor Oscuro, el de siempre
+goblin_imploro_atencion_a_la_corte_a478.m4a	goblin	Imploro atención a la corte, sentada o de pie, plebe en general y mi muy malvado Señor Oscuro
+goblin_exijo_atencion_a_la_corte_d885.m4a	goblin	Exijo atención a la corte en pleno, orcos y aldeanos por igual y mi lúgubre Señor Oscuro
+goblin_pido_por_favor_atencion_a_2c92.m4a	goblin	Pido, por favor, atención a toda la corte y sus goblins, ciudadanos del reino y mi malvado, pero justo, Señor Oscuro
+goblin_exijo_atencion_a_la_corte_fd02.m4a	goblin	Exijo atención a la corte y al músico, que no escucha, ciudadanos con formulario y mi maligno Señor Oscuro
+goblin_pido_atencion_a_la_muy_5a08.m4a	goblin	Pido atención a la muy noble corte, ciudadanos y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_por_favor_atencion_a_0754.m4a	goblin	Pido, por favor, atención a la corte en pleno, ciudadanos de la cola y mi temible Señor Oscuro, ya despierto
+goblin_suplico_atencion_a_la_corte_4d64.m4a	goblin	Suplico atención a la corte entera, súbditos que han madrugado y mi malvadísimo Señor Oscuro
+goblin_pido_por_favor_atencion_a_6281.m4a	goblin	Pido, por favor, atención a toda la corte que esté despierta, súbditos y mi requetemalvado Señor Oscuro
+goblin_pido_un_minuto_de_atencion_8947.m4a	goblin	Pido un minuto de atención a la corte, sentada o de pie, plebe en general y mi muy malvado y muy guapo Señor Oscuro
+goblin_solicito_atencion_a_la_corte_b3c1.m4a	goblin	Solicito atención a la corte, por orden de antigüedad, ciudadanos del reino y mi malvado Señor Oscuro, el de siempre
+goblin_reclamo_atencion_a_la_ilustrisima_0c97.m4a	goblin	Reclamo atención a la ilustrísima corte, súbditos con cita y sin ella y mi temible Señor Oscuro, ya despierto
+goblin_suplico_atencion_a_la_corte_95f5.m4a	goblin	Suplico atención a la corte en pleno, plebe en general y mi oscurísimo Señor Oscuro
+goblin_pido_atencion_a_la_corte_510a.m4a	goblin	Pido atención a la corte entera, súbditos con cita y sin ella y mi siniestro y puntual Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_c1b4.m4a	goblin	Reclamo atención a la corte y al músico, que no escucha, orcos y aldeanos por igual y mi malvado Señor Oscuro, el de siempre
+goblin_solicito_atencion_a_la_corte_09d5.m4a	goblin	Solicito atención a la corte y a su Reina, ciudadanos con formulario y mi maligno Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_93d2.m4a	goblin	Reclamo atención a toda la corte y sus goblins, súbditos y mi malvadísimo Señor Oscuro
+goblin_pido_atencion_a_toda_la_0bd0.m4a	goblin	Pido atención a toda la corte, incluido el verdugo, ciudadanos con formulario y mi perverso Señor Oscuro
+goblin_exijo_atencion_a_toda_la_076d.m4a	goblin	Exijo atención a toda la corte y sus goblins, súbditos que han madrugado y mi malvadísimo Señor Oscuro
+goblin_pido_silencio_a_la_corte_9082.m4a	goblin	Pido silencio a la corte entera, ciudadanos del reino y mi muy malvado y muy ocupado Señor Oscuro
+goblin_ruego_silencio_a_toda_la_5032.m4a	goblin	Ruego silencio a toda la corte que esté despierta, orcos y aldeanos por igual y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_a_la_corte_58df.m4a	goblin	Pido atención a la corte, sentada o de pie, súbditos con cita y sin ella y mi malvado, pero justo, Señor Oscuro
+goblin_pido_por_favor_atencion_a_1061.m4a	goblin	Pido, por favor, atención a la muy noble corte, ciudadanos y mi muy malvado y muy ocupado Señor Oscuro
+goblin_ruego_silencio_a_la_corte_c9c8.m4a	goblin	Ruego silencio a la corte, sentada o de pie, orcos y aldeanos por igual y mi malvado Señor Oscuro, el de siempre
+goblin_pido_atencion_con_sello_y_3b35.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte y sus goblins, ciudadanos con formulario y mi muy malvado y muy ocupado Señor Oscuro
+goblin_pido_silencio_a_la_corte_72fd.m4a	goblin	Pido silencio a la corte y a su Reina, plebe en general y mi tenebroso Señor Oscuro
+goblin_solicito_atencion_a_la_corte_3be5.m4a	goblin	Solicito atención a la corte, por orden de antigüedad, ciudadanos del reino y mi oscurísimo Señor Oscuro
+goblin_ruego_atencion_a_toda_la_2973.m4a	goblin	Ruego atención a toda la corte, incluido el verdugo, ciudadanos vivos y muertos y mi temible Señor Oscuro, ya despierto
+goblin_pido_atencion_sin_empujar_a_f9fa.m4a	goblin	Pido atención, sin empujar, a la corte en pleno, ciudadanos y mi lúgubre Señor Oscuro
+goblin_exijo_atencion_a_la_corte_8d0a.m4a	goblin	Exijo atención a la corte y a su Reina, súbditos y mi requetemalvado Señor Oscuro
+goblin_suplico_atencion_a_la_corte_d92e.m4a	goblin	Suplico atención a la corte y al músico, que no escucha, ciudadanos vivos y muertos y mi malvadísimo Señor Oscuro
+goblin_exijo_atencion_a_la_corte_d045.m4a	goblin	Exijo atención a la corte y a su Reina, súbditos de todas las razas y mi muy malvado Señor Oscuro
+goblin_pido_atencion_a_toda_la_554f.m4a	goblin	Pido atención a toda la corte, orcos y aldeanos por igual y mi malvado, pero justo, Señor Oscuro
+goblin_exijo_atencion_a_la_ilustrisima_69b4.m4a	goblin	Exijo atención a la ilustrísima corte, plebe en general y mi terrible Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_c773.m4a	goblin	Pido atención, sin empujar, a toda la corte, incluido el verdugo, súbditos de todas las razas y mi malvado, pero justo, Señor Oscuro
+goblin_ruego_silencio_a_la_muy_cd2a.m4a	goblin	Ruego silencio a la muy noble corte, súbditos con cita y sin ella y mi maligno Señor Oscuro
+goblin_pido_por_favor_atencion_a_b4a1.m4a	goblin	Pido, por favor, atención a la corte, por orden de antigüedad, ciudadanos con formulario y mi muy malvado y muy guapo Señor Oscuro
+goblin_suplico_atencion_a_toda_la_716a.m4a	goblin	Suplico atención a toda la corte y sus goblins, súbditos que han madrugado y mi siniestro y puntual Señor Oscuro
+goblin_ruego_silencio_a_la_muy_23f8.m4a	goblin	Ruego silencio a la muy noble corte, súbditos con cita y sin ella y mi malvado, pero justo, Señor Oscuro
+goblin_exijo_atencion_a_toda_la_e4c7.m4a	goblin	Exijo atención a toda la corte que esté despierta, orcos y aldeanos por igual y mi muy malvado y muy guapo Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_d960.m4a	goblin	Reclamo atención a toda la corte, súbditos y mi tenebroso Señor Oscuro
+goblin_solicito_atencion_a_la_corte_ca0f.m4a	goblin	Solicito atención a la corte, sentada o de pie, ciudadanos vivos y muertos y mi oscurísimo Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_2ff1.m4a	goblin	Reclamo atención a la corte y a su Reina, ciudadanos del reino y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_atencion_a_la_corte_756f.m4a	goblin	Pido atención a la corte, por orden de antigüedad, ciudadanos vivos y muertos y mi malvado Señor Oscuro, el de siempre
+goblin_solicito_atencion_a_la_muy_4515.m4a	goblin	Solicito atención a la muy noble corte, ciudadanos del reino y mi muy malvado Señor Oscuro
+goblin_pido_por_favor_atencion_a_c20b.m4a	goblin	Pido, por favor, atención a toda la corte, plebe en general y mi espantoso Señor Oscuro
+goblin_imploro_atencion_a_la_corte_dd5a.m4a	goblin	Imploro atención a la corte, sentada o de pie, súbditos de todas las razas y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_3b99.m4a	goblin	Pido atención, sin empujar, a la corte y a su Reina, ciudadanos de la cola y mi maligno Señor Oscuro
+goblin_solicito_atencion_a_toda_la_9e5f.m4a	goblin	Solicito atención a toda la corte y sus goblins, ciudadanos con formulario y mi requetemalvado Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_4311.m4a	goblin	Reclamo atención a la corte entera, ciudadanos del reino y mi maligno Señor Oscuro
+goblin_ruego_silencio_a_toda_la_f9b6.m4a	goblin	Ruego silencio a toda la corte, incluido el verdugo, ciudadanos con formulario y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_cf93.m4a	goblin	Pido atención, sin empujar, a la ilustrísima corte, orcos y aldeanos por igual y mi perverso Señor Oscuro
+goblin_pido_silencio_a_toda_la_a96d.m4a	goblin	Pido silencio a toda la corte, incluido el verdugo, ciudadanos con formulario y mi malvado, pero justo, Señor Oscuro
+goblin_pido_atencion_con_sello_y_a1bf.m4a	goblin	Pido atención, con sello y por duplicado, a la corte, sentada o de pie, ciudadanos y mi requetemalvado Señor Oscuro
+goblin_pido_silencio_a_toda_la_9a95.m4a	goblin	Pido silencio a toda la corte, incluido el verdugo, ciudadanos del reino y mi malvado Señor Oscuro, el de siempre
+goblin_ruego_atencion_a_la_muy_2f30.m4a	goblin	Ruego atención a la muy noble corte, ciudadanos y mi oscurísimo Señor Oscuro
+goblin_pido_silencio_a_toda_la_b2d6.m4a	goblin	Pido silencio a toda la corte, incluido el verdugo, ciudadanos de la cola y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_reclamo_atencion_a_la_corte_04f5.m4a	goblin	Reclamo atención a la corte y al músico, que no escucha, súbditos que han madrugado y mi malvado Señor Oscuro, el de siempre
+goblin_pido_atencion_a_toda_la_f093.m4a	goblin	Pido atención a toda la corte, incluido el verdugo, ciudadanos de la cola y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_atencion_con_sello_y_6f37.m4a	goblin	Pido atención, con sello y por duplicado, a la muy noble corte, súbditos de todas las razas y mi malvado Señor Oscuro, el de siempre
+goblin_pido_un_minuto_de_atencion_607d.m4a	goblin	Pido un minuto de atención a la corte y a su Reina, súbditos y mi muy malvado y muy ocupado Señor Oscuro
+goblin_pido_atencion_a_toda_la_3d69.m4a	goblin	Pido atención a toda la corte, súbditos de todas las razas y mi malvadísimo Señor Oscuro
+goblin_pido_atencion_con_sello_y_d86e.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte y sus goblins, ciudadanos vivos y muertos y mi lúgubre Señor Oscuro
+goblin_pido_silencio_a_toda_la_c631.m4a	goblin	Pido silencio a toda la corte, súbditos de todas las razas y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_imploro_atencion_a_toda_la_612a.m4a	goblin	Imploro atención a toda la corte y sus goblins, súbditos y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_un_minuto_de_atencion_aba4.m4a	goblin	Pido un minuto de atención a la muy noble corte, súbditos con cita y sin ella y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_silencio_a_toda_la_0845.m4a	goblin	Pido silencio a toda la corte que esté despierta, súbditos que han madrugado y mi tenebroso Señor Oscuro
+goblin_pido_atencion_a_la_corte_1b7b.m4a	goblin	Pido atención a la corte y al músico, que no escucha, súbditos y mi malvado Señor Oscuro, el de siempre
+goblin_pido_silencio_a_la_corte_d2b3.m4a	goblin	Pido silencio a la corte, por orden de antigüedad, súbditos que han madrugado y mi malvadísimo Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_c0d6.m4a	goblin	Pido atención, sin empujar, a la corte entera, ciudadanos vivos y muertos y mi muy malvado Señor Oscuro
+goblin_ruego_silencio_a_toda_la_9f5d.m4a	goblin	Ruego silencio a toda la corte y sus goblins, ciudadanos y mi perverso Señor Oscuro
+goblin_imploro_atencion_a_la_ilustrisima_ebba.m4a	goblin	Imploro atención a la ilustrísima corte, plebe en general y mi temible Señor Oscuro, ya despierto
+goblin_pido_atencion_a_toda_la_b989.m4a	goblin	Pido atención a toda la corte, ciudadanos del reino y mi siniestro y puntual Señor Oscuro
+goblin_solicito_atencion_a_toda_la_9c7b.m4a	goblin	Solicito atención a toda la corte y sus goblins, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro
+goblin_imploro_atencion_a_la_corte_331c.m4a	goblin	Imploro atención a la corte y al músico, que no escucha, ciudadanos y mi muy malvado Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_1738.m4a	goblin	Pido atención, sin empujar, a toda la corte, incluido el verdugo, súbditos y mi perverso Señor Oscuro
+goblin_pido_atencion_con_sello_y_3f03.m4a	goblin	Pido atención, con sello y por duplicado, a la ilustrísima corte, ciudadanos con formulario y mi malvado, pero justo, Señor Oscuro
+goblin_exijo_atencion_a_la_corte_7b88.m4a	goblin	Exijo atención a la corte y a su Reina, ciudadanos y mi siniestro y puntual Señor Oscuro
+goblin_pido_por_favor_atencion_a_a79f.m4a	goblin	Pido, por favor, atención a la corte en pleno, orcos y aldeanos por igual y mi tenebroso Señor Oscuro
+goblin_pido_atencion_a_la_corte_d60f.m4a	goblin	Pido atención a la corte y al músico, que no escucha, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_por_favor_atencion_a_a7ec.m4a	goblin	Pido, por favor, atención a la corte y a su Reina, súbditos y mi siniestro y puntual Señor Oscuro
+goblin_solicito_atencion_a_la_muy_f32a.m4a	goblin	Solicito atención a la muy noble corte, ciudadanos con formulario y mi oscurísimo Señor Oscuro
+goblin_pido_atencion_a_toda_la_52fe.m4a	goblin	Pido atención a toda la corte que esté despierta, ciudadanos vivos y muertos y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_un_minuto_de_atencion_52a8.m4a	goblin	Pido un minuto de atención a la ilustrísima corte, súbditos con cita y sin ella y mi terrible Señor Oscuro
+goblin_imploro_atencion_a_la_corte_d7c5.m4a	goblin	Imploro atención a la corte y al músico, que no escucha, súbditos de todas las razas y mi malvado Señor Oscuro, el de siempre
+goblin_pido_por_favor_atencion_a_9c6c.m4a	goblin	Pido, por favor, atención a la corte entera, orcos y aldeanos por igual y mi terrible Señor Oscuro
+goblin_pido_un_minuto_de_atencion_4f03.m4a	goblin	Pido un minuto de atención a la muy noble corte, súbditos de todas las razas y mi siniestro y puntual Señor Oscuro
+goblin_imploro_atencion_a_la_corte_0a61.m4a	goblin	Imploro atención a la corte en pleno, súbditos y mi muy malvado y muy ocupado Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_c56e.m4a	goblin	Reclamo atención a la corte y a su Reina, ciudadanos y mi malvadísimo Señor Oscuro
+goblin_pido_un_minuto_de_atencion_feb7.m4a	goblin	Pido un minuto de atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi malvado Señor Oscuro, el de siempre
+goblin_imploro_atencion_a_la_ilustrisima_8623.m4a	goblin	Imploro atención a la ilustrísima corte, súbditos y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_un_minuto_de_atencion_ef7a.m4a	goblin	Pido un minuto de atención a toda la corte y sus goblins, ciudadanos de la cola y mi espantoso Señor Oscuro
+goblin_solicito_atencion_a_la_corte_db44.m4a	goblin	Solicito atención a la corte, sentada o de pie, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro
+goblin_pido_un_minuto_de_atencion_42c7.m4a	goblin	Pido un minuto de atención a toda la corte, incluido el verdugo, súbditos que han madrugado y mi perverso Señor Oscuro
+goblin_pido_atencion_a_la_corte_9eb6.m4a	goblin	Pido atención a la corte y a su Reina, súbditos de todas las razas y mi terrible Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_506d.m4a	goblin	Pido atención, sin empujar, a la ilustrísima corte, súbditos y mi malvado, pero justo, Señor Oscuro
+goblin_suplico_atencion_a_la_muy_e1b1.m4a	goblin	Suplico atención a la muy noble corte, súbditos con cita y sin ella y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_silencio_a_la_corte_db02.m4a	goblin	Pido silencio a la corte en pleno, ciudadanos vivos y muertos y mi muy malvado y muy guapo Señor Oscuro
+goblin_imploro_atencion_a_toda_la_ee0b.m4a	goblin	Imploro atención a toda la corte que esté despierta, súbditos que han madrugado y mi perverso Señor Oscuro
+goblin_pido_silencio_a_toda_la_4415.m4a	goblin	Pido silencio a toda la corte y sus goblins, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_atencion_sin_empujar_a_04f5.m4a	goblin	Pido atención, sin empujar, a toda la corte, incluido el verdugo, súbditos y mi muy malvado Señor Oscuro
+goblin_ruego_silencio_a_toda_la_46b7.m4a	goblin	Ruego silencio a toda la corte, plebe en general y mi malvadísimo Señor Oscuro
+goblin_pido_silencio_a_la_corte_4a12.m4a	goblin	Pido silencio a la corte en pleno, súbditos de todas las razas y mi perverso Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_5e4e.m4a	goblin	Reclamo atención a toda la corte, incluido el verdugo, súbditos y mi malvadísimo Señor Oscuro
+goblin_pido_silencio_a_la_corte_4862.m4a	goblin	Pido silencio a la corte y a su Reina, plebe en general y mi temible Señor Oscuro, ya despierto
+goblin_solicito_atencion_a_toda_la_44cd.m4a	goblin	Solicito atención a toda la corte y sus goblins, súbditos que han madrugado y mi malvado Señor Oscuro, el de siempre
+goblin_pido_silencio_a_la_corte_9b48.m4a	goblin	Pido silencio a la corte, sentada o de pie, plebe en general y mi terrible Señor Oscuro
+goblin_pido_atencion_a_la_corte_de3d.m4a	goblin	Pido atención a la corte y al músico, que no escucha, ciudadanos del reino y mi malvado Señor Oscuro, el de siempre
+goblin_pido_atencion_con_sello_y_859f.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte, ciudadanos y mi maligno Señor Oscuro
+goblin_imploro_atencion_a_toda_la_65a8.m4a	goblin	Imploro atención a toda la corte que esté despierta, ciudadanos vivos y muertos y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_solicito_atencion_a_la_ilustrisima_e330.m4a	goblin	Solicito atención a la ilustrísima corte, súbditos y mi requetemalvado Señor Oscuro
+goblin_ruego_atencion_a_toda_la_f0c2.m4a	goblin	Ruego atención a toda la corte y sus goblins, ciudadanos de la cola y mi espantoso Señor Oscuro
+goblin_suplico_atencion_a_la_ilustrisima_e8f2.m4a	goblin	Suplico atención a la ilustrísima corte, ciudadanos vivos y muertos y mi terrible Señor Oscuro
+goblin_pido_atencion_a_toda_la_3a18.m4a	goblin	Pido atención a toda la corte que esté despierta, ciudadanos y mi siniestro y puntual Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_8954.m4a	goblin	Pido atención, sin empujar, a la corte y al músico, que no escucha, súbditos de todas las razas y mi muy malvado Señor Oscuro
+goblin_pido_un_minuto_de_atencion_45d1.m4a	goblin	Pido un minuto de atención a la corte, por orden de antigüedad, ciudadanos con formulario y mi muy malvado y muy guapo Señor Oscuro
+goblin_suplico_atencion_a_la_corte_042e.m4a	goblin	Suplico atención a la corte en pleno, súbditos que han madrugado y mi terrible Señor Oscuro
+goblin_pido_silencio_a_la_corte_c8a0.m4a	goblin	Pido silencio a la corte entera, súbditos con cita y sin ella y mi malvado Señor Oscuro, el de siempre
+goblin_pido_un_minuto_de_atencion_68e8.m4a	goblin	Pido un minuto de atención a toda la corte, ciudadanos con formulario y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_suplico_atencion_a_la_corte_e2a7.m4a	goblin	Suplico atención a la corte y al músico, que no escucha, orcos y aldeanos por igual y mi perverso Señor Oscuro
+goblin_pido_un_minuto_de_atencion_d62c.m4a	goblin	Pido un minuto de atención a toda la corte que esté despierta, plebe en general y mi oscurísimo Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_a658.m4a	goblin	Reclamo atención a la corte y al músico, que no escucha, súbditos con cita y sin ella y mi espantoso Señor Oscuro
+goblin_ruego_silencio_a_toda_la_8df1.m4a	goblin	Ruego silencio a toda la corte que esté despierta, ciudadanos con formulario y mi temible Señor Oscuro, ya despierto
+goblin_solicito_atencion_a_la_ilustrisima_8f59.m4a	goblin	Solicito atención a la ilustrísima corte, súbditos de todas las razas y mi requetemalvado Señor Oscuro
+goblin_ruego_silencio_a_la_muy_c8da.m4a	goblin	Ruego silencio a la muy noble corte, ciudadanos vivos y muertos y mi lúgubre Señor Oscuro
+goblin_imploro_atencion_a_la_corte_341b.m4a	goblin	Imploro atención a la corte, sentada o de pie, ciudadanos con formulario y mi siniestro y puntual Señor Oscuro
+goblin_ruego_silencio_a_la_corte_3c88.m4a	goblin	Ruego silencio a la corte en pleno, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_atencion_a_toda_la_24d0.m4a	goblin	Pido atención a toda la corte, incluido el verdugo, ciudadanos vivos y muertos y mi oscurísimo Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_3d77.m4a	goblin	Pido atención, sin empujar, a la corte entera, ciudadanos del reino y mi malvadísimo Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_41bc.m4a	goblin	Reclamo atención a toda la corte que esté despierta, súbditos que han madrugado y mi tenebroso Señor Oscuro
+goblin_exijo_atencion_a_la_corte_dfeb.m4a	goblin	Exijo atención a la corte, sentada o de pie, plebe en general y mi temible Señor Oscuro, ya despierto
+goblin_solicito_atencion_a_toda_la_3672.m4a	goblin	Solicito atención a toda la corte, súbditos con cita y sin ella y mi muy malvado Señor Oscuro
+goblin_pido_por_favor_atencion_a_b1bc.m4a	goblin	Pido, por favor, atención a toda la corte y sus goblins, ciudadanos de la cola y mi lúgubre Señor Oscuro
+goblin_pido_atencion_a_la_muy_45e7.m4a	goblin	Pido atención a la muy noble corte, ciudadanos y mi espantoso Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_bd47.m4a	goblin	Pido atención, sin empujar, a la corte entera, ciudadanos con formulario y mi malvadísimo Señor Oscuro
+goblin_pido_por_favor_atencion_a_1542.m4a	goblin	Pido, por favor, atención a la muy noble corte, orcos y aldeanos por igual y mi lúgubre Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_83e8.m4a	goblin	Reclamo atención a toda la corte y sus goblins, plebe en general y mi muy malvado Señor Oscuro
+goblin_pido_silencio_a_la_corte_1162.m4a	goblin	Pido silencio a la corte, sentada o de pie, ciudadanos de la cola y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_por_favor_atencion_a_2018.m4a	goblin	Pido, por favor, atención a la muy noble corte, ciudadanos vivos y muertos y mi malvado, pero justo, Señor Oscuro
+goblin_suplico_atencion_a_toda_la_da55.m4a	goblin	Suplico atención a toda la corte, incluido el verdugo, ciudadanos del reino y mi maligno Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_73b4.m4a	goblin	Pido atención, sin empujar, a la corte y a su Reina, plebe en general y mi tenebroso Señor Oscuro
+goblin_pido_silencio_a_toda_la_2f78.m4a	goblin	Pido silencio a toda la corte, súbditos de todas las razas y mi temible Señor Oscuro, ya despierto
+goblin_exijo_atencion_a_la_corte_44c4.m4a	goblin	Exijo atención a la corte en pleno, ciudadanos con formulario y mi tenebroso Señor Oscuro
+goblin_pido_atencion_con_sello_y_1aa3.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte y sus goblins, súbditos que han madrugado y mi malvado, pero justo, Señor Oscuro
+goblin_suplico_atencion_a_la_corte_10bc.m4a	goblin	Suplico atención a la corte y a su Reina, ciudadanos del reino y mi perverso Señor Oscuro
+goblin_ruego_silencio_a_la_corte_38f9.m4a	goblin	Ruego silencio a la corte entera, orcos y aldeanos por igual y mi espantoso Señor Oscuro
+goblin_imploro_atencion_a_la_muy_1c6e.m4a	goblin	Imploro atención a la muy noble corte, ciudadanos y mi muy malvado y muy guapo Señor Oscuro
+goblin_ruego_atencion_a_toda_la_7785.m4a	goblin	Ruego atención a toda la corte, incluido el verdugo, súbditos con cita y sin ella y mi temible Señor Oscuro, ya despierto
+goblin_pido_por_favor_atencion_a_bec4.m4a	goblin	Pido, por favor, atención a la muy noble corte, plebe en general y mi requetemalvado Señor Oscuro
+goblin_suplico_atencion_a_la_corte_a99d.m4a	goblin	Suplico atención a la corte y a su Reina, ciudadanos y mi muy malvado Señor Oscuro
+goblin_pido_silencio_a_toda_la_9318.m4a	goblin	Pido silencio a toda la corte y sus goblins, orcos y aldeanos por igual y mi maligno Señor Oscuro
+goblin_pido_atencion_con_sello_y_2b64.m4a	goblin	Pido atención, con sello y por duplicado, a la corte en pleno, súbditos de todas las razas y mi tenebroso Señor Oscuro
+goblin_solicito_atencion_a_toda_la_06e5.m4a	goblin	Solicito atención a toda la corte que esté despierta, ciudadanos con formulario y mi malvadísimo Señor Oscuro
+goblin_pido_un_minuto_de_atencion_b27d.m4a	goblin	Pido un minuto de atención a la corte y a su Reina, orcos y aldeanos por igual y mi maligno Señor Oscuro
+goblin_pido_por_favor_atencion_a_8081.m4a	goblin	Pido, por favor, atención a la muy noble corte, ciudadanos con formulario y mi malvado, pero justo, Señor Oscuro
+goblin_pido_un_minuto_de_atencion_52af.m4a	goblin	Pido un minuto de atención a la corte, por orden de antigüedad, ciudadanos y mi temible Señor Oscuro, ya despierto
+goblin_pido_atencion_con_sello_y_4052.m4a	goblin	Pido atención, con sello y por duplicado, a la corte y a su Reina, súbditos con cita y sin ella y mi espantoso Señor Oscuro
+goblin_solicito_atencion_a_la_corte_1469.m4a	goblin	Solicito atención a la corte en pleno, orcos y aldeanos por igual y mi tenebroso Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_8457.m4a	goblin	Reclamo atención a toda la corte, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_silencio_a_la_corte_bdad.m4a	goblin	Pido silencio a la corte entera, ciudadanos con formulario y mi perverso Señor Oscuro
+goblin_pido_por_favor_atencion_a_4bfc.m4a	goblin	Pido, por favor, atención a toda la corte y sus goblins, ciudadanos vivos y muertos y mi siniestro y puntual Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_c066.m4a	goblin	Pido atención, sin empujar, a la corte y a su Reina, plebe en general y mi muy malvado y muy guapo Señor Oscuro
+goblin_ruego_silencio_a_la_corte_32ef.m4a	goblin	Ruego silencio a la corte en pleno, orcos y aldeanos por igual y mi maligno Señor Oscuro
+goblin_pido_atencion_a_la_ilustrisima_bd93.m4a	goblin	Pido atención a la ilustrísima corte, ciudadanos del reino y mi perverso Señor Oscuro
+goblin_pido_silencio_a_la_corte_433e.m4a	goblin	Pido silencio a la corte, por orden de antigüedad, ciudadanos de la cola y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_c0e2.m4a	goblin	Pido atención, sin empujar, a la muy noble corte, ciudadanos y mi siniestro y puntual Señor Oscuro
+goblin_imploro_atencion_a_toda_la_63d0.m4a	goblin	Imploro atención a toda la corte y sus goblins, ciudadanos con formulario y mi lúgubre Señor Oscuro
+goblin_exijo_atencion_a_toda_la_9e94.m4a	goblin	Exijo atención a toda la corte, plebe en general y mi oscurísimo Señor Oscuro
+goblin_suplico_atencion_a_toda_la_a711.m4a	goblin	Suplico atención a toda la corte, incluido el verdugo, ciudadanos de la cola y mi muy malvado Señor Oscuro
+goblin_solicito_atencion_a_la_corte_be19.m4a	goblin	Solicito atención a la corte y al músico, que no escucha, orcos y aldeanos por igual y mi tenebroso Señor Oscuro
+goblin_exijo_atencion_a_la_ilustrisima_1edb.m4a	goblin	Exijo atención a la ilustrísima corte, ciudadanos de la cola y mi terrible Señor Oscuro
+goblin_ruego_silencio_a_toda_la_0f0c.m4a	goblin	Ruego silencio a toda la corte y sus goblins, ciudadanos y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_atencion_a_toda_la_a1c6.m4a	goblin	Pido atención a toda la corte, súbditos con cita y sin ella y mi siniestro y puntual Señor Oscuro
+goblin_ruego_silencio_a_la_corte_3986.m4a	goblin	Ruego silencio a la corte, sentada o de pie, súbditos y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_con_sello_y_f777.m4a	goblin	Pido atención, con sello y por duplicado, a la corte y al músico, que no escucha, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_silencio_a_la_muy_9ae7.m4a	goblin	Pido silencio a la muy noble corte, orcos y aldeanos por igual y mi terrible Señor Oscuro
+goblin_pido_atencion_con_sello_y_0c20.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte que esté despierta, súbditos y mi maligno Señor Oscuro
+goblin_ruego_atencion_a_toda_la_eda5.m4a	goblin	Ruego atención a toda la corte, ciudadanos con formulario y mi perverso Señor Oscuro
+goblin_imploro_atencion_a_la_corte_6e1c.m4a	goblin	Imploro atención a la corte y al músico, que no escucha, plebe en general y mi terrible Señor Oscuro
+goblin_exijo_atencion_a_toda_la_533f.m4a	goblin	Exijo atención a toda la corte que esté despierta, súbditos de todas las razas y mi requetemalvado Señor Oscuro
+goblin_pido_silencio_a_la_corte_db1f.m4a	goblin	Pido silencio a la corte y a su Reina, ciudadanos con formulario y mi malvado Señor Oscuro, el de siempre
+goblin_reclamo_atencion_a_la_corte_5d6b.m4a	goblin	Reclamo atención a la corte entera, ciudadanos vivos y muertos y mi terrible Señor Oscuro
+goblin_solicito_atencion_a_toda_la_9e5a.m4a	goblin	Solicito atención a toda la corte que esté despierta, ciudadanos y mi siniestro y puntual Señor Oscuro
+goblin_suplico_atencion_a_toda_la_4123.m4a	goblin	Suplico atención a toda la corte y sus goblins, orcos y aldeanos por igual y mi tenebroso Señor Oscuro
+goblin_pido_un_minuto_de_atencion_e61d.m4a	goblin	Pido un minuto de atención a la ilustrísima corte, plebe en general y mi malvadísimo Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_26f7.m4a	goblin	Reclamo atención a la corte, por orden de antigüedad, ciudadanos con formulario y mi malvado Señor Oscuro, el de siempre
+goblin_exijo_atencion_a_toda_la_74ee.m4a	goblin	Exijo atención a toda la corte, incluido el verdugo, súbditos y mi oscurísimo Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_ff48.m4a	goblin	Pido atención, sin empujar, a toda la corte que esté despierta, súbditos con cita y sin ella y mi maligno Señor Oscuro
+goblin_ruego_silencio_a_la_corte_05b4.m4a	goblin	Ruego silencio a la corte, sentada o de pie, ciudadanos con formulario y mi temible Señor Oscuro, ya despierto
+goblin_imploro_atencion_a_la_corte_0323.m4a	goblin	Imploro atención a la corte, por orden de antigüedad, ciudadanos del reino y mi lúgubre Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_0730.m4a	goblin	Pido atención, sin empujar, a toda la corte y sus goblins, súbditos con cita y sin ella y mi malvadísimo Señor Oscuro
+goblin_pido_atencion_con_sello_y_37d7.m4a	goblin	Pido atención, con sello y por duplicado, a la muy noble corte, ciudadanos y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_silencio_a_toda_la_da7e.m4a	goblin	Pido silencio a toda la corte y sus goblins, súbditos con cita y sin ella y mi requetemalvado Señor Oscuro
+goblin_exijo_atencion_a_la_corte_4bbf.m4a	goblin	Exijo atención a la corte y a su Reina, plebe en general y mi espantoso Señor Oscuro
+goblin_reclamo_atencion_a_toda_la_5094.m4a	goblin	Reclamo atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi tenebroso Señor Oscuro
+goblin_pido_atencion_a_la_corte_24ab.m4a	goblin	Pido atención a la corte, sentada o de pie, ciudadanos y mi malvadísimo Señor Oscuro
+goblin_pido_silencio_a_la_corte_0f5e.m4a	goblin	Pido silencio a la corte y al músico, que no escucha, ciudadanos de la cola y mi siniestro y puntual Señor Oscuro
+goblin_suplico_atencion_a_la_corte_3974.m4a	goblin	Suplico atención a la corte, sentada o de pie, ciudadanos del reino y mi malvadísimo Señor Oscuro
+goblin_pido_un_minuto_de_atencion_ad83.m4a	goblin	Pido un minuto de atención a toda la corte, súbditos que han madrugado y mi oscurísimo Señor Oscuro
+goblin_ruego_atencion_a_la_corte_e521.m4a	goblin	Ruego atención a la corte, sentada o de pie, orcos y aldeanos por igual y mi tenebroso Señor Oscuro
+goblin_pido_atencion_a_toda_la_19e8.m4a	goblin	Pido atención a toda la corte y sus goblins, plebe en general y mi muy malvado y muy guapo Señor Oscuro
+goblin_ruego_atencion_a_la_corte_0607.m4a	goblin	Ruego atención a la corte, por orden de antigüedad, ciudadanos del reino y mi oscurísimo Señor Oscuro
+goblin_pido_silencio_a_la_ilustrisima_7338.m4a	goblin	Pido silencio a la ilustrísima corte, súbditos de todas las razas y mi temible Señor Oscuro, ya despierto
+goblin_pido_atencion_sin_empujar_a_fdfe.m4a	goblin	Pido atención, sin empujar, a toda la corte, orcos y aldeanos por igual y mi maligno Señor Oscuro
+goblin_pido_por_favor_atencion_a_da74.m4a	goblin	Pido, por favor, atención a la ilustrísima corte, ciudadanos vivos y muertos y mi oscurísimo Señor Oscuro
+goblin_pido_atencion_a_toda_la_c807.m4a	goblin	Pido atención a toda la corte que esté despierta, plebe en general y mi tenebroso Señor Oscuro
+goblin_ruego_silencio_a_toda_la_24a6.m4a	goblin	Ruego silencio a toda la corte y sus goblins, ciudadanos de la cola y mi requetemalvado Señor Oscuro
+goblin_ruego_atencion_a_toda_la_2ce9.m4a	goblin	Ruego atención a toda la corte, súbditos con cita y sin ella y mi temible Señor Oscuro, ya despierto
+goblin_exijo_atencion_a_la_corte_b96b.m4a	goblin	Exijo atención a la corte en pleno, súbditos que han madrugado y mi perverso Señor Oscuro
+goblin_pido_silencio_a_toda_la_c6bd.m4a	goblin	Pido silencio a toda la corte, incluido el verdugo, súbditos con cita y sin ella y mi siniestro y puntual Señor Oscuro
+goblin_reclamo_atencion_a_la_muy_4762.m4a	goblin	Reclamo atención a la muy noble corte, ciudadanos del reino y mi malvado Señor Oscuro, el de siempre
+goblin_ruego_atencion_a_la_corte_0253.m4a	goblin	Ruego atención a la corte entera, súbditos que han madrugado y mi requetemalvado Señor Oscuro
+goblin_pido_por_favor_atencion_a_04fa.m4a	goblin	Pido, por favor, atención a la corte, por orden de antigüedad, ciudadanos vivos y muertos y mi lúgubre Señor Oscuro
+goblin_pido_silencio_a_la_corte_bcf6.m4a	goblin	Pido silencio a la corte, sentada o de pie, ciudadanos con formulario y mi maligno Señor Oscuro
+goblin_exijo_atencion_a_la_corte_39c3.m4a	goblin	Exijo atención a la corte y al músico, que no escucha, súbditos con cita y sin ella y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_a_toda_la_e147.m4a	goblin	Pido atención a toda la corte, plebe en general y mi espantoso Señor Oscuro
+goblin_exijo_atencion_a_toda_la_ba65.m4a	goblin	Exijo atención a toda la corte y sus goblins, súbditos con cita y sin ella y mi perverso Señor Oscuro
+goblin_pido_silencio_a_la_corte_0f1b.m4a	goblin	Pido silencio a la corte, por orden de antigüedad, súbditos y mi malvado, pero justo, Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_85cc.m4a	goblin	Pido atención, sin empujar, a la corte, sentada o de pie, ciudadanos y mi malvado Señor Oscuro, el de siempre
+goblin_pido_un_minuto_de_atencion_0717.m4a	goblin	Pido un minuto de atención a toda la corte, incluido el verdugo, ciudadanos vivos y muertos y mi espantoso Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_1e86.m4a	goblin	Pido atención, sin empujar, a la corte, por orden de antigüedad, ciudadanos y mi lúgubre Señor Oscuro
+goblin_pido_atencion_con_sello_y_b312.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte que esté despierta, plebe en general y mi requetemalvado Señor Oscuro
+goblin_pido_atencion_sin_empujar_a_c56d.m4a	goblin	Pido atención, sin empujar, a la ilustrísima corte, súbditos que han madrugado y mi muy malvado y muy guapo Señor Oscuro
+goblin_ruego_atencion_a_toda_la_7f0f.m4a	goblin	Ruego atención a toda la corte que esté despierta, súbditos y mi malvado, pero justo, Señor Oscuro
+goblin_exijo_atencion_a_la_corte_7cbf.m4a	goblin	Exijo atención a la corte y a su Reina, orcos y aldeanos por igual y mi oscurísimo Señor Oscuro
+goblin_pido_silencio_a_toda_la_0334.m4a	goblin	Pido silencio a toda la corte, incluido el verdugo, súbditos y mi muy malvado y muy ocupado Señor Oscuro
+goblin_ruego_atencion_a_la_muy_6a28.m4a	goblin	Ruego atención a la muy noble corte, ciudadanos con formulario y mi tenebroso Señor Oscuro
+goblin_imploro_atencion_a_toda_la_c7eb.m4a	goblin	Imploro atención a toda la corte y sus goblins, ciudadanos del reino y mi requetemalvado Señor Oscuro
+goblin_pido_silencio_a_la_muy_3d25.m4a	goblin	Pido silencio a la muy noble corte, plebe en general y mi temible Señor Oscuro, ya despierto
+goblin_ruego_atencion_a_toda_la_e434.m4a	goblin	Ruego atención a toda la corte, ciudadanos y mi muy malvado y muy guapo Señor Oscuro
+goblin_ruego_silencio_a_la_muy_9239.m4a	goblin	Ruego silencio a la muy noble corte, orcos y aldeanos por igual y mi malvado Señor Oscuro, el de siempre
+goblin_pido_atencion_sin_empujar_a_4c30.m4a	goblin	Pido atención, sin empujar, a la corte y al músico, que no escucha, súbditos y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_ruego_atencion_a_la_ilustrisima_a22f.m4a	goblin	Ruego atención a la ilustrísima corte, ciudadanos vivos y muertos y mi muy malvado y muy guapo Señor Oscuro
+goblin_pido_atencion_con_sello_y_f8ba.m4a	goblin	Pido atención, con sello y por duplicado, a toda la corte que esté despierta, plebe en general y mi malvado Señor Oscuro, que ha dormido fatal
+goblin_pido_un_minuto_de_atencion_94e8.m4a	goblin	Pido un minuto de atención a la muy noble corte, ciudadanos de la cola y mi temible Señor Oscuro, ya despierto
+goblin_pido_atencion_sin_empujar_a_a54f.m4a	goblin	Pido atención, sin empujar, a la corte y a su Reina, súbditos de todas las razas y mi perverso Señor Oscuro
+goblin_pido_atencion_a_toda_la_e716.m4a	goblin	Pido atención a toda la corte que esté despierta, súbditos con cita y sin ella y mi malvado Señor Oscuro, el de siempre
+goblin_suplico_atencion_a_la_corte_9163.m4a	goblin	Suplico atención a la corte y al músico, que no escucha, orcos y aldeanos por igual y mi malvado, pero justo, Señor Oscuro
+goblin_reclamo_atencion_a_la_corte_e1f3.m4a	goblin	Reclamo atención a la corte entera, ciudadanos de la cola y mi siniestro y puntual Señor Oscuro
+goblin_pido_atencion_con_sello_y_198a.m4a	goblin	Pido atención, con sello y por duplicado, a la muy noble corte, súbditos de todas las razas y mi muy malvado y muy ocupado Señor Oscuro
+goblin_pido_atencion_a_toda_la_d47c.m4a	goblin	Pido atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi perverso Señor Oscuro
+goblin_pido_por_favor_atencion_a_821e.m4a	goblin	Pido, por favor, atención a la muy noble corte, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro
+goblin_el_edicto_del_dia_es_864a.m4a	goblin	El edicto del día es:
