@@ -4629,7 +4629,7 @@ function menuPrincipal(entra) {
     verTxt.textContent = (habiaPartida ? `Modo ${esContinuo() ? "continuo" : "diario"} · ` : "") + (estado && estado.apk ? `Versión ${estado.apk} · ` : "Versión: ") + ((f => f === "en pruebas" ? "juego en pruebas" : `juego del ${f}`)(fechaVersion((estado && estado.juego) || VERSION_JUEGO)));
     $("menuOpciones").classList.toggle("nueva", !!(estado && estado.nueva));
     actu.hidden = !conApp;
-    actu.textContent = buscando ? "Buscando versión nueva…" : estado && estado.nueva ? "¡Poner la versión nueva!" : aviso || "Buscar versión nueva";
+    actu.textContent = buscando ? "Buscando versión nueva…" : estado && estado.nueva ? `¡Poner la versión nueva! · ${fechaVersion(estado.nueva)}` : aviso || ("Buscar versión nueva" + (estado && estado.apk ? ` · tienes la ${estado.apk}` : ""));
   };
   const leeVersion = () => { if (conApp) APP.version().then(r => { estado = r; pintaVersion(); }).catch(() => {}); pintaVersion(); };
   actu.onclick = () => {
