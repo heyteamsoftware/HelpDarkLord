@@ -4600,8 +4600,10 @@ function menuPrincipal(entra) {
   // con partida empezada pone CONTINUAR y sigue; sin ella, INICIAR y antes se elige el modo
   const ini = $("menuInicia"), rotulo = ini.querySelector(".rotulo");
   ini.classList.toggle("continuar", habiaPartida); ini.setAttribute("aria-label", habiaPartida ? "Continuar" : "Iniciar");
-  const midePalabra = () => { rotulo.style.fontSize = ini.offsetHeight * 0.52 + "px"; };
-  midePalabra(); addEventListener("resize", midePalabra); requestAnimationFrame(midePalabra);
+  const midePalabra = () => { if (ini.offsetHeight) rotulo.style.fontSize = ini.offsetHeight * 0.52 + "px"; };
+  midePalabra(); addEventListener("resize", midePalabra);
+  if (window.ResizeObserver) new ResizeObserver(midePalabra).observe(ini);   // el menú sale oculto: se mide cuando el botón ya tiene tamaño
+  else setInterval(midePalabra, 500);
   ini.onclick = () => {
     if (!habiaPartida) { abreModos(m => { partida.modo = m; rModo.hidden = true; rOpc.hidden = false; hoja.hidden = true; juega(); }); return; }
     juega();
