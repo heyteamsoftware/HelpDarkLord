@@ -17,7 +17,7 @@ import com.getcapacitor.BridgeActivity;
  * Al irse a otra app se avisa al juego («hk-pausa») para que calle la música y las voces, y al volver («hk-sigue»).
  */
 public class MainActivity extends BridgeActivity {
-    private Actualizador actualizador;
+    Actualizador actualizador;              // (el plugin lo usa para la versión de Opciones)
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -52,7 +52,7 @@ public class MainActivity extends BridgeActivity {
         if (hasFocus) pantallaCompleta();       // al volver de otra app o tras sacar las barras con el dedo
     }
 
-    private void avisa(String evento) {
+    void avisa(String evento) {
         if (getBridge() != null && getBridge().getWebView() != null)
             getBridge().getWebView().post(() -> getBridge().getWebView().evaluateJavascript("dispatchEvent(new Event('" + evento + "'))", null));
     }

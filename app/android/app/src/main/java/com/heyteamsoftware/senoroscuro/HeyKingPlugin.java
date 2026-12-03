@@ -1,5 +1,7 @@
 package com.heyteamsoftware.senoroscuro;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Build;
 import android.view.DisplayCutout;
 import android.view.WindowInsets;
@@ -14,6 +16,9 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  * Lo que el juego le pide a la app (sala.html, window.Capacitor.registerPlugin("HeyKing")):
  *  hueco()  cuánto tapa la cámara por arriba, en píxeles CSS (la barra de arriba se pone justo debajo)
  *  salir()  cerrar el juego (la ✕ de la barra)
+ *  version()       la versión del APK, la del juego y la nueva que espera, si hay (Actualizador.estado)
+ *  buscaVersion()  mirar ya en el servidor si hay versión nueva y responder lo mismo que version()
+ *  reinicia()      cerrar y volver a abrir la app, para poner la versión nueva (solo desde el menú: no hay día a medias)
  */
 @CapacitorPlugin(name = "HeyKing")
 public class HeyKingPlugin extends Plugin {
@@ -29,6 +34,37 @@ public class HeyKingPlugin extends Plugin {
             JSObject r = new JSObject();
             r.put("px", px);
             call.resolve(r);
+        });
+    }
+
+    private Actualizador actualizador() {
+        Activity a = getActivity();
+        return a instanceof MainActivity ? ((MainActivity) a).actualizador : null;
+    }
+
+    @PluginMethod
+    public void version(PluginCall call) {
+        Actualizador u = actualizador();
+        if (u == null) { call.reject("sin actualizador"); return; }
+        call.resolve(u.estado());
+    }
+
+    @PluginMethod
+    public void buscaVersion(PluginCall call) {
+        Actualizador u = actualizador();
+        if (u == null) { call.reject("sin actualizador"); return; }
+        u.buscaYa(() -> call.resolve(u.estado()));
+    }
+
+    @PluginMethod
+    public void reinicia(PluginCall call) {
+        call.resolve();
+        Activity a = getActivity();
+        a.runOnUiThread(() -> {
+            Intent i = a.getPackageManager().getLaunchIntentForPackage(a.getPackageName());
+            if (i == null || i.getComponent() == null) return;
+            a.startActivity(Intent.makeRestartActivityTask(i.getComponent()));
+            Runtime.getRuntime().exit(0);                 // al abrirse de nuevo, Actualizador.elige pone la bajada
         });
     }
 

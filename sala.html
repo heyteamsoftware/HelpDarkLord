@@ -316,6 +316,12 @@
   #menuHoja button:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
   #menuHoja button.gris { background: #3d566b; border-color: #26384a; box-shadow: 0 calc(var(--u) * .8) 0 #16222e; }
   #menuHoja button[hidden] { display: none; }
+  #opcVersion { font-size: calc(var(--u) * 3.3); color: #5a4632; text-transform: none; font-weight: 400; padding-bottom: calc(var(--u) * 1.5); }
+  /* hay versión nueva bajada: un sello en OPCIONES (y dentro, el botón para ponerla) */
+  #menuOpciones.nueva::after { content: "¡Versión nueva!"; position: absolute; right: -19%; top: 8%; padding: calc(var(--u) * .5) calc(var(--u) * 1.4);
+                               font: inherit; font-weight: 700; font-size: calc(var(--u) * 3); text-transform: uppercase; white-space: nowrap; color: #f3e8c8;
+                               background: #8a1a1a; border: calc(var(--u) * .5) solid #3b0a0a; transform: rotate(6deg); animation: selloNueva 1.6s ease-in-out infinite; }
+  @keyframes selloNueva { 50% { transform: rotate(6deg) scale(1.08); } }
   /* La carga del principio: un porcentaje que tarda al menos CARGA_MS (aunque esté todo listo antes) y una frase
      de oficina. Va en unidades de la pantalla y no en --u, porque sale antes de que el juego mida nada. */
   /* Las capas que tapan la sala (libro, edicto, resumen, manual del trono, opciones del menú) tapan también lo que
@@ -444,8 +450,10 @@
       <div class="titulo">Opciones</div><div class="raya"></div>
       <button id="opcMusica"></button>
       <button id="opcIntro">Ver la intro</button>
+      <button id="opcActualiza" hidden></button>
       <button id="opcBorra" class="gris"></button>
       <button id="opcVuelve">Volver</button>
+      <div id="opcVersion"></div>
     </div></div></div>
   </div>
 </div>
@@ -4394,6 +4402,13 @@ function animaPortada(t) {
   requestAnimationFrame(animaPortada);
 }
 
+// La versión, en Opciones (usuario, 03-12-2026: «no tengo cómo ver qué versión estoy en el apk y si hay una nueva»).
+// VERSION_JUEGO es la hora de la subida (tools/paquete.sh cambia __VERSION__); en la app además va el nombre del APK
+// («2 Basilisco») y, si el Actualizador ya ha bajado una versión nueva, un botón para ponerla (reinicia la app).
+const VERSION_JUEGO = "__VERSION__";
+const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const fechaVersion = v => /^\d{14}$/.test(v || "") ? `${+v.slice(6, 8)} ${MESES_CORTOS[+v.slice(4, 6) - 1]} ${v.slice(0, 4)}, ${v.slice(8, 10)}:${v.slice(10, 12)}` : "en pruebas";
+
 // --- El menú principal: «Señor Oscuro · Falta un Formulario», la portada del usuario. INICIAR abre la partida
 // guardada por donde iba (o empieza una, la primera vez); el día va escrito en el cuaderno del goblin. OPCIONES: la
 // música y empezar una partida nueva (pide un segundo toque: borra la que había; la página se recarga y entra directa,
@@ -4425,6 +4440,26 @@ function menuPrincipal(entra) {
     try { localStorage.removeItem(CLAVE_PARTIDA); sessionStorage.setItem("heyking.directo", "1"); } catch (e) { /* sin almacenamiento */ }
     location.reload();
   };
+  // la versión: en la app se pregunta al Actualizador (HeyKingPlugin); en el navegador, solo la del juego
+  const verTxt = $("opcVersion"), actu = $("opcActualiza"), conApp = !!(APP && APP.version);
+  let estado = null, buscando = false, aviso = "";
+  const pintaVersion = () => {
+    verTxt.textContent = (estado && estado.apk ? `Versión ${estado.apk} · ` : "Versión: ") + ((f => f === "en pruebas" ? "juego en pruebas" : `juego del ${f}`)(fechaVersion((estado && estado.juego) || VERSION_JUEGO)));
+    $("menuOpciones").classList.toggle("nueva", !!(estado && estado.nueva));
+    actu.hidden = !conApp;
+    actu.textContent = buscando ? "Buscando versión nueva…" : estado && estado.nueva ? "¡Poner la versión nueva!" : aviso || "Buscar versión nueva";
+  };
+  const leeVersion = () => { if (conApp) APP.version().then(r => { estado = r; pintaVersion(); }).catch(() => {}); pintaVersion(); };
+  actu.onclick = () => {
+    if (buscando) return;
+    if (estado && estado.nueva) { actu.textContent = "Poniéndola…"; APP.reinicia().catch(() => {}); return; }   // se cierra y se abre ya con la nueva
+    buscando = true; aviso = ""; pintaVersion();
+    APP.buscaVersion().then(r => { estado = r; aviso = r.nueva ? "" : r.fallo ? "Sin conexión: prueba luego" : "Ya tienes la última"; })
+      .catch(() => { aviso = "Sin conexión: prueba luego"; })
+      .finally(() => { buscando = false; pintaVersion(); });
+  };
+  addEventListener("hk-version", leeVersion);      // el Actualizador acaba de dejar una lista
+  leeVersion();
   quitaCarga(() => { menu.hidden = false; arrancaPortada(); });
 }
 </script>

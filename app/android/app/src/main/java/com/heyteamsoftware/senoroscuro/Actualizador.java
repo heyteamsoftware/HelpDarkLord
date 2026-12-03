@@ -7,6 +7,8 @@ import android.os.SystemClock;
 import android.util.Log;
 import android.widget.Toast;
 
+import com.getcapacitor.JSObject;
+
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -38,6 +40,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * (serverBasePath) en vez de desde el APK. No se cambia en mitad de una partida: se perdería el día a medias.
  * Las partidas no se tocan: el juego sigue en la misma dirección (https://localhost) y su localStorage es el mismo.
  * Si se instala un APK más nuevo que lo bajado, manda el APK y lo bajado se borra. Sin red, no pasa nada.
+ *
+ * EN OPCIONES SE VE LA VERSIÓN (usuario, 03-12-2026: «no tengo cómo ver qué versión estoy en el apk y si hay una nueva»):
+ * el juego pide estado() por el plugin (HeyKingPlugin.version), puede buscar ya (buscaYa, sin esperar los CADA ms) y,
+ * si hay una bajada esperando, reiniciar la app para ponerla. Cuando una queda lista se avisa al juego («hk-version»).
  */
 final class Actualizador {
     private static final String TAG = "HeyKing";
@@ -45,6 +51,8 @@ final class Actualizador {
     private static final String CAP_PREFS = "CapWebViewSettings", CAP_RUTA = "serverBasePath";   // los de com.getcapacitor.plugin.WebView
     private static final long CADA = 20 * 60 * 1000;    // ms entre una consulta al servidor y la siguiente
     private static String enUso = "";                    // la carpeta que está sirviendo el juego ahora ("" = la del APK)
+    private static String versionEnUso = "";             // y su versión (la hora de la subida, AAAAMMDDhhmmss)
+    private static volatile String fallo = "";           // por qué no se pudo mirar la última vez ("" = se pudo)
 
     private final Activity actividad;
     private final AtomicBoolean ocupado = new AtomicBoolean(false);
@@ -65,6 +73,8 @@ final class Actualizador {
         }
         c.getSharedPreferences(CAP_PREFS, Context.MODE_PRIVATE).edit().putString(CAP_RUTA, usar).commit();
         enUso = usar;
+        String vu = usar.isEmpty() ? delApk : version(archivo(new File(usar, "manifiesto.json")));
+        versionEnUso = vu == null ? "" : vu;
         File[] viejas = new File(c.getFilesDir(), "juego").listFiles();   // las demás copias (y las que se quedaron a medias), fuera
         if (viejas != null) for (File f : viejas) if (!f.getAbsolutePath().equals(usar)) borra(f);
         Log.i(TAG, "juego: " + (usar.isEmpty() ? "el del APK " + delApk : usar));
@@ -76,8 +86,34 @@ final class Actualizador {
         if (ahora - ultima < CADA || !ocupado.compareAndSet(false, true)) return;
         ultima = ahora;
         new Thread(() -> {
-            try { actualiza(); } catch (Exception e) { Log.w(TAG, "sin actualizar: " + e); } finally { ocupado.set(false); }
+            try { actualiza(); fallo = ""; } catch (Exception e) { fallo = String.valueOf(e); Log.w(TAG, "sin actualizar: " + e); } finally { ocupado.set(false); }
         }, "actualizador").start();
+    }
+
+    /** Mira ya si hay versión nueva (el botón de Opciones) y luego llama a fin, en segundo plano. */
+    void buscaYa(Runnable fin) {
+        new Thread(() -> {
+            try {
+                while (!ocupado.compareAndSet(false, true)) Thread.sleep(200);   // si ya estaba mirando, se espera a que acabe
+                ultima = SystemClock.elapsedRealtime();
+                try { actualiza(); fallo = ""; } catch (Exception e) { fallo = String.valueOf(e); Log.w(TAG, "sin actualizar: " + e); } finally { ocupado.set(false); }
+            } catch (InterruptedException e) { /* nada */ }
+            fin.run();
+        }, "actualizador-ya").start();
+    }
+
+    /** Lo que se enseña en Opciones: la versión del APK, la del juego que se está usando y la que espera, si hay. */
+    JSObject estado() {
+        JSObject r = new JSObject();
+        String apk = "";
+        try { apk = actividad.getPackageManager().getPackageInfo(actividad.getPackageName(), 0).versionName; } catch (Exception e) { /* sin nombre */ }
+        String guardada = actividad.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(CARPETA, null), espera = "";
+        if (guardada != null) {
+            String v = version(archivo(new File(guardada, "manifiesto.json")));
+            if (v != null && v.compareTo(versionEnUso) > 0) espera = v;
+        }
+        r.put("apk", apk); r.put("juego", versionEnUso); r.put("nueva", espera); r.put("fallo", fallo);
+        return r;
     }
 
     private void actualiza() throws Exception {
@@ -124,6 +160,7 @@ final class Actualizador {
         Log.i(TAG, "versión " + v + " lista (" + bajados + " archivos bajados)");
         actividad.runOnUiThread(() -> Toast.makeText(actividad,
             "El escriba trae formularios nuevos: el juego se actualizará la próxima vez que lo abras", Toast.LENGTH_LONG).show());
+        if (actividad instanceof MainActivity) ((MainActivity) actividad).avisa("hk-version");   // el menú lo enseña
     }
 
     // --- utilidades ---
