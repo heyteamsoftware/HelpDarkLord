@@ -46,11 +46,11 @@ cd android
 ./gradlew assembleDebug -q
 APK=app/build/outputs/apk/debug/app-debug.apk
 ls -la "$APK"
+APK="$(pwd -W)/$APK"                          # con la ruta entera: se vuelve a la raíz
 cd ../..
 echo "$NUM" > tools/apk_numero
 mkdir -p app/apks && cp "$APK" "app/apks/$NOMBRE"   # (ignorados por git)
 [ -d "$HOME/Desktop" ] && cp "$APK" "$HOME/Desktop/$NOMBRE" && echo "En el Escritorio: $NOMBRE"
-APK="app/android/$APK"
 [ "${1:-}" = "--solo-apk" ] && exit 0
 export MSYS_NO_PATHCONV=1                # que Git Bash no convierta las rutas del móvil (/sdcard/...) en rutas de Windows
 if "$ADB" install -r "$APK"; then
