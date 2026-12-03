@@ -279,6 +279,11 @@
      pantalla y la portada va pegada abajo con su proporción (si la pantalla es aún más alta, arriba queda el color del
      muro). mide() pone la clase .alta. */
   #menuLamina { position: absolute; inset: 0; }
+  /* la portada se mueve un poco (ver animaPortada): un lienzo con la luz de las antorchas, los ojos y demás, y el
+     bocadillo del escriba («Firme el formulario…») */
+  #menuVida { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+  #menuDice { font-size: calc(var(--u) * 5); max-width: calc(var(--u) * 70); }
+  #menuDice[hidden] { display: none; }
   #menu.alta { top: calc(-1 * var(--sobra, 0px)); background: #4a4e6f; }
   #menu.alta #menuLamina { inset: auto 0 0 0; aspect-ratio: 688 / 1536; background: url(assets/iso/portada_alta.webp) center / 100% 100% no-repeat; }
   #menu.alta .botonMenu { left: 22.529%; width: 55.087%; height: 5.143%; }
@@ -344,6 +349,8 @@
   </div>
   <div id="menu" hidden>
     <div id="menuLamina">
+      <canvas id="menuVida"></canvas>
+      <div id="menuDice" class="bocadillo" hidden></div>
       <div id="menuDia"><span class="que">Día</span><span class="cual"></span></div>
       <button class="botonMenu" id="menuInicia" aria-label="Iniciar"></button>
       <button class="botonMenu" id="menuOpciones" aria-label="Opciones"></button>
@@ -3942,6 +3949,96 @@ function abreElJuego() {
     else empiezaDia();
   }
 }
+// --- LA PORTADA SE MUEVE (usuario, 03-12-2026: «una animación simple de la portada»). No se redibuja nada de la
+// portada: encima va un lienzo de su mismo tamaño con luz y chispas hechas por código. Las antorchas tiemblan y sueltan
+// alguna pavesa; los ojos del Señor Oscuro laten en rojo; del teclado del músico salen notas; el oro del tesorero
+// brilla a ratos y por el pasillo del fondo flota polvo. Y el escriba de la mesa de primer plano le pide cada poco que
+// firme un formulario de nombre inventado (JORNADA.portada). Puntos medidos en cada portada (normal y alargada), en
+// sus píxeles.
+const VIDA_PORTADA = {
+  normal: { w: 768, h: 1376, antorchas: [[197, 397], [576, 398], [28, 528], [742, 528]], ojos: [[165, 815], [205, 813]], notas: [598, 585],
+            oro: [142, 556, 93, 71], polvo: [292, 360, 190, 270], dice: [676, 736] },
+  alta:   { w: 688, h: 1536, antorchas: [[174, 662], [520, 663], [20, 785], [672, 785]], ojos: [[145, 1041], [180, 1040]], notas: [545, 838],
+            oro: [125, 809, 85, 62], polvo: [258, 640, 175, 250], dice: [607, 962] },
+};
+const NOTAS_PIXEL = [["..#..", "..##.", "..#.#", "..#..", "###..", "###.."], [".####", ".#..#", ".#..#", ".#..#", "##.##", "##.##"]];
+const menuVida = document.getElementById("menuVida"), mv = menuVida.getContext("2d"), menuDice = document.getElementById("menuDice");
+let vidaPortada = null;                    // lo que se mueve ahora: { P, chispas, notas, brillos, polvo, ... }
+function arrancaPortada() {
+  if (vidaPortada) return;
+  vidaPortada = { P: null, antes: performance.now(), pavesas: [], notas: [], brillos: [], polvo: [], proximaNota: 0, proximoBrillo: 0, dice: performance.now() + 2500, calla: 0, firmas: [] };
+  requestAnimationFrame(animaPortada);
+}
+function animaPortada(t) {
+  const V = vidaPortada;
+  if (!V) return;
+  if (menuPortada.hidden) { vidaPortada = null; menuDice.hidden = true; return; }     // se ha entrado a jugar
+  const P = VIDA_PORTADA[menuPortada.classList.contains("alta") ? "alta" : "normal"], dt = Math.min(60, t - V.antes); V.antes = t;
+  if (V.P !== P) {                         // la primera vez, o ha cambiado de portada (girar la pantalla…)
+    V.P = P; menuVida.width = P.w; menuVida.height = P.h; V.pavesas = []; V.notas = [];
+    const [x, y, w, h] = P.polvo;
+    V.polvo = Array.from({ length: 14 }, () => ({ x: x + Math.random() * w, y: y + Math.random() * h, f: Math.random() * 9, v: entre(3, 8) }));
+  }
+  const g = mv, s = dt / 1000, cuadro = (x, y, l, color) => { g.fillStyle = color; g.fillRect(Math.round(x / 3) * 3, Math.round(y / 3) * 3, l, l); };
+  g.clearRect(0, 0, P.w, P.h);
+  g.globalCompositeOperation = "lighter";
+  // las antorchas: un halo que tiembla (cada una a su compás) y alguna pavesa que sube
+  P.antorchas.forEach(([x, y], i) => {
+    const k = 0.62 + 0.22 * Math.sin(t / 97 + i * 2.1) * Math.sin(t / 41 + i) + 0.16 * Math.sin(t / 233 + i * 5);
+    const halo = g.createRadialGradient(x, y, 0, x, y, 78);
+    halo.addColorStop(0, `rgba(255,170,70,${(0.34 * k).toFixed(3)})`); halo.addColorStop(0.45, `rgba(255,110,30,${(0.12 * k).toFixed(3)})`); halo.addColorStop(1, "rgba(255,90,20,0)");
+    g.fillStyle = halo; g.fillRect(x - 80, y - 80, 160, 160);
+    if (Math.random() < s * 1.1) V.pavesas.push({ x: x + entre(-5, 5), y: y - 12, vx: entre(-8, 8), vy: -entre(28, 48), vida: 0, dura: entre(900, 1600) });
+  });
+  V.pavesas = V.pavesas.filter(p => (p.vida += dt) < p.dura);
+  for (const p of V.pavesas) { p.x += (p.vx + Math.sin(p.vida / 150) * 10) * s; p.y += p.vy * s; const a = 1 - p.vida / p.dura; cuadro(p.x, p.y, 3, `rgba(255,${150 + 80 * a | 0},60,${a.toFixed(2)})`); }
+  // los ojos: laten despacio y, de vez en cuando, un fogonazo
+  const late = 0.5 + 0.5 * Math.sin(t / 650), fogonazo = Math.max(0, Math.sin(t / 2900)) ** 40;
+  for (const [x, y] of P.ojos) {
+    const r = 15 + 10 * fogonazo, o = g.createRadialGradient(x, y, 0, x, y, r);
+    o.addColorStop(0, `rgba(255,70,40,${(0.35 + 0.4 * late + 0.5 * fogonazo).toFixed(3)})`); o.addColorStop(1, "rgba(255,20,10,0)");
+    g.fillStyle = o; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  // el oro del tesorero: un destello de cuatro puntas, aquí y allá
+  if (t > V.proximoBrillo) { const [x, y, w, h] = P.oro; V.brillos.push({ x: x + Math.random() * w, y: y + Math.random() * h, vida: 0 }); V.proximoBrillo = t + entre(500, 1300); }
+  V.brillos = V.brillos.filter(b => (b.vida += dt) < 650);
+  for (const b of V.brillos) {
+    const l = Math.round(3 * Math.sin(b.vida / 650 * Math.PI));
+    cuadro(b.x, b.y, 3, "rgba(255,250,210,.95)");
+    for (let k = 1; k <= l; k++) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) cuadro(b.x + dx * k * 3, b.y + dy * k * 3, 3, `rgba(255,230,140,${(0.8 - k * 0.2).toFixed(2)})`);
+  }
+  // el polvo del pasillo del fondo: motas que flotan muy despacio
+  const [px0, py0, pw, ph] = P.polvo;
+  for (const m of V.polvo) {
+    m.y -= m.v * s; m.x += Math.sin(t / 1400 + m.f) * 4 * s;
+    if (m.y < py0) { m.y = py0 + ph; m.x = px0 + Math.random() * pw; }
+    cuadro(m.x, m.y, 3, `rgba(200,190,255,${(0.10 + 0.08 * Math.sin(t / 700 + m.f)).toFixed(3)})`);
+  }
+  g.globalCompositeOperation = "source-over";
+  // las notas del músico: salen del teclado, suben bailando y se apagan
+  if (t > V.proximaNota) { V.notas.push({ x: P.notas[0] + entre(-12, 12), y: P.notas[1], f: Math.random() * 9, cual: Math.random() < 0.6 ? 0 : 1, vida: 0 }); V.proximaNota = t + entre(900, 1700); }
+  V.notas = V.notas.filter(n => (n.vida += dt) < 2400);
+  for (const n of V.notas) {
+    const k = n.vida / 2400, a = Math.min(1, k * 5, (1 - k) * 3), x = n.x + k * 40 + Math.sin(k * 7 + n.f) * 8, y = n.y - k * 95;
+    g.globalAlpha = a;
+    NOTAS_PIXEL[n.cual].forEach((fila, j) => [...fila].forEach((c, i) => { if (c === "#") { cuadro(x + i * 3 + 3, y + j * 3 + 3, 3, "#3a2414"); cuadro(x + i * 3, y + j * 3, 3, "#f2c14e"); } }));
+    g.globalAlpha = 1;
+  }
+  // el escriba: «Firme el formulario…», cada poco
+  const F = J.portada || [];
+  if (F.length && t > V.dice) {
+    if (!V.firmas.length) V.firmas = F.map((_, i) => i).sort(() => Math.random() - 0.5);   // no repite hasta haberlas dicho todas
+    menuDice.textContent = `Firme el formulario ${F[V.firmas.pop()]}`;
+    menuDice.style.top = (P.dice[1] / P.h * 100) + "%"; menuDice.hidden = false;
+    // que no se salga por la derecha: se corre a la izquierda y la muesca sigue señalando al escriba
+    const ancho = menuDice.parentElement.offsetWidth, sobra = Math.max(0, P.dice[0] / P.w * ancho + menuDice.offsetWidth / 2 - (ancho - 4));
+    menuDice.style.left = `calc(${P.dice[0] / P.w * 100}% - ${sobra}px)`; menuDice.style.setProperty("--muesca", sobra + "px");
+    V.calla = t + 3400 + menuDice.textContent.length * 35; V.dice = t + entre(6500, 9500);
+  }
+  if (!menuDice.hidden && t > V.calla) menuDice.hidden = true;
+  requestAnimationFrame(animaPortada);
+}
+
 // --- El menú principal: «Señor Oscuro · Falta un Formulario», la portada del usuario. INICIAR abre la partida
 // guardada por donde iba (o empieza una, la primera vez); el día va escrito en el cuaderno del goblin. OPCIONES: la
 // música y empezar una partida nueva (pide un segundo toque: borra la que había; la página se recarga y entra directa,
@@ -3972,7 +4069,7 @@ function menuPrincipal(entra) {
     try { localStorage.removeItem(CLAVE_PARTIDA); sessionStorage.setItem("heyking.directo", "1"); } catch (e) { /* sin almacenamiento */ }
     location.reload();
   };
-  quitaCarga(() => { menu.hidden = false; });
+  quitaCarga(() => { menu.hidden = false; arrancaPortada(); });
 }
 </script>
 </body>

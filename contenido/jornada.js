@@ -106,6 +106,14 @@ noche: {
   despedida: ["Que descanséis, mi señor", "Buenas noches, Vuestra Oscuridad", "Mañana más, mi señor. Por desgracia", "Apago la vela del tintero. Hasta mañana"],
 },
 
+// PORTADA: en el menú principal, el escriba de la mesa de primer plano le pide al Señor Oscuro, cada poco, que firme
+// un formulario de nombre inventado (usuario, 03-12-2026). Sale en un bocadillo: «Firme el formulario {nombre}».
+portada: ["27-B bis", "4-Z para respirar en la sala", "B-52 de quejas por las quejas", "X-1 para pedir formularios", "13-Ñ",
+  "88-Q de permiso para dormir", "7-G de vacas que opinan", "W-0, en blanco", "1-A, el primero de todos", "666-B, copia del alma",
+  "Z-Z-Z de siesta oficial", "P-1 de pedir perdón", "T-0 de tocar el trono", "F-5 de firmar formularios", "R-2 para rellenar el R-1",
+  "S-0-S de socorro", "C-4 de catapultas", "V-8 de verdugo suplente", "M-7 de mirar mal", "Q-Q de dudas varias",
+  "H-2O de beber agua", "3-M de mazmorra con vistas", "D-20 de echarlo a suertes", "L-0-L de risas autorizadas"],
+
 // AMANECER: al quitar el pergamino de la mañana, mientras entran los primeros súbditos, dos de los goblins
 // secretarios comentan el día, uno detrás de otro. {dia} es el día de mandato y {faltan} los días que quedan para
 // las elecciones.
