@@ -2204,24 +2204,26 @@ function siguienteRara() {
 }
 // Tras la sentencia: lo que dicen y hacen los de las peticiones raras
 function despuesRara(c, d, t) {
-  const p = c.pide, k = p.rara;
+  // las peticiones de siempre que piden presos (contenido/peticiones.js, campo «vacia»: la inventora del ascensor que
+  // pide voluntarios, el capitán sin tripulación…) también se los llevan al concederlas, como las raras de «vaciar»
+  const p = c.pide, k = p.rara || (p.vacia ? "vaciar" : null);
   if (!k || !R_) return;
   if (k === "difunto" && d !== "matar") grita_(c, azar(R_.difunto.despues[d] || [""]), 900);
   if (k === "heredero" && d !== "matar") grita_(c, azar(R_.herederos.despues[d] || [""]), 900);
   if (k === "vaciar") {
-    if (d === "denegar") grita_(c, azar(R_.vaciarDenegar), 900);
+    if (d === "denegar" && p.rara) grita_(c, azar(R_.vaciarDenegar), 900);
     if (d !== "conceder") return;
-    const n = Math.min(p.lleva || 1, partida.presos.length);
+    const V = p.vacia || { n: p.lleva, gracias: p.gracias, sale: p.sale }, n = Math.min(V.n || 1, partida.presos.length);
     if (!n) { grita_(c, azar(R_.vaciarNadie), 900); return; }
     const salen = partida.presos.splice(0, n);
     pintaDia(); guarda();
-    grita_(c, p.gracias, 900);
+    grita_(c, V.gracias, 900);
     const [esquina, puerta] = RUTA.mazmorra;   // salen de la mazmorra por donde entraron y se van con él
     salen.forEach((x, i) => {
       const hoja = nombres.includes(x.raza) ? x.raza : azarHoja(), s = nuevo(hoja, 0, false, { saludo: "", texto: "…", quien: x.quien });
       Object.assign(s, { estado: "sale", x: puerta[0] + 6, y: puerta[1], vel: VEL * 0.9, espera: t + 1400 + i * 700, ruta: [[esquina[0] + 4, esquina[1] + 2], ...RUTA.salida.map(q => [...q])] });
       fuera.push(s);
-      if (!i) setTimeout(() => grita(s, p.sale), 1400 + 2600);
+      if (!i) setTimeout(() => grita(s, V.sale), 1400 + 2600);
     });
     dicho(actor("escriba"), azar(R_.vaciarEscriba), 5200, { aguanta: 6000 });
   }
@@ -2719,6 +2721,7 @@ let diaAbierto = false;                     // hay un día de audiencias en marc
 // mitad de las audiencias, al volver se empieza ese mismo día desde 0 (queda guardado como estaba al empezar, antes
 // de la primera sentencia). En cuanto se despacha la última petición (o dan las doce) se guarda como si la corte ya se
 // hubiera ido a dormir (guardaDormido): al volver, es de noche o el día siguiente, sin pasar por el acta.
+let despertadoAMano = false;               // el Señor se despertó con el toque provisional (ver zonaSenor)
 let despiertaA = null;                      // la hora de despertar elegida al guardar dormidos: la misma que usará seAcuesta
 function guardaDormido() {
   const real = partida, hoyReal = hoy;
@@ -2845,7 +2848,9 @@ function empiezaDia() {
     const mes = MOTOR.mesDe(partida.dia) + 12 * Math.floor((partida.dia - 1) / DIAS);
     if (partida.mesCopia !== mes) { partida.mesCopia = mes; partida.copiaMes = JSON.stringify({ ...partida, copiaMes: null, hoy: null, parte: [] }); }
   }
-  hoy = sigue ? restauraHoy(partida.hoy) : nuevoHoy(); racha = { d: null, n: 0 }; cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
+  hoy = sigue ? restauraHoy(partida.hoy) : nuevoHoy(); racha = { d: null, n: 0 };
+  if (despertadoAMano) { hoy.aMano = true; despertadoAMano = false; }   // despertado con el botón provisional: el reloj no lo corta
+  cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
   if (!sigue) {
     const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
     if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
@@ -3601,7 +3606,8 @@ const zonaSenor = document.getElementById("zonaSenor");
 zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta cuántos quedan (y el escriba se lo dice)
   // dormido: PROVISIONAL (usuario, 02-12-2026: «temporalmente, hasta que lo cambiemos»), un toque lo despierta y
   // empieza el día siguiente, sin esperar a su hora; si la corte aún va saliendo o el pregonero está hablando, el aviso
-  if (dormido) { if (!corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) amanece(); else avisaQueDuerme(); return; }
+  // (de madrugada, ese día no lo corta el reloj: si no, daban las doce al empezar y volvía a dormirse en bucle)
+  if (dormido) { if (!corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) { despertadoAMano = true; amanece(); } else avisaQueDuerme(); return; }
   if (pausado || anuncio || audiencia || ocupado || cerrando || cerrado || hoy.n >= hoy.total || performance.now() < preguntaHasta) return;
   preguntaHasta = performance.now() + 5000;
   sueltaFrase(CUENTA);
@@ -3844,7 +3850,7 @@ function bucle(t) {
     if (!p.presentado && !pideLaCorte(t)) presenta(p, t);  // antes de que hable, puede colarse un cortesano
     if (p.presentado && deRodillas(p, t)) { escribe(p.pide, p.habla || p); sinResponder += dt; }   // habla: el intérprete del troll   // primero se arrodilla (si su hoja sabe)
   }
-  if (MANDA_RELOJ && !dormido && !cerrando && !cerrado && !hoy.medianoche && deMadrugada()) medianoche(t);   // han dado las doce
+  if (MANDA_RELOJ && !dormido && !cerrando && !cerrado && !hoy.medianoche && !hoy.aMano && deMadrugada()) medianoche(t);   // han dado las doce
   if (cerrando && !cerrado && t > cerrando && !desalojando && !ocupado) finJornada(t);
   // de noche: a su hora despierta (cuando ya no queda nadie de camino ni el pregonero en la sala)
   if (dormido && partida.duerme && Date.now() >= partida.duerme && !corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) amanece();   // ya se han ido todos
