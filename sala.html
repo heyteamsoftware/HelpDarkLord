@@ -298,6 +298,13 @@
   .botonMenu:active { transform: translateY(calc(var(--u) * .8)); filter: brightness(.82); }
   #menuInicia { top: 82.05%; height: 6.4%; background-image: url(assets/iso/menu_iniciar.png); }
   #menuOpciones { top: 88.66%; height: 6.4%; background-image: url(assets/iso/menu_opciones.png); }
+  /* con partida empezada, CONTINUAR (usuario, 03-12-2026): el mismo botón sin su texto (menu_vacio*.png, borrado de la
+     portada) y la palabra encima, con la letra del juego */
+  #menuInicia.continuar { background-image: url(assets/iso/menu_vacio.png); }
+  #menuInicia .rotulo { text-transform: uppercase; position: absolute; left: 30%; right: 8%; top: 0; bottom: 0; display: none; align-items: center; justify-content: center;
+                        color: #f4e7c3; font-family: "Tiny5", monospace; font-weight: 700; letter-spacing: .04em; line-height: 1; pointer-events: none;
+                        text-shadow: .09em 0 #2a1810, -.09em 0 #2a1810, 0 .09em #2a1810, 0 -.09em #2a1810, .09em .12em #2a1810; }
+  #menuInicia.continuar .rotulo { display: flex; }
   /* el papel del cuaderno que el goblin enseña al Señor Oscuro */
   #menuDia { position: absolute; left: 37.76%; top: 65.55%; width: 7.55%; height: 5.3%; display: flex; flex-direction: column; align-items: center; justify-content: center;
              color: #3a2414; text-transform: uppercase; line-height: .9; pointer-events: none; }
@@ -370,6 +377,7 @@
   #menu.alta #menuLamina { inset: auto 0 0 0; aspect-ratio: 688 / 1536; background: url(assets/iso/portada_alta.webp) center / 100% 100% no-repeat; }
   #menu.alta .botonMenu { left: 22.529%; width: 55.087%; height: 5.143%; }
   #menu.alta #menuInicia { top: 86.198%; background-image: url(assets/iso/menu_iniciar_alta.png); }
+  #menu.alta #menuInicia.continuar { background-image: url(assets/iso/menu_vacio_alta.png); }
   #menu.alta #menuOpciones { top: 91.406%; background-image: url(assets/iso/menu_opciones_alta.png); }
   #menu.alta #menuDia { left: 38.081%; top: 73.307%; width: 6.105%; height: 3.581%; }
   #menu.alta #menuDia .que { font-size: calc(var(--u) * 3.1); }
@@ -447,7 +455,7 @@
       <canvas id="menuVida"></canvas>
       <div id="menuDice" class="bocadillo" hidden></div>
       <div id="menuDia"><span class="que">Día</span><span class="cual"></span></div>
-      <button class="botonMenu" id="menuInicia" aria-label="Iniciar"></button>
+      <button class="botonMenu" id="menuInicia" aria-label="Iniciar"><span class="rotulo">Continuar</span></button>
       <button class="botonMenu" id="menuOpciones" aria-label="Opciones"></button>
     </div>
     <div id="menuHoja" hidden><div class="rollo" id="rolloOpciones"><div class="dentro">
@@ -4035,11 +4043,10 @@ zonaPolitico.onclick = () => abreLibro("corte", false, "politico");
 zonaTesorero.onclick = () => abreLibro("arca", false, "tesorero");
 const zonaSenor = document.getElementById("zonaSenor");
 zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta cuántos quedan (y el escriba se lo dice)
-  // dormido: PROVISIONAL (usuario, 02-12-2026: «temporalmente, hasta que lo cambiemos»), un toque lo despierta y
-  // empieza el día siguiente, sin esperar a su hora; si la corte aún va saliendo o el pregonero está hablando, el aviso
-  // (de madrugada, ese día no lo corta el reloj: si no, daban las doce al empezar y volvía a dormirse en bucle)
+  // dormido: solo el aviso de que duerme. Ya no se le despierta con un toque (usuario, 03-12-2026: «quita ya lo de
+  // despertar al Señor Oscuro con un click»): se despierta a su hora, o con el gallo en el modo continuo
   if (dormido && (alba || siesta)) return;   // ya amanece, o el día 1 duerme hasta que suene la trompeta
-  if (dormido) { if (!corte.some(a => a.ruta.length || (a.id === "heraldo" && !a.oculto) || (deLaCorte(a) && !a.oculto))) { despertadoAMano = true; amanece(); } else avisaQueDuerme(); return; }
+  if (dormido) { avisaQueDuerme(); return; }
   if (pausado || anuncio || audiencia || ocupado || cerrando || cerrado || hoy.n >= hoy.total || performance.now() < preguntaHasta) return;
   preguntaHasta = performance.now() + 5000;
   sueltaFrase(CUENTA);
@@ -4593,8 +4600,13 @@ function menuPrincipal(entra) {
     if (!bsoEmpezada) { pista = PISTA_MENU; ponPista(); }
     bso.play().catch(() => menu.addEventListener("pointerdown", () => { if (conMusica && !menu.hidden) bso.play().catch(() => {}); }, { once: true }));
   };
-  $("menuInicia").onclick = () => {
-    if (!habiaPartida && !partida.modo) { abreModos(m => { partida.modo = m; rModo.hidden = true; rOpc.hidden = false; hoja.hidden = true; juega(); }, false); return; }
+  // con partida empezada pone CONTINUAR y sigue; sin ella, INICIAR y antes se elige el modo
+  const ini = $("menuInicia"), rotulo = ini.querySelector(".rotulo");
+  ini.classList.toggle("continuar", habiaPartida); ini.setAttribute("aria-label", habiaPartida ? "Continuar" : "Iniciar");
+  const midePalabra = () => { rotulo.style.fontSize = ini.offsetHeight * 0.52 + "px"; };
+  midePalabra(); addEventListener("resize", midePalabra); requestAnimationFrame(midePalabra);
+  ini.onclick = () => {
+    if (!habiaPartida) { abreModos(m => { partida.modo = m; rModo.hidden = true; rOpc.hidden = false; hoja.hidden = true; juega(); }, false); return; }
     juega();
   };
   $("menuOpciones").onclick = () => { seguro = false; pinta(); hoja.hidden = false; };
