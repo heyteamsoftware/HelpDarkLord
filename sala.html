@@ -175,6 +175,19 @@
   #resumenHoja { width: 97%; font-weight: 700; text-align: center; display: grid; grid-template-rows: 1fr; animation: desenrolla .42s steps(10); }
   #resumenHoja .dentro { min-height: 0; overflow: hidden; }
   #resumen.fuera #resumenHoja { animation: enrolla .22s steps(6) forwards; }
+  /* Los cuadros de los eventos (assets/iso/cuadros/NN.webp, pixel art como la portada, con su título escrito): al
+     empezar la partida, el primer día de cada mes y en cada final. Van en un marco de Gemini (marco.webp, 516x902,
+     transparente por dentro y por fuera); el cuadro, debajo, ocupa el hueco (en % del marco) y asoma un poco por
+     debajo de la moldura para que no quede rendija. Toca para seguir. */
+  #cuadro { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(13, 10, 18, .88);
+            cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #cuadro[hidden] { display: none; }
+  #cuadro.fuera { opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #cuadroMarco { position: relative; height: 86%; aspect-ratio: 516 / 902; max-width: 96%; animation: cuelga .36s steps(6); }
+  #cuadroPintura { position: absolute; left: 10.9%; top: 13.6%; width: 78.2%; height: 79.8%; image-rendering: pixelated; }
+  #cuadroMarcoImg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+  #cuadro .pie { margin-top: calc(var(--u) * 3); font-weight: 700; font-size: calc(var(--u) * 4.4); letter-spacing: .06em; text-transform: uppercase; color: #c9b98f; }
+  @keyframes cuelga { from { transform: translateY(-6%) scale(.92); opacity: 0; } }
   #resumenHoja .titulo { text-transform: uppercase; color: #8a1a1a; font-size: calc(var(--u) * 7.4); letter-spacing: .04em; padding-top: calc(var(--u) * 3); }
   #resumenHoja .quien { text-transform: uppercase; font-size: calc(var(--u) * 4.2); letter-spacing: .08em; color: #7a6846; padding-top: calc(var(--u) * 1); }
   #resumenHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 3.5); border-top: calc(var(--u) * .5) solid #8a1a1a; }
@@ -249,7 +262,7 @@
   /* Las capas que tapan la sala (libro, edicto, resumen, manual del trono, opciones del menú) tapan también lo que
      asoma por encima en los móviles alargados (--sobra: el alto de #muro): llegan hasta arriba de la pantalla y lo
      de dentro se centra en la pantalla entera. */
-  #libro, #edicto, #resumen, #tutorial, #menuHoja { top: calc(-1 * var(--sobra, 0px)); }
+  #libro, #edicto, #resumen, #tutorial, #menuHoja, #cuadro { top: calc(-1 * var(--sobra, 0px)); }
   /* y los pergaminos grandes, centrados en la pantalla y con la letra algo mayor si hay sitio (--g, ver mide) */
   #edicto, #resumen { align-items: center; padding-top: 0; }
   #edictoHoja, #resumenHoja, #tutorialHoja, #libroRollo, #menuHoja .rollo { --u: calc(var(--ub, 1px) * var(--g, 1)); }
@@ -335,6 +348,10 @@
   </div>
   <div id="resumen" hidden role="button" aria-label="Resumen del día: toca para irse a dormir">
     <div id="resumenHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="quien">del goblin político</div><div class="raya"></div><div class="hoy"></div><div class="cuenta"></div><div class="manana"><b>Para mañana</b><span></span></div><div class="pie">Toca para irse a dormir</div></div></div>
+  </div>
+  <div id="cuadro" hidden role="button" aria-label="Cuadro: toca para seguir">
+    <div id="cuadroMarco"><img id="cuadroPintura" alt=""><img id="cuadroMarcoImg" src="assets/iso/cuadros/marco.webp" alt=""></div>
+    <div class="pie">Toca para seguir</div>
   </div>
   <div id="tutorial" hidden role="button" aria-label="Manual del trono: toca para seguir">
     <div id="foco"></div>
@@ -1831,7 +1848,7 @@ function decide(d) {
       c.vel = d === "conceder" ? VEL * 1.25 : VEL * 0.7;   // contento sale ligero y a saltitos; triste, despacio
       c.brinca = d === "conceder";
     }
-    despuesGrupo(c, d, t, conVerdugo); despuesRara(c, d, t);
+    despuesGrupo(c, d, t, conVerdugo); despuesRara(c, d, t); descansos();   // y alguno de la corte se va un rato (o vuelve)
     // con el rayo de siempre, hasta que el limpiador no barre la ceniza no pasa el siguiente (usuario, 02-12-2026)
     const barren = d === "matar" && !conVerdugo && golpe === "rayo" && !averia && !!actor("limpiador") && !dormido && !!R_;
     if (conVerdugo || averia || c.sobrevive || barren || (d === "mazmorra" && actor("guardiaDer"))) fila.forEach(o => { o.espera = Infinity; });   // nadie se mueve hasta que se lo llevan (o se va él)
@@ -2801,6 +2818,39 @@ function enrolla(capa, luego) {            // se enrolla hacia arriba y desapare
   capa.classList.add("fuera");
   setTimeout(() => { capa.hidden = true; capa.classList.remove("fuera"); if (luego) luego(); }, MS_ENROLLA);
 }
+// --- LOS CUADROS. Uno tras otro, cada uno en su marco; al tocar el último, `luego`. Si alguno no carga, se salta.
+// El primer día de la partida, «El primer día» y el del mes 1; el primer día de cada mes, el suyo; en las caídas, el
+// del final (FINALES) y, al ganar las elecciones, el 19.
+const capaCuadro = document.getElementById("cuadro"), pinturaCuadro = document.getElementById("cuadroPintura");
+const FINALES = { golpe: "13", revuelta: "14", motin: "15", invasion: "16", elegido: "17", elecciones: "18" };
+const rutaCuadro = id => `assets/iso/cuadros/${id}.webp`;
+let trasCuadro = null;
+function muestraCuadros(ids, luego) {
+  const l = ids.filter(Boolean);
+  if (!l.length) { if (luego) luego(); return; }
+  const id = l.shift(), ok = () => {
+    trasCuadro = () => muestraCuadros(l, luego);
+    capaCuadro.classList.remove("fuera"); capaCuadro.hidden = false;
+    const m = document.getElementById("cuadroMarco"); m.style.animation = "none"; void m.offsetWidth; m.style.animation = "";   // que cuelgue otra vez
+    if (l.length) new Image().src = rutaCuadro(l[0]);          // el siguiente, ya cargándose
+  };
+  pinturaCuadro.onload = ok; pinturaCuadro.onerror = () => muestraCuadros(l, luego);
+  if (pinturaCuadro.getAttribute("src") === rutaCuadro(id) && pinturaCuadro.complete && pinturaCuadro.naturalWidth) { pinturaCuadro.onload = null; ok(); }   // el mismo de la otra vez: no vuelve a cargar
+  else pinturaCuadro.src = rutaCuadro(id);
+}
+capaCuadro.addEventListener("click", () => {
+  if (capaCuadro.classList.contains("fuera") || !trasCuadro) return;
+  const f = trasCuadro; trasCuadro = null;
+  capaCuadro.classList.add("fuera");
+  setTimeout(() => { capaCuadro.hidden = true; capaCuadro.classList.remove("fuera"); f(); }, 260);
+});
+function cuadrosDeHoy() {                    // los del amanecer de hoy (día 1 de partida o primer día de mes)
+  if (typeof MOTOR === "undefined") return [];
+  const d = partida.dia, m = MOTOR.mesDe(d), ids = [];
+  if (d === 1) ids.push("00");
+  if (d === 1 || MOTOR.mesDe(d - 1) !== m) ids.push(String(m).padStart(2, "0"));
+  return ids;
+}
 function callaHeraldo() {
   const h = actor("heraldo");
   if (!h) return;
@@ -2887,9 +2937,12 @@ function empiezaDia() {
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
   capaEdicto.classList.remove("fuera"); capaEdicto.hidden = true;     // a la vista cuando lo cante el pregonero (cantaEdicto)
   llegada = Infinity;
-  if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) return;        // el día 1, antes que el edicto, el manual del trono
-  if ((consejoForzado || (partida.consejo && !partida.consejo.visto)) && abreConsejo()) return;     // tras cada semana, el consejo de ministros
-  cantaEdicto();
+  const arranca = () => {
+    if (((partida.dia === 1 && !partida.tutorial) || tutorialForzado) && abreTutorial()) return;      // el día 1, antes que el edicto, el manual del trono
+    if ((consejoForzado || (partida.consejo && !partida.consejo.visto)) && abreConsejo()) return;   // tras cada semana, el consejo de ministros
+    cantaEdicto();
+  };
+  muestraCuadros(sigue ? [] : cuadrosDeHoy(), arranca);    // día 1 o primer día de mes: antes de nada, su cuadro
 }
 
 // --- Los implicados de las crisis (contenido/crisis.js). Mientras dura una crisis, la guerra o los días de después de
@@ -3267,9 +3320,11 @@ function caeDelTrono() {
     guarda(); empiezaDia();
   };
   const O = REINO.opciones || {};
-  trasHojas = repite;                        // si no se puede elegir (sin escriba en la sala), se repite el mes
-  if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.defecto,
-    opciones: [{ texto: O.mes || "Repetir desde el día 1 del mes", hace: repite }, { texto: O.cero || "Empezar el mandato desde 0", hace: deCero }] }], () => {}, "")) { trasHojas = null; repite(); }
+  muestraCuadros([FINALES[id] || FINALES.golpe], () => {   // primero, el cuadro de cómo os tumbaron
+    trasHojas = repite;                        // si no se puede elegir (sin escriba en la sala), se repite el mes
+    if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.defecto,
+      opciones: [{ texto: O.mes || "Repetir desde el día 1 del mes", hace: repite }, { texto: O.cero || "Empezar el mandato desde 0", hace: deCero }] }], () => {}, "")) { trasHojas = null; repite(); }
+  });
 }
 // Las elecciones: al acabar las audiencias del último día del mandato, antes del acta. Una sola manera de ganar.
 function abreActa() {
@@ -3323,8 +3378,9 @@ function votaciones() {
     { foco: "escriba", titulo: E.recuento, texto: [...lineas.slice(mitad), E.muertos, ...r.notas.map(n => E.notas[n])].join(" ") },
     { foco: "escriba", ...(r.gana ? E.gana : E.pierde) }];
   guarda();
-  trasHojas = abreResumen;
-  if (!abreHojas(pasos, () => {}, "Ver el resultado")) { trasHojas = null; abreResumen(); }
+  const despues = r.gana ? () => muestraCuadros(["19"], abreResumen) : abreResumen;   // ganadas: su cuadro antes del resumen
+  trasHojas = despues;
+  if (!abreHojas(pasos, () => {}, "Ver el resultado")) { trasHojas = null; despues(); }
 }
 
 // --- LA NOCHE. Despachados los veinte y cerrada el acta, la corte se va a dormir: todos salen andando por la
@@ -3382,7 +3438,7 @@ function duerme() {                         // el Señor Oscuro se queda dormido
 function seAcuesta() {
   partida.duerme = despiertaA ?? (DESPIERTO ? Date.now() : horaDeDespertar()); despiertaA = null; guarda();
   const t = performance.now(), D = J.noche || {};
-  cerrando = 0; cerrado = true;
+  cerrando = 0; cerrado = true; deDescanso = null;
   const van = corte.filter(a => deLaCorte(a) && !a.oculto);
   van.forEach((a, i) => setTimeout(() => {   // se levantan de uno en uno, sin atropellarse
     a.cola = []; a.hasta = 0; a.ocupado = true; a.prisa = 0.8; a.andaNoche = true; if (ANDA_DE[a.hoja]) a.anda = a.anda || ANDA_DE[a.hoja];
@@ -3485,6 +3541,54 @@ function entraLaCorte(luego) {
   });
 }
 const sinCorte = () => corte.forEach(a => { if (deLaCorte(a)) { a.oculto = true; a.ausente = true; } });   // la sala vacía: solo el Señor Oscuro
+// --- SE VAN UN RATO (usuario, 03-12-2026: «que los miembros de la corte, de vez en cuando, salgan de escena diciendo
+// "voy a tomar algo", "salgo a fumar"…»). Cada CADA_DESCANSO peticiones, uno de DESCANSAN dice una frase de
+// JORNADA.descanso.sale y se va por su puerta (la misma que de noche); a las VUELVE_DESCANSO peticiones vuelve a su
+// sitio y a veces dice una de «vuelve». Uno cada vez, y nunca al principio ni al final del día. Mientras está fuera
+// cuenta como ausente: nadie le pide la palabra (y el libro del escriba se sigue abriendo: lo ha dejado en la mesa).
+const DESCANSAN = ["escriba", "politico", "tesorero", "abogado", "guardiaIzq", "reina"];
+const CADA_DESCANSO = [6, 10], VUELVE_DESCANSO = [2, 4], A_REINA_DESCANSA = 0.35;   // la Reina habla poco: sale menos
+let faltanDescanso = entero(3, 6), deDescanso = null;    // deDescanso: { a, vuelve } (hoy.n con el que vuelve)
+const fraseDescanso = (que, id) => {
+  const D = (J.descanso || {})[que] || {}, suyas = D[id] || [];
+  return azar(id === "reina" || id === "guardiaIzq" || (suyas.length && Math.random() < 0.4) ? suyas : D.todos || suyas) || null;
+};
+function descansos() {                       // tras cada sentencia (ver decide)
+  if (!J.descanso || dormido || cerrando || cerrado || !capaTutorial.hidden) return;
+  if (deDescanso) { if (hoy.n >= deDescanso.vuelve) vuelveDelDescanso(); return; }
+  if (--faltanDescanso > 0 || hoy.n < 3 || hoy.n > hoy.total - 4) return;
+  faltanDescanso = entero(...CADA_DESCANSO);
+  const l = DESCANSAN.filter(id => { const a = actor(id); return a && !a.oculto && !a.ausente && !a.ruta.length && !a.andaNoche && (id !== "reina" || Math.random() < A_REINA_DESCANSA); });
+  if (l.length) seVaUnRato(actor(azar(l)));
+}
+function seVaUnRato(a) {
+  const frase = fraseDescanso("sale", a.id);
+  if (!frase) return;
+  deDescanso = { a, vuelve: hoy.n + entero(...VUELVE_DESCANSO) };
+  const vete = () => {
+    if (deDescanso?.a !== a || dormido || a.oculto || a.andaNoche) return;
+    a.cola = []; a.hasta = 0; a.ocupado = true; a.ausente = true; a.prisa = 0.8; a.andaNoche = true; if (ANDA_DE[a.hoja]) a.anda = a.anda || ANDA_DE[a.hoja];
+    [a.x, a.y] = sitioDePie(a);              // se levanta de la mesa: de pie junto al taburete
+    a.ruta = salidaDe(a).map(q => [...q]);
+    a.ruta[a.ruta.length - 1].push(() => { a.oculto = true; a.andaNoche = false; });
+  };
+  // lo dice cuando le toque el turno y, dicho, se levanta; si no llega a decirlo (había mucho que hablar), se va igual
+  let dicha = false;
+  pide(a, frase, { aguanta: 9000, luego: () => { dicha = true; setTimeout(vete, Math.min(3500, duraFrase(frase) * 0.7)); } });   // echa a andar acabando de decirlo
+  setTimeout(() => { if (!dicha) vete(); }, 9500);
+}
+function vuelveDelDescanso() {
+  const a = deDescanso.a;
+  if (a.andaNoche || !a.oculto) { deDescanso.vuelve = hoy.n + 1; return; }   // aún va saliendo: a la siguiente
+  deDescanso = null;
+  const camino = salidaDe(a).reverse().map(q => [...q]);
+  Object.assign(a, { x: camino[0][0], y: camino[0][1], oculto: false, ausente: true, cola: [], hasta: 0, ocupado: true, prisa: 0.9, andaNoche: true });
+  if (ANDA_DE[a.hoja]) a.anda = a.anda || ANDA_DE[a.hoja];
+  a.ruta = [...camino.slice(1), [...sitioDePie(a), () => {
+    [a.x, a.y] = a.casa; a.andaNoche = false; a.ocupado = false; a.ausente = false; a.mira = 0;
+    if (Math.random() < 0.6 && !dormido) pide(a, fraseDescanso("vuelve", a.id), { aguanta: 5000 });
+  }]];
+}
 // Zetas que suben del yelmo del Señor Oscuro mientras duerme (no es un bocadillo: él nunca lleva)
 function zetas(t) {
   g.save(); g.textAlign = "center"; g.fillStyle = "#d8d0ff";

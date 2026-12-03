@@ -114,6 +114,60 @@ portada: ["27-B bis", "4-Z para respirar en la sala", "B-52 de quejas por las qu
   "S-0-S de socorro", "C-4 de catapultas", "V-8 de verdugo suplente", "M-7 de mirar mal", "Q-Q de dudas varias",
   "H-2O de beber agua", "3-M de mazmorra con vistas", "D-20 de echarlo a suertes", "L-0-L de risas autorizadas"],
 
+// DESCANSOS (usuario, 03-12-2026: «que los miembros de la corte, de vez en cuando, salgan de escena diciendo "voy a
+// tomar algo", "salgo a fumar"…»). Cada pocas peticiones uno de la corte dice una de «sale» (las suyas o las de
+// «todos») y se va por su puerta; a las pocas vuelve y, a veces, dice una de «vuelve». Sin «Mi señor»: hablan para la
+// sala, así que van en bocadillo sin voz grabada (la Reina sí tiene voz: tools/voz_reina.py). «todos» no vale para la
+// Reina ni para el guardia, que hablan a su manera (en mayúsculas).
+descanso: {
+  sale: {
+    todos: ["Voy a tomar algo. Que nadie toque mi silla", "Salgo a fumar. Ya sé que no fumo: por eso tardo poco",
+      "Cinco minutos de descanso. Lo dice el convenio", "Voy al baño. Si pregunta alguien, estoy en una reunión",
+      "Bajo a por un café. ¿Alguien quiere uno? ¿Con murciélago?", "Voy a estirar las piernas. Las dos",
+      "Salgo un momento. Si pasa algo, que no pase", "Me voy a por pipas. Vuelvo enseguida",
+      "Pausa reglamentaria. Formulario 9-P, sellado y todo", "Voy a ver si han llegado los cuervos del correo",
+      "Salgo a tomar el aire. Aquí huele a súbdito", "Voy a llamar a mi madre, que se preocupa",
+      "Me acerco a la máquina de calaveras. ¿Alguien tiene suelto?", "Me han llamado de Recursos Inhumanos. Ahora vuelvo",
+      "Voy a echar la quiniela de ejecuciones. Hoy llevo un pleno", "Descanso de cinco minutos. O de diez. Ya veremos",
+      "Voy a por un vaso de agua. Del foso, que es gratis", "Bajo a la taberna. Es por trabajo, lo juro",
+      "Voy a mirar el horóscopo. Ayer decía «fulminación»", "Salgo a ver llover. Bueno, aún no llueve, pero me adelanto",
+      "Voy a echarme una siesta de pie. En el pasillo", "Salgo a fumar. Con este humo, nadie lo nota",
+      "Me voy a por un bocadillo. ¿Alguien quiere uno? De lo que sobre en la cocina",
+      "Voy a dar una vuelta a la torre. Por dentro, que fuera hay dragones"],
+    escriba: ["Se me ha acabado la tinta. Voy a por más. O a por un café, lo que encuentre antes",
+      "Voy a sacarle punta a la pluma. Y a mi paciencia", "Calambre en la mano de escribir. Voy a sacudirla fuera",
+      "Bajo al archivo. Si no vuelvo, buscadme en la letra Z", "Voy a archivar esto. Se archiva solo, pero me gusta mirarlo"],
+    politico: ["Voy a hacer unas llamadas. A la puerta. Con los nudillos", "Salgo a darle la mano a alguien. A quien sea, por los votos",
+      "Voy a tomar algo con la oposición. Para espiarla, claro", "Voy a hacerme una foto con un niño. Cualquiera me vale",
+      "Salgo a desmentir algo. Todavía no sé qué"],
+    tesorero: ["Voy a contar las monedas otra vez. Me relaja", "Salgo a tomar algo. Invita el arca. No se lo digáis al arca",
+      "Voy al banco. A sentarme en él, que es de piedra y está fresquito", "Voy a esconder un cofre. No miréis adónde",
+      "Me voy a cobrarle a un moroso. Vuelvo con el dinero o con su sombrero"],
+    abogado: ["Receso de cinco minutos. Lo pido yo, lo concedo yo", "Voy a consultar con mi cliente. Ah, no, que lo fulminaron",
+      "Salgo a recurrir algo. Lo que sea, me da igual", "Voy a por un café. Sin protestar. Bueno, protestando un poco"],
+    reina: ["VOY A TOMAR ALGO. NO ME ESPERES, AMOR", "ME VOY A EMPOLVAR LA NARIZ. Y A CRITICAR A ALGUIEN",
+      "SALGO A QUE ME DÉ EL AIRE. AQUÍ HUELE A PLEBE", "VOY A CAMBIARME DE CORONA. ESTA NO PEGA CON EL DÍA",
+      "ME HA LLAMADO MI MADRE. SÍ, LA DEL VOLCÁN", "VOY A MIRARME AL ESPEJO, A VER QUÉ OPINA",
+      "ME ABURRO. VOY A ABURRIRME A OTRA SALA"],
+    guardiaIzq: ["¡VOY AL BAÑO! ¡VIGILAD VOSOTROS!", "¡CAMBIO DE GUARDIA! ¡AUNQUE NO VIENE NADIE!",
+      "¡SALGO A FUMAR! ¡CON EL CASCO PUESTO!", "¡VOY A ENGRASAR LA ARMADURA! ¡CHIRRÍA!",
+      "¡VOY A POR UN BOCADILLO! ¡QUE NADIE ASALTE EL TRONO HASTA QUE VUELVA!", "¡ME VOY A HACER LA RONDA! ¡LA RONDA DE CERVEZAS!"],
+  },
+  vuelve: {
+    todos: ["Ya estoy. ¿Me he perdido algo?", "Ya he vuelto. Había cola en la máquina", "Ya estoy aquí. No he tardado nada. Bueno, algo",
+      "¿Qué ha pasado aquí? Hay una mancha nueva", "Ya vuelvo. El café estaba frío. Como mi corazón",
+      "Perdón, perdón. Me entretuvo un fantasma", "Ya estoy. Traigo pipas para todos. Para mí, quiero decir",
+      "Ya estoy. ¿Quién se ha sentado en mi silla? Está calentita"],
+    escriba: ["Ya estoy. He traído tinta. Y un bollo", "Ya estoy. El archivo sigue en su sitio. Por desgracia"],
+    politico: ["Ya estoy. Me han votado dos. Uno era yo", "Ya estoy. He desmentido tres cosas y una era verdad"],
+    tesorero: ["Ya estoy. Las cuentas siguen cuadrando. De milagro", "Ya estoy. El moroso no estaba. Su sombrero, sí"],
+    abogado: ["Se reanuda la sesión. Protesto por el café", "Ya estoy. He perdido otro caso por el camino"],
+    reina: ["YA ESTOY, AMOR. ¿HAS FULMINADO A ALGUIEN SIN MÍ?", "YA VOLVÍ. ¿ME HAS ECHADO DE MENOS? DI QUE SÍ",
+      "QUÉ ABURRIDO ES AHÍ FUERA. COMO AQUÍ, PERO CON VIENTO"],
+    guardiaIzq: ["¡YA ESTOY! ¡SIN NOVEDAD! ¡CREO!", "¡DE VUELTA EN MI PUESTO! ¡QUÉ PUESTO TAN BONITO!"],
+  },
+},
+
 // AMANECER: al quitar el pergamino de la mañana, mientras entran los primeros súbditos, dos de los goblins
 // secretarios comentan el día, uno detrás de otro. {dia} es el día de mandato y {faltan} los días que quedan para
 // las elecciones.
