@@ -1024,7 +1024,7 @@ function pintaBichos(t, dt) {
 //  corretean a rachas (carrera, parón, carrera) girando hacia donde van, se apartan si alguien pisa cerca y se van por
 //  otro borde. Van en la escena ordenada por y: pasan por detrás de los súbditos y por delante de lo que queda al fondo.
 // ====================================================================================================
-const SUELO_BICHOS = { x0: 10, x1: 192, y0: 108, y1: 190 };
+const SUELO_BICHOS = { x0: 10, x1: 192, y0: 108, y1: 176 };
 const CUCA = { w: 14, h: 9 };
 let cucas = [], proximaCuca = 1500;
 const cucaSale = () => {
@@ -1057,7 +1057,7 @@ const pintaCuca = (c, t) => {
   if (!img.cucaracha) return;
   const f = c.vel > 0 ? Math.floor(c.anda / 60) % 4 : Math.floor(t / 900 + c.x) % 2 ? 0 : 2;     // quieta, las antenas se mueven de vez en cuando
   g.save(); g.translate(px(c.x), px(c.y)); g.rotate(c.ang);
-  g.drawImage(img.cucaracha, f * CUCA.w, 0, CUCA.w, CUCA.h, -CUCA.w / 2, -CUCA.h / 2, CUCA.w, CUCA.h);
+  g.drawImage(img.cucaracha, f * CUCA.w, 0, CUCA.w, CUCA.h, -CUCA.w / 4, -CUCA.h / 4, CUCA.w / 2, CUCA.h / 2);
   g.restore();
 };
 
