@@ -1315,16 +1315,27 @@ function sonido() {                        // el contexto de audio (se crea con 
   return ctxSon.state === "running" && !document.hidden ? ctxSon : null;
 }
 const tipoDeHabla = q => q.hoja === "guardia" ? "guardia" : q.meta ? (VOZ_DE[q.id] || q.id) : q.fantasma ? "fantasma" : q.nombre;   // por raza los súbditos, por papel la corte
-function pio(tipo, tono = 1, mas = 1) {
+const PULSOS = {};                          // ondas de pulso (ancho del pulso → onda), como los canales de un SNES
+const pulso = (c, ancho) => {
+  const k = ancho + "|" + c.sampleRate;
+  if (!PULSOS[k]) { const N = 32, re = new Float32Array(N), im = new Float32Array(N); for (let n = 1; n < N; n++) im[n] = 2 / (n * Math.PI) * Math.sin(n * Math.PI * ancho); PULSOS[k] = c.createPeriodicWave(re, im); }
+  return PULSOS[k];
+};
+const ESCALA_RPG = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2];        // pentatónica: cada letra una nota, como el texto de un RPG de 16 bits
+const ANCHO_DE = { square: 0.5, sawtooth: 0.25, triangle: 0.125, sine: 0.375 };   // el timbre de cada tipo: ancho del pulso
+function pio(tipo, tono = 1, mas = 1) {      // el «blip» de un RPG de SNES: pulso seco, una nota de la escala, subidita al final
   const c = sonido(), ahora = performance.now();
   if (!c || ahora - ultimoPio < MS_ENTRE_PIOS) return;
   ultimoPio = ahora;
-  const [onda, hz, baila, vol, dura, resbala] = HABLAS[tipo] || HABLAS._;
-  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, f = hz * tono * (1 + (Math.random() * 2 - 1) * baila / 100);
-  o.type = onda; o.frequency.setValueAtTime(f, t);
-  if (resbala !== 1) o.frequency.exponentialRampToValueAtTime(f * resbala, t + dura);
-  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol * mas, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
-  o.connect(g); g.connect(apagaSon); o.start(t); o.stop(t + dura + 0.02);
+  const [onda, hz, , vol] = HABLAS[tipo] || HABLAS._;
+  let f = hz * tono; while (f < 190) f *= 2;
+  f *= ESCALA_RPG[Math.floor(Math.random() * ESCALA_RPG.length)] * 0.75;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, dura = 0.065;
+  o.setPeriodicWave(pulso(c, ANCHO_DE[onda] || 0.5));
+  o.frequency.setValueAtTime(f, t); o.frequency.setValueAtTime(f * 1.06, t + dura * 0.55);   // un escalón, no una curva: suena a chip
+  const amp = 0.036 * mas * (0.8 + Math.min(0.5, vol * 4));
+  g.gain.setValueAtTime(amp, t); g.gain.setValueAtTime(amp * 0.6, t + dura * 0.55); g.gain.linearRampToValueAtTime(0.0001, t + dura);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dura + 0.01);
 }
 function pia(quien, h, cada, lleva) {      // pita si desde el último pitido han salido `cada` letras más; devuelve por dónde va
   if (h.n >= h.txt.length || h.n < lleva + cada || !LETRA.test(h.txt[h.n - 1])) return lleva;
