@@ -326,7 +326,6 @@
   #menuHoja .rollo[hidden] { display: none; }
   #rolloModo button { margin-bottom: calc(var(--u) * 1); }
   #rolloModo .nota { font-size: calc(var(--u) * 3.6); color: #5a4632; text-transform: none; font-weight: 400; margin: 0 auto calc(var(--u) * 2.6); width: 86%; }
-  #rolloModo .nota.pie { color: #8a1a1a; margin-top: calc(var(--u) * 1); }
   #opcVersion { font-size: calc(var(--u) * 3.3); color: #5a4632; text-transform: none; font-weight: 400; padding-bottom: calc(var(--u) * 1.5); }
   /* hay versión nueva bajada: un sello en OPCIONES (y dentro, el botón para ponerla) */
   #menuOpciones.nueva::after { content: "¡Versión nueva!"; position: absolute; right: -19%; top: 8%; padding: calc(var(--u) * .5) calc(var(--u) * 1.4);
@@ -473,7 +472,6 @@
       <div class="nota">365 días reales.<br>Para gente chill.</div>
       <button id="modoContinuo">Modo continuo</button>
       <div class="nota">365 días continuos.<br>Para gente ansias.</div>
-      <div class="nota pie">La partida se guarda tras cada súbdito.</div>
       <button id="modoVuelve" class="gris">Volver</button>
     </div></div></div>
   </div>
@@ -4624,16 +4622,23 @@ function menuPrincipal(entra) {
   };
   // la versión: en la app se pregunta al Actualizador (HeyKingPlugin); en el navegador, solo la del juego
   const verTxt = $("opcVersion"), actu = $("opcActualiza"), conApp = !!(APP && APP.version);
-  let estado = null, buscando = false, aviso = "";
+  let estado = null, buscando = false, aviso = "", bajandoApk = false, avisoApk = "";
   const pintaVersion = () => {
     verTxt.textContent = (habiaPartida ? `Modo ${esContinuo() ? "continuo" : "diario"} · ` : "") + (estado && estado.apk ? `Versión ${estado.apk} · ` : "Versión: ") + ((f => f === "en pruebas" ? "juego en pruebas" : `juego del ${f}`)(fechaVersion((estado && estado.juego) || VERSION_JUEGO)));
-    $("menuOpciones").classList.toggle("nueva", !!(estado && estado.nueva));
+    $("menuOpciones").classList.toggle("nueva", !!(estado && (estado.nueva || estado.apkNuevo)));
     actu.hidden = !conApp;
-    actu.textContent = buscando ? "Buscando versión nueva…" : estado && estado.nueva ? `¡Poner la versión nueva! · ${fechaVersion(estado.nueva)}` : aviso || ("Buscar versión nueva" + (estado && estado.apk ? ` · tienes la ${estado.apk}` : ""));
+    actu.textContent = bajandoApk ? "Bajando el APK…" : estado && estado.apkNuevo ? (avisoApk || `¡Instalar el APK nuevo! · ${estado.apkNuevo}`) : buscando ? "Buscando versión nueva…" : estado && estado.nueva ? `¡Poner la versión nueva! · ${fechaVersion(estado.nueva)}` : aviso || ("Buscar versión nueva" + (estado && estado.apk ? ` · tienes la ${estado.apk}` : ""));
   };
   const leeVersion = () => { if (conApp) APP.version().then(r => { estado = r; pintaVersion(); }).catch(() => {}); pintaVersion(); };
   actu.onclick = () => {
-    if (buscando) return;
+    if (buscando || bajandoApk) return;
+    if (estado && estado.apkNuevo) {                 // el APK nuevo: se baja y se abre el instalador de Android
+      bajandoApk = true; avisoApk = ""; pintaVersion();
+      APP.instalaApk().then(() => { avisoApk = "Toca «Instalar» en la pantalla de Android"; })
+        .catch(e => { avisoApk = /permiso/.test(String(e && e.message || e)) ? "Permite instalar desde Hey King y toca otra vez" : "No se pudo bajar el APK: prueba luego"; })
+        .finally(() => { bajandoApk = false; pintaVersion(); });
+      return;
+    }
     if (estado && estado.nueva) { actu.textContent = "Poniéndola…"; APP.reinicia().catch(() => {}); return; }   // se cierra y se abre ya con la nueva
     buscando = true; aviso = ""; pintaVersion();
     APP.buscaVersion().then(r => { estado = r; aviso = r.nueva ? "" : r.fallo ? "Sin conexión: prueba luego" : "Ya tienes la última"; })

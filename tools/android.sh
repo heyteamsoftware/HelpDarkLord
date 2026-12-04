@@ -28,8 +28,9 @@ du -sh app/www | cut -f1
 # CADA APK, SU VERSIÓN CON NOMBRE DE CRIATURA (usuario, 03-12-2026: «llama a cada apk por un nombre diferente de
 # versión, con nombres de criaturas»): 1 Aracne, 2 Basilisco… por orden alfabético (tools/criaturas.txt; al acabarse,
 # vuelta a empezar). El número va en tools/apk_numero y el nombre, en la versión de la app (versionName: lo que se ve
-# en Ajustes > Aplicaciones) y en el archivo, que se deja también en el Escritorio. versionCode sigue en 1: las
-# actualizaciones del juego van por el servidor (ver Actualizador.java), no por la versión del APK.
+# en Ajustes > Aplicaciones) y en el archivo, que se deja también en el Escritorio. versionCode = el número del APK:
+# así la app instalada sabe si el que hay en el servidor es más nuevo (el APK se sube con tools/subir_apk.sh y la app lo
+# ofrece en Opciones; ver Actualizador.java). El juego en sí se actualiza solo, sin APK.
 NUM=$(( $(cat tools/apk_numero 2>/dev/null || echo 0) + 1 ))
 CRIATURA=$(grep -v '^$' tools/criaturas.txt | sed -n "$(( (NUM - 1) % $(grep -vc '^$' tools/criaturas.txt) + 1 ))p" | tr -d '\r')
 NOMBRE="SenorOscuro_${NUM}_${CRIATURA}.apk"
@@ -37,7 +38,9 @@ python -P - "$NUM $CRIATURA" <<'PY'
 import re, sys
 p = "app/android/app/build.gradle"
 s = open(p, encoding="utf-8", newline="").read()
-open(p, "w", encoding="utf-8", newline="").write(re.sub(r'versionName "[^"]*"', 'versionName "%s"' % sys.argv[1], s, count=1))
+s = re.sub(r'versionName "[^"]*"', 'versionName "%s"' % sys.argv[1], s, count=1)
+s = re.sub(r'versionCode \d+', 'versionCode %s' % sys.argv[1].split()[0], s, count=1)
+open(p, "w", encoding="utf-8", newline="").write(s)
 PY
 
 cd app
@@ -51,6 +54,8 @@ cd ../..
 echo "$NUM" > tools/apk_numero
 mkdir -p app/apks && cp "$APK" "app/apks/$NOMBRE"   # (ignorados por git)
 [ -d "$HOME/Desktop" ] && cp "$APK" "$HOME/Desktop/$NOMBRE" && echo "En el Escritorio: $NOMBRE"
+# a la vez se sube al servidor, para que el APK llegue también por la propia app (y ya tiene el instalador la app que lo trae)
+[ -f tools/despliegue.env ] && bash tools/subir_apk.sh "$APK" "$NUM" "$NUM $CRIATURA" || echo "(sin subir el APK al servidor)"
 [ "${1:-}" = "--solo-apk" ] && exit 0
 export MSYS_NO_PATHCONV=1                # que Git Bash no convierta las rutas del móvil (/sdcard/...) en rutas de Windows
 if "$ADB" install -r "$APK"; then

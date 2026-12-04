@@ -18,6 +18,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  *  salir()  cerrar el juego (la ✕ de la barra)
  *  version()       la versión del APK, la del juego y la nueva que espera, si hay (Actualizador.estado)
  *  buscaVersion()  mirar ya en el servidor si hay versión nueva y responder lo mismo que version()
+ *  instalaApk()    bajar el APK nuevo del servidor y abrir el instalador de Android (Actualizador.instalaApk)
  *  reinicia()      cerrar y volver a abrir la app, para poner la versión nueva (solo desde el menú: no hay día a medias)
  */
 @CapacitorPlugin(name = "HeyKing")
@@ -54,6 +55,13 @@ public class HeyKingPlugin extends Plugin {
         Actualizador u = actualizador();
         if (u == null) { call.reject("sin actualizador"); return; }
         u.buscaYa(() -> call.resolve(u.estado()));
+    }
+
+    @PluginMethod
+    public void instalaApk(PluginCall call) {
+        Actualizador u = actualizador();
+        if (u == null) { call.reject("sin actualizador"); return; }
+        u.instalaApk(call);
     }
 
     @PluginMethod

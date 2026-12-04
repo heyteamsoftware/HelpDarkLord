@@ -2,12 +2,20 @@ package com.heyteamsoftware.senoroscuro;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.os.Build;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
+import androidx.core.content.FileProvider;
+
 import com.getcapacitor.JSObject;
+import com.getcapacitor.PluginCall;
 
 import org.json.JSONObject;
 
@@ -52,6 +60,7 @@ final class Actualizador {
     private static final long CADA = 20 * 60 * 1000;    // ms entre una consulta al servidor y la siguiente
     private static String enUso = "";                    // la carpeta que está sirviendo el juego ahora ("" = la del APK)
     private static String versionEnUso = "";             // y su versión (la hora de la subida, AAAAMMDDhhmmss)
+    private static volatile String apkNuevo = "", apkArchivo = "SenorOscuro.apk";   // el APK nuevo que hay en el servidor (nombre, "" = ninguno) y su archivo
     private static volatile String fallo = "";           // por qué no se pudo mirar la última vez ("" = se pudo)
 
     private final Activity actividad;
@@ -112,7 +121,7 @@ final class Actualizador {
             String v = version(archivo(new File(guardada, "manifiesto.json")));
             if (v != null && v.compareTo(versionEnUso) > 0) espera = v;
         }
-        r.put("apk", apk); r.put("juego", versionEnUso); r.put("nueva", espera); r.put("fallo", fallo);
+        r.put("apk", apk); r.put("juego", versionEnUso); r.put("nueva", espera); r.put("fallo", fallo); r.put("apkNuevo", apkNuevo);
         return r;
     }
 
@@ -122,6 +131,7 @@ final class Actualizador {
         String url = new JSONObject(conf).optString("url", "");
         if (url.isEmpty()) return;
         if (!url.endsWith("/")) url += "/";
+        miraApk(url);
         SharedPreferences p = actividad.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String guardada = p.getString(CARPETA, null);
         File actual = guardada != null && new File(guardada, "manifiesto.json").isFile() ? new File(guardada) : null;   // la más nueva que hay (puesta o por poner)
@@ -161,6 +171,57 @@ final class Actualizador {
         actividad.runOnUiThread(() -> Toast.makeText(actividad,
             "El escriba trae formularios nuevos: el juego se actualizará la próxima vez que lo abras", Toast.LENGTH_LONG).show());
         if (actividad instanceof MainActivity) ((MainActivity) actividad).avisa("hk-version");   // el menú lo enseña
+    }
+
+    // --- EL APK TAMBIÉN LLEGA POR LA APP (usuario, 04-12-2026: «la gracia hubiera sido que me hubiera llegado por la propia app») ---
+    // tools/android.sh sube cada APK al servidor (app/SenorOscuro.apk + app/apk.json con su versionCode y su nombre). Aquí
+    // se mira ese apk.json: si su código es mayor que el de este APK, Opciones enseña «¡Instalar el APK nuevo!». Al
+    // tocarlo se baja y se abre el instalador de Android (que pregunta una vez si se deja instalar desde Hey King; y solo
+    // deja poner un APK firmado con la misma clave). La partida no se toca: se instala encima.
+    private long codigoPropio() {
+        try {
+            PackageInfo pi = actividad.getPackageManager().getPackageInfo(actividad.getPackageName(), 0);
+            return Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+        } catch (Exception e) { return Long.MAX_VALUE; }
+    }
+
+    private void miraApk(String url) {
+        try {
+            JSONObject j = new JSONObject(texto(url + "app/apk.json?t=" + System.currentTimeMillis()));
+            String antes = apkNuevo;
+            apkArchivo = j.optString("archivo", "SenorOscuro.apk");
+            apkNuevo = j.getLong("codigo") > codigoPropio() ? j.optString("nombre", "nuevo") : "";
+            Log.i(TAG, "APK en el servidor: " + j + " (nuevo: '" + apkNuevo + "')");
+            if (!apkNuevo.isEmpty() && !apkNuevo.equals(antes) && actividad instanceof MainActivity) ((MainActivity) actividad).avisa("hk-version");
+        } catch (Exception e) { /* no hay APK publicado, o sin red */ }
+    }
+
+    /** Baja el APK nuevo y abre el instalador. Si Android aún no deja instalar desde la app, abre ese ajuste y responde «permiso». */
+    void instalaApk(PluginCall call) {
+        if (apkNuevo.isEmpty()) { call.reject("no hay APK nuevo"); return; }
+        if (Build.VERSION.SDK_INT >= 26 && !actividad.getPackageManager().canRequestPackageInstalls()) {
+            actividad.runOnUiThread(() -> actividad.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + actividad.getPackageName()))));
+            call.reject("permiso");
+            return;
+        }
+        new Thread(() -> {
+            try {
+                String conf = asset(actividad, "public/actualiza.json");
+                String url = new JSONObject(conf).optString("url", "");
+                if (!url.endsWith("/")) url += "/";
+                File dir = new File(actividad.getCacheDir(), "apk");
+                borra(dir); dir.mkdirs();
+                File f = new File(dir, "nuevo.apk");
+                baja(url + "app/" + codifica(apkArchivo) + "?t=" + System.currentTimeMillis(), f);
+                PackageInfo pi = actividad.getPackageManager().getPackageArchiveInfo(f.getAbsolutePath(), 0);
+                if (pi == null || !actividad.getPackageName().equals(pi.packageName)) throw new IOException("lo bajado no es el APK de Hey King");
+                Uri uri = FileProvider.getUriForFile(actividad, actividad.getPackageName() + ".fileprovider", f);
+                Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                actividad.runOnUiThread(() -> actividad.startActivity(i));
+                call.resolve();
+            } catch (Exception e) { Log.w(TAG, "APK sin bajar: " + e); call.reject(String.valueOf(e)); }
+        }, "apk-nuevo").start();
     }
 
     // --- utilidades ---
