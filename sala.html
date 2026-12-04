@@ -142,6 +142,15 @@
   #libroHoja .pueblo span { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
   #libroHoja .pueblo b { margin-left: auto; line-height: 0; }
   #libroHoja .pueblo .flecha { width: 1.1em; height: 1.1em; vertical-align: middle; }
+  #libroHoja .pueblo b { margin-left: calc(var(--u) * 2); }
+  #libroHoja .pueblo .paga { margin-left: auto; font-style: normal; font-weight: 700; color: #6e5a32; }
+  #libroHoja .mov { display: flex; justify-content: space-between; column-gap: calc(var(--u) * 2); margin: 0; padding: calc(var(--u) * .7) 0; border-bottom: calc(var(--u) * .3) dotted #b79c63; }
+  #libroHoja .mov b { white-space: nowrap; }
+  #libroHoja .saldo { font-size: 1.5em; font-weight: 700; text-align: center; color: #2f7a28; margin-bottom: calc(var(--u) * 2); }
+  #libroHoja .saldo.rojo { color: #b3242f; }
+  #libroHoja .barras { display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * .8); height: calc(var(--u) * 14); margin: 0 auto calc(var(--u) * 2); }
+  #libroHoja .barras i { flex: 0 0 calc(var(--u) * 3.2); background: #b79c63; border: calc(var(--u) * .3) solid #6e5a32; image-rendering: pixelated; }
+  #libroHoja .barras i.hoy { background: #d9a82b; }
   #libroHoja .q0 { color: #8a1a1a; } #libroHoja .q1 { color: #a8361c; } #libroHoja .q2 { color: #9a5a14; } #libroHoja .q3 { color: #6e5a32; }
   #libroHoja .q4 { color: #4f6e1e; } #libroHoja .q5 { color: #2f7a28; } #libroHoja .q6 { color: #1c6b2e; }
   #libroHoja .aviso { margin-top: calc(var(--u) * 3); text-align: center; font-weight: 700; }
@@ -486,6 +495,9 @@
 <script src="contenido/peticiones.js?v=__VERSION__"></script>
 <script src="contenido/comentarios.js?v=__VERSION__"></script>
 <script src="contenido/jornada.js?v=__VERSION__"></script>
+<script src="juego/sonidos.js?v=__VERSION__"></script>
+<script src="contenido/dinero.js?v=__VERSION__"></script>
+<script src="contenido/pueblos.js?v=__VERSION__"></script>
 <script src="contenido/senor.js?v=__VERSION__"></script>
 <script src="contenido/edictos.js?v=__VERSION__"></script>
 <script src="contenido/objetos.js?v=__VERSION__"></script>
@@ -1927,6 +1939,7 @@ function decide(d) {
     hoy.llena++; dicho(actor("guardiaDer") || actor("escriba"), partida.presos.length < CELDAS ? "¡NO CABEN LOS DOS!" : "¡NO CABE NI UNO MÁS!"); return;
   }
   ocupado = true;
+  if (window.SFX && SFX[d]) SFX[d]();                      // el suspiro, la mazmorra o el «ooh» de la cola (juego/sonidos.js)
   if (d !== "matar") levanta(c, performance.now());        // con la sentencia se levanta, mientras cae el sello (sin hacer esperar a nadie)
   reacciona(d);
   if (d === "matar" || d === "mazmorra") protesta(d); else if (d === "conceder") ganaCaso();   // el abogado de oficio (RAREZAS)
@@ -2014,6 +2027,7 @@ function ejecuta(c, t) {
   if (golpe === "zombi") return desmiembra(c, t);
   c.estado = "frito";
   laser.currentTime = 0; laser.play().catch(() => {});   // arranca un pelín antes que el rayo: lo que tarda el audio en salir
+  if (window.SFX) SFX.rayoFinal();                       // y al acabar, el chisporroteo y el «puf»
   efectos.push({ tipo: "rayos", c, ini: t + 60, fin: t + 620 });
   setTimeout(() => {
     c.estado = "ausente"; c.vuelve = performance.now() + 9000;
@@ -2596,6 +2610,7 @@ const A_ENFRENTADA = 0.12;                 // probabilidad de que una petición 
 const ESPERA_CADENA = 3;                   // peticiones que pasan antes de que vuelva el siguiente capítulo de una cadena
 const SILENCIO_GUARDIAS = 14000;           // ms que los guardias se quedan en la sala cuando el Señor pide silencio
 const J = typeof JORNADA !== "undefined" ? JORNADA : { edictos: [], rachas: {}, consejos: {}, corte: [], enfrentadas: [] };
+const DIN = typeof DINERO !== "undefined" ? DINERO : { tasa: 2, premio: 25, pagare: [], quiebra: [], saldado: [] };   // contenido/dinero.js
 J.edictos = typeof EDICTOS !== "undefined" ? EDICTOS : J.edictos || [];
 // --- El edicto del día (contenido/edictos.js): cada regla dice a quién toca (`si`) y qué sentencias le prohíbe o le deja.
 // El expediente es lo que el edicto puede mirar de quien pide: su figura de verdad (no la hoja con la que sale) y su petición.
@@ -2815,7 +2830,7 @@ function afinaBaraja(dia) {
   }
   if (mejor) [B[dia - 1], B[mejor - 1]] = [B[mejor - 1], B[dia - 1]];
 }
-const nuevoHoy = () => ({ n: 0, total: POR_DIA, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, reinaDa: 0, reinaSigue: 0, llena: 0, registro: [], gastos: [], audiencias: {} });
+const nuevoHoy = () => ({ n: 0, total: POR_DIA, tasas: 0, premio: 0, quiebra: false, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, reinaDa: 0, reinaSigue: 0, llena: 0, registro: [], gastos: [], audiencias: {} });
 // Lo que lleva la semana (para el consejo de ministros): se suma cada día al cerrarse (ver apuntaSemana).
 const semanaNueva = () => ({ dias: 0, n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, reinaDa: 0, reinaSigue: 0, llena: 0, desalojos: 0, gastado: 0, gastoPor: { conceder: 0, mazmorra: 0, matar: 0 }, razas: {} });
 const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], difuntos: [], formularios: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
@@ -2890,7 +2905,7 @@ const diaDe = f => { const [a, m, d] = f.split("-").map(Number); return Date.UTC
 const diasEntre = (a, b) => Math.round(diaDe(b) - diaDe(a));
 const textosDe = l => [...new Set((l || []).map(q => typeof q === "string" ? q : q.texto))];
 // La petición que tiene ese texto: de las del año o de los implicados de las crisis (contenido/crisis.js)
-const porTexto = t => (typeof PETICIONES_BETA !== "undefined" && PETICIONES_BETA.find(q => q.texto === t)) || (typeof CRISIS_PETICIONES !== "undefined" && CRISIS_PETICIONES.find(q => q.texto === t)) || null;
+const porTexto = t => (typeof PETICIONES_BETA !== "undefined" && PETICIONES_BETA.find(q => q.texto === t)) || (typeof CRISIS_PETICIONES !== "undefined" && CRISIS_PETICIONES.find(q => q.texto === t)) || (typeof PETICIONES_PUEBLO !== "undefined" && PETICIONES_PUEBLO.find(q => q.texto === t)) || null;
 function restauraHoy(h) {                  // el día a medias guardado (las peticiones con fecha van por su texto)
   const x = { ...nuevoHoy(), ...h };
   x.fijas = (h.fijas || []).map(porTexto).filter(Boolean);
@@ -3149,6 +3164,9 @@ function amanecen() {
   const dos = ["escriba", "politico", "tesorero"].filter(id => actor(id) && !actor(id).ausente && (A[id] || []).length)
     .sort(() => Math.random() - 0.5).slice(0, 2);
   let ms = 350;
+  if (partida.saldado && actor("tesorero") && !actor("tesorero").ausente && DIN.saldado.length) {   // se acabaron los pagarés
+    partida.saldado = false; dicho(actor("tesorero"), azar(DIN.saldado), ms); ms += 3600;
+  }
   for (const id of dos) {
     const frases = A[id].filter(f => faltan > 1 || !f.includes("{faltan}"));
     if (!frases.length) continue;
@@ -3185,6 +3203,8 @@ function empiezaDia() {
   if (!sigue) {
     if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
     hoy.fijas = fijasDe(partida.dia, edicto);                // las peticiones con fecha de hoy, por orden (ver siguienteFija)
+    const conj = conjuntaDeHoy();                            // un pueblo que os odia manda una delegación (contenido/pueblos.js)
+    if (conj) hoy.fijas.splice(1 + Math.floor(Math.random() * Math.min(16, Math.max(1, hoy.fijas.length - 1))), 0, conj);
     for (const p of implicadosDeHoy()) hoy.fijas.splice(1 + Math.floor(Math.random() * Math.min(16, Math.max(1, hoy.fijas.length - 1))), 0, p);   // los de la crisis, mezclados
     const P = partida.pendientes;                            // las que se quedaron sin oír (a medianoche o en días sin jugar): hoy, las primeras
     if (P && P.n > 0) {
@@ -3232,6 +3252,19 @@ function empiezaDia() {
 // mezclados con los del día (nunca los primeros) y ocupan su sitio: el día sigue siendo de veinte. No se repite ninguno
 // hasta que se han visto todos los de esa crisis (partida.vistasCrisis). Lo que se les sentencia calma la crisis o la
 // empeora (ver MOTOR.sentencia).
+function conjuntaDeHoy() {
+  if (!CON_REINO || !partida.reino || typeof PETICIONES_PUEBLO === "undefined" || !MOTOR.despierto("pueblos", partida.dia)) return null;
+  if (partida.conjuntaDia && partida.dia - partida.conjuntaDia < 3) return null;        // una cada tres días como mucho
+  const R = partida.reino;
+  const enfadados = Object.keys(R.pueblos).filter(p => !MOTOR.MUERTOS.includes(p) && R.pueblos[p] < 30).sort((a, b) => R.pueblos[a] - R.pueblos[b]);
+  for (const raza of enfadados) {
+    const l = PETICIONES_PUEBLO.filter(p => p.raza === raza && hojaDe(p) && nombres.includes(hojaDe(p)));
+    if (!l.length) continue;
+    partida.conjuntaDia = partida.dia;
+    return azar(l);
+  }
+  return null;
+}
 function implicadosDeHoy() {
   if (!CON_REINO || !partida.reino || typeof CRISIS_PETICIONES === "undefined") return [];
   const l = [];
@@ -3364,7 +3397,10 @@ function cuesta(c, d) {
 function opinan(c, d) {
   const T = J.tesoro || {}, P = J.politica || {}, temas = c.pide.temas || [];
   const deDinero = esDeDinero(c);
-  const gasto = d === "conceder" ? (deDinero ? [T[temas.find(x => T[x])] || T.conceder, 0.9] : null)
+  const enRojo = d === "conceder" && deDinero && CON_REINO && partida.reino && saldoArca() < 0 && DIN.pagare.length;
+  const cuanto = enRojo && hoy.gastos.length ? hoy.gastos[hoy.gastos.length - 1].monedas : 0;
+  const gasto = enRojo ? [(hoy.quiebra === "ahora" ? DIN.quiebra : DIN.pagare).map(f => f.replace("{monedas}", `${cuanto} monedas`)), 1]
+              : d === "conceder" ? (deDinero ? [T[temas.find(x => T[x])] || T.conceder, 0.9] : null)
               : d === "mazmorra" ? [T.mazmorra, 0.4] : d === "matar" ? [T.matar, 0.3] : deDinero ? [T.ahorro, 0.3] : null;
   const lleva = hoy.registro.filter(r => r.raza === c.nombre && r.d === d).length;      // contando esta
   const R = P[c.nombre] || P.general || {};
@@ -3372,6 +3408,7 @@ function opinan(c, d) {
   const hablan = [["tesorero", gasto], ["politico", aviso]].filter(([id, o]) => { const a = actor(id); return a && !a.oculto && o && o[0] && o[0].length && Math.random() < o[1]; });
   if (!hablan.length) return false;
   const [id, [frases]] = azar(hablan);
+  if (hoy.quiebra === "ahora") hoy.quiebra = true;
   dicho(actor(id), azar(frases), 700);
   return true;
 }
@@ -3405,10 +3442,12 @@ function anota(c, d, t) {
   hoy.registro.push({ n, d, raza: c.nombre, quien: c.pide.quien || "", texto: c.pide.texto, cumple });
   const gasto = cuesta(c, d);
   if (gasto) hoy.gastos.push({ d, quien: c.pide.quien || c.nombre, ...gasto });
+  hoy.tasas = (hoy.tasas || 0) + DIN.tasa;                     // cada formulario paga su tasa
+  if (gasto && gasto.d !== "matar" && CON_REINO && partida.reino && saldoArca() < 0 && !hoy.quiebra) hoy.quiebra = "ahora";   // el arca a cero: bancarrota creativa
   if (CON_REINO && partida.reino) {          // y el reino se entera (ver juego/motor.js)
     const veces = hoy.registro.filter(r => r.raza === c.nombre && r.d === d).length, reina = c.consejo && c.consejo.quien === "reina";
     const { crisis, bien, mal, aliado } = c.pide;    // los implicados de una crisis o de la guerra (contenido/crisis.js)
-    MOTOR.sentencia(partida.reino, { ...expediente(c), monedas: d === "conceder" && gasto ? gasto.monedas : 0, conNombre: !!c.pide.cadena, crisis, bien, mal, aliado }, d,
+    MOTOR.sentencia(partida.reino, { ...expediente(c), monedas: d === "conceder" && gasto ? gasto.monedas : 0, conNombre: !!c.pide.cadena, conjunta: !!c.pide.conjunta, crisis, bien, mal, aliado }, d,
       { dia: partida.dia, veces, racha: racha.d === d ? racha.n + 1 : 1, cumple, consejo: reina ? (c.consejo.d === d ? "seguido" : "desoido") : null });
   }
   if (c.consejo) {
@@ -3545,7 +3584,12 @@ function siguienteDia() {
 function cuentaDia() {
   let parte = [];
   if (CON_REINO && partida.reino) {           // el reino echa cuentas: lo que cuente el pergamino de mañana, y si os han tumbado
-    const r = MOTOR.noche(partida.reino, { dia: partida.dia, gastado: hoy.gastos.filter(g => g.d !== "matar").reduce((s, g) => s + g.monedas, 0), presos: partida.presos.length });
+    // el premio del edicto: se cumple todo el día (usuario, 04-12-2026: «cumplirlo todo el día da un pequeño premio; romperlo casi no castiga»)
+    hoy.premio = edicto && hoy.n >= hoy.total && hoy.cumplidas > 0 && hoy.rotas === 0 ? DIN.premio : 0;
+    const deuda = partida.reino.pagares || 0;
+    const r = MOTOR.noche(partida.reino, { dia: partida.dia, gastado: gastoEnCaja(), tasas: hoy.tasas || 0, premio: hoy.premio, presos: partida.presos.length });
+    partida.arcaHist = [...(partida.arcaHist || []), Math.max(0, partida.reino.tesoro - (partida.reino.pagares || 0))].slice(-14);   // el saldo de las últimas noches (barras del libro del tesorero)
+    if (deuda > 0 && !(partida.reino.pagares > 0)) partida.saldado = true;
     parte = r.parte; partida.parte = parte.map(textoParte).filter(Boolean);
     if (r.caida) partida.caida = r.caida;
   }
@@ -3950,7 +3994,7 @@ function cantaEdicto() {
   const seguidas = (l, luego) => l.length ? habla(l[0], () => seguidas(l.slice(1), luego)) : luego();
   const pregona = () => {
     trompeta();
-    const P = D.pregon || [], llamada = P.length ? P[(partida.dia - 1) % P.length] : null;
+    const P = D.pregon || [], llamada = P.length ? (P.length > DIAS && partida.dia % 25 === 0 ? P[P.length - 1] : P[(partida.dia - 1) % P.length]) : null;   // la 366 (usuario, 04-12-2026), cada 25 días
     const hoyEs = partida.dia <= DIAS ? (D.hoyEs || "").replace("{hoy}", partida.dia) : (D.hoyMandato || "").replace("{dia}", partida.dia);
     const lineas = partida.dia === 1 ? [...(D.bienvenida || []), hoyEs] : [hoyEs, llamada];
     if (edicto) lineas.push(D.anuncia);
@@ -3970,6 +4014,11 @@ const libroCierra = document.getElementById("libroCierra"), zonaEscriba = docume
 const PESTANAS = [["hoy", "Hoy"], ["mazmorra", "Mazmorra"], ["corte", "Corte"], ["arca", "Arca"]];
 const LIBROS = { escriba: ["hoy"], verdugo: ["mazmorra"], politico: ["corte"], tesorero: ["arca"] };
 const gastadoHoy = () => hoy.gastos.reduce((s, g) => s + g.monedas, 0);
+// lo que sale de la caja hoy (matar no cuesta dinero: son los impuestos que ya no se cobrarán) y el saldo del arca contando
+// las tasas de hoy; si es negativo, lo que falta se debe en pagarés (juego/motor.js)
+const gastoEnCaja = () => hoy.gastos.filter(g => g.d !== "matar").reduce((s, g) => s + g.monedas, 0);
+const saldoArca = () => CON_REINO && partida.reino ? partida.reino.tesoro + (hoy.tasas || 0) - gastoEnCaja() : 0;
+const deudaArca = () => CON_REINO && partida.reino ? Math.max(0, -saldoArca()) + (partida.reino.pagares || 0) : 0;
 let pestana = "hoy", cuaderno = "escriba", acta = false, borrar = false;
 const el = (tag, clase, txt) => { const e = document.createElement(tag); if (clase) e.className = clase; if (txt !== undefined) e.textContent = txt; return e; };
 function abreLibro(cual, esActa, de = "escriba") {
@@ -4012,7 +4061,8 @@ function pintaLibro() {
   } else if (pestana === "corte") {        // el político: cómo os quiere cada pueblo, del que más al que menos
     linea("Los pueblos", "titulo");
     if (CON_REINO && partida.reino) {
-      const R = partida.reino, Q = REINO.quieren;
+      const R = partida.reino, Q = REINO.quieren, paga = MOTOR.aportes(R);
+      linea("Cuanto más contentos, más impuestos pagan. Pero lo que se le concede a uno enfada a su rival: contentos del todo, nunca todos.", "gris");
       for (const p of Object.keys(REINO.pueblos).sort((a, b) => R.pueblos[b] - R.pueblos[a])) {
         // el nombre y una flechita (usuario, 02-12-2026): hacia arriba, os quieren; de lado, ni fu ni fa; hacia
         // abajo, os odian. Gira según el nivel (de 180° el peor a 0° el mejor) y lleva su color; la frase, de rótulo.
@@ -4020,15 +4070,39 @@ function pintaLibro() {
         const flecha = el("b", "q" + q), dice = segun(R.pueblos[p], Q);
         flecha.innerHTML = `<svg class="flecha" viewBox="0 0 10 10" style="transform: rotate(${Math.round(180 * (1 - q / (Q.length - 1)))}deg)"><polygon points="5,0 10,5 7,5 7,10 3,10 3,5 0,5" fill="currentColor"/></svg>`;
         flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
-        f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), flecha);
+        const dinero = el("em", "paga", p in paga ? `+${paga[p]}` : "—");
+        dinero.title = p in paga ? "monedas que paga cada noche" : "los muertos no pagan impuestos: lo han recurrido";
+        f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
         h.push(f);
       }
+      const suma = Object.values(paga).reduce((s, v) => s + v, 0);
+      linea(`Impuestos de cada noche: +${suma} monedas`, "aviso");
       if (MOTOR.despierto("rival", partida.dia) && !partida.votado) linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais.", "aviso");
     } else linea("Aún no he hecho la ronda por los pueblos.", "gris");
   } else if (pestana === "arca") {         // el tesorero: una sola frase con cómo está el arca
     linea("El arca", "titulo");
-    const total = gastadoHoy(), monedas = `${total} ${total === 1 ? "moneda" : "monedas"}`;
-    const F = CON_REINO && partida.reino && REINO.arcaFrase ? segun(partida.reino.tesoro, REINO.arcaFrase) : null;
+    const total = gastadoHoy(), monedas = `${total} ${total === 1 ? "moneda" : "monedas"}`, R = CON_REINO && partida.reino;
+    const mov = (txt, cant, clase) => { const f = el("p", "mov " + (clase || "")); f.append(el("span", "", txt), el("b", "", cant)); h.push(f); };
+    if (R) {
+      const saldo = saldoArca(), deuda = deudaArca();
+      linea(deuda > 0 ? `Pagarés: debemos ${deuda}` : `Saldo: ${saldo} ${saldo === 1 ? "moneda" : "monedas"}`, deuda > 0 ? "saldo rojo" : "saldo");
+      const hist = [...(partida.arcaHist || []), Math.max(0, saldo)].slice(-14), tope = Math.max(1, ...hist);
+      const barras = el("div", "barras");
+      hist.forEach((v, i) => { const b = el("i", i === hist.length - 1 ? "hoy" : ""); b.style.height = Math.max(4, Math.round(v / tope * 100)) + "%"; b.title = `${v} monedas`; barras.append(b); });
+      h.push(barras);
+      if (deuda <= 0 && REINO.arca) linea(segun(R.tesoro, REINO.arca), "gris centro");
+      linea("Entradas", "sub");
+      const C = R.cuentas;
+      mov("Impuestos de anoche", C ? `+${C.recauda}` : "—");
+      mov(`Tasas de hoy (${hoy.n} formularios)`, `+${hoy.tasas || 0}`);
+      linea("Salidas", "sub");
+      const caja = hoy.gastos.filter(g => g.d !== "matar");
+      for (const g of caja) mov(`${g.concepto} · ${g.quien}`, `−${g.monedas}`);
+      if (!caja.length) linea("Hoy no ha salido ni una moneda.", "gris");
+      if (R.compromisos >= 1) mov("Pensiones y subvenciones, cada noche", `−${Math.round(R.compromisos)}`);
+      if (hoy.premio) mov("Premio por cumplir el edicto", `+${hoy.premio}`);
+    }
+    const F = R && REINO.arcaFrase ? segun(R.tesoro, REINO.arcaFrase) : null;
     linea(F ? (total ? F.con : F.sin).replace("{monedas}", monedas) : total ? `Hoy han salido ${monedas}.` : "Hoy no ha salido ni una moneda.", "frase");
   }
   libroHoja.replaceChildren(...h); libroHoja.scrollTop = 0;

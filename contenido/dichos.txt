@@ -2224,3 +2224,9 @@ goblin_hoy_es_el_dia_362_1527.m4a	goblin	Hoy es el día 362 de 365 días para la
 goblin_hoy_es_el_dia_363_adf8.m4a	goblin	Hoy es el día 363 de 365 días para las elecciones.
 goblin_hoy_es_el_dia_364_b630.m4a	goblin	Hoy es el día 364 de 365 días para las elecciones.
 goblin_hoy_es_el_dia_365_b927.m4a	goblin	Hoy es el día 365 de 365 días para las elecciones.
+goblin_mi_tenebroso_senor_esta_se_0087.m4a	goblin	Mi tenebroso señor, esta se llama Sentencia en re menor.
+goblin_mi_malignidad_hoy_no_hemos_dffe.m4a	goblin	Mi malignidad, hoy no hemos gastado nada. Me tiemblan las manos.
+goblin_oid_oid_hoy_queda_prohibido_e193.m4a	goblin	¡Oíd, oíd! Hoy queda prohibido oír. Ya podéis dejarlo.
+goblin_mi_senor_he_apuntado_vuestro_7895.m4a	goblin	Mi señor, he apuntado vuestro suspiro. Por triplicado.
+goblin_vuestra_oscuridad_los_esqueletos_os_564f.m4a	goblin	Vuestra Oscuridad, los esqueletos os apoyan. No tienen lengua para decir lo contrario.
+goblin_protesto_mi_cliente_ya_estaba_68ac.m4a	goblin	¡Protesto! Mi cliente ya estaba muerto por dentro.

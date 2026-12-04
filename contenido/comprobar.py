@@ -36,7 +36,7 @@ import sys
 import unicodedata
 
 AQUI = pathlib.Path(__file__).resolve().parent
-TOTAL = 7356
+TOTAL = 7357
 POR_DIA = 20
 MAX_TEXTO = 140           # límite duro del pergamino
 MAX_SALUDO = 60           # el saludo va aparte, en su renglón

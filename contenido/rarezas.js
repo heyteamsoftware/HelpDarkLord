@@ -162,7 +162,8 @@ const RAREZAS = (() => {
     reina: {
       general: ["ESTE ME DA MALA ESPINA, AMOR", "QUÉ ZAPATOS LLEVA. DENIÉGASELO POR LOS ZAPATOS", "A MÍ ME CAE BIEN. NO SÉ POR QUÉ, PERO BIEN",
         "HABLA MUCHO. YO LO MANDARÍA ABAJO", "ESTE VIENE A POR TU TRONO, CARI. SE LE NOTA", "PRECIOSO. DALE LO QUE PIDA, QUE HOY ESTOY DE BUENAS",
-        "MÍRALE LAS MANOS. ESTE ROBA", "ME RECUERDA A MI PRIMER MARIDO. RAYO", "QUÉ ABURRIDO. SIGUIENTE, AMOR", "ESE PEINADO ES UNA PROVOCACIÓN"],
+        "MÍRALE LAS MANOS. ESTE ROBA", "ME RECUERDA A MI PRIMER MARIDO. RAYO", "QUÉ ABURRIDO. SIGUIENTE, AMOR", "ESE PEINADO ES UNA PROVOCACIÓN",
+        "CARIÑO, SI HOY NO FULMINAS A NADIE, ME ABURRO"],
       raza: {
         orco: ["LOS ORCOS HUELEN A GUERRA, CARI", "ESTE ORCO ME HA GUIÑADO UN OJO"],
         esqueleto: ["NO LE VEO LA CARA. BUENO, SÍ: ES TODO CARA", "ESTE NECESITA COMER, AMOR"],
@@ -178,7 +179,7 @@ const RAREZAS = (() => {
     },
     // --- Los guardias, si se les toca: firmes (o bostezando, por la tarde)
     guardias: {
-      firmes: ["¡SIN NOVEDAD!", "¡SIN NOVEDAD, MI SEÑOR!", "¡TODO EN ORDEN!", "¡FIRMES Y ATENTOS!"],
+      firmes: ["¡SIN NOVEDAD!", "¡YO SOLO VIGILO! ¡OPINAR ES OTRO SUELDO!", "¡SIN NOVEDAD, MI SEÑOR!", "¡TODO EN ORDEN!", "¡FIRMES Y ATENTOS!"],
       bostezo: ["AAAAH… SIN NOVEDAD", "¿EH? ¡SIN NOVEDAD! CREO", "NO DORMÍA. VIGILABA CON LOS OJOS CERRADOS"],
     },
     // --- Los sueños del Señor Oscuro: de noche, tocando las zetas
@@ -201,6 +202,7 @@ const RAREZAS = (() => {
       // sus alegatos (usuario, 03-12-2026: «50 frases nuevas para el abogado»): al MATAR, uno de «muerte»; a la
       // MAZMORRA, uno de «mazmorra». Con voz, como «¡Protesto!», y luego retira la protesta igual
       muerte: [
+        "¡Protesto! Mi cliente ya estaba muerto por dentro.",
         "¡Protesto! Mi cliente tiene una cita mañana. Con el dentista.",
         "¡Protesto! No se puede fulminar a nadie sin el formulario de fulminación sellado.",
         "¡Protesto! Mi cliente aún no ha terminado de pagar la hipoteca.",

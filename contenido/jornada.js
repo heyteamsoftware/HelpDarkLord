@@ -87,7 +87,7 @@ rachas: {
 
 // MÚSICA: lo que pregunta el músico al Señor Oscuro cada vez que empieza una pieza. Si no le gusta, el jugador toca
 // al músico y el Señor manda callar.
-musica: ["Mi señor, ¿os gusta la música?", "Mi malignidad, ¿os agrada esta pieza?", "Vuestra Oscuridad, ¿va bien así la música?", "Mi señor, ¿es de vuestro gusto? La he compuesto yo"],
+musica: ["Mi señor, ¿os gusta la música?", "Mi malignidad, ¿os agrada esta pieza?", "Vuestra Oscuridad, ¿va bien así la música?", "Mi señor, ¿es de vuestro gusto? La he compuesto yo", "Mi tenebroso señor, esta se llama Sentencia en re menor."],
 
 // LA NOCHE: al acabar la jornada la corte se va a dormir y el Señor Oscuro se queda dormido en el trono hasta la
 // mañana (entre las 8 y las 10). Si el jugador entra antes, el goblin pregonero sale a decírselo ({cuando}: «42
@@ -467,7 +467,8 @@ noche: {
     "Reclamo atención a la corte entera, ciudadanos de la cola y mi siniestro y puntual Señor Oscuro",
     "Pido atención, con sello y por duplicado, a la muy noble corte, súbditos de todas las razas y mi muy malvado y muy ocupado Señor Oscuro",
     "Pido atención a toda la corte, incluido el verdugo, orcos y aldeanos por igual y mi perverso Señor Oscuro",
-    "Pido, por favor, atención a la muy noble corte, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro"
+    "Pido, por favor, atención a la muy noble corte, súbditos de todas las razas y mi muy malvado y muy guapo Señor Oscuro",
+    "¡Oíd, oíd! Hoy queda prohibido oír. Ya podéis dejarlo."
   ],
   // Lo que dice el pregonero cada mañana tras la trompeta (usuario, 03-12-2026): «hoyEs» ({hoy}: el día, con voz para
   // cada uno de los 365), la llamada del día (pregon) y «anuncia»; luego lee el edicto. El día 1, en vez de la llamada,
@@ -551,8 +552,8 @@ descanso: {
 // secretarios comentan el día, uno detrás de otro. {dia} es el día de mandato y {faltan} los días que quedan para
 // las elecciones.
 amanecer: {
-  escriba:  ["Pluma mojada y hoja en blanco. Que pasen", "Edicto leído. El que lo incumpla va a mi lista", "Día {dia}. Lo apunto arriba, con buena letra", "Veinte súbditos y un solo tintero. Veremos", "Abrid la puerta: ya se les oye quejarse"],
-  politico: ["Faltan {faltan} días para las elecciones. Sonreíd", "Quedan {faltan} días de campaña. Hoy toca caer bien", "Lo que se sentencie hoy se recordará en las urnas", "Buen edicto. Diré que fue idea de todos", "Hoy conviene no enfadar a nadie que vote"],
+  escriba:  ["Pluma mojada y hoja en blanco. Que pasen", "Edicto leído. El que lo incumpla va a mi lista", "Día {dia}. Lo apunto arriba, con buena letra", "Veinte súbditos y un solo tintero. Veremos", "Abrid la puerta: ya se les oye quejarse", "Mi señor, he apuntado vuestro suspiro. Por triplicado."],
+  politico: ["Faltan {faltan} días para las elecciones. Sonreíd", "Quedan {faltan} días de campaña. Hoy toca caer bien", "Lo que se sentencie hoy se recordará en las urnas", "Buen edicto. Diré que fue idea de todos", "Hoy conviene no enfadar a nadie que vote", "Vuestra Oscuridad, los esqueletos os apoyan. No tienen lengua para decir lo contrario."],
   teclista: ["¿Hoy toco algo alegre o algo de mazmorra?", "Traigo una melodía nueva. Dura veinte súbditos", "Si hoy hay ejecuciones, toco en menor", "Afinado. Más o menos"],
   tesorero: ["El arca amanece llena. A ver cuánto dura", "Hoy no se concede nada caro. Es una sugerencia", "He contado las monedas al alba. Están todas. De momento", "Otro día, otro agujero en las cuentas", "Cada edicto gasta un pergamino. Lo apunto"],
 },
@@ -801,7 +802,7 @@ tesoro: {
   conceder:     ["Concedido… ¿y eso con qué monedas se paga?", "Eso le va a costar al arca más de lo que parece", "Lo apunto en la columna de pérdidas, que ya no cabe", "Cada «concedido» son monedas que no vuelvo a ver", "Si pagamos esto, este mes no hay para velas"],
   mazmorra:     ["Cada preso son dos sopas al día, y la sopa no es gratis", "Otro huésped abajo: más paja, más sopa, más gasto", "Encerrarlo sale más caro que soltarlo. Solo lo digo."],
   matar:        ["Ese pagaba impuestos. Ya no.", "Un contribuyente menos: lo descuento del presupuesto", "La ceniza no tributa, y barrerla la pagamos nosotros"],
-  ahorro:       ["Denegado: el arca respira. Y yo también.", "Ni una moneda sale de aquí. Así da gusto contar."],
+  ahorro:       ["Denegado: el arca respira. Y yo también.", "Ni una moneda sale de aquí. Así da gusto contar.", "Mi malignidad, hoy no hemos gastado nada. Me tiemblan las manos."],
 },
 
 // POLÍTICA: lo que dice el político de cada sentencia, según la raza del que pedía (detrás de cada uno están los

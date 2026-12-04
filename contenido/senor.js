@@ -166,5 +166,6 @@ const SENOR = {
     ["hasta_diez", "Estoy contando hasta diez. Por el bien de todos."],
     ["abuela", "Mi abuela fue la primera Señora Oscura. Ella sí que daba miedo."],
     ["tutor", "Mi tutor de maldad estaría orgulloso. O avergonzado. No sé."],
+    ["formulario_b12", "Siguiente. Y que traiga el formulario B-12."],
   ],
 };

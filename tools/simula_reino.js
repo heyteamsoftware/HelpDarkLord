@@ -76,7 +76,7 @@ function mandato(jugador) {
       const consejo = azar() < 0.3 ? (azar() < 0.4 ? "seguido" : "desoido") : null;
       MOTOR.sentencia(R, { ...x, monedas }, d, { dia, veces: veces[k], racha: racha.n, cumple: azar() < 0.5 ? null : azar() < 0.8, consejo });
     }
-    const r = MOTOR.noche(R, { dia, gastado, presos: presos.length, azar });
+    const r = MOTOR.noche(R, { dia, gastado, tasas: 40, presos: presos.length, azar });
     presos.splice(0, SUELTAN);
     for (const k in hechos.caja) hechos.caja[k] += R.cuentas[k] / DIAS;
     for (const a of r.parte) {

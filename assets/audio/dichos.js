@@ -11115,6 +11115,36 @@ const DICHOS = {
    "a": "assets/audio/goblin_hoy_es_el_dia_365_b927.m4a",
    "ms": 4342,
    "boca": "111101111011110101111011110111101111011011011101111011011011110011110111101110011100000"
+  },
+  "Mi tenebroso señor, esta se llama Sentencia en re menor.": {
+   "a": "assets/audio/goblin_mi_tenebroso_senor_esta_se_0087.m4a",
+   "ms": 3042,
+   "boca": "1110111101110111101111000000110111101111011011101110111101110"
+  },
+  "Mi malignidad, hoy no hemos gastado nada. Me tiemblan las manos.": {
+   "a": "assets/audio/goblin_mi_malignidad_hoy_no_hemos_dffe.m4a",
+   "ms": 4319,
+   "boca": "111101111011110000011110111101111011110110000000000000000000000001100111101110111000000"
+  },
+  "¡Oíd, oíd! Hoy queda prohibido oír. Ya podéis dejarlo.": {
+   "a": "assets/audio/goblin_oid_oid_hoy_queda_prohibido_e193.m4a",
+   "ms": 4644,
+   "boca": "111100001111000000000000000000011110111101111011110000000000000000000000001111011110101100000"
+  },
+  "Mi señor, he apuntado vuestro suspiro. Por triplicado.": {
+   "a": "assets/audio/goblin_mi_senor_he_apuntado_vuestro_7895.m4a",
+   "ms": 3831,
+   "boca": "11110111101000001111011110111100111100111100000000000000000000111101010110100"
+  },
+  "Vuestra Oscuridad, los esqueletos os apoyan. No tienen lengua para decir lo contrario.": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_los_esqueletos_os_564f.m4a",
+   "ms": 5526,
+   "boca": "011101111001111011000001111011011101111011101101000000000000000000000000111011110111101011110101111011001100000"
+  },
+  "¡Protesto! Mi cliente ya estaba muerto por dentro.": {
+   "a": "assets/audio/goblin_protesto_mi_cliente_ya_estaba_68ac.m4a",
+   "ms": 3251,
+   "boca": "110110010000000000000000000001101111001111001111011101011011000000"
   }
  }
 };

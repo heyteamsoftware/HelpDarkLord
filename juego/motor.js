@@ -53,6 +53,20 @@ const MOTOR = (() => {
     magia: [["estamentos.magia", 1, -0.5]], salud: [["censo", 0.05, -0.02]], corte: [["torre.reina", 1, -0.5]],
   };
   const RECAUDA = 70, PAGA = 15, OLVIDO = 0.04, DERIVA = 0.03, DURA_CRISIS = 7;
+  // IMPUESTOS POR PUEBLO (usuario, 04-12-2026): cada pueblo vivo paga según los que son y lo contento que está con vos
+  // (de 0,3 veces su parte si os odia a 1,7 si os adora; a 50, la parte justa). Los muertos no pagan: lo han recurrido.
+  // Y como lo que se le da a uno enfada a su rival (FRICCION), no pueden estar todos contentos a la vez.
+  const aportes = R => {
+    const vivos = Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p)), pob = vivos.reduce((s, p) => s + POBLACION[p], 0);
+    const base = RECAUDA * (R.impuestos / 50) * (R.censo / 100) * (1 + Math.max(-30, Math.min(60, R.comercio)) / 100);
+    const o = {};
+    for (const p of vivos) o[p] = Math.round(base * POBLACION[p] / pob * (0.3 + 1.4 * R.pueblos[p] / 100));
+    return o;
+  };
+  // PAGARÉS, la bancarrota creativa (usuario, 04-12-2026): el arca nunca baja de cero; lo que falta se debe en pagarés
+  // («vale por 40 monedas»). Mientras se deben, la popularidad baja un poco cada noche y lo primero que entra los salda.
+  // La tropa también cobra en pagarés hasta TOPE_PAGARES; pasado ese tope sí hay motín.
+  const TOPE_PAGARES = 1000;
   // Lo que mueve cada implicado de una crisis (en la amenaza) y de la guerra (en el frente, de -100 a 100), y la guerra:
   // dura de 10 a 20 días, cuesta cada noche y el frente se mueve solo según el ejército, la paga y el miedo.
   const CRISIS_BIEN = 6, CRISIS_MAL = 4, TRAS = 3;           // TRAS: los días que vienen los implicados de una crisis pequeña
@@ -69,7 +83,7 @@ const MOTOR = (() => {
   const nuevo = () => ({ pueblos: { ...PUEBLOS }, estamentos: { ...ESTAMENTOS }, torre: { ...TORRE }, amenazas: { ...AMENAZAS },
     tesoro: 600, compromisos: 0, comercio: 0, despensa: 60, impuestos: 50, ejercito: 60, orden: 60, papeleo: 40, censo: 100, cementerio: 50,
     popularidad: 40, miedo: 60, justo: 50, palabra: 50, legitimidad: 30, mano: 0,
-    manos: [], zombis: [], precedentes: [], sinCobrar: 0, crisis: null, guerra: null, tras: {}, rumor: {}, efectos: {}, ultimo: null, caidas: 0 });
+    manos: [], zombis: [], precedentes: [], sinCobrar: 0, pagares: 0, crisis: null, guerra: null, tras: {}, rumor: {}, efectos: {}, ultimo: null, caidas: 0 });
   const INICIO = nuevo(), estamentoDe = e => ESTAMENTO_DE[e] || e;
 
   // --- Una sentencia. x: { raza, estamento, asunto, monedas, conNombre (personaje de cadena) };
@@ -78,7 +92,7 @@ const MOTOR = (() => {
   function sentencia(R, x, d, o = {}) {
     const B = BASE[d];
     if (!B) return;
-    const veces = o.veces || 1, castigo = veces >= 3 ? 2 : veces === 2 ? 1.5 : 1, peso = x.conNombre ? 2 : 1;
+    const veces = o.veces || 1, castigo = veces >= 3 ? 2 : veces === 2 ? 1.5 : 1, peso = x.conNombre || x.conjunta ? 2 : 1;   // la delegación de un pueblo (contenido/pueblos.js) vale el doble
     const raza = x.raza in R.pueblos ? x.raza : null;
     if (raza) {
       let dr = B.raza * peso;
@@ -105,7 +119,7 @@ const MOTOR = (() => {
     if ((o.racha || 0) >= 4) mueve(R, "torre.reina", -0.8);       // la cuarta igual seguida la aburre
     if (o.consejo === "seguido") mueve(R, "torre.reina", 1.5); else if (o.consejo === "desoido") mueve(R, "torre.reina", -1);
     if (o.cumple === true) mueve(R, "palabra", 0.4);
-    else if (o.cumple === false) { mueve(R, "palabra", -1.2); mueve(R, "torre.escriba", -0.8); }
+    else if (o.cumple === false) { mueve(R, "palabra", -0.6); mueve(R, "torre.escriba", -0.4); }   // romperlo casi no castiga (usuario, 04-12-2026)
     // el precedente: lo mismo, por el mismo asunto, a otro pueblo en los últimos diez días
     if (raza && x.asunto && (d === "conceder" || d === "denegar")) {
       const otro = R.precedentes.find(p => p.asunto === x.asunto && p.raza !== raza && (o.dia || 0) - p.dia <= 10);
@@ -140,7 +154,7 @@ const MOTOR = (() => {
     huelga: R => 2 * bajo(R.estamentos.villa, 30) + 1.5 * bajo(R.pueblos.enano, 30) + 1.5 * bajo(R.pueblos.esqueleto, 30) - 0.5,
     hambre: R => (R.despensa <= 0 ? 3 : 0) + 1.5 * bajo(R.estamentos.campo, 30) + 1.5 * bajo(R.pueblos.mediano, 30) - 0.8,
     corrupcion: R => 1.5 * alto(R.pueblos.goblin, 80) + 1.5 * bajo(R.torre.tesorero, 30) + 1.5 * alto(R.papeleo, 70) - 0.5,
-    bancarrota: R => R.tesoro <= 0 ? 3 : R.sinCobrar > 0 ? 2 : -3,
+    bancarrota: R => R.pagares > TOPE_PAGARES ? 3 : R.sinCobrar > 0 ? 2 : -3,
   };
   const COSECHA = [0.6, 0.6, 0.8, 1, 1.1, 1.2, 1.3, 1.5, 1.4, 1.1, 0.8, 0.6];
   // Lo que se cuenta en el parte de la mañana si se ha movido bastante (y está despierto)
@@ -157,13 +171,20 @@ const MOTOR = (() => {
     for (const [k] of PARTE) antes[k] = lee(R, k);
     R.zombis = R.zombis.filter(([cuando, dr]) => { if (cuando > dia) return true; mueve(R, "pueblos.zombi", dr); return false; });
     // 1. El arca
-    const recauda = R.efectos.huelga > 0 ? 0 : Math.round(RECAUDA * (R.impuestos / 50) * (R.censo / 100) * (0.6 + (R.pueblos.humano + R.pueblos.enano) / 250) * (1 + Math.max(-30, Math.min(60, R.comercio)) / 100));
+    R.pagares = R.pagares || 0;
+    const porPueblo = aportes(R), recauda = R.efectos.huelga > 0 ? 0 : Object.values(porPueblo).reduce((s, v) => s + v, 0);
     const agujero = R.amenazas.corrupcion > 50 ? Math.round(recauda * (R.amenazas.corrupcion - 50) / 200) : 0;
-    R.tesoro += recauda - Math.round(R.compromisos) - (o.gastado || 0) - agujero;
+    const entra = recauda + (o.tasas || 0) + (o.premio || 0);     // los impuestos de los pueblos, las tasas de los formularios y el premio del edicto
+    R.tesoro += entra - Math.round(R.compromisos) - (o.gastado || 0) - agujero;
     R.comercio *= 0.99; R.compromisos *= 0.99;                    // las subvenciones también se acaban (despacio)
-    // 3. La tropa cobra; los impuestos pasan factura
+    const saldaPagares = () => { const p = Math.min(R.pagares, Math.max(0, R.tesoro)); R.pagares -= p; R.tesoro -= p; };
+    const aPagares = () => { if (R.tesoro < 0) { R.pagares += -R.tesoro; R.tesoro = 0; } };
+    aPagares(); saldaPagares();
+    // 3. La tropa cobra (con pagarés si no hay con qué, hasta el tope); los impuestos pasan factura
     if (R.tesoro >= PAGA) { R.tesoro -= PAGA; R.sinCobrar = 0; }
+    else if (R.pagares + PAGA <= TOPE_PAGARES) { R.pagares += PAGA; R.sinCobrar = 0; }
     else { R.sinCobrar++; mueve(R, "ejercito", -2); mueve(R, "pueblos.orco", -1); mueve(R, "estamentos.armas", -1); }
+    if (R.pagares > 0) mueve(R, "popularidad", -Math.min(2, 0.3 + R.pagares / 300));   // la gente no se fía de los pagarés
     if (R.impuestos > 65) { mueve(R, "popularidad", -0.5); mueve(R, "pueblos.humano", -0.3); }
     else if (R.impuestos < 35) { mueve(R, "popularidad", 0.3); mueve(R, "pueblos.humano", 0.2); }
     // 2. La despensa
@@ -238,7 +259,8 @@ const MOTOR = (() => {
         .map(([k, u]) => [k, (lee(R, k) - antes[k]) / u]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
       if (mov) { parte.push({ tipo: "novedad", clave: mov[0], dir: mov[1] > 0 ? "sube" : "baja" }); R.ultimo = mov[0]; }
     }
-    R.cuentas = { recauda, agujero, compromisos: Math.round(R.compromisos), gastado: o.gastado || 0 };
+    aPagares(); saldaPagares();               // la guerra, la corrupción o el tributo también pueden dejar el arca a cero
+    R.cuentas = { recauda, porPueblo, tasas: o.tasas || 0, premio: o.premio || 0, agujero, compromisos: Math.round(R.compromisos), gastado: o.gastado || 0, pagares: R.pagares };
     return { parte: parte.slice(0, 2), caida };
   }
   const avisada = (R, k, dia) => R.rumor[k] && dia - R.rumor[k] >= 7;   // nada estalla sin una semana de rumor antes
@@ -254,7 +276,7 @@ const MOTOR = (() => {
   function perdona(R, id) {
     const k = Object.keys(CAIDA).find(x => CAIDA[x] === id);
     if (k) { R.amenazas[k] = 30; R.rumor[k] = false; }
-    if (k === "bancarrota") R.tesoro = Math.max(R.tesoro, 300);
+    if (k === "bancarrota") { R.tesoro = Math.max(R.tesoro, 300); R.pagares = 0; }
     R.crisis = null; R.guerra = null; R.caidas = (R.caidas || 0) + 1;
   }
 
@@ -320,7 +342,7 @@ const MOTOR = (() => {
     return o;
   }
 
-  const api = { nuevo, sentencia, noche, perdona, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
+  const api = { nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
     PUEBLOS, POBLACION, MUERTOS, ESTAMENTOS, TORRE, AMENAZAS, CAIDA, ESTALLA, DESPIERTA, DURA_CRISIS, GUERRA };
   return api;
 })();
