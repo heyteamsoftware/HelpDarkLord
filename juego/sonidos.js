@@ -80,7 +80,9 @@ window.SFX = (() => {
   };
 
   // el murmullo de la cola: un ruido grave y suave que sube con la gente que espera; arranca con la primera pulsación
+  const hayContexto = () => typeof ctxSon !== "undefined" && !!ctxSon;     // no crear el contexto sin pulsación: así queda mudo en el móvil
   const rumor = () => {
+    if (!hayContexto()) return;
     const c = sonido();
     if (!c || typeof fila === "undefined") return;
     if (!murmura) {
@@ -97,7 +99,7 @@ window.SFX = (() => {
   };
   setInterval(rumor, 900);
   setInterval(() => {
-    if (typeof dormido === "undefined" || !dormido || document.hidden || (document.getElementById("menu") || {}).hidden === false) return;
+    if (!hayContexto() || typeof dormido === "undefined" || !dormido || document.hidden || (document.getElementById("menu") || {}).hidden === false) return;
     ronquido();
   }, 4200);
 
