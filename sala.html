@@ -371,6 +371,17 @@
            min-width: calc(var(--u) * 7.5); height: calc(var(--u) * 7); padding: 0 calc(var(--u) * 1.5); color: #f6ecc9; background: #8a1a1a;
            border: calc(var(--u) * .6) solid #5a1010; box-shadow: 0 calc(var(--u) * .7) 0 #3b0a0a; -webkit-tap-highlight-color: transparent; }
   #salir:active { transform: translateY(calc(var(--u) * .5)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
+  #barra .der { justify-self: end; display: flex; gap: calc(var(--u) * 2); }
+  #pausar { pointer-events: auto; cursor: pointer; font: inherit; font-weight: 700; font-size: calc(var(--u) * 3.4); line-height: 1; letter-spacing: -.1em;
+            min-width: calc(var(--u) * 7.5); height: calc(var(--u) * 7); padding: 0 calc(var(--u) * 1.5); color: #f6ecc9; background: #3a2a52;
+            border: calc(var(--u) * .6) solid #231736; box-shadow: 0 calc(var(--u) * .7) 0 #170e24; -webkit-tap-highlight-color: transparent; }
+  #pausar:active { transform: translateY(calc(var(--u) * .5)); box-shadow: 0 calc(var(--u) * .2) 0 #170e24; }
+  #pausaPantalla { position: absolute; inset: 0; z-index: 8; background: rgba(13, 10, 18, .78); display: flex; align-items: center; justify-content: center; }
+  #pausaPantalla[hidden] { display: none; }
+  #pausaPantalla .caja { text-align: center; color: #f6ecc9; font-weight: 700; text-transform: uppercase; }
+  #pausaPantalla .rotulo { font-size: calc(var(--u) * 12); letter-spacing: .12em; text-shadow: 0 calc(var(--u) * 1) 0 #17131f; margin-bottom: calc(var(--u) * 5); }
+  #sigue { cursor: pointer; font: inherit; font-weight: 700; font-size: calc(var(--u) * 6); text-transform: uppercase; padding: calc(var(--u) * 2) calc(var(--u) * 7); color: #f6ecc9; background: #2f7a28;
+           border: calc(var(--u) * .8) solid #1c4a18; box-shadow: 0 calc(var(--u) * 1) 0 #10300e; }
   #salir.seguro { font-size: calc(var(--u) * 3.4); }
   body:has(#menu:not([hidden])) #barra, body:has(#carga:not([hidden])) #barra { display: none; }
   #menu { overflow: visible; }
@@ -410,7 +421,7 @@
 <div id="juego">
   <div id="carga"><div class="pct">0%</div><div class="barra"><i></i></div><div class="que">Buscando el formulario…</div></div>
   <canvas id="c" width="201" height="480"></canvas>
-  <div id="barra"><div id="dia"></div><div id="hora"></div><button id="salir" aria-label="Cerrar el juego">✕</button></div>
+  <div id="barra"><div id="dia"></div><div id="hora"></div><div class="der"><button id="pausar" aria-label="Pausa">❚❚</button><button id="salir" aria-label="Cerrar el juego">✕</button></div></div>
   <div id="pergamino" class="vacio"><div id="texto"></div></div>
   <div id="muescaPergamino"></div>
   <div id="sello"></div>
@@ -454,6 +465,7 @@
     <div id="foco"></div>
     <div id="tutorialHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie"><div class="opciones"></div><span class="cuenta"></span><button id="tutorialSalta">Saltar tutorial</button></div></div></div>
   </div>
+  <div id="pausaPantalla" hidden><div class="caja"><div class="rotulo">Pausa</div><button id="sigue">Seguir</button></div></div>
   <div id="libro" hidden>
     <div id="libroRollo" class="rollo"><div class="dentro">
       <div id="libroPestanas"></div>
@@ -489,6 +501,8 @@
   </div>
 </div>
 
+<script>/* registro de todos los audios que suenan: la pausa y el segundo plano los callan todos (usuario, 04-12-2026) */
+window.AUDIOS_SONANDO = new Set(); { const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.AUDIOS_SONANDO.add(this); return pl.apply(this, arguments); }; }</script>
 <script src="assets/iso/enteros.js?v=__VERSION__"></script>
 <script src="assets/iso/sprites.js?v=__VERSION__"></script>
 <script src="assets/iso/bocas.js?v=__VERSION__"></script>
@@ -1928,7 +1942,7 @@ function pausaJuego() {
   if (enPausa) return;
   enPausa = true;
   bso.pause(); murmullo.pause(); fuego.pause();
-  vocesParadas = [...Object.values(vocesCorte), ...Object.values(clipsSenor), laser, gallo, bostezo, ruidoCadenas, ...(introVoz ? [introVoz] : [])].filter(a => !a.paused && !a.ended);
+  vocesParadas = [...new Set([...Object.values(vocesCorte), ...Object.values(clipsSenor), laser, gallo, bostezo, ruidoCadenas, ...(introVoz ? [introVoz] : []), ...window.AUDIOS_SONANDO])].filter(a => !a.paused && !a.ended);   // todos los que suenan: voces, lluvia, trueno, campanas, gasps...
   for (const a of vocesParadas) a.pause();
   if (ctxSon && ctxSon.state === "running") ctxSon.suspend().catch(() => {});
 }
@@ -1941,8 +1955,19 @@ function sigueJuego() {
   if (murmullo.currentTime > 0) { murmullo.play().catch(() => {}); fuego.play().catch(() => {}); }
   if (conMusica && bsoEmpezada && !dormido) bso.play().catch(() => {});
 }
-document.addEventListener("visibilitychange", () => document.hidden ? pausaJuego() : sigueJuego());
-addEventListener("hk-pausa", pausaJuego); addEventListener("hk-sigue", () => { if (!document.hidden) sigueJuego(); });
+// El botón de pausa de la barra (usuario, 04-12-2026): congela la sala (como con el libro abierto), calla todo el audio y
+// enseña una pantalla con «Seguir». Al pulsar de nuevo (o «Seguir») vuelve todo.
+const pausar = document.getElementById("pausar"), pausaPantalla = document.getElementById("pausaPantalla");
+let pausaManual = false;
+function conmutaPausa(quiere) {
+  if (quiere === pausaManual || (quiere && pausado)) return;      // con un libro abierto la sala ya está parada
+  pausaManual = quiere; pausado = quiere; pausaPantalla.hidden = !quiere;
+  if (quiere) pausaJuego(); else if (!document.hidden) sigueJuego();
+}
+pausar.addEventListener("click", () => conmutaPausa(true));
+document.getElementById("sigue").addEventListener("click", () => conmutaPausa(false));
+document.addEventListener("visibilitychange", () => document.hidden ? pausaJuego() : (pausaManual ? 0 : sigueJuego()));
+addEventListener("hk-pausa", pausaJuego); addEventListener("hk-sigue", () => { if (!document.hidden && !pausaManual) sigueJuego(); });
 // LA VOZ DEL SEÑOR OSCURO: todo lo que dice está en contenido/senor.js (los clips, de tools/voz_senor.py). Al pulsar
 // un botón suena una de su grupo al azar, sin repetir la de antes. MATAR calla cuando fulmina con los ojos: solo
 // habla cuando manda al verdugo (grupo «verdugo», ver decide). Los clips se piden según hacen falta (son casi
