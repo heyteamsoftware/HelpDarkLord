@@ -1302,14 +1302,14 @@ const HABLAS = {
   verdugo: ["triangle", 98, 6, 0.075, 0.11, 0.9], _: ["triangle", 250, 8, 0.05, 0.07, 1],
 };
 const CADA_PIO = 3, CADA_PIO_PERGAMINO = 4, MS_ENTRE_PIOS = 70;    // letras entre pitido y pitido · y lo mínimo entre dos, hable quien hable
-const VOLUMEN_SUBDITOS = 1.7;            // el soniquete de los súbditos al pedir, más alto que el de la corte (no se oía)
+const VOLUMEN_SUBDITOS = 3.2;            // el soniquete de los súbditos al pedir, más alto que el de la corte (no se oía)
 let ctxSon = null, apagaSon = null, ultimoPio = 0, ultimoClin = 0;
 function sonido() {                        // el contexto de audio (se crea con la primera pulsación); null si no hay
   if (!ctxSon) {
     const C = window.AudioContext || window.webkitAudioContext;
     if (!C) return null;
     try { ctxSon = new C(); } catch (e) { return null; }
-    apagaSon = ctxSon.createBiquadFilter(); apagaSon.type = "lowpass"; apagaSon.frequency.value = 1700; apagaSon.connect(ctxSon.destination);   // quita el filo a los pitidos
+    apagaSon = ctxSon.createBiquadFilter(); apagaSon.type = "lowpass"; apagaSon.frequency.value = 2300; apagaSon.connect(ctxSon.destination);   // quita el filo a los pitidos
   }
   if (ctxSon.state === "suspended") ctxSon.resume().catch(() => {});
   return ctxSon.state === "running" && !document.hidden ? ctxSon : null;
