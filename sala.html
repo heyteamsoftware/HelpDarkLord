@@ -1960,7 +1960,7 @@ function decide(d) {
     hoy.llena++; dicho(actor("guardiaDer") || actor("escriba"), partida.presos.length < CELDAS ? "¡NO CABEN LOS DOS!" : "¡NO CABE NI UNO MÁS!"); return;
   }
   ocupado = true;
-  if (window.SFX && SFX[d]) SFX[d]();                      // el suspiro, la mazmorra o el «ooh» de la cola (juego/sonidos.js)
+  if (window.SFX && SFX[d] && d !== "mazmorra") SFX[d]();                      // el suspiro, la mazmorra o el «ooh» de la cola (juego/sonidos.js)
   if (d !== "matar") levanta(c, performance.now());        // con la sentencia se levanta, mientras cae el sello (sin hacer esperar a nadie)
   reacciona(d);
   if (d === "matar" || d === "mazmorra") protesta(d); else if (d === "conceder") ganaCaso();   // el abogado de oficio (RAREZAS)
@@ -2061,7 +2061,7 @@ function ejecuta(c, t) {
 // MAZMORRA: el guardia de la derecha va a por él y se lo lleva. Si aún no hay guardia, se va él solo cabizbajo.
 function detiene(c, t) {
   const gd = actor("guardiaDer");
-  c.estado = "preso"; c.vel = VEL * 0.8;
+  c.estado = "preso"; c.vel = VEL * 0.8; c.alMazmorra = true;
   const marcha = () => { c.ruta = RUTA.mazmorra.map(p => [...p]); };
   if (!gd) { c.espera = t + 350; marcha(); return; }
   c.espera = Infinity;
@@ -4374,7 +4374,12 @@ function bucle(t) {
   fuera.forEach(c => vida(c, t, dt, 9));
   fila.forEach(c => siguen(c, t, dt)); fuera.forEach(c => siguen(c, t, dt));   // los que vienen en grupo, detrás del suyo
   // el que ya ha salido de la sala (o es ceniza barrida) desaparece; por la puerta entran otros
-  fuera = fuera.filter(c => c.estado === "ausente" ? t <= c.vuelve : !(!c.ruta.length && !c.anda && c.espera <= t && (c.estado === "sale" || c.estado === "preso")));
+  fuera = fuera.filter(c => {
+    if (c.estado === "ausente") return t <= c.vuelve;
+    const se_va = !c.ruta.length && !c.anda && c.espera <= t && (c.estado === "sale" || c.estado === "preso");
+    if (se_va && c.alMazmorra && window.SFX) SFX.mazmorra();   // se cierra la puerta de la cárcel al salir de pantalla
+    return !se_va;
+  });
   corte.forEach(a => actua(a, t, dt));
 
   const p = fila[0];
