@@ -1746,13 +1746,17 @@ function dice(quien, frase, t, deCorte = false) {
 function colaReacciona(d, t, quien) {             // los que esperan también opinan de lo que acaban de ver
   const gesto = { conceder: "salto", denegar: "mira", matar: "tiembla", mazmorra: "mira" }[d];
   const dura = { conceder: 440, denegar: 900, matar: 1000, mazmorra: 1100 }[d];
-  fila.forEach((c, i) => { if (Math.random() < 0.6) { c.gesto = gesto; c.hasta = t + dura + i * 60; c.proximo = Math.max(c.proximo, dura + 800); } });
-  if (d === "matar") fila.forEach((c, i) => {                  // el susto: todos pegan un brinco y luego se quedan temblando (usuario, 04-12-2026)
+  const alImpacto = d === "matar" && quien && quien.rayoNormal;       // con el rayo, el susto llega al impactar (sustoCola, desde ejecuta)
+  if (!alImpacto) fila.forEach((c, i) => { if (Math.random() < 0.6) { c.gesto = gesto; c.hasta = t + dura + i * 60; c.proximo = Math.max(c.proximo, dura + 800); } });
+  if (d === "matar" && !alImpacto) sustoCola(t);
+  if (fila.length && !(quien && quien.callaCola) && Math.random() < 0.45) setTimeout(() => { const c = azar(fila); if (c) dice(c, fraseCola(c.nombre, d), performance.now()); }, d === "matar" ? 1300 : 500);
+}
+function sustoCola(t) {
+  fila.forEach((c, i) => {                  // el susto: todos pegan un brinco y luego se quedan temblando (usuario, 04-12-2026)
     if (Math.random() < 0.15) return;
     c.gesto = "salto"; c.hasta = t + 340 + i * 40; c.proximo = Math.max(c.proximo, 2200);
     setTimeout(() => { if (c.gesto === "salto" && fila.includes(c)) { c.gesto = "tiembla"; c.hasta = performance.now() + 1500; } }, 340 + i * 40);
   });
-  if (fila.length && !(quien && quien.callaCola) && Math.random() < 0.45) setTimeout(() => { const c = azar(fila); if (c) dice(c, fraseCola(c.nombre, d), performance.now()); }, d === "matar" ? 1300 : 500);
 }
 
 // ====================================================================================================
@@ -1965,7 +1969,7 @@ function decide(d) {
     hoy.llena++; dicho(actor("guardiaDer") || actor("escriba"), partida.presos.length < CELDAS ? "¡NO CABEN LOS DOS!" : "¡NO CABE NI UNO MÁS!"); return;
   }
   ocupado = true;
-  if (window.SFX && SFX[d] && d !== "mazmorra") SFX[d]();                      // el suspiro, la mazmorra o el «ooh» de la cola (juego/sonidos.js)
+  if (window.SFX && SFX[d] && d !== "mazmorra" && d !== "matar") SFX[d]();                      // el suspiro, la mazmorra o el «ooh» de la cola (juego/sonidos.js)
   if (d !== "matar") levanta(c, performance.now());        // con la sentencia se levanta, mientras cae el sello (sin hacer esperar a nadie)
   reacciona(d);
   if (d === "matar" || d === "mazmorra") protesta(d); else if (d === "conceder") ganaCaso();   // el abogado de oficio (RAREZAS)
@@ -1976,6 +1980,8 @@ function decide(d) {
   const golpe = d === "matar" && !conVerdugo ? golpeDe(c) : null;
   const averia = golpe === "rayo" && hoy.averia && !c.sequito && verdugoLibre();
   c.sobrevive = !!golpe && golpe !== "rayo";
+  c.rayoNormal = golpe === "rayo" && !averia;                // el rayo de siempre: el grito y el susto de la cola saltan al impactar (ejecuta), no antes
+  if (d === "matar" && !c.rayoNormal && window.SFX) SFX.matar();
   if (c.sobrevive || averia || c.pide.rara) c.callaCola = true;          // ya habla él: la cola no comenta
   const dice = rotuloDe(c, d);                             // a una pregunta se contesta SÍ/NO (o LO UNO/LO OTRO): cuenta igual
   suena(conVerdugo ? "verdugo" : dice);
@@ -2059,6 +2065,7 @@ function ejecuta(c, t) {
     c.estado = "ausente"; c.vuelve = performance.now() + 9000;
     juego.classList.remove("tiembla"); void juego.offsetWidth; juego.classList.add("tiembla");
     const ahora = performance.now();
+    if (window.SFX) SFX.matar(); sustoCola(ahora);                // el impacto del rayo: el grito ahogado y el susto de la cola
     const e = { tipo: "ceniza", x: c.x, y: c.y, ini: ahora, fin: ahora + 6000, humo: Array.from({ length: 7 }, () => ({ x: entre(-3, 3), y: -entre(2, 10), v: entre(4, 9), d: entre(0, 500) })) };
     efectos.push(e); if (!aBarrer(e)) avanza(800);   // la barre el limpiador (RAREZAS) y la cola espera; si no está, se desvanece sola
   }, 640);
