@@ -104,7 +104,9 @@ def con_numero(frase):
 
 
 def hablada(texto):
-    """El texto que se le da a la voz: las frases en MAYÚSCULAS, en minúsculas (si no, las deletrea)."""
+    """El texto que se le da a la voz: las frases en MAYÚSCULAS, en minúsculas (si no, las deletrea). Y el 365 con
+    letras: «el día 1 de 365» lo leía como una fecha («1 de marzo del 65»; usuario, 04-12-2026)."""
+    texto = texto.replace("365", "trescientos sesenta y cinco")
     return texto.lower().capitalize() if texto == texto.upper() else texto
 
 

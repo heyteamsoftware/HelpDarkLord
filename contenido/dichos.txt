@@ -1808,6 +1808,57 @@ goblin_pido_por_favor_atencion_a_821e.m4a	goblin	Pido, por favor, atención a la
 goblin_buenos_dias_a_la_corte_2f9c.m4a	goblin	¡Buenos días a la corte, súbditos y sabandijas!
 goblin_bienvenidos_al_oscuro_reinado_del_f315.m4a	goblin	¡Bienvenidos al oscuro reinado del nuevo señor de estas tierras!
 goblin_pasen_y_sufran_la_benevolencia_e402.m4a	goblin	Pasen y sufran la benevolencia de nuestro lord, el que no fue elegido.
+goblin_el_edicto_de_hoy_es_340e.m4a	goblin	El edicto de hoy es:
+goblin_protesto_mi_cliente_tiene_una_a1fc.m4a	goblin	¡Protesto! Mi cliente tiene una cita mañana. Con el dentista.
+goblin_protesto_no_se_puede_fulminar_8b61.m4a	goblin	¡Protesto! No se puede fulminar a nadie sin el formulario de fulminación sellado.
+goblin_protesto_mi_cliente_aun_no_6228.m4a	goblin	¡Protesto! Mi cliente aún no ha terminado de pagar la hipoteca.
+goblin_protesto_la_ceniza_no_puede_dd31.m4a	goblin	¡Protesto! La ceniza no puede recurrir la sentencia.
+goblin_protesto_mi_cliente_es_alergico_85f9.m4a	goblin	¡Protesto! Mi cliente es alérgico a los rayos.
+goblin_protesto_mi_senor_muerto_no_08ba.m4a	goblin	¡Protesto, mi señor! Muerto, no podrá pagar los impuestos.
+goblin_protesto_mi_cliente_estaba_a_9d0e.m4a	goblin	¡Protesto! Mi cliente estaba a punto de arrepentirse. Lo tenía en la punta de la lengua.
+goblin_protesto_segun_el_articulo_tres_fe9c.m4a	goblin	¡Protesto! Según el artículo tres, eso es desproporcionado. El artículo tres lo acabo de escribir yo.
+goblin_protesto_mi_cliente_tiene_siete_0d7a.m4a	goblin	¡Protesto! Mi cliente tiene siete hijos. O siete gatos. No me ha quedado claro.
+goblin_protesto_ejecutar_en_martes_da_b68b.m4a	goblin	¡Protesto! Ejecutar en martes da mala suerte.
+goblin_protesto_el_verdugo_no_se_b5f0.m4a	goblin	¡Protesto! El verdugo no se ha lavado las manos.
+goblin_protesto_mi_cliente_queria_morir_a2e5.m4a	goblin	¡Protesto! Mi cliente quería morir de viejo. Lo pone en su instancia.
+goblin_protesto_esto_no_tiene_vuelta_7898.m4a	goblin	¡Protesto! Esto no tiene vuelta atrás, mi señor. Y yo no tengo goma de borrar.
+goblin_protesto_pido_clemencia_o_por_05ae.m4a	goblin	¡Protesto! Pido clemencia. O, por lo menos, un rayo pequeñito.
+goblin_protesto_mi_cliente_no_ha_6cc5.m4a	goblin	¡Protesto! Mi cliente no ha firmado el consentimiento para ser ceniza.
+goblin_protesto_y_quien_barre_luego_35e3.m4a	goblin	¡Protesto! ¿Y quién barre luego? El limpiador ya va con retraso.
+goblin_protesto_mi_cliente_es_inocente_495e.m4a	goblin	¡Protesto! Mi cliente es inocente. De algo. Seguro que de algo.
+goblin_protesto_mi_cliente_no_puede_efc7.m4a	goblin	¡Protesto! Mi cliente no puede morir hoy: tiene la agenda llena.
+goblin_protesto_es_la_primera_vez_22f5.m4a	goblin	¡Protesto! Es la primera vez que viene. Por lo menos, una advertencia.
+goblin_protesto_esa_pena_no_aparece_0692.m4a	goblin	¡Protesto! Esa pena no aparece en el reglamento. Bueno, sí aparece. En negrita.
+goblin_protesto_muerto_mi_cliente_no_6498.m4a	goblin	¡Protesto! Muerto, mi cliente no podrá votaros en las elecciones.
+goblin_protesto_mi_cliente_tiene_la_edfb.m4a	goblin	¡Protesto! Mi cliente tiene la tensión alta. Un rayo no le conviene.
+goblin_protesto_solicito_un_aplazamiento_de_e6aa.m4a	goblin	¡Protesto! Solicito un aplazamiento. De unos cuarenta años.
+goblin_protesto_el_acusado_aun_no_c9d7.m4a	goblin	¡Protesto! El acusado aún no ha dicho sus últimas palabras. Ni las primeras.
+goblin_protesto_mi_cliente_se_ofrece_d9ee.m4a	goblin	¡Protesto! Mi cliente se ofrece a rellenar formularios gratis. De por vida. Bueno, de lo que le quede.
+goblin_protesto_mi_cliente_tiene_claustrofobia_12db.m4a	goblin	¡Protesto! Mi cliente tiene claustrofobia.
+goblin_protesto_en_la_mazmorra_no_ac7b.m4a	goblin	¡Protesto! En la mazmorra no hay cobertura.
+goblin_protesto_mi_cliente_se_ha_542d.m4a	goblin	¡Protesto! Mi cliente se ha dejado el puchero al fuego.
+goblin_protesto_la_mazmorra_no_cumple_e7ad.m4a	goblin	¡Protesto! La mazmorra no cumple la normativa de humedades.
+goblin_protesto_mi_cliente_es_vegetariano_8f4e.m4a	goblin	¡Protesto! Mi cliente es vegetariano, y allí abajo solo dan ratas.
+goblin_protesto_mi_cliente_tiene_que_0804.m4a	goblin	¡Protesto! Mi cliente tiene que sacar al perro. Tres veces al día.
+goblin_protesto_la_mazmorra_esta_llena_6c6d.m4a	goblin	¡Protesto! La mazmorra está llena. Lo sé porque mi último cliente sigue allí.
+goblin_protesto_mi_cliente_le_tiene_e504.m4a	goblin	¡Protesto! Mi cliente le tiene miedo a la oscuridad. Y a las ratas. Y a vos.
+goblin_protesto_para_siempre_mi_cliente_c441.m4a	goblin	¡Protesto! ¿Para siempre? Mi cliente no tiene tanta paciencia.
+goblin_protesto_mi_cliente_propone_arresto_4280.m4a	goblin	¡Protesto! Mi cliente propone arresto domiciliario. En vuestro castillo. En la habitación de invitados.
+goblin_protesto_la_celda_no_tiene_9687.m4a	goblin	¡Protesto! La celda no tiene vistas.
+goblin_protesto_mi_cliente_es_inocente_ce6e.m4a	goblin	¡Protesto! Mi cliente es inocente hasta que se demuestre lo contrario. Que es ahora, ya lo sé.
+goblin_protesto_el_carcelero_ronca_eso_a056.m4a	goblin	¡Protesto! El carcelero ronca. Eso es una tortura no autorizada.
+goblin_protesto_mi_cliente_pide_al_7d28.m4a	goblin	¡Protesto! Mi cliente pide, al menos, una celda con ventana.
+goblin_protesto_mi_cliente_tiene_que_fed3.m4a	goblin	¡Protesto! Mi cliente tiene que trabajar mañana. Es el carcelero.
+goblin_protesto_encerrarlo_no_arregla_nada_df76.m4a	goblin	¡Protesto! Encerrarlo no arregla nada. Bueno, arregla que no esté aquí.
+goblin_protesto_mi_cliente_solicita_la_e2de.m4a	goblin	¡Protesto! Mi cliente solicita la libertad condicional. Ya. Antes de entrar.
+goblin_protesto_mi_cliente_es_alergico_daa7.m4a	goblin	¡Protesto! Mi cliente es alérgico al moho.
+goblin_protesto_la_comida_de_la_5866.m4a	goblin	¡Protesto! La comida de la mazmorra atenta contra los derechos del paladar.
+goblin_protesto_mi_cliente_no_ha_3b62.m4a	goblin	¡Protesto! Mi cliente no ha traído pijama.
+goblin_protesto_mi_cliente_promete_portarse_a9c7.m4a	goblin	¡Protesto! Mi cliente promete portarse bien. Lo jura por su madre. Que también está en la mazmorra.
+goblin_protesto_ese_calabozo_tiene_goteras_7f59.m4a	goblin	¡Protesto! Ese calabozo tiene goteras desde el reinado anterior.
+goblin_protesto_mi_cliente_exige_visitas_d7b4.m4a	goblin	¡Protesto! Mi cliente exige visitas. Las de su suegra, no.
+goblin_protesto_mi_cliente_no_sabe_4082.m4a	goblin	¡Protesto! Mi cliente no sabe jugar a las cartas. Allí abajo se va a aburrir.
+goblin_protesto_mi_cliente_es_demasiado_ccf6.m4a	goblin	¡Protesto! Mi cliente es demasiado guapo para la mazmorra.
 goblin_hoy_es_el_dia_1_3cb7.m4a	goblin	Hoy es el día 1 de 365 días para las elecciones.
 goblin_hoy_es_el_dia_2_c4ca.m4a	goblin	Hoy es el día 2 de 365 días para las elecciones.
 goblin_hoy_es_el_dia_3_2937.m4a	goblin	Hoy es el día 3 de 365 días para las elecciones.
@@ -2173,54 +2224,3 @@ goblin_hoy_es_el_dia_362_1527.m4a	goblin	Hoy es el día 362 de 365 días para la
 goblin_hoy_es_el_dia_363_adf8.m4a	goblin	Hoy es el día 363 de 365 días para las elecciones.
 goblin_hoy_es_el_dia_364_b630.m4a	goblin	Hoy es el día 364 de 365 días para las elecciones.
 goblin_hoy_es_el_dia_365_b927.m4a	goblin	Hoy es el día 365 de 365 días para las elecciones.
-goblin_el_edicto_de_hoy_es_340e.m4a	goblin	El edicto de hoy es:
-goblin_protesto_mi_cliente_tiene_una_a1fc.m4a	goblin	¡Protesto! Mi cliente tiene una cita mañana. Con el dentista.
-goblin_protesto_no_se_puede_fulminar_8b61.m4a	goblin	¡Protesto! No se puede fulminar a nadie sin el formulario de fulminación sellado.
-goblin_protesto_mi_cliente_aun_no_6228.m4a	goblin	¡Protesto! Mi cliente aún no ha terminado de pagar la hipoteca.
-goblin_protesto_la_ceniza_no_puede_dd31.m4a	goblin	¡Protesto! La ceniza no puede recurrir la sentencia.
-goblin_protesto_mi_cliente_es_alergico_85f9.m4a	goblin	¡Protesto! Mi cliente es alérgico a los rayos.
-goblin_protesto_mi_senor_muerto_no_08ba.m4a	goblin	¡Protesto, mi señor! Muerto, no podrá pagar los impuestos.
-goblin_protesto_mi_cliente_estaba_a_9d0e.m4a	goblin	¡Protesto! Mi cliente estaba a punto de arrepentirse. Lo tenía en la punta de la lengua.
-goblin_protesto_segun_el_articulo_tres_fe9c.m4a	goblin	¡Protesto! Según el artículo tres, eso es desproporcionado. El artículo tres lo acabo de escribir yo.
-goblin_protesto_mi_cliente_tiene_siete_0d7a.m4a	goblin	¡Protesto! Mi cliente tiene siete hijos. O siete gatos. No me ha quedado claro.
-goblin_protesto_ejecutar_en_martes_da_b68b.m4a	goblin	¡Protesto! Ejecutar en martes da mala suerte.
-goblin_protesto_el_verdugo_no_se_b5f0.m4a	goblin	¡Protesto! El verdugo no se ha lavado las manos.
-goblin_protesto_mi_cliente_queria_morir_a2e5.m4a	goblin	¡Protesto! Mi cliente quería morir de viejo. Lo pone en su instancia.
-goblin_protesto_esto_no_tiene_vuelta_7898.m4a	goblin	¡Protesto! Esto no tiene vuelta atrás, mi señor. Y yo no tengo goma de borrar.
-goblin_protesto_pido_clemencia_o_por_05ae.m4a	goblin	¡Protesto! Pido clemencia. O, por lo menos, un rayo pequeñito.
-goblin_protesto_mi_cliente_no_ha_6cc5.m4a	goblin	¡Protesto! Mi cliente no ha firmado el consentimiento para ser ceniza.
-goblin_protesto_y_quien_barre_luego_35e3.m4a	goblin	¡Protesto! ¿Y quién barre luego? El limpiador ya va con retraso.
-goblin_protesto_mi_cliente_es_inocente_495e.m4a	goblin	¡Protesto! Mi cliente es inocente. De algo. Seguro que de algo.
-goblin_protesto_mi_cliente_no_puede_efc7.m4a	goblin	¡Protesto! Mi cliente no puede morir hoy: tiene la agenda llena.
-goblin_protesto_es_la_primera_vez_22f5.m4a	goblin	¡Protesto! Es la primera vez que viene. Por lo menos, una advertencia.
-goblin_protesto_esa_pena_no_aparece_0692.m4a	goblin	¡Protesto! Esa pena no aparece en el reglamento. Bueno, sí aparece. En negrita.
-goblin_protesto_muerto_mi_cliente_no_6498.m4a	goblin	¡Protesto! Muerto, mi cliente no podrá votaros en las elecciones.
-goblin_protesto_mi_cliente_tiene_la_edfb.m4a	goblin	¡Protesto! Mi cliente tiene la tensión alta. Un rayo no le conviene.
-goblin_protesto_solicito_un_aplazamiento_de_e6aa.m4a	goblin	¡Protesto! Solicito un aplazamiento. De unos cuarenta años.
-goblin_protesto_el_acusado_aun_no_c9d7.m4a	goblin	¡Protesto! El acusado aún no ha dicho sus últimas palabras. Ni las primeras.
-goblin_protesto_mi_cliente_se_ofrece_d9ee.m4a	goblin	¡Protesto! Mi cliente se ofrece a rellenar formularios gratis. De por vida. Bueno, de lo que le quede.
-goblin_protesto_mi_cliente_tiene_claustrofobia_12db.m4a	goblin	¡Protesto! Mi cliente tiene claustrofobia.
-goblin_protesto_en_la_mazmorra_no_ac7b.m4a	goblin	¡Protesto! En la mazmorra no hay cobertura.
-goblin_protesto_mi_cliente_se_ha_542d.m4a	goblin	¡Protesto! Mi cliente se ha dejado el puchero al fuego.
-goblin_protesto_la_mazmorra_no_cumple_e7ad.m4a	goblin	¡Protesto! La mazmorra no cumple la normativa de humedades.
-goblin_protesto_mi_cliente_es_vegetariano_8f4e.m4a	goblin	¡Protesto! Mi cliente es vegetariano, y allí abajo solo dan ratas.
-goblin_protesto_mi_cliente_tiene_que_0804.m4a	goblin	¡Protesto! Mi cliente tiene que sacar al perro. Tres veces al día.
-goblin_protesto_la_mazmorra_esta_llena_6c6d.m4a	goblin	¡Protesto! La mazmorra está llena. Lo sé porque mi último cliente sigue allí.
-goblin_protesto_mi_cliente_le_tiene_e504.m4a	goblin	¡Protesto! Mi cliente le tiene miedo a la oscuridad. Y a las ratas. Y a vos.
-goblin_protesto_para_siempre_mi_cliente_c441.m4a	goblin	¡Protesto! ¿Para siempre? Mi cliente no tiene tanta paciencia.
-goblin_protesto_mi_cliente_propone_arresto_4280.m4a	goblin	¡Protesto! Mi cliente propone arresto domiciliario. En vuestro castillo. En la habitación de invitados.
-goblin_protesto_la_celda_no_tiene_9687.m4a	goblin	¡Protesto! La celda no tiene vistas.
-goblin_protesto_mi_cliente_es_inocente_ce6e.m4a	goblin	¡Protesto! Mi cliente es inocente hasta que se demuestre lo contrario. Que es ahora, ya lo sé.
-goblin_protesto_el_carcelero_ronca_eso_a056.m4a	goblin	¡Protesto! El carcelero ronca. Eso es una tortura no autorizada.
-goblin_protesto_mi_cliente_pide_al_7d28.m4a	goblin	¡Protesto! Mi cliente pide, al menos, una celda con ventana.
-goblin_protesto_mi_cliente_tiene_que_fed3.m4a	goblin	¡Protesto! Mi cliente tiene que trabajar mañana. Es el carcelero.
-goblin_protesto_encerrarlo_no_arregla_nada_df76.m4a	goblin	¡Protesto! Encerrarlo no arregla nada. Bueno, arregla que no esté aquí.
-goblin_protesto_mi_cliente_solicita_la_e2de.m4a	goblin	¡Protesto! Mi cliente solicita la libertad condicional. Ya. Antes de entrar.
-goblin_protesto_mi_cliente_es_alergico_daa7.m4a	goblin	¡Protesto! Mi cliente es alérgico al moho.
-goblin_protesto_la_comida_de_la_5866.m4a	goblin	¡Protesto! La comida de la mazmorra atenta contra los derechos del paladar.
-goblin_protesto_mi_cliente_no_ha_3b62.m4a	goblin	¡Protesto! Mi cliente no ha traído pijama.
-goblin_protesto_mi_cliente_promete_portarse_a9c7.m4a	goblin	¡Protesto! Mi cliente promete portarse bien. Lo jura por su madre. Que también está en la mazmorra.
-goblin_protesto_ese_calabozo_tiene_goteras_7f59.m4a	goblin	¡Protesto! Ese calabozo tiene goteras desde el reinado anterior.
-goblin_protesto_mi_cliente_exige_visitas_d7b4.m4a	goblin	¡Protesto! Mi cliente exige visitas. Las de su suegra, no.
-goblin_protesto_mi_cliente_no_sabe_4082.m4a	goblin	¡Protesto! Mi cliente no sabe jugar a las cartas. Allí abajo se va a aburrir.
-goblin_protesto_mi_cliente_es_demasiado_ccf6.m4a	goblin	¡Protesto! Mi cliente es demasiado guapo para la mazmorra.
