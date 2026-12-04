@@ -937,12 +937,12 @@ const lluvia = new Audio("assets/audio/lluvia.m4a"); lluvia.loop = true; lluvia.
 const trueno = new Audio("assets/audio/trueno.m4a"); trueno.preload = "auto";
 const VOLUMEN_LLUVIA = 0.32, VOLUMEN_TRUENO = 0.7;
 const GOTAS = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), v: 0.5 + Math.random() * 0.9, largo: 4 + Math.random() * 7 }));
-let tormenta = { nivel: 0, hasta: 0, proxima: 40000, rayoEn: 0, destello: 0, truenoEn: 0 };
+let tormenta = { nivel: 0, hasta: 0, proxima: 180000, rayoEn: 0, destello: 0, truenoEn: 0 };
 let capaLluvia = null;
 function llueve(t, dt) {
   const T = tormenta, jugando = document.getElementById("menu").hidden && !document.hidden;
   if (jugando && !T.hasta && t > T.proxima && !pausado) { T.hasta = t + entre(35000, 70000); T.rayoEn = t + entre(5000, 12000); }   // arranca una tormenta
-  if (T.hasta && (t > T.hasta || !jugando)) { T.hasta = 0; T.proxima = t + entre(150000, 360000); }                                // escampa
+  if (T.hasta && (t > T.hasta || !jugando)) { T.hasta = 0; T.proxima = t + entre(420000, 900000); }                                // escampa
   T.nivel += ((T.hasta ? 1 : 0) - T.nivel) * Math.min(1, dt / 2500);
   if (T.nivel < 0.01) { T.nivel = 0; if (!lluvia.paused) lluvia.pause(); }
   else { lluvia.volume = Math.min(1, VOLUMEN_LLUVIA * T.nivel); if (lluvia.paused) lluvia.play().catch(() => {}); }
