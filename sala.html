@@ -372,11 +372,12 @@
            border: calc(var(--u) * .6) solid #5a1010; box-shadow: 0 calc(var(--u) * .7) 0 #3b0a0a; -webkit-tap-highlight-color: transparent; }
   #salir:active { transform: translateY(calc(var(--u) * .5)); box-shadow: 0 calc(var(--u) * .2) 0 #3b0a0a; }
   #barra .der { justify-self: end; display: flex; gap: calc(var(--u) * 2); }
-  #pausar { pointer-events: auto; cursor: pointer; font: inherit; font-weight: 700; font-size: calc(var(--u) * 3.4); line-height: 1; letter-spacing: -.1em;
+  #pausar { pointer-events: auto; cursor: pointer; font: inherit; font-weight: 700; font-size: 0; display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--u) * 1.1);
             min-width: calc(var(--u) * 7.5); height: calc(var(--u) * 7); padding: 0 calc(var(--u) * 1.5); color: #f6ecc9; background: #3a2a52;
             border: calc(var(--u) * .6) solid #231736; box-shadow: 0 calc(var(--u) * .7) 0 #170e24; -webkit-tap-highlight-color: transparent; }
+  #pausar i { display: block; width: calc(var(--u) * 1.5); height: calc(var(--u) * 3.6); background: #f6ecc9; }   /* las dos barras del icono de pausa */
   #pausar:active { transform: translateY(calc(var(--u) * .5)); box-shadow: 0 calc(var(--u) * .2) 0 #170e24; }
-  #pausaPantalla { position: absolute; inset: 0; z-index: 8; background: rgba(13, 10, 18, .78); display: flex; align-items: center; justify-content: center; }
+  #pausaPantalla { position: fixed; inset: 0; z-index: 30; background: rgba(13, 10, 18, .86); display: flex; align-items: center; justify-content: center; }
   #pausaPantalla[hidden] { display: none; }
   #pausaPantalla .caja { text-align: center; color: #f6ecc9; font-weight: 700; text-transform: uppercase; }
   #pausaPantalla .rotulo { font-size: calc(var(--u) * 12); letter-spacing: .12em; text-shadow: 0 calc(var(--u) * 1) 0 #17131f; margin-bottom: calc(var(--u) * 5); }
@@ -421,7 +422,7 @@
 <div id="juego">
   <div id="carga"><div class="pct">0%</div><div class="barra"><i></i></div><div class="que">Buscando el formulario…</div></div>
   <canvas id="c" width="201" height="480"></canvas>
-  <div id="barra"><div id="dia"></div><div id="hora"></div><div class="der"><button id="pausar" aria-label="Pausa">❚❚</button><button id="salir" aria-label="Cerrar el juego">✕</button></div></div>
+  <div id="barra"><div id="dia"></div><div id="hora"></div><div class="der"><button id="pausar" aria-label="Pausa"><i></i><i></i></button><button id="salir" aria-label="Cerrar el juego">✕</button></div></div>
   <div id="pergamino" class="vacio"><div id="texto"></div></div>
   <div id="muescaPergamino"></div>
   <div id="sello"></div>
