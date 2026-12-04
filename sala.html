@@ -4162,7 +4162,7 @@ function pintaLibro() {
     linea("Los pueblos", "titulo");
     if (CON_REINO && partida.reino) {
       const R = partida.reino, Q = REINO.quieren, paga = MOTOR.aportes(R);
-      for (const p of Object.keys(REINO.pueblos).sort((a, b) => R.pueblos[b] - R.pueblos[a])) {
+      for (const p of Object.keys(REINO.pueblos).filter(p => p in paga).sort((a, b) => R.pueblos[b] - R.pueblos[a])) {
         // el nombre y una flechita (usuario, 02-12-2026): hacia arriba, os quieren; de lado, ni fu ni fa; hacia
         // abajo, os odian. Gira según el nivel (de 180° el peor a 0° el mejor) y lleva su color; la frase, de rótulo.
         const nivel = Q.findIndex(([u]) => R.pueblos[p] < u), q = nivel < 0 ? Q.length - 1 : nivel, f = el("p", "pueblo");
