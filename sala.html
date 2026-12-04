@@ -4276,8 +4276,6 @@ function pintaLibro() {
         f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
         h.push(f);
       }
-      const suma = Object.values(paga).reduce((s, v) => s + v, 0);
-      { const t = el("p", "aviso", `+${suma} `); t.insertAdjacentHTML("beforeend", MONEDA); h.push(t); }
       if (MOTOR.despierto("rival", partida.dia) && !partida.votado) linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais.", "aviso");
     } else linea("Aún no he hecho la ronda por los pueblos.", "gris");
   } else if (pestana === "arca") {         // el tesorero: una sola frase con cómo está el arca
