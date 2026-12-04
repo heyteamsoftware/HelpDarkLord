@@ -1216,7 +1216,7 @@ const VOCES_DESALOJO = ["¡Desalojad la sala!", "¡Todo el mundo fuera!", "¡Se 
 const EN_LINEA = [24, 10, -4, -18];        // los cuatro de lado a lado, de abajo arriba (cuánto se apartan de la alfombra)
 const FORMACION = EN_LINEA.map(b => enSuelo(-27, b));      // donde forman, justo por detrás del que tiene la palabra
 const BARRIDO = EN_LINEA.map(b => enSuelo(-56, b));        // hasta donde avanzan echando a la gente
-let desalojando = false, llenoDesde = 0;
+let desalojando = false, llenoDesde = 0, alDesalojar = null;   // alDesalojar: lo que sigue cuando el desalojo de la pausa ha despejado la sala (ver reflexiona)
 let finDeDia = false;                      // el desalojo en marcha es el de cierre de jornada: se van todos y luego se abre el acta
 function desaloja(t, fin = false) {
   const cuatro = ["refuerzoA", "refuerzoC", "refuerzoD", "refuerzoB"].map(actor);
@@ -1251,7 +1251,7 @@ function barre(cuatro) {
     if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
     Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 2.2, espera: t + n * 45, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
     levanta(c, t);                         // si estaba de rodillas, se levanta y corre
-    if (c.fija && !finDeDia && hoy.fijas) hoy.fijas.push(c.pide);   // su petición del día no se pierde: volverá a entrar luego
+    if (c.fija && (!finDeDia || alDesalojar) && hoy.fijas) hoy.fijas.push(c.pide);   // su petición del día no se pierde: volverá a entrar luego
     fuera.push(c);
   });
   if (hoy.fijas) hoy.fijas.sort((a, b) => (a.orden || 99) - (b.orden || 99));
@@ -1271,7 +1271,7 @@ function retira(cuatro) {                  // sala despejada: los cuatro se van 
     a.ruta = [[esquina[0] + 2 + i * 7, esquina[1] + i * 2, () => { if (--faltan || finDeDia) return; desalojando = false; llenoDesde = 0; sinResponder = 0; llegada = performance.now() + 300; }],
               [...a.casa, () => {
                 a.ausente = true; a.prisa = 1;
-                if (!--fuera_ && finDeDia) { finDeDia = false; desalojando = false; llenoDesde = 0; sinResponder = 0; abreActa(); }   // sala vacía: el acta (y el día 365, antes, las elecciones)
+                if (!--fuera_ && finDeDia) { finDeDia = false; desalojando = false; llenoDesde = 0; sinResponder = 0; if (alDesalojar) { const f = alDesalojar; alDesalojar = null; f(); } else abreActa(); }   // sala vacía: el acta (y el día 365, antes, las elecciones)
               }]];
   });
 }
@@ -4097,7 +4097,7 @@ const sinCorte = () => corte.forEach(a => { if (deLaCorte(a)) { a.oculto = true;
 let reflexion = 0;
 function puedeReflexionar() {
   const s = actor("senor");
-  return !!s && !dormido && !cerrando && !cerrado && !anuncio && !pausado && !introEnMarcha && !desalojando && !reforzado && !corteEntrando && !alba && capaTutorial.hidden && libro.hidden;
+  return !!s && !dormido && !cerrando && !cerrado && !anuncio && !pausado && !introEnMarcha && !desalojando && !corteEntrando && !alba && capaTutorial.hidden && libro.hidden;
 }
 function reflexiona(intentos = 0) {
   if (reflexion === 1 || reflexion === 3) return;
@@ -4110,17 +4110,7 @@ function reflexiona(intentos = 0) {
   const dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2400;
   s.cola = [[0, dura]]; s.hasta = 0;
   bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
-  setTimeout(() => {                         // con la frase a medias, todos a la calle
-    const t = performance.now();
-    fila.splice(0).sort((a, b) => b.x - a.x).forEach((c, n) => {
-      if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
-      Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 1.6, espera: t + n * 120, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
-      levanta(c, t);
-      if (c.fija && hoy.fijas) hoy.fijas.push(c.pide);     // su petición del día no se pierde: volverá a entrar luego
-      fuera.push(c);
-    });
-    if (hoy.fijas) hoy.fijas.sort((a, b) => (a.orden || 99) - (b.orden || 99));
-    sinResponder = 0; audiencia = null; escribe(null);
+  const vacia = () => {                      // despejados los súbditos: se va la corte y se echa a dormir
     const van = corte.filter(a => deLaCorte(a) && !a.oculto);
     van.forEach((a, i) => setTimeout(() => {
       a.cola = []; a.hasta = 0; a.ocupado = true; a.prisa = 1.3; a.andaNoche = true; if (ANDA_DE[a.hoja]) a.anda = a.anda || ANDA_DE[a.hoja];
@@ -4129,15 +4119,37 @@ function reflexiona(intentos = 0) {
       a.ruta[a.ruta.length - 1].push(() => { a.oculto = true; a.ausente = true; a.andaNoche = false; });
     }, 300 + i * 450));
     bso.pause();
-    const quedanFuera = () => corte.some(a => a.ruta.length || (deLaCorte(a) && !a.oculto)) || fuera.length;
-    const espera = setInterval(() => {         // cuando no queda nadie, se echa a dormir
+    const quedan = () => corte.some(a => a.ruta.length || (deLaCorte(a) && !a.oculto)) || fuera.length;
+    const espera = setInterval(() => {
       if (reflexion !== 1) { clearInterval(espera); return; }
-      if (quedanFuera()) return;
+      if (quedan()) return;
       clearInterval(espera);
       reflexion = 2; dormido = true; siesta = true; llegada = Infinity;
       const s = actor("senor"); if (s) { s.cola = []; s.hasta = 0; s.f = 0; s.ocupado = true; }
     }, 300);
-  }, Math.min(1400, dura * 0.6));
+  };
+  const echaALaGente = () => {               // sin guardias a mano: la gente sale corriendo por su cuenta
+    const t = performance.now();
+    fila.splice(0).sort((a, b) => b.x - a.x).forEach((c, n) => {
+      if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
+      Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 1.6, espera: t + n * 120, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
+      levanta(c, t);
+      if (c.fija && hoy.fijas) hoy.fijas.push(c.pide);
+      fuera.push(c);
+    });
+    if (hoy.fijas) hoy.fijas.sort((a, b) => (a.orden || 99) - (b.orden || 99));
+    sinResponder = 0; audiencia = null; escribe(null);
+    vacia();
+  };
+  const desaloja_ = (n = 0) => {             // los guardias desalojan la sala (como al cerrar la jornada) y, despejada, se va la corte
+    if (reflexion !== 1) return;
+    audiencia = null; escribe(null);
+    alDesalojar = () => { sinResponder = 0; sinCabeza = false; vacia(); };
+    if (desaloja(performance.now(), true)) return;
+    alDesalojar = null;
+    if (n < 8) setTimeout(() => desaloja_(n + 1), 500); else echaALaGente();
+  };
+  setTimeout(desaloja_, Math.min(1400, dura * 0.6));
 }
 function vuelveAlTrabajo() {
   if (reflexion !== 2) return;
