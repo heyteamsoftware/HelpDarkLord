@@ -3429,6 +3429,7 @@ function faltanFormulario(n) {
 }
 function anota(c, d, t) {
   const n = ++hoy.n, A = partida.archivo;
+  if (n === Math.ceil(hoy.total / 2) && hoy.total >= 4) setTimeout(() => efecto(campanas), 1200);   // la mitad de los súbditos del día: campanas de reloj
   hablaLaCorte = false;
   hoy[d]++; turno++; A[d]++; A.razas[c.nombre] = (A.razas[c.nombre] || 0) + 1;
   let cumple = null;
@@ -3847,6 +3848,7 @@ function trompeta() {                       // ta, ta, ta, taaa: metal hecho a m
 // trompeta del pregonero lo que lo despierta.
 let alba = false, siesta = false, vaciaDesde = 0;
 const gallo = new Audio("assets/audio/gallo.m4a"), bostezo = new Audio("assets/audio/bostezo.m4a");
+const campanas = new Audio("assets/audio/campanas.m4a"); campanas.preload = "auto"; campanas.volume = 0.7;   // media jornada (usuario, 04-12-2026)
 gallo.preload = bostezo.preload = "auto";
 const efecto = a => { try { a.currentTime = 0; a.play().catch(() => {}); } catch (e) { /* sin sonido */ } };
 function despiertaSenor() {                 // bosteza, parpadea y se despereza; y vuelve la música
