@@ -62,6 +62,8 @@ const SENOR = {
   ],
   silencio: ["¡Silencio!"],
   musica: ["¡Música!"],
+  reflexion: ["¡Salid todos! Quiero reflexionar."],       // el botón de pausa: la sala se vacía y se echa a dormir
+  trabajo: ["¡Volved al trabajo, gandules!"],              // al volver a pulsarlo (o tocarlo a él): vuelve la corte
   sueltas: [
     ["cuenta", "¿Cuántos quedan?"],
     ["sabandijas", "¿Desde cuándo admitimos a sabandijas en el reino?"],

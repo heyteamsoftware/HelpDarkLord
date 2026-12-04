@@ -1590,7 +1590,7 @@ function pintaActor(a) {
   }
   if (a.id === "senor" && dormido) {       // dormido en el trono: su hoja de dormir si la hay; si no, quieto
     if (img.senor_duerme && SPR.senor_duerme) sprite("senor_duerme", SPR.senor_duerme, Math.floor(performance.now() / 1400) % SPR.senor_duerme.n, a.x, a.y, a.espejo);
-    else sprite(a.hoja, a.meta, 0, a.x, a.y, a.espejo);
+    else sprite(a.hoja, a.meta, reflexion === 2 ? 1 : 0, a.x, a.y, a.espejo);   // reflexionando: con los ojos cerrados (el fotograma del parpadeo)
     if (a.delante && img.delante) for (const [x, y, w, h] of a.delante) g.drawImage(img.delante, x, y, w, h, x, y, w, h);
     return;
   }
@@ -1994,7 +1994,7 @@ function conmutaPausa(quiere) {
   pausaManual = quiere; pausado = quiere; pausaPantalla.hidden = !quiere;
   if (quiere) pausaJuego(); else if (!document.hidden) sigueJuego();
 }
-pausar.addEventListener("click", () => conmutaPausa(true));
+pausar.addEventListener("click", () => reflexiona());
 document.getElementById("sigue").addEventListener("click", () => conmutaPausa(false));
 document.addEventListener("visibilitychange", () => document.hidden ? pausaJuego() : (pausaManual ? 0 : sigueJuego()));
 addEventListener("hk-pausa", pausaJuego); addEventListener("hk-sigue", () => { if (!document.hidden && !pausaManual) sigueJuego(); });
@@ -2006,7 +2006,7 @@ addEventListener("hk-pausa", pausaJuego); addEventListener("hk-sigue", () => { i
 const SEN = typeof SENOR !== "undefined" ? SENOR : {};
 const dosCifras = i => String(i + 1).padStart(2, "0");
 const VOCES = {};
-for (const g of ["conceder", "denegar", "si", "no", "uno", "otro", "mazmorra", "verdugo", "silencio", "musica"]) VOCES[g] = (SEN[g] || []).map((_, i) => `assets/audio/senor_${g}_${dosCifras(i)}.m4a`);
+for (const g of ["conceder", "denegar", "si", "no", "uno", "otro", "mazmorra", "verdugo", "silencio", "musica", "reflexion", "trabajo"]) VOCES[g] = (SEN[g] || []).map((_, i) => `assets/audio/senor_${g}_${dosCifras(i)}.m4a`);
 // Frases sueltas del Señor Oscuro: cada cierto número de decisiones, entre un súbdito y el siguiente, suelta una al
 // azar, de viva voz (sin bocadillo: el texto es solo para saber qué dice el audio). Vienen de SENOR.sueltas como
 // [clave, frase]; aquí, [audio, frase, clave]. La clave dice quién le contesta cuando acaba de hablar: a «cuenta»
@@ -4089,6 +4089,68 @@ function entraLaCorte(luego) {
   });
 }
 const sinCorte = () => corte.forEach(a => { if (deLaCorte(a)) { a.oculto = true; a.ausente = true; } });   // la sala vacía: solo el Señor Oscuro
+// --- EL BOTÓN DE PAUSA (usuario, 04-12-2026): el Señor Oscuro dice «¡Salid todos! Quiero reflexionar.», la gente y la corte
+// se van de la sala y él se queda dormido en el trono, con la partida parada. Al volver a pulsar el botón (o tocarle a él)
+// dice «¡Volved al trabajo, gandules!» y la corte entra y se sienta; los súbditos vuelven a llegar. Si en ese momento la
+// sala no está para irse (el edicto, el tutorial, el desalojo, de noche...), el botón congela la sala como antes.
+// reflexion: 0 no · 1 saliendo · 2 reflexionando (dormido) · 3 volviendo
+let reflexion = 0;
+function puedeReflexionar() {
+  const s = actor("senor");
+  return !!s && !dormido && !cerrando && !cerrado && !anuncio && !pausado && !introEnMarcha && !desalojando && !reforzado && !corteEntrando && !alba && capaTutorial.hidden && libro.hidden;
+}
+function reflexiona(intentos = 0) {
+  if (reflexion === 1 || reflexion === 3) return;
+  if (reflexion === 2) { vuelveAlTrabajo(); return; }
+  if (!puedeReflexionar()) { conmutaPausa(!pausaManual); return; }
+  if ((ocupado || audiencia) && intentos < 25) { setTimeout(() => { if (!reflexion) reflexiona(intentos + 1); }, 250); return; }   // espera a que acabe la sentencia
+  reflexion = 1; llegada = Infinity; anuncio = null; audiencia = null; escribe(null); deDescanso = null;
+  const s = actor("senor"), t0 = performance.now();
+  suena("reflexion", 0);
+  const dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2400;
+  s.cola = [[0, dura]]; s.hasta = 0;
+  bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
+  setTimeout(() => {                         // con la frase a medias, todos a la calle
+    const t = performance.now();
+    fila.splice(0).sort((a, b) => b.x - a.x).forEach((c, n) => {
+      if (c.plaza !== null) { plazaOcupada[c.plaza] = false; c.plaza = null; }
+      Object.assign(c, { estado: "sale", recula: false, empuje: 0, gesto: null, brinca: false, vel: VEL * 1.6, espera: t + n * 120, ruta: [[-24, c.y + (c.x + 24) * 0.3]] });
+      levanta(c, t);
+      if (c.fija && hoy.fijas) hoy.fijas.push(c.pide);     // su petición del día no se pierde: volverá a entrar luego
+      fuera.push(c);
+    });
+    if (hoy.fijas) hoy.fijas.sort((a, b) => (a.orden || 99) - (b.orden || 99));
+    sinResponder = 0; audiencia = null; escribe(null);
+    const van = corte.filter(a => deLaCorte(a) && !a.oculto);
+    van.forEach((a, i) => setTimeout(() => {
+      a.cola = []; a.hasta = 0; a.ocupado = true; a.prisa = 1.3; a.andaNoche = true; if (ANDA_DE[a.hoja]) a.anda = a.anda || ANDA_DE[a.hoja];
+      [a.x, a.y] = sitioDePie(a);
+      a.ruta = salidaDe(a).map(p => [...p]);
+      a.ruta[a.ruta.length - 1].push(() => { a.oculto = true; a.ausente = true; a.andaNoche = false; });
+    }, 300 + i * 450));
+    bso.pause();
+    const quedanFuera = () => corte.some(a => a.ruta.length || (deLaCorte(a) && !a.oculto)) || fuera.length;
+    const espera = setInterval(() => {         // cuando no queda nadie, se echa a dormir
+      if (reflexion !== 1) { clearInterval(espera); return; }
+      if (quedanFuera()) return;
+      clearInterval(espera);
+      reflexion = 2; dormido = true; siesta = true; llegada = Infinity;
+      const s = actor("senor"); if (s) { s.cola = []; s.hasta = 0; s.f = 0; s.ocupado = true; }
+    }, 300);
+  }, Math.min(1400, dura * 0.6));
+}
+function vuelveAlTrabajo() {
+  if (reflexion !== 2) return;
+  reflexion = 3; dormido = false; siesta = false;
+  const s = actor("senor");
+  suena("trabajo", 0);
+  const dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200;
+  if (s) { s.ocupado = false; s.cola = [[1, 140], [0, dura]]; s.hasta = 0; }
+  setTimeout(() => entraLaCorte(() => {
+    reflexion = 0; sinResponder = 0; llegada = performance.now() + 600;
+    if (conMusica && bsoEmpezada && !document.hidden) bso.play().catch(() => {});
+  }), 900);
+}
 // --- SE VAN UN RATO (usuario, 03-12-2026: «que los miembros de la corte, de vez en cuando, salgan de escena diciendo
 // "voy a tomar algo", "salgo a fumar"…»). Cada CADA_DESCANSO peticiones, uno de DESCANSAN dice una frase de
 // JORNADA.descanso.sale y se va por su puerta (la misma que de noche); a las VUELVE_DESCANSO peticiones vuelve a su
@@ -4317,6 +4379,7 @@ const zonaSenor = document.getElementById("zonaSenor");
 zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta cuántos quedan (y el escriba se lo dice)
   // dormido: solo el aviso de que duerme. Ya no se le despierta con un toque (usuario, 03-12-2026: «quita ya lo de
   // despertar al Señor Oscuro con un click»): se despierta a su hora, o con el gallo en el modo continuo
+  if (reflexion === 2) { vuelveAlTrabajo(); return; }   // reflexionando: tocarle lo despierta
   if (dormido && (alba || siesta)) return;   // ya amanece, o el día 1 duerme hasta que suene la trompeta
   if (dormido) { avisaQueDuerme(); return; }
   if (pausado || anuncio || audiencia || ocupado || cerrando || cerrado || hoy.n >= hoy.total || performance.now() < preguntaHasta) return;
@@ -4347,7 +4410,7 @@ const zonaReina = document.getElementById("zonaReina"), zonaGuardiaIzq = documen
 zonaReina.onclick = opinaReina;
 zonaGuardiaIzq.onclick = () => cuadraGuardia("guardiaIzq");
 zonaGuardiaDer.onclick = () => cuadraGuardia("guardiaDer");
-zonaSuenos.onclick = e => { e.stopPropagation(); cuentaSueno(); };
+zonaSuenos.onclick = e => { e.stopPropagation(); if (reflexion === 2) vuelveAlTrabajo(); else cuentaSueno(); };
 const zonaAbogado = document.getElementById("zonaAbogado");
 zonaAbogado.onclick = marcador;
 
