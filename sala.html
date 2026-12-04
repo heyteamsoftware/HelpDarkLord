@@ -928,6 +928,51 @@ function luzDelDia(t, dt) {
 }
 
 // ====================================================================================================
+//  TORMENTAS (usuario, 04-12-2026: «simula lluvia por la ventana, pon este sonido, y simula con efecto de luz el trueno»)
+//  De vez en cuando llueve un rato: el cielo de los cristales se apaga, caen regueros por ellos, suena la lluvia
+//  (assets/audio/lluvia.m4a, en bucle, entrando y saliendo despacio) y, cada tanto, un relámpago ilumina los cristales y
+//  la sala y, un poco después, retumba el trueno (assets/audio/trueno.m4a). Solo mientras se juega (no en el menú).
+// ====================================================================================================
+const lluvia = new Audio("assets/audio/lluvia.m4a"); lluvia.loop = true; lluvia.volume = 0; lluvia.preload = "auto";
+const trueno = new Audio("assets/audio/trueno.m4a"); trueno.preload = "auto";
+const VOLUMEN_LLUVIA = 0.32, VOLUMEN_TRUENO = 0.7;
+const GOTAS = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), v: 0.5 + Math.random() * 0.9, largo: 4 + Math.random() * 7 }));
+let tormenta = { nivel: 0, hasta: 0, proxima: 40000, rayoEn: 0, destello: 0, truenoEn: 0 };
+let capaLluvia = null;
+function llueve(t, dt) {
+  const T = tormenta, jugando = document.getElementById("menu").hidden && !document.hidden;
+  if (jugando && !T.hasta && t > T.proxima && !pausado) { T.hasta = t + entre(35000, 70000); T.rayoEn = t + entre(5000, 12000); }   // arranca una tormenta
+  if (T.hasta && (t > T.hasta || !jugando)) { T.hasta = 0; T.proxima = t + entre(150000, 360000); }                                // escampa
+  T.nivel += ((T.hasta ? 1 : 0) - T.nivel) * Math.min(1, dt / 2500);
+  if (T.nivel < 0.01) { T.nivel = 0; if (!lluvia.paused) lluvia.pause(); }
+  else { lluvia.volume = Math.min(1, VOLUMEN_LLUVIA * T.nivel); if (lluvia.paused) lluvia.play().catch(() => {}); }
+  if (T.hasta && t > T.rayoEn) {                       // relámpago: destello ya y trueno un poco después (la luz llega antes)
+    T.destello = 1; T.truenoEn = t + entre(500, 1800); T.rayoEn = t + entre(7000, 16000);
+    if (Math.random() < 0.35) T.rayoEn = t + 450;      // a veces, un segundo fogonazo pegado al primero
+  }
+  if (T.truenoEn && t > T.truenoEn) { T.truenoEn = 0; trueno.volume = VOLUMEN_TRUENO * entre(0.6, 1); efecto(trueno); }
+  T.destello = Math.max(0, T.destello - dt / 520);
+  if (T.nivel > 0 && vidrio) {
+    const [X, Y, w, h] = CAJA;
+    if (!capaLluvia) capaLluvia = Object.assign(document.createElement("canvas"), { width: w, height: h });
+    const c = capaLluvia.getContext("2d");
+    c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, w, h);
+    c.fillStyle = "rgba(40,52,78,.62)"; c.fillRect(0, 0, w, h);                       // el cielo, plomizo
+    c.fillStyle = "rgba(190,210,240,.75)";
+    for (const d of GOTAS) {                           // regueros que resbalan por el cristal (en pasos de píxel)
+      d.y += d.v * dt / 1000 * 0.9; if (d.y > 1.1) { d.y = -0.1; d.x = Math.random(); }
+      c.fillRect(Math.round(d.x * w), Math.round(d.y * h), 1, Math.round(d.largo));
+    }
+    if (T.destello > 0.01) { c.fillStyle = `rgba(235,242,255,${Math.min(1, T.destello * 1.1).toFixed(3)})`; c.fillRect(0, 0, w, h); }   // el relámpago en el cielo
+    c.globalCompositeOperation = "destination-in"; c.drawImage(vidrio, 0, 0);          // solo en los cristales
+    g.globalAlpha = Math.min(1, T.nivel); g.drawImage(capaLluvia, X, Y - ARRIBA); g.globalAlpha = 1;
+  }
+  if (T.destello > 0.01) {                             // y la luz del relámpago llena la sala un momento
+    g.fillStyle = `rgba(200,215,255,${(0.2 * T.destello * T.destello).toFixed(3)})`; g.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0]));
+  }
+}
+
+// ====================================================================================================
 //  BICHOS DE PARED
 //  De vez en cuando una cucaracha cruza un muro o una araña baja de su hilo. Son de 3 píxeles: no llevan dibujo.
 // ====================================================================================================
@@ -4516,7 +4561,8 @@ function bucle(t) {
   escena.sort((a, b) => a.y - b.y).forEach(o => o.pinta());
   pintaEfectos(t); pintaChispas(t, dt);
   ilumina();
-  luzDelDia(t, dt);                        // la hora del día: el velo, el cielo de las ventanas y los rayos (ver LA HORA DEL DÍA)
+  luzDelDia(t, dt);
+  llueve(t, dt);                        // la hora del día: el velo, el cielo de las ventanas y los rayos (ver LA HORA DEL DÍA)
   oscuro += ((dormido && !alba && !siesta ? 1 : 0) - oscuro) * Math.min(1, dt / 1800);    // dormido, algo más oscuro todavía (la noche ya la pone luzDelDia)
   if (oscuro > 0.01) { g.fillStyle = `rgba(6, 4, 24, ${(0.22 * oscuro).toFixed(3)})`; g.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0])); }
   if (dormido) zetas(t);
