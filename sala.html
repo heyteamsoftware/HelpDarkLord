@@ -1465,6 +1465,33 @@ function pia(quien, h, cada, lleva) {      // pita si desde el último pitido ha
   pio(tipoDeHabla(quien), TONO_DE[quien.id] || 1, quien.meta ? 1 : VOLUMEN_SUBDITOS, quien.meta ? (ESTILO_DE[quien.id] || 1) : 2, !quien.meta && !!quien.pide && quien.pide.sexo === "f");
   return h.n;
 }
+// PASITOS (usuario, 04-12-2026: «sonidos de pasitos para los súbditos que entran en la sala»): uno por paso que da quien anda
+// (cada PASO de recorrido), con el timbre de su raza: el humano, el elfo y el mediano, un tacón suave en la piedra; el goblin,
+// taconcitos rápidos y agudos; el orco y el troll, un golpe sordo y pesado; el enano, pisada firme con su chispa de hierro; el
+// esqueleto, un «tac» de huesos; el zombi, un arrastrar húmedo; el fantasma flota (no suena).
+let ruidoPasos = null, ultimoPaso = 0;
+const PASOS_DE = {                           // tono (Hz) del golpe, filtro del roce, fuerza, y cuánto dura
+  humano: { f: 150, r: 1100, v: 1, d: 0.06 }, elfo: { f: 190, r: 1500, v: 0.7, d: 0.045 }, mediano: { f: 200, r: 1700, v: 0.7, d: 0.05 }, mediana: { f: 200, r: 1700, v: 0.7, d: 0.05 },
+  goblin: { f: 330, r: 2600, v: 0.8, d: 0.035 }, orco: { f: 85, r: 700, v: 1.5, d: 0.09 }, troll: { f: 60, r: 500, v: 2, d: 0.12 },
+  enano: { f: 120, r: 900, v: 1.3, d: 0.07, hierro: true }, esqueleto: { f: 900, r: 3200, v: 0.9, d: 0.03, hueso: true }, zombi: { f: 110, r: 420, v: 0.9, d: 0.16, arrastra: true },
+};
+function pisa(c) {
+  if (c.fantasma || typeof ctxSon === "undefined" || !ctxSon || ctxSon.state !== "running") return;
+  const P = PASOS_DE[String(c.nombre).split("_")[0]] || PASOS_DE.humano, a = sonido(), ahora = performance.now();
+  if (!a || ahora - ultimoPaso < 55) return;
+  ultimoPaso = ahora;
+  const t = a.currentTime, vol = 0.07 * P.v * (0.8 + Math.random() * 0.4), hz = P.f * (0.9 + Math.random() * 0.2);
+  if (!ruidoPasos || ruidoPasos.sampleRate !== a.sampleRate) { ruidoPasos = a.createBuffer(1, a.sampleRate >> 2, a.sampleRate); const d = ruidoPasos.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const g = a.createGain(), n = a.createBufferSource(), f = a.createBiquadFilter();       // el roce de la suela
+  g.gain.setValueAtTime(vol * (P.arrastra ? 0.9 : 1.6), t); g.gain.exponentialRampToValueAtTime(0.0001, t + P.d * (P.arrastra ? 1.4 : 0.6));
+  f.type = P.arrastra ? "lowpass" : "bandpass"; f.frequency.value = P.r; f.Q.value = P.hueso ? 4 : 0.9;
+  n.buffer = ruidoPasos; n.connect(f); f.connect(g); g.connect(a.destination); n.start(t, Math.random() * 0.1); n.stop(t + P.d * 1.6);
+  const o = a.createOscillator(), go = a.createGain();                                      // el golpe contra el suelo
+  o.type = P.hueso ? "square" : "sine"; o.frequency.setValueAtTime(hz * 1.6, t); o.frequency.exponentialRampToValueAtTime(hz, t + P.d * 0.8);
+  go.gain.setValueAtTime(P.arrastra ? vol * 0.3 : vol, t); go.gain.exponentialRampToValueAtTime(0.0001, t + P.d);
+  o.connect(go); go.connect(a.destination); o.start(t); o.stop(t + P.d + 0.02);
+  if (P.hierro) { const h = a.createOscillator(), gh = a.createGain(); h.type = "triangle"; h.frequency.value = 2400 * (0.9 + Math.random() * 0.2); gh.gain.setValueAtTime(vol * 0.18, t); gh.gain.exponentialRampToValueAtTime(0.0001, t + 0.09); h.connect(gh); gh.connect(a.destination); h.start(t); h.stop(t + 0.1); }
+}
 function tintinea() {                      // chapas de armadura: tres parciales agudos que no casan entre sí y se apagan enseguida
   const c = sonido(), ahora = performance.now();
   if (!c || ahora - ultimoClin < 95) return;
@@ -1808,6 +1835,7 @@ function vida(c, t, dt, i) {
     if (falta > 0.5) {
       const paso = Math.min(falta, c.vel * dt / 1000);
       c.x += dx / falta * paso; c.y += dy / falta * paso; c.dist += paso; c.anda = true;
+      { const k = Math.floor(c.dist / PASO); if (k !== c.pasoK) { c.pasoK = k; if (c.espera <= t && !document.hidden) pisa(c); } }   // un pisotón por paso
       c.espejo = !c.recula && dx < -0.2;                   // las hojas miran a la derecha: al volverse, en espejo (quien recula no se vuelve)
       if (c.gesto !== "tiembla" || t > c.hasta) c.gesto = null;   // el susto no dura más por ir andando
       return;
