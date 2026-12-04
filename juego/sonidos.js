@@ -66,6 +66,13 @@ window.SFX = (() => {
     for (const f of [190, 245, 160, 215]) { const o = tono(c, t + Math.random() * 0.1, 0.8, "triangle", f * 1.25, f * 0.8, 0.022, 0.25, 650); o.detune.value = Math.random() * 30 - 15; }
     soplo(c, t, 0.8, "bandpass", 500, 320, 1.2, 0.02, 0.25);
   };
+  const gasps = Array.from({ length: 10 }, (_, i) => { const a = new Audio("assets/audio/gasp_" + String(i + 1).padStart(2, "0") + ".m4a"); a.preload = "auto"; a.volume = 0.75; return a; });
+  let ultimoGasp = -1;
+  const gasp = () => {                                               // la cola se queda boquiabierta al matar (usuario, 04-12-2026): uno de los diez, al azar
+    let i; do i = Math.floor(Math.random() * gasps.length); while (i === ultimoGasp && gasps.length > 1);
+    ultimoGasp = i;
+    try { gasps[i].currentTime = 0; gasps[i].play().catch(() => {}); } catch (e) { /* sin sonido */ }
+  };
   const ronquido = () => {
     const c = sonido(); if (!c) return;
     const t = c.currentTime + 0.05;
@@ -100,5 +107,5 @@ window.SFX = (() => {
     ronquido();
   }, 4200);
 
-  return { rayoFinal, mazmorra, suspiro, ooh, ronquido, denegar: suspiro, matar: ooh };
+  return { rayoFinal, mazmorra, suspiro, ooh, ronquido, denegar: suspiro, matar: gasp };
 })();
