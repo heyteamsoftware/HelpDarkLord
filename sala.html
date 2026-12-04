@@ -1774,7 +1774,7 @@ const SILENCIO_DURA = 3500, MURMULLO_VUELVE = 12000;   // ms de silencio total, 
 const murmullo = new Audio("assets/audio/murmullo.mp3"); murmullo.loop = true; murmullo.volume = 0; murmullo.preload = "auto";
 // El fuego de las antorchas arde siempre. Con el bullicio apenas se nota; cuando el Señor Oscuro manda callar es lo
 // único que queda sonando, hasta que la gente vuelve a las andadas.
-const VOLUMEN_FUEGO = 0.6;                 // en pleno silencio; bajo el murmullo, la mitad
+const VOLUMEN_FUEGO = 0.4;                 // en pleno silencio; bajo el murmullo, la mitad
 const fuego = new Audio("assets/audio/fuego.mp3"); fuego.loop = true; fuego.volume = VOLUMEN_FUEGO; fuego.preload = "auto";
 let rumor = 0, calladoHasta = 0;           // rumor: 0 callados, 1 a pleno volumen
 function murmura(t, dt) {
