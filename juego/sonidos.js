@@ -53,11 +53,8 @@ window.SFX = (() => {
     }
   };
   const cerrojo = (c, t) => { for (const d of [0, 0.13]) { tono(c, t + d, 0.05, "square", 1900, 850, 0.04, 0.002, 4200); soplo(c, t + d, 0.03, "highpass", 2500, 2500, 1, 0.05, 0.001); } };
-  const mazmorra = () => {
-    const c = sonido(); if (!c) return;
-    const t = c.currentTime + 0.05;
-    cadena(c, t); portazo(c, t + 0.65); cerrojo(c, t + 1.0);
-  };
+  const puerta = new Audio("assets/audio/puerta_mazmorra.m4a"); puerta.preload = "auto"; puerta.volume = 0.9;   // la puerta de la cárcel al cerrarse (usuario, 04-12-2026)
+  const mazmorra = () => { try { puerta.currentTime = 0; puerta.play().catch(() => {}); } catch (e) { /* sin sonido */ } };
   const suspiro = () => {                                            // «haaaah» de la cola
     const c = sonido(); if (!c) return;
     const t = c.currentTime + 0.05;
