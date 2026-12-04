@@ -31,6 +31,8 @@ PIXELES = {
     "goblin_politico": [[23, 13, 3, 1, "#1a240c"]],
     "goblin_musico":   [[22, 14, 2, 1, "#22300f"]],
     "goblin_tesorero": [[28, 11, 2, 1, "#22300f"]],
+    "abogado":         [[19, 14, 2, 1, "#22300f"]],
+    "limpiador":       [[19, 15, 3, 1, "#0c0a10"]],
 }
 MARGEN = 4           # píxeles de cara alrededor de la boca que se comparan entre fotogramas
 CORRE = 3            # lo más que puede haberse corrido la cara de un fotograma a otro

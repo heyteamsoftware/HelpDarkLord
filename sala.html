@@ -143,6 +143,9 @@
   #libroHoja .pueblo b { margin-left: auto; line-height: 0; }
   #libroHoja .pueblo .flecha { width: 1.1em; height: 1.1em; vertical-align: middle; }
   #libroHoja .pueblo b { margin-left: calc(var(--u) * 2); }
+  #libroHoja .cara { display: inline-block; width: 2.1em; height: 2.1em; background-size: 500% 1000%; image-rendering: pixelated; vertical-align: middle; }
+  #libroHoja .moneda { width: 1em; height: 1em; vertical-align: -.12em; }
+  #libroHoja .pueblo b { font-size: 1.15em; line-height: 1; }
   #libroHoja .pueblo .paga { margin-left: auto; font-style: normal; font-weight: 700; color: #6e5a32; }
   #libroHoja .mov { display: flex; justify-content: space-between; column-gap: calc(var(--u) * 2); margin: 0; padding: calc(var(--u) * .7) 0; border-bottom: calc(var(--u) * .3) dotted #b79c63; }
   #libroHoja .mov b { white-space: nowrap; }
@@ -1286,6 +1289,13 @@ function porDecir(donde, txt) {            // deja en `donde` el texto entero si
   return { vis, resto, txt };
 }
 const destapa = (tr, n) => { tr.vis.data = tr.txt.slice(0, n); tr.resto.textContent = tr.txt.slice(n); };
+const CARAS_PUEBLO = ["😡", "😠", "😒", "😐", "🙂", "😊", "😍"];   // de «os odian» a «os adoran»
+// Las caras de cada pueblo, expresivas (hoja de Gemini: 10 pueblos en filas, en este orden, × 5 caras: os odian,
+// manía/recelo, ni fu ni fa, aprecian/quieren, adoran). Mientras no esté la hoja (assets/iso/caras_pueblos.png), emojis.
+const FILA_CARA = ["humano", "orco", "goblin", "enano", "elfo", "mediano", "troll", "esqueleto", "zombi", "fantasma"], COL_CARA = [0, 1, 1, 2, 3, 3, 4];
+const hojaCaras = new Image(); let carasOk = false; hojaCaras.onload = () => { carasOk = hojaCaras.naturalWidth > 0; }; hojaCaras.src = "assets/iso/caras_pueblos.png?v=" + VERSION;
+const MONEDA = '<svg class="moneda" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#e0b030" stroke="#6e4e10"/><rect x="4.4" y="2.5" width="1.2" height="5" fill="#a87a18"/></svg>';
+const asombran = new Set(); let asombroHasta = 0;   // al matar, todos con la boca en «:O» un momento (la Reina no)
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
 // SONIDOS HECHOS A MANO (WebAudio, sin archivos). Dos cosas:
 //  · El soniquete de quien habla: mientras salen sus letras (bocadillo o petición del pergamino) suena un pitido
@@ -1432,11 +1442,11 @@ function callaCorte() {                    // habla el Señor Oscuro: quien estu
 // hoja, tabla `cabeza` de la ficha: [1 píxel abajo, 2 píxeles abajo]) al compás de CABECEO.
 const MS_CABEZA = 130, CABECEO = [0, 1, 2, 2, 1, 0, 0, 1, 1, 0];   // despacio: más deprisa parecía un temblor
 function conVoz() { return !!sonando && !sonando.paused && !sonando.ended; }
-function boca(hoja, meta, f, x, y, espejo, sube = 0) {
+function boca(hoja, meta, f, x, y, espejo, sube = 0, asombro = false) {
   const B = BOC[hoja], d = B && B.f[f];    // solo en los fotogramas en que la cara está donde en el de reposo
   if (!d) return;
   const X = px(x), Y = px(y) - sube, base = meta.py ?? meta.h - 1;
-  for (const [bx, by, w, h, color] of B.pix) { g.fillStyle = color; g.fillRect(espejo ? X + meta.px - bx - d[0] - w : X - meta.px + bx + d[0], Y - base + by + d[1], w, h); }
+  for (const [bx, by, w, h, color] of B.pix) { g.fillStyle = color; g.fillRect(espejo ? X + meta.px - bx - d[0] - w : X - meta.px + bx + d[0], Y - base + by + d[1], w, asombro ? h + 1 : h); }   // asombro: la boca en «O», una fila más alta
 }
 
 // assets/iso/delante.png = los trozos de la sala que van POR DELANTE de quien se sienta (el reposabrazos y la pata
@@ -1463,7 +1473,7 @@ function pintaActor(a) {
     : a.mira ? (a.miraDer ? a.mira < 0 : a.mira > 0) : a.espejo;   // miraDer: la hoja está dibujada mirando a la derecha
   if (a.sombra !== false) sombra(a.x + (a.sombraX || 0), a.y, a.sombra || 9);   // todos los que pisan el suelo; los sentados, no (sombra: false)
   sprite(a.hoja, a.meta, f, a.x, a.y, espejo, a.andando && !a.anda ? Math.floor(a.dist / 3) % 2 : 0);   // sin fotogramas de andar: a saltitos
-  if (hablan.has(a) && !a.andando) boca(a.hoja, a.meta, f, a.x, a.y, espejo);
+  if (hablan.has(a) && !a.andando) boca(a.hoja, a.meta, f, a.x, a.y, espejo, 0, asombran.has(a));
   if (a.delante && !a.andando && img.delante) for (const [x, y, w, h] of a.delante) g.drawImage(img.delante, x, y, w, h, x, y, w, h);
 }
 
@@ -1677,7 +1687,7 @@ function pintaSubdito(c, t) {
   if (c.desarma) { pintaDesarmado(c, E, f, t); return; }   // el esqueleto, en piezas (ver RAREZAS)
   if (c.fantasma || c.tiznado || c.manco) pintaRetocado(c, E, f, c.x + tiembla, c.y, c.espejo, sube, t);
   else sprite(c.nombre, E, f, c.x + tiembla, c.y, c.espejo, sube);
-  if (hablan.has(c) && !c.anda && !c.fantasma) boca(c.nombre, E, f, c.x + tiembla, c.y, c.espejo, sube);
+  if (hablan.has(c) && !c.anda && !c.fantasma) boca(c.nombre, E, f, c.x + tiembla, c.y, c.espejo, sube, asombran.has(c));
   pintaObjeto(c, E, f, c.x + tiembla, c.y, sube);
 }
 function vida(c, t, dt, i) {
@@ -1752,6 +1762,7 @@ function colaReacciona(d, t, quien) {             // los que esperan también op
   if (fila.length && !(quien && quien.callaCola) && Math.random() < 0.45) setTimeout(() => { const c = azar(fila); if (c) dice(c, fraseCola(c.nombre, d), performance.now()); }, d === "matar" ? 1300 : 500);
 }
 function sustoCola(t) {
+  asombroHasta = performance.now() + 1700;
   fila.forEach((c, i) => {                  // el susto: todos pegan un brinco y luego se quedan temblando (usuario, 04-12-2026)
     if (Math.random() < 0.15) return;
     c.gesto = "salto"; c.hasta = t + 340 + i * 40; c.proximo = Math.max(c.proximo, 2200);
@@ -4097,21 +4108,22 @@ function pintaLibro() {
     linea("Los pueblos", "titulo");
     if (CON_REINO && partida.reino) {
       const R = partida.reino, Q = REINO.quieren, paga = MOTOR.aportes(R);
-      linea("Cuanto más contentos, más impuestos pagan. Pero lo que se le concede a uno enfada a su rival: contentos del todo, nunca todos.", "gris");
       for (const p of Object.keys(REINO.pueblos).sort((a, b) => R.pueblos[b] - R.pueblos[a])) {
         // el nombre y una flechita (usuario, 02-12-2026): hacia arriba, os quieren; de lado, ni fu ni fa; hacia
         // abajo, os odian. Gira según el nivel (de 180° el peor a 0° el mejor) y lleva su color; la frase, de rótulo.
         const nivel = Q.findIndex(([u]) => R.pueblos[p] < u), q = nivel < 0 ? Q.length - 1 : nivel, f = el("p", "pueblo");
         const flecha = el("b", "q" + q), dice = segun(R.pueblos[p], Q);
-        flecha.innerHTML = `<svg class="flecha" viewBox="0 0 10 10" style="transform: rotate(${Math.round(180 * (1 - q / (Q.length - 1)))}deg)"><polygon points="5,0 10,5 7,5 7,10 3,10 3,5 0,5" fill="currentColor"/></svg>`;
+        const fila = FILA_CARA.indexOf(p);
+        if (carasOk && fila >= 0) { const cara = el("i", "cara"); cara.style.backgroundImage = `url(${hojaCaras.src})`; cara.style.backgroundPosition = `${COL_CARA[q] * 25}% ${fila * 100 / 9}%`; flecha.append(cara); }   // la cara de su raza, expresiva
+        else flecha.textContent = CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)];   // mientras, un emoji
         flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
-        const dinero = el("em", "paga", p in paga ? `+${paga[p]}` : "—");
-        dinero.title = p in paga ? "monedas que paga cada noche" : "los muertos no pagan impuestos: lo han recurrido";
+        const dinero = el("em", "paga", p in paga ? `+${paga[p]} ` : "—");
+        if (p in paga) dinero.insertAdjacentHTML("beforeend", MONEDA);
         f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
         h.push(f);
       }
       const suma = Object.values(paga).reduce((s, v) => s + v, 0);
-      linea(`Impuestos de cada noche: +${suma} monedas`, "aviso");
+      { const t = el("p", "aviso", `+${suma} `); t.insertAdjacentHTML("beforeend", MONEDA); h.push(t); }
       if (MOTOR.despierto("rival", partida.dia) && !partida.votado) linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais.", "aviso");
     } else linea("Aún no he hecho la ronda por los pueblos.", "gris");
   } else if (pestana === "arca") {         // el tesorero: una sola frase con cómo está el arca
@@ -4425,7 +4437,8 @@ function bucle(t) {
   pintaRotulos();
   arde(t); pintaAntorchas(); pintaBichos(t, dt);
   // quién está hablando ahora mismo (para moverle la boca) y cuánto lleva dicho cada uno
-  hablan.clear(); lee(t);
+  hablan.clear(); asombran.clear(); lee(t);
+  if (t < asombroHasta) { for (const a of corte) if (a.id !== "reina" && !a.oculto && !a.andaNoche) { hablan.add(a); asombran.add(a); } for (const c of fila) { hablan.add(c); asombran.add(c); } }
   if (lectura && lectura.quien && bocaAbierta(lectura.h, t)) hablan.add(lectura.quien);
   for (const b of bocadillos) {
     const suena = b.voz && !b.voz.paused, ms = suena ? b.voz.currentTime * 1000 : 0;       // con su voz sonando, manda el audio
