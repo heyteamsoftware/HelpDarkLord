@@ -1323,23 +1323,33 @@ const pulso = (c, ancho) => {
 };
 const ESCALA_RPG = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2];        // pentatónica: cada letra una nota, como el texto de un RPG de 16 bits
 const ANCHO_DE = { square: 0.5, sawtooth: 0.25, triangle: 0.125, sine: 0.375 };   // el timbre de cada tipo: ancho del pulso
-function pio(tipo, tono = 1, mas = 1) {      // el «blip» de un RPG de SNES: pulso seco, una nota de la escala, subidita al final
+// Cada quien su soniquete de RPG de SNES (usuario, 04-12-2026): 1 blip pentatónico (goblins sin voz y el resto de la corte),
+// 2 «bip» fijo tipo Undertale (súbditos), 6 «du» que baja (la Reina), 8 tic de dos tonos (el limpiador), 9 «bum» redondo (el verdugo).
+const ESTILO_DE = { reina: 6, verdugo: 9, limpiador: 8 };
+let tictac = false;
+function pio(tipo, tono = 1, mas = 1, estilo = 1, hembra = false) {
   const c = sonido(), ahora = performance.now();
   if (!c || ahora - ultimoPio < MS_ENTRE_PIOS) return;
   ultimoPio = ahora;
   const [onda, hz, , vol] = HABLAS[tipo] || HABLAS._;
-  let f = hz * tono; while (f < 190) f *= 2;
-  f *= ESCALA_RPG[Math.floor(Math.random() * ESCALA_RPG.length)] * 0.75;
-  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime, dura = 0.065;
-  o.setPeriodicWave(pulso(c, ANCHO_DE[onda] || 0.5));
-  o.frequency.setValueAtTime(f, t); o.frequency.setValueAtTime(f * 1.06, t + dura * 0.55);   // un escalón, no una curva: suena a chip
-  const amp = 0.036 * mas * (0.8 + Math.min(0.5, vol * 4));
-  g.gain.setValueAtTime(amp, t); g.gain.setValueAtTime(amp * 0.6, t + dura * 0.55); g.gain.linearRampToValueAtTime(0.0001, t + dura);
+  const k = mas > 1 ? 1 : 0.6, rel = Math.min(1.5, Math.max(0.7, Math.pow(hz * tono / 250, 0.3)));   // los de la corte, algo más bajitos; cada raza, su tono
+  let f, f2 = 0, w = 0.25, dura = 0.065, amp = 0.12 * k, suave = false, onda_ = null;
+  if (estilo === 2) { w = ANCHO_DE[onda] || 0.5; f = 440 * Math.min(1.8, Math.max(0.55, Math.pow(hz * tono / 250, 0.55))) * (hembra ? 1.35 : 1) * (1 + Math.random() * 0.03); dura = hembra ? 0.04 : 0.05; amp = 0.1 * k; }   // por raza (tono y timbre) y sexo (ellas, más agudas)
+  else if (estilo === 6) { w = 0.5; f = 380 * ESCALA_RPG[Math.floor(Math.random() * 6)]; f2 = f * 0.84; dura = 0.07; amp = 0.1 * k; }
+  else if (estilo === 8) { tictac = !tictac; w = 0.5; f = tictac ? 520 : 390; dura = 0.04; amp = 0.09 * k; }
+  else if (estilo === 9) { onda_ = "sine"; f = 180 * [1, 9 / 8, 5 / 4, 3 / 2][Math.floor(Math.random() * 4)]; dura = 0.09; amp = 0.5 * k; suave = true; }
+  else { f = hz * tono; while (f < 190) f *= 2; f *= ESCALA_RPG[Math.floor(Math.random() * ESCALA_RPG.length)] * 0.75; f2 = f * 1.06; amp = 0.036 * mas * (0.8 + Math.min(0.5, vol * 4)) * (mas > 1 ? 1 : 1); }
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+  if (onda_) o.type = onda_; else o.setPeriodicWave(pulso(c, w));
+  o.frequency.setValueAtTime(f, t); if (f2) o.frequency.setValueAtTime(f2, t + dura * 0.55);   // un escalón, no una curva: suena a chip
+  if (suave) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(amp, t + dura * 0.2); }
+  else g.gain.setValueAtTime(amp, t);
+  g.gain.linearRampToValueAtTime(0.0001, t + dura);
   o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dura + 0.01);
 }
 function pia(quien, h, cada, lleva) {      // pita si desde el último pitido han salido `cada` letras más; devuelve por dónde va
   if (h.n >= h.txt.length || h.n < lleva + cada || !LETRA.test(h.txt[h.n - 1])) return lleva;
-  pio(tipoDeHabla(quien), TONO_DE[quien.id] || 1, quien.meta ? 1 : VOLUMEN_SUBDITOS);
+  pio(tipoDeHabla(quien), TONO_DE[quien.id] || 1, quien.meta ? 1 : VOLUMEN_SUBDITOS, quien.meta ? (ESTILO_DE[quien.id] || 1) : 2, !quien.meta && !!quien.pide && quien.pide.sexo === "f");
   return h.n;
 }
 function tintinea() {                      // chapas de armadura: tres parciales agudos que no casan entre sí y se apagan enseguida
