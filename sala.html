@@ -4119,6 +4119,17 @@ function cierraLibro() {                   // se enrolla y, si era el acta del d
   if (libro.classList.contains("fuera")) return;
   enrolla(libro, () => { if (acta) siguienteDia(); else pausado = false; });
 }
+// Que la hoja del libro quepa entera en pantalla (usuario, 04-12-2026): si se desborda, se encoge la letra (y las caras, que
+// van en em) hasta que quepa. Se mide con el rollo ya desenrollado (si no, el alto es el de la animación) y al girar/redimensionar.
+function ajustaHoja() {
+  const mide = () => {
+    libroHoja.style.fontSize = "";
+    for (let k = 1; k > 0.5 && libroHoja.scrollHeight > libroHoja.clientHeight + 1; ) { k -= 0.04; libroHoja.style.fontSize = (pestana === "mazmorra" ? 1 : 1.1) * k + "em"; }
+  };
+  const anims = libroRollo.getAnimations();
+  if (anims.length) Promise.all(anims.map(a => a.finished)).then(mide).catch(() => {}); else mide();
+}
+addEventListener("resize", () => { if (!libro.hidden) ajustaHoja(); });
 function pintaLibro() {
   const hojas = PESTANAS.filter(([id]) => LIBROS[cuaderno].includes(id));
   libroPestanas.hidden = hojas.length < 2;                 // con una sola hoja no hacen falta pestañas
@@ -4196,6 +4207,7 @@ function pintaLibro() {
     linea(F ? (total ? F.con : F.sin).replace("{monedas}", monedas) : total ? `Hoy han salido ${monedas}.` : "Hoy no ha salido ni una moneda.", "frase");
   }
   libroHoja.replaceChildren(...h); libroHoja.scrollTop = 0;
+  ajustaHoja();
 }
 libroCierra.onclick = cierraLibro;
 zonaEscriba.onclick = () => abreLibro("hoy");
