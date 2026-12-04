@@ -502,7 +502,7 @@
 </div>
 
 <script>/* registro de todos los audios que suenan: la pausa y el segundo plano los callan todos (usuario, 04-12-2026) */
-window.AUDIOS_SONANDO = new Set(); { const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.AUDIOS_SONANDO.add(this); return pl.apply(this, arguments); }; }</script>
+window.AUDIOS_SONANDO = new Set(); { const pl = HTMLMediaElement.prototype.play; window.AUDIOS_PENDIENTES = new Set(); HTMLMediaElement.prototype.play = function () { window.AUDIOS_SONANDO.add(this); if (window.SILENCIO_FONDO) { window.AUDIOS_PENDIENTES.add(this); return Promise.resolve(); } return pl.apply(this, arguments); }; }</script>
 <script src="assets/iso/enteros.js?v=__VERSION__"></script>
 <script src="assets/iso/sprites.js?v=__VERSION__"></script>
 <script src="assets/iso/bocas.js?v=__VERSION__"></script>
@@ -1968,7 +1968,7 @@ addEventListener("pointerdown", arrancaBso); addEventListener("keydown", arranca
 let enPausa = false, vocesParadas = [];
 function pausaJuego() {
   if (enPausa) return;
-  enPausa = true;
+  enPausa = true; window.SILENCIO_FONDO = true;      // y mientras dure, nada nuevo empieza a sonar (temporizadores, siguiente pista...)
   bso.pause(); murmullo.pause(); fuego.pause();
   vocesParadas = [...new Set([...Object.values(vocesCorte), ...Object.values(clipsSenor), laser, gallo, bostezo, ruidoCadenas, ...(introVoz ? [introVoz] : []), ...window.AUDIOS_SONANDO])].filter(a => !a.paused && !a.ended);   // todos los que suenan: voces, lluvia, trueno, campanas, gasps...
   for (const a of vocesParadas) a.pause();
@@ -1976,7 +1976,9 @@ function pausaJuego() {
 }
 function sigueJuego() {
   if (!enPausa) return;
-  enPausa = false;
+  enPausa = false; window.SILENCIO_FONDO = false;
+  for (const a of window.AUDIOS_PENDIENTES) if (a.paused && !a.ended) a.play().catch(() => {});
+  window.AUDIOS_PENDIENTES.clear();
   if (ctxSon && ctxSon.state === "suspended") ctxSon.resume().catch(() => {});
   for (const a of vocesParadas) a.play().catch(() => {});
   vocesParadas = [];
