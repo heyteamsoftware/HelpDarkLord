@@ -144,7 +144,7 @@
   #libroHoja .pueblo .flecha { width: 1.1em; height: 1.1em; vertical-align: middle; }
   #libroHoja .pueblo b { margin-left: calc(var(--u) * 2); }
   #libroHoja .cara { display: inline-block; width: 2.1em; height: 2.1em; background-size: 500% 1000%; image-rendering: pixelated; vertical-align: middle; }
-  #libroHoja .moneda { width: 1em; height: 1em; vertical-align: -.12em; }
+  #libroHoja .moneda { width: 1.1em; height: 1.1em; vertical-align: -.2em; image-rendering: pixelated; }
   #libroHoja .pueblo b { font-size: 1.15em; line-height: 1; }
   #libroHoja .pueblo .paga { margin-left: auto; font-style: normal; font-weight: 700; color: #6e5a32; }
   #libroHoja .mov { display: flex; justify-content: space-between; column-gap: calc(var(--u) * 2); margin: 0; padding: calc(var(--u) * .7) 0; border-bottom: calc(var(--u) * .3) dotted #b79c63; }
@@ -1294,7 +1294,7 @@ const CARAS_PUEBLO = ["😡", "😠", "😒", "😐", "🙂", "😊", "😍"];  
 // manía/recelo, ni fu ni fa, aprecian/quieren, adoran). Mientras no esté la hoja (assets/iso/caras_pueblos.png), emojis.
 const FILA_CARA = ["humano", "orco", "goblin", "enano", "elfo", "mediano", "troll", "esqueleto", "zombi", "fantasma"], COL_CARA = [0, 1, 1, 2, 3, 3, 4];
 const hojaCaras = new Image(); let carasOk = false; hojaCaras.onload = () => { carasOk = hojaCaras.naturalWidth > 0; }; hojaCaras.src = "assets/iso/caras_pueblos.png?v=" + VERSION;
-const MONEDA = '<svg class="moneda" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#e0b030" stroke="#6e4e10"/><rect x="4.4" y="2.5" width="1.2" height="5" fill="#a87a18"/></svg>';
+const MONEDA = '<img class="moneda" src="assets/iso/moneda.png?v=' + VERSION + '" alt="monedas">';   // la moneda hecha en Gemini
 const asombran = new Set(); let asombroHasta = 0;   // al matar, todos con la boca en «:O» un momento (la Reina no)
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
 // SONIDOS HECHOS A MANO (WebAudio, sin archivos). Dos cosas:
