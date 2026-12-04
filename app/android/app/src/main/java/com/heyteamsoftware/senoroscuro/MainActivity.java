@@ -37,11 +37,16 @@ public class MainActivity extends BridgeActivity {
     public void onPause() {
         super.onPause();
         avisa("hk-pausa");
+        if (getBridge() != null && getBridge().getWebView() != null) {      // y el navegador de dentro se para del todo (temporizadores y audio), por si el aviso llega tarde
+            android.webkit.WebView w = getBridge().getWebView();
+            w.postDelayed(() -> { w.onPause(); w.pauseTimers(); }, 400);
+        }
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        if (getBridge() != null && getBridge().getWebView() != null) { getBridge().getWebView().resumeTimers(); getBridge().getWebView().onResume(); }
         avisa("hk-sigue");
         if (actualizador != null) actualizador.busca();   // ¿hay versión nueva en el servidor? (en segundo plano)
     }
