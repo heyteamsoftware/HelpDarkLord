@@ -2296,6 +2296,9 @@ function pintaEfectos(t) {
         linea(px(ox), px(oy), fx, fy, "#8a3040", 1);
       }
       if (t - e.ini > 500) { g.fillStyle = "rgba(120,110,120,.45)"; for (const [ox, oy] of OJOS) disco(g, px(ox) + entre(-1, 1), px(oy) - (t - e.ini - 500) / 90, 2); }
+    } else if (e.tipo === "brazo" && e.lleva) {   // lo lleva el limpiador en las manos
+      const L = e.lleva, w = e.cv.width, h = e.cv.height;
+      g.save(); g.translate(px(L.x) + 5, px(L.y) - 15); g.rotate(e.lado * Math.PI / 2); g.drawImage(e.cv, -w / 2, -h / 2); g.restore();
     } else if (e.tipo === "brazo") {      // el brazo del zombi: cae girando y se queda en el suelo, hasta que se desvanece
       const s = Math.min(1, (t - e.ini) / 450), queda = (e.fin - t) / (e.fin - e.ini), w = e.cv.width, h = e.cv.height, va = barrido(e, t);
       g.globalAlpha = e.barrida ? va.a : Math.min(1, queda * 4);
@@ -2401,9 +2404,20 @@ function desmiembra(c, t) {                // ZOMBI: se le cae un brazo (un troz
     c.manco = { caja };
     const base = E.py ?? E.h - 1, X = px(c.x) + (c.espejo ? E.px - caja[0] - caja[2] : caja[0] - E.px), Y = px(c.y) - base + caja[1];
     const e = { tipo: "brazo", cv: pieza, x: X, y: Y, suelo: px(c.y) - 2, lado: c.espejo ? -1 : 1, ini: ahora, fin: ahora + 12000, cx: c.x, cy: c.y };
-    efectos.push(e); aBarrer(e);
+    efectos.push(e);
+    // El limpiador no barre el brazo: espera a que el zombi se haya ido, entonces entra, lo coge y se lo lleva; hasta que
+    // no sale con él, la cola no avanza (usuario, 05-12-2026). Sin limpiador, el brazo se desvanece solo.
+    const recoge = !!(R_ && actor("limpiador") && !dormido);
+    if (recoge) e.fin = ahora + 120000;
     grita_(c, R_ && azar(R_.rayos.zombi), 900);
-    setTimeout(() => seVa(c, 0.45), 900 + 3600);
+    setTimeout(() => {
+      if (!recoge) return seVa(c, 0.45);
+      Object.assign(c, { estado: "sale", espera: 0, ruta: RUTA.salida.map(p => [...p]), vel: VEL * 0.45, brinca: false });   // se va, pero la cola aún no avanza
+      const mira = setInterval(() => {
+        if (fuera.includes(c) || fila.includes(c)) return;
+        clearInterval(mira); aBarrer(e) || avanza(500);
+      }, 300);
+    }, 900 + 3600);
     comentaCola(R_ && R_.rayos.zombiCola, 6000);
   }, 380);
 }
@@ -2793,7 +2807,21 @@ function barreSiguiente() {
   const [x, y] = e.tipo === "brazo" ? [e.cx, e.cy] : [e.x, e.y];
   L.ruta = [...sacaLimpiador(L), [x - 9, y + 1, () => barreAqui(L, e)]];
 }
+function recogeAqui(L, e) {                // el brazo del zombi: se agacha, lo coge y se lo lleva por la puerta (no barre)
+  const L_ = R_.limpiador;
+  L.mira = 0; L.cola = [[8, 320], [10, 900]]; L.hasta = 0; L.ocupado = true;
+  dicho(L, azar(L_.brazo), 600, { antes: true, aguanta: 4000 });
+  setTimeout(() => {
+    e.lleva = L; porBarrer.shift();
+    L.ruta = [[98, 147], [...PUERTA_DER[0]], [...PUERTA_DER[1], () => {
+      e.fin = performance.now(); L.oculto = true; L.ausente = true; L.trabaja = false;
+      avanza(200);                          // ya se lo ha llevado: pasa el siguiente
+      if (porBarrer.length) barreSiguiente();
+    }]];
+  }, 1400);
+}
 function barreAqui(L, e) {
+  if (e.tipo === "brazo") return recogeAqui(L, e);
   const L_ = R_.limpiador, barre = [[8, 280], [9, 280], [8, 280], [9, 280], [10, 420], [8, 280], [9, 280]];
   L.mira = 0; L.cola = barre.map(q => [...q]); L.hasta = 0; L.ocupado = true;
   setTimeout(() => { e.barrida = performance.now(); e.fin = e.barrida + 700; }, 950);
