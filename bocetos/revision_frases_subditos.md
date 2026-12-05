@@ -106,3 +106,35 @@ En la propuesta solo cambia el campo `texto`. Saludo, raza, clase, asunto, mecan
 - **Cadenas**: el patrón A se repite en casi todas las cadenas mensuales `mNN-…` a partir de la 2.ª entrega. Merece la pena repasarlas todas con la regla «quién soy y qué pasó, en 6-10 palabras». Algunas que no he reescrito: d197-01 y d204-05 (domadora y Escaldo), d270-03 (el gato conde), d263-04 (el gato heredero), d352-02 (Pedrusco), d228-01 (la vaca de Benancio: esta se entiende, porque la vaca ya es famosa).
 - **Nombres sueltos de una sola vez** que el jugador no conoce: Fistandulo (d343-20), Albaclara (d359-10), Tolondro (d288-05), «el Sótano, el del Consulado» (d290-08), doña Agapita (d071-10), Hermógenes (d072-03). Si no son de una cadena, basta con añadir el oficio delante («el mago Fistandulo», «la aldea de Albaclara»).
 - **Edictos implícitos**: revisar las `tanda:"edicto"` cuyo texto no repite la palabra clave del edicto. Se puede detectar automáticamente: que el texto no comparta ningún sustantivo con el edicto de su día.
+
+## 4. Segunda pasada
+
+Hecha el 05-12-2026 sobre `contenido/peticiones.js`. Solo cambia el campo `texto`: **727 peticiones**. El resto de campos no se ha tocado. `python -P contenido/comprobar.py` da TODO CORRECTO. Además, cada cambio se ha comprobado para que el edicto de su día le siga tocando igual: se conservan el ¿, el verbo de pedir, el número de frases y el largo cuando el edicto los mira.
+
+- **Cadenas: 186.** Las entregas 2.ª y siguientes que daban algo por sabido ahora dicen al principio quién habla y qué pasó antes, en pocas palabras. Las que ya se entendían solas se han dejado como estaban. Escaldo sale siempre como «el dragón Escaldo».
+- **Nombres sueltos: 41.** Delante del nombre va qué es: el mago Fistandulo, el escriba Tachón, el troll Gorgo, el bardo Florián, Thorda la jefa sindical, Albaclara el reino de antes, el Sótano (el Consulado del Infierno), el granjero Tolondro…
+- **Edictos implícitos: 191.** Ahora nombran la regla del día en media frase. Entran también las del fondo común que hablaban de «el edicto de hoy» sin decir qué manda.
+- **Fórmulas gastadas: 309.**
+  - **«Saber si»:** 150 acaban ahora en una petición concreta, repartidas por todo el año. Esta fórmula remataba 550 peticiones y ahora remata 400.
+  - **«Hago constar» en elfos:** se ha quitado en 158. Antes la llevaban 291 elfos de 729 y ahora la llevan unos 105, más o menos 1 de cada 7, algo por debajo de la meta de 1 de cada 4. De las «Hago constar que pido/solicito» solo queda d267-05, que es la propuesta del apartado C.
+  - **Trolls:** solo había un día con dos trolls que empezaban igual (día 349, «Hoy a troll…»). Se ha cambiado d349-12.
+
+### Muestra (antes → después)
+
+| id | antes | después |
+|---|---|---|
+| d197-01 | Escaldo acepta que lo dome, con condiciones: el taburete lo sujeta él y la domada soy yo. Solicito un seguro. | Soy domadora y quiero domar al dragón Escaldo. Acepta, con condiciones: el taburete lo sujeta él y la domada soy yo. Solicito un seguro. |
+| d204-05 | Escaldo se ha aficionado a domar y ya ha domado a tres domadoras. Solicita licencia de domador. | El dragón Escaldo, que iba a ser domado, se ha aficionado a domar y ya lleva tres domadoras. Solicita licencia de domador. |
+| d270-03 | El gato conde ha nombrado heredero a un ratón. Solicito saber si eso es testamento o merienda. | El gato que heredó de la condesa, y ya es conde, ha nombrado heredero a un ratón. Solicito saber si eso es testamento o merienda. |
+| d263-04 | El gato heredero ha muerto y ha vuelto de fantasma. Solicito saber si se hereda a sí mismo o si les sirvo a los dos. | Sirvo al gato que heredó a la condesa. Ha muerto y ha vuelto de fantasma. Solicito saber si se hereda a sí mismo o si les sirvo a los dos. |
+| d270-02 | Llegué, firmaron la rendición y al volver se me cayó la mano con la firma. Solicito que valga a falta de mano. | Soy el zombi que llevaba la rendición del reino vecino. Firmaron, y al volver perdí la mano que traía la firma. Solicito que valga sin mano. |
+| d109-06 | Soy el marido de la viuda del huerto. Me han salido tomates. Pido que no me cosechen antes de tiempo. | Mi mujer me enterró en el huerto y he brotado. Me han salido tomates. Pido que no me cosechen antes de tiempo. |
+| d343-20 | Fui mago de corte antes que Fistandulo y mis profecías aún no han caducado. Solicito que se lean antes que las suyas. | Fui mago de corte antes que el mago Fistandulo y mis profecías aún no han caducado. Solicito que se lean antes que las suyas. |
+| d290-08 | Me han puesto a vigilar la puerta del Sótano, el del Consulado. De allí nunca sale nadie. Solicito saber qué vigilo exactamente. | Me han puesto a vigilar la puerta del Sótano, el Consulado del Infierno. De allí nunca sale nadie. Solicito saber qué vigilo exactamente. |
+| d359-10 | Escribo actas desde Albaclara. Me piden el acta del recuento antes del recuento, para ir adelantando. Solicito saber qué pongo. | Escribo actas desde Albaclara, el reino de antes. Me piden el acta del recuento antes del recuento, por adelantar. Solicito saber qué pongo. |
+| p319 | He pregonado el edicto de hoy en tres plazas y sigo sin entenderlo. Lo he gritado muy segura. Solicito que me digáis qué he anunciado. | He pregonado en tres plazas que ninguna sentencia repite la anterior, y no lo entiendo. Lo grité muy segura. Solicito saber qué anuncié. |
+| d136-05 | Me he puesto detrás de un elfo, por si lo fulmináis y luego no os toca fulminarme. Solicito que lo fulminéis, por favor, por mí. | Como nunca hay dos rayos seguidos, me he puesto detrás de un elfo. Solicito que lo fulminéis a él, por favor, por mí. |
+| d046-14 | Vengo en la catorce. He dejado la trece vacía para que no le toque a nadie. Solicito que me lo agradezcáis. | La trece es hoy del recaudador. Vengo en la catorce y la he dejado vacía para que no le toque a nadie. Solicito que me lo agradezcáis. |
+| d090-14 | Volví de la guerra con una pierna de madera. Esta primavera le han salido hojas. Solicito saber si la riego. | Volví de la guerra con una pierna de madera. Esta primavera le han salido hojas. Solicito una maceta del ejército. |
+| d112-13 | Los presos me halagan para que les dé más sopa. Dicen que tengo ojos bonitos. Pido saber si eso es soborno. | Los presos me halagan para que les dé más sopa. Dicen que tengo ojos bonitos. Pido que lo repitan delante de mi madre, antes de castigarlos. |
+| d096-08 | Compuse una oda a la primavera de nueve horas. Al terminar, era verano. Hago constar que pido que la primavera dure lo que la oda. | Compuse una oda a la primavera de nueve horas. Al terminar, era verano. Pido que la primavera dure lo que la oda. |
