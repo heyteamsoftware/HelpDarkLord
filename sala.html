@@ -2526,21 +2526,33 @@ function despuesGrupo(c, d, t, conVerdugo) {
 // no hacen cola). Cada mañana vuelven a pedir (peticionBoicot): conceder cuesta COSTE_HUELGA y acaba la huelga; denegar la alarga.
 let manif = [];
 function llenaDeHuelga() {
-  manif = [];
   const B = (partida.reino && partida.reino.boicot) || {}, razas = Object.keys(B).filter(r => B[r] > 0);
-  if (!razas.length) return;
-  const libres = PLAZAS;      // llenan la zona de la fila: todos los sitios del gentío
-  libres.forEach(([x, y], i) => {
+  if (!razas.length) { manif.forEach((m, i) => vanse(m, i)); return; }      // acabó la huelga: se van por donde entraron
+  if (manif.length) return;                                                 // ya están (pasaron la noche en la sala)
+  const t = performance.now();
+  PLAZAS.forEach(([x, y], i) => {
     const h = hojaDeRaza(razas[i % razas.length]);
     if (!h || !ENT[h]) return;
     const m = nuevo(h, 0, false, { saludo: "", texto: "…", quien: "Huelguista" });
-    Object.assign(m, { x, y, tx: x, ty: y, estado: "manif", raza: razas[i % razas.length], espejo: i % 2 === 0, cartel: i % 4 === 1 ? i + Math.floor(Math.random() * 8) : -1, sale: 0 });      // solo algunos traen cartel
+    Object.assign(m, { x: -24, y: y - (x + 24) * 0.3, tx: x, ty: y, ruta: [[x, y]], vel: VEL * 1.1, espera: t + 400 + i * 450, estado: "manif", raza: razas[i % razas.length], espejo: false, cartel: i % 4 === 1 ? i + Math.floor(Math.random() * 8) : -1 });      // entran por la izquierda, como todos; solo algunos traen cartel
     manif.push(m);
   });
 }
+function vanse(m, i = 0) {                 // se van por la izquierda, por donde entraron
+  m.saliendo = true; m.espera = performance.now() + i * 350; m.vel = VEL * 1.2; m.ruta = [[-24, m.y + (m.x + 24) * 0.3]];
+}
+function muevenManif(t, dt) {              // los huelguistas andan por su ruta (entrando o saliendo)
+  for (const m of [...manif]) {
+    if (m.estado !== "manif" || t < m.espera) { m.anda = false; continue; }
+    const r = m.ruta[0];
+    if (!r) { m.anda = false; if (m.saliendo) manif = manif.filter(o => o !== m); else m.espejo = m.fase > 4; continue; }
+    const dx = r[0] - m.x, dy = r[1] - m.y, falta = Math.hypot(dx, dy), paso = Math.min(falta, m.vel * dt / 1000);
+    if (falta < 0.6) { m.ruta.shift(); continue; }
+    m.x += dx / falta * paso; m.y += dy / falta * paso; m.dist += paso; m.anda = true; m.espejo = dx < -0.2;
+  }
+}
 const CARTELES = [["ABAJO", "EL SEÑOR"], ["NI UNA", "MONEDA"], ["EL REINO", "NOS ROBA"], ["FUERA", "TIRANO"], ["TASAS", "DE LOCOS"], ["REINO", "INJUSTO"], ["MENOS", "TASAS"], ["QUE SE", "VAYA YA"]];
 function pintaManif(m, t) {
-  if (m.sale && t > m.sale) { manif = manif.filter(o => o !== m); return; }
   if (m.estado === "ausente") return;
   if (m.estado === "frito") { pintaSubdito(m, t); return; }
   const E = ENT[m.nombre], f = fotograma(m, t), alto = E.h / K;
@@ -2684,11 +2696,11 @@ function despuesRara(c, d, t) {
         if (R.matas[p.raza] >= 4) { R.permanente[p.raza] = true; R.boicot[p.raza] = 0; dicho(actor("tesorero") || actor("escriba"), `Mi señor, ${(REINO.pueblos[p.raza] || p.raza).toLowerCase()}: no pagarán impuestos nunca más.`, 2500); }
         else R.boicot[p.raza] = Math.min(8, (R.boicot[p.raza] || 0) + 3);
       }
-      else if (d === "conceder") { partida.reino.boicot[p.raza] = 0; manif.filter(m => m.raza === p.raza).forEach((m, i) => { if (!i) grita_(m, azar(R_.boicot.despues.conceder), 400); m.sale = performance.now() + 900 + i * 150; }); }
+      else if (d === "conceder") { partida.reino.boicot[p.raza] = 0; manif.filter(m => m.raza === p.raza).forEach((m, i) => { if (!i) grita_(m, azar(R_.boicot.despues.conceder), 400); vanse(m, i + 1); }); }
       else if (d === "denegar") {             // se van... pero si en una semana no ha mejorado lo que os quieren, vuelven (MOTOR, R.vuelta)
         const R = partida.reino; R.vuelta = R.vuelta || {};
         R.vuelta[p.raza] = { dia: partida.dia, rel: R.pueblos[p.raza] }; R.boicot[p.raza] = 0;
-        manif.filter(m => m.raza === p.raza).forEach((m, i) => { m.sale = performance.now() + 900 + i * 150; });
+        manif.filter(m => m.raza === p.raza).forEach((m, i) => vanse(m, i + 1));
       }
     }
     if (d !== "matar") grita_(c, azar(R_.boicot.despues[d] || R_.boicot.despues.denegar), 900);
@@ -5012,7 +5024,7 @@ function bucle(t) {
   // todo lo que pisa el suelo se pinta de atrás adelante
   mueveCucas(t, dt);
   const escena = [...fila, ...fuera].flatMap(c => [c, ...(c.sequito || [])]).map(c => ({ y: c.y, pinta: () => pintaSubdito(c, t) }))
-    .concat(manif.map(m => ({ y: m.y, pinta: () => pintaManif(m, t) })))
+    .concat((muevenManif(t, dt), manif).map(m => ({ y: m.y, pinta: () => pintaManif(m, t) })))
     .concat(corte.map(a => ({ y: a.y, pinta: () => pintaActor(a) })), cucas.map(c => ({ y: c.y, pinta: () => pintaCuca(c, t) })));
   escena.sort((a, b) => a.y - b.y).forEach(o => o.pinta());
   pintaEfectos(t); pintaChispas(t, dt);
