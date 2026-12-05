@@ -2150,10 +2150,12 @@ function decide(d) {
   reacciona(d);
   if (d === "matar" || d === "mazmorra") protesta(d); else if (d === "conceder") ganaCaso();   // el abogado de oficio (RAREZAS)
   // MATAR: se decide ya si va el verdugo, que es lo único que dice en voz alta («¡Verdugo, haz lo tuyo!»); con el rayo calla
-  const conVerdugo = d === "matar" && verdugoLibre() && (hachaSegura || (window.__hacha ?? Math.random() < A_HACHA));
+  const superRayo = d === "matar" && c.pide.rara === "boicot";       // los huelguistas: un superrayo para toda la cola
+  const sinCeldas = d === "mazmorra" && c.pide.rara === "boicot";    // no caben en la mazmorra: se queda en denegar
+  const conVerdugo = !superRayo && d === "matar" && verdugoLibre() && (hachaSegura || (window.__hacha ?? Math.random() < A_HACHA));
   if (conVerdugo) hachaSegura = false;
   // con el rayo: a quién le da (ver RAREZAS). El fantasma, el esqueleto y el zombi sobreviven; el día de la avería, un hilillo y el verdugo
-  const golpe = d === "matar" && !conVerdugo ? golpeDe(c) : null;
+  const golpe = d === "matar" && !conVerdugo && !superRayo ? golpeDe(c) : null;
   const averia = golpe === "rayo" && hoy.averia && !c.sequito && verdugoLibre();
   c.sobrevive = !!golpe && golpe !== "rayo";
   c.rayoNormal = golpe === "rayo" && !averia;                // el rayo de siempre: el grito y el susto de la cola saltan al impactar (ejecuta), no antes
@@ -2167,22 +2169,24 @@ function decide(d) {
     const t = performance.now();
     sello.classList.remove("ya"); escribe(null);
     fila.shift(); fuera.push(c);
-    anota(c, d, t);
+    anota(c, sinCeldas ? "denegar" : d, t);
     sinResponder = 0; llegada = Math.max(llegada, t + 1500);   // respondido: deja de llegar gente (salvo que queden pocos)
     colaReacciona(d, t, c);
-    if (conVerdugo) ajusticia(c, t);
+    if (superRayo) superrayo(c, t);
+    else if (conVerdugo) ajusticia(c, t);
     else if (averia) chispazo(c, t);
     else if (d === "matar") ejecuta(c, t);
-    else if (d === "mazmorra") detiene(c, t);
+    else if (d === "mazmorra" && !sinCeldas) detiene(c, t);
     else {
       c.estado = "sale"; c.ruta = RUTA.salida.map(p => [...p]);
-      c.vel = d === "conceder" ? VEL * 1.25 : VEL * 0.7;   // contento sale ligero y a saltitos; triste, despacio
+      c.vel = d === "conceder" ? VEL * 1.25 : VEL * 0.7;
+      if (sinCeldas) dicho(actor("escriba"), azar(R_.boicot.mazmorra), 700);   // contento sale ligero y a saltitos; triste, despacio
       c.brinca = d === "conceder";
     }
-    despuesGrupo(c, d, t, conVerdugo); despuesRara(c, d, t); descansos();   // y alguno de la corte se va un rato (o vuelve)
+    despuesGrupo(c, d, t, conVerdugo); despuesRara(c, sinCeldas ? "denegar" : d, t); descansos();   // y alguno de la corte se va un rato (o vuelve)
     // con el rayo de siempre, hasta que el limpiador no barre la ceniza no pasa el siguiente (usuario, 02-12-2026)
-    const barren = d === "matar" && !conVerdugo && golpe === "rayo" && !averia && !!actor("limpiador") && !dormido && !!R_;
-    if (conVerdugo || averia || c.sobrevive || barren || (d === "mazmorra" && actor("guardiaDer"))) fila.forEach(o => { o.espera = Infinity; });   // nadie se mueve hasta que se lo llevan (o se va él)
+    const barren = d === "matar" && !conVerdugo && (golpe === "rayo" || superRayo) && !averia && !!actor("limpiador") && !dormido && !!R_;
+    if (conVerdugo || averia || c.sobrevive || barren || (d === "mazmorra" && !sinCeldas && actor("guardiaDer"))) fila.forEach(o => { o.espera = Infinity; });   // nadie se mueve hasta que se lo llevan (o se va él)
     else avanza(d === "matar" ? 1500 : 300);               // tras una ejecución la cola tarda en atreverse a avanzar
     setTimeout(() => { ocupado = false; }, d === "matar" && !conVerdugo ? 1300 : 0);
     if (--faltanSuelta <= 0 && !hablaLaCorte) { faltanSuelta = Math.round(entre(...CADA_SUELTA)); setTimeout(sueltaFrase, d === "matar" ? 1900 : 600); }
@@ -2245,6 +2249,27 @@ function ejecuta(c, t) {
     const e = { tipo: "ceniza", x: c.x, y: c.y, ini: ahora, fin: ahora + 6000, humo: Array.from({ length: 7 }, () => ({ x: entre(-3, 3), y: -entre(2, 10), v: entre(4, 9), d: entre(0, 500) })) };
     efectos.push(e); if (!aBarrer(e)) avanza(800);   // la barre el limpiador (RAREZAS) y la cola espera; si no está, se desvanece sola
   }, 640);
+}
+// SUPERRAYO (los huelguistas): fulmina a toda la cola y a todos los de las pancartas; el limpiador barre cada montón
+function superrayo(c, t) {
+  const todos = [...new Set([c, ...(c.sequito || []), ...fila, ...manif])];
+  (c.sequito || []).forEach(s => { s.lider = null; fuera.push(s); }); c.sequito = null; c.habla = null;
+  laser.currentTime = 0; laser.play().catch(() => {});
+  if (window.SFX) SFX.rayoFinal();
+  todos.forEach((o, i) => { o.estado = "frito"; efectos.push({ tipo: "rayos", c: o, ini: t + 60 + i * 40, fin: t + 700 + i * 40 }); });
+  setTimeout(() => {
+    juego.classList.remove("tiembla"); void juego.offsetWidth; juego.classList.add("tiembla");
+    const ahora = performance.now();
+    if (window.SFX) SFX.matar();
+    let hay = false;
+    todos.forEach(o => {
+      o.estado = "ausente"; o.vuelve = ahora + 9000;
+      const e = { tipo: "ceniza", x: o.x, y: o.y, ini: ahora, fin: ahora + 6000, humo: Array.from({ length: 7 }, () => ({ x: entre(-3, 3), y: -entre(2, 10), v: entre(4, 9), d: entre(0, 500) })) };
+      efectos.push(e); if (aBarrer(e)) hay = true;
+    });
+    manif = manif.filter(m => !todos.includes(m));
+    if (!hay) avanza(800);
+  }, 760 + todos.length * 40);
 }
 // MAZMORRA: el guardia de la derecha va a por él y se lo lleva. Si aún no hay guardia, se va él solo cabizbajo.
 function detiene(c, t) {
@@ -2507,22 +2532,25 @@ function llenaDeHuelga() {
     const h = hojaDeRaza(razas[i % razas.length]);
     if (!h || !ENT[h]) return;
     const m = nuevo(h, 0, false, { saludo: "", texto: "…", quien: "Huelguista" });
-    Object.assign(m, { x, y, tx: x, ty: y, estado: "manif", raza: razas[i % razas.length], espejo: i % 2 === 0, cartel: i % 4, sale: 0 });
+    Object.assign(m, { x, y, tx: x, ty: y, estado: "manif", raza: razas[i % razas.length], espejo: i % 2 === 0, cartel: i * 3 + Math.floor(Math.random() * 8), sale: 0 });
     manif.push(m);
   });
 }
-const CARTELES = [["#fdddaa", "#8a1c2a", "!"], ["#f2c98a", "#26000d", "NO"], ["#fdddaa", "#2a1a6a", "$0"], ["#e8d0a0", "#8a1c2a", "¡YA!"]];
+const CARTELES = [["ABAJO EL", "SEÑOR OSCURO"], ["NI UNA", "MONEDA MÁS"], ["EL REINO", "NOS ROBA"], ["FUERA", "EL TIRANO"], ["TASAS", "DE LOCOS"], ["REINO", "INJUSTO"], ["SEÑOR: NOS", "DEBÉIS FORMULARIO"], ["QUE SE VAYA", "EL OSCURO"]];
 function pintaManif(m, t) {
   if (m.sale && t > m.sale) { manif = manif.filter(o => o !== m); return; }
+  if (m.estado === "ausente") return;
+  if (m.estado === "frito") { pintaSubdito(m, t); return; }
   const E = ENT[m.nombre], f = fotograma(m, t), alto = E.h / K;
   sombra(m.x, m.y);
   sprite(m.nombre, E, f, m.x, m.y, m.espejo, 0);
-  const [fondo, tinta, txt] = CARTELES[m.cartel], bal = Math.round(Math.sin(t / 380 + m.fase * 3) * 1.2), lado = m.espejo ? -1 : 1;
-  const X = px(m.x + lado * 4) + bal, base = px(m.y) - Math.round(E.h * 0.45), tope = px(m.y - alto) - 9;
-  g.fillStyle = "#4a2e18"; g.fillRect(X, tope + 8, 1, base - tope - 8);          // el palo
-  g.fillStyle = "#26000d"; g.fillRect(X - 10, tope - 1, 20, 10);                       // el cartón, con su borde
-  g.fillStyle = fondo; g.fillRect(X - 9, tope, 18, 8);
-  g.fillStyle = tinta; g.font = "bold 7px monospace"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillText(txt, X, tope + 7);
+  const [l1, l2] = CARTELES[m.cartel % CARTELES.length], bal = Math.round(Math.sin(t / 380 + m.fase * 3) * 1.2), lado = m.espejo ? -1 : 1;
+  g.font = "bold 6px monospace"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  const ancho = Math.ceil(Math.max(g.measureText(l1).width, g.measureText(l2).width)) + 6, X = px(m.x + lado * 4) + bal, tope = px(m.y - alto) - 17, base = px(m.y) - Math.round(E.h * 0.45);
+  g.fillStyle = "#4a2e18"; g.fillRect(X, tope + 16, 1, base - tope - 16);              // el palo
+  g.fillStyle = "#26000d"; g.fillRect(X - ancho / 2 - 1, tope - 1, ancho + 2, 18);      // el cartón, con su borde
+  g.fillStyle = "#f2d9a6"; g.fillRect(X - ancho / 2, tope, ancho, 16);
+  g.fillStyle = "#8a1c2a"; g.fillText(l1, X, tope + 7); g.fillText(l2, X, tope + 14);
 }
 // --- LAS PETICIONES RARAS DEL DÍA (hoy.raras): se preparan al empezar el día y entran en su turno (`en`)
 function peticionFantasma(d) {
@@ -3715,11 +3743,11 @@ const esDeDinero = c => (c.pide.temas || []).some(x => TEMAS_DINERO.includes(x))
 // Denegar no cuesta. Se apunta en hoy.gastos y se ve tocando al tesorero.
 function cuesta(c, d) {
   const A = J.arca || {}, precios = A.conceder || {};
+  if (c.pide.rara === "boicot" && d === "conceder") return { concepto: "Contentar a la huelga", monedas: COSTE_HUELGA };
   if (d === "conceder" && esDeDinero(c)) {
     const tema = (c.pide.temas || []).find(x => precios[x]) || "otro";
     return precios[tema] ? { concepto: (A.concepto || {})[tema] || "Gasto concedido", monedas: precios[tema] } : null;
   }
-  if (c.pide.rara === "boicot" && d === "conceder") return { concepto: "Contentar a la huelga", monedas: COSTE_HUELGA };
   if (d === "mazmorra" && A.mazmorra) return { concepto: "Sopa y paja del preso, por hoy", monedas: A.mazmorra };
   if (d === "matar" && A.matar) return { concepto: "Impuestos que ya no pagará", monedas: A.matar };
   return null;

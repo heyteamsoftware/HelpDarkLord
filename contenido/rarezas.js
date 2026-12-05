@@ -109,6 +109,7 @@ const RAREZAS = (() => {
         "{pueblo} nos declaramos en huelga de impuestos. Pagadnos {coste} monedas y volvemos a pagar. Quizá. Si no, la huelga sigue.",
       ],
       quien: "{pueblo}, en protesta",
+      mazmorra: ["¡Mi señor, no caben! La mazmorra es para diez y aquí hay cien", "Mi señor, no hay celdas para tanta gente. Se queda en denegar", "¿Todos a la mazmorra? Mi señor, ni apretando. Lo apunto como denegar"],
       despues: {
         conceder: ["¡VICTORIA! VOLVEMOS A PAGAR. EN CUANTO ENCONTREMOS LA BOLSA", "¡HEMOS GANADO! DEJAMOS LAS PANCARTAS EN LA ENTRADA", "ESTÁ BIEN. SEGUIREMOS PAGANDO. QUEJÁNDONOS, PERO PAGANDO"],
         denegar: ["¡NI UNA MONEDA! ¡NI UNA!", "¡LA HUELGA SIGUE! ¡CON PANCARTAS NUEVAS!", "PUES NADA. NO PAGAMOS Y TAN CONTENTOS"],
