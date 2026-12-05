@@ -11631,5 +11631,832 @@ const DICHOS = {
    "ms": 3785,
    "boca": "1111011110100000111101111011110111011110111101111011101101000000111101000000"
   }
+ },
+ "reina": {
+  "Los vecinos. Siempre con sus cosas, amor.": {
+   "a": "assets/audio/reina_cartas_01.m4a",
+   "ms": 3499,
+   "boca": "0111101110111000000000000000000111101111011011101111011110111101000000"
+  },
+  "Esa reina vecina me copia los vestidos.": {
+   "a": "assets/audio/reina_cartas_02.m4a",
+   "ms": 2560,
+   "boca": "0001101111011110001111011011110111001000000000000000"
+  },
+  "Contéstales mal, cari. Que se note quién manda.": {
+   "a": "assets/audio/reina_cartas_03.m4a",
+   "ms": 3840,
+   "boca": "00000000000001111000111101100001111000000001111011110011011110111000000000000"
+  },
+  "La sopa se enfría. Como tú.": {
+   "a": "assets/audio/reina_reposo_01.m4a",
+   "ms": 2347,
+   "boca": "00111101111011100111100000000001111000110000000"
+  },
+  "Este trono es más bajo que el tuyo.": {
+   "a": "assets/audio/reina_reposo_02.m4a",
+   "ms": 2325,
+   "boca": "00110010111101111011110111011011001100000000000"
+  },
+  "Me aburro. Fulmina a alguien.": {
+   "a": "assets/audio/reina_reposo_03.m4a",
+   "ms": 2752,
+   "boca": "00011110111101000000000000000111101111011110000000000000"
+  },
+  "Esa antorcha está torcida.": {
+   "a": "assets/audio/reina_reposo_04.m4a",
+   "ms": 1813,
+   "boca": "0001111010111011110011110000000000000"
+  },
+  "Tu escriba me mira raro.": {
+   "a": "assets/audio/reina_reposo_05.m4a",
+   "ms": 1835,
+   "boca": "0001111011110111101111011110100000000"
+  },
+  "Cuánta gente y qué poca ropa buena.": {
+   "a": "assets/audio/reina_reposo_06.m4a",
+   "ms": 2923,
+   "boca": "00011110011101111000000001100011100111101111011110111000000"
+  },
+  "Me voy. Bueno, me quedo un rato.": {
+   "a": "assets/audio/reina_reposo_07.m4a",
+   "ms": 2731,
+   "boca": "0001111011100000000000111100000001110111100100000000000"
+  },
+  "¿Has visto al visir? Yo tampoco. Malo.": {
+   "a": "assets/audio/reina_reposo_08.m4a",
+   "ms": 3477,
+   "boca": "0000111101011110011100000000011110111010000000000000011110111000000000"
+  },
+  "Siéntate recto, que te miran.": {
+   "a": "assets/audio/reina_reposo_09.m4a",
+   "ms": 2048,
+   "boca": "00011110110111100011110111101111010000000"
+  },
+  "Cuánto esqueleto. Parece mi familia.": {
+   "a": "assets/audio/reina_reposo_10.m4a",
+   "ms": 2837,
+   "boca": "000111101111011110111011000000001111011110111101111000000"
+  },
+  "Mi madre viene el jueves. Avisado estás.": {
+   "a": "assets/audio/reina_reposo_11.m4a",
+   "ms": 2731,
+   "boca": "0001111011110111100111000000000001111001111000010000000"
+  },
+  "Ese bicho de la pared me cae bien.": {
+   "a": "assets/audio/reina_reposo_12.m4a",
+   "ms": 2155,
+   "boca": "00011011110111101111011011101111011000000000"
+  },
+  "Querido, te estás ablandando.": {
+   "a": "assets/audio/reina_conceder_01.m4a",
+   "ms": 2197,
+   "boca": "00011110110111000011101111011110111101100000"
+  },
+  "¿Otra vez sí? Luego se acostumbran.": {
+   "a": "assets/audio/reina_conceder_02.m4a",
+   "ms": 2731,
+   "boca": "0000110111100000110000000000111101111011001000000000000"
+  },
+  "Mi madre ya me lo advirtió: es bueno.": {
+   "a": "assets/audio/reina_conceder_03.m4a",
+   "ms": 2731,
+   "boca": "0000111101111011110111011000100000000011101111011000000"
+  },
+  "Qué generoso. Qué asco.": {
+   "a": "assets/audio/reina_conceder_04.m4a",
+   "ms": 2411,
+   "boca": "0001111011110110001100000000011110111100011000000"
+  },
+  "A mí nunca me concedes nada.": {
+   "a": "assets/audio/reina_conceder_05.m4a",
+   "ms": 1792,
+   "boca": "001111011110111101110111100010000000"
+  },
+  "Eso lo pagamos nosotros, ¿lo sabes?": {
+   "a": "assets/audio/reina_conceder_06.m4a",
+   "ms": 2283,
+   "boca": "0000111101101111011110011001000111101110000000"
+  },
+  "Anota, escriba: hoy ha sonreído.": {
+   "a": "assets/audio/reina_conceder_07.m4a",
+   "ms": 2987,
+   "boca": "000111100110000110111100000000001111000111101111000000000000"
+  },
+  "Por menos fulminaste a mi primo.": {
+   "a": "assets/audio/reina_conceder_08.m4a",
+   "ms": 1941,
+   "boca": "000111101111001111011100111100100000000"
+  },
+  "El mal ya no es lo que era.": {
+   "a": "assets/audio/reina_conceder_09.m4a",
+   "ms": 1941,
+   "boca": "000011110111101111011110110110000000000"
+  },
+  "Muy bien. ¿Y lo mío para cuándo?": {
+   "a": "assets/audio/reina_conceder_10.m4a",
+   "ms": 2517,
+   "boca": "000111101111011010000000011110111101111011100000000"
+  },
+  "Que no se entere el otro reino.": {
+   "a": "assets/audio/reina_conceder_11.m4a",
+   "ms": 1963,
+   "boca": "0001111011110101111011101111011110000000"
+  },
+  "Me ha gustado. Que no se repita.": {
+   "a": "assets/audio/reina_conceder_12.m4a",
+   "ms": 2560,
+   "boca": "0001111011100111100000000001111011110110100000000000"
+  },
+  "Un día te van a pedir el trono.": {
+   "a": "assets/audio/reina_conceder_13.m4a",
+   "ms": 1941,
+   "boca": "000111101111011110111101111001100000000"
+  },
+  "Vaya, hoy has desayunado bien.": {
+   "a": "assets/audio/reina_conceder_14.m4a",
+   "ms": 2261,
+   "boca": "0001111001110000001111001111011110101110100000"
+  },
+  "Concedido, concedido… ¡Qué ordinariez!": {
+   "a": "assets/audio/reina_conceder_15.m4a",
+   "ms": 3285,
+   "boca": "111101111011100001111001111001000000000001111011110100011100000000"
+  },
+  "Si yo fuera Señor Oscuro… En fin.": {
+   "a": "assets/audio/reina_conceder_16.m4a",
+   "ms": 3051,
+   "boca": "00011110111001111011110111101011110100000000001111001111000000"
+  },
+  "Te van a perder el miedo, cariño.": {
+   "a": "assets/audio/reina_conceder_17.m4a",
+   "ms": 2005,
+   "boca": "00001111010111101111011110111101000000000"
+  },
+  "Ese me caía bien. Raro en mí.": {
+   "a": "assets/audio/reina_conceder_18.m4a",
+   "ms": 2688,
+   "boca": "001111011110011110110100000000000000111101111011100000"
+  },
+  "Aplaudo porque toca, no por ganas.": {
+   "a": "assets/audio/reina_conceder_19.m4a",
+   "ms": 2581,
+   "boca": "0011101111010011011011010000011110011011000000000000"
+  },
+  "¿Ves? Cuando quieres, eres un encanto.": {
+   "a": "assets/audio/reina_conceder_20.m4a",
+   "ms": 2709,
+   "boca": "0011110000000000111101111011000011110011100110000000000"
+  },
+  "Bien dicho. Que trabaje.": {
+   "a": "assets/audio/reina_denegar_01.m4a",
+   "ms": 2176,
+   "boca": "00011110111100000000000001111011100000000000"
+  },
+  "Yo le habría dicho que no más alto.": {
+   "a": "assets/audio/reina_denegar_02.m4a",
+   "ms": 2176,
+   "boca": "00111101111011110110111101111010100000000000"
+  },
+  "Pobre. En fin, ¿qué hay de cenar?": {
+   "a": "assets/audio/reina_denegar_03.m4a",
+   "ms": 2667,
+   "boca": "000111000000000000001111011110000001111010111100000000"
+  },
+  "¿No? Pues a mí me parecía razonable.": {
+   "a": "assets/audio/reina_denegar_04.m4a",
+   "ms": 2560,
+   "boca": "0001111000000000111101111001111011110001111011000000"
+  },
+  "Así me gusta: firme y antipático.": {
+   "a": "assets/audio/reina_denegar_05.m4a",
+   "ms": 2816,
+   "boca": "000111101111010000000000000111101111011101101100000000000"
+  },
+  "Se ha ido sin hacer reverencia.": {
+   "a": "assets/audio/reina_denegar_06.m4a",
+   "ms": 1920,
+   "boca": "000000111101111011101111011110000000000"
+  },
+  "Ni que fuéramos una beneficencia.": {
+   "a": "assets/audio/reina_denegar_07.m4a",
+   "ms": 2133,
+   "boca": "0000011101101111011011110110110111001000000"
+  },
+  "Lo mismo me dijiste de la boda.": {
+   "a": "assets/audio/reina_denegar_08.m4a",
+   "ms": 1963,
+   "boca": "0000111101011110110110111101011000000000"
+  },
+  "Ese vuelve mañana, ya verás.": {
+   "a": "assets/audio/reina_denegar_09.m4a",
+   "ms": 2005,
+   "boca": "00111011110111100100000011110100000000000"
+  },
+  "Tanto «no» me da sueño, querido.": {
+   "a": "assets/audio/reina_denegar_10.m4a",
+   "ms": 2581,
+   "boca": "0001111001111011110100111101111011110101111001000000"
+  },
+  "Un no elegante. Casi me emociono.": {
+   "a": "assets/audio/reina_denegar_11.m4a",
+   "ms": 2923,
+   "boca": "00011110111101111011110000000000011110111101111011110110000"
+  },
+  "Ese «no» te ha quedado precioso.": {
+   "a": "assets/audio/reina_denegar_12.m4a",
+   "ms": 2560,
+   "boca": "0001110111101111010001110111101101110001110000000000"
+  },
+  "Mira qué carita ha puesto. Delicioso.": {
+   "a": "assets/audio/reina_denegar_13.m4a",
+   "ms": 3051,
+   "boca": "00001111011110111101110111100100000000011110110001110000000000"
+  },
+  "Eso, que se busque otro Señor Oscuro.": {
+   "a": "assets/audio/reina_denegar_14.m4a",
+   "ms": 2539,
+   "boca": "000111011000011110111011110011110111100011000000000"
+  },
+  "Denegar es gratis. Me encanta.": {
+   "a": "assets/audio/reina_denegar_15.m4a",
+   "ms": 3029,
+   "boca": "0000000011110111100011110111000000000000011110110111100100000"
+  },
+  "Qué petición más vulgar, por favor.": {
+   "a": "assets/audio/reina_denegar_16.m4a",
+   "ms": 2539,
+   "boca": "000011001011001111011110111101111001000010011100000"
+  },
+  "Yo no digo nada, pero lo habría dado.": {
+   "a": "assets/audio/reina_denegar_17.m4a",
+   "ms": 2304,
+   "boca": "00001111011110111000000111101111011101100000000"
+  },
+  "Otro disgustado. Ya van cuarenta.": {
+   "a": "assets/audio/reina_denegar_18.m4a",
+   "ms": 2219,
+   "boca": "000011101111010110011000000000111101110111100"
+  },
+  "Has estado seco. Como tu madre.": {
+   "a": "assets/audio/reina_denegar_19.m4a",
+   "ms": 2368,
+   "boca": "000011110011110111101000000001111001111010100000"
+  },
+  "No es no. Eso lo aprendiste de mí.": {
+   "a": "assets/audio/reina_denegar_20.m4a",
+   "ms": 2880,
+   "boca": "0001111011110011110110000000111101111011110100111000000000"
+  },
+  "¡La alfombra, querido, la alfombra!": {
+   "a": "assets/audio/reina_matar_01.m4a",
+   "ms": 2496,
+   "boca": "00011110001111011101111011110011110001111011000000"
+  },
+  "Otra vez ceniza en mi vestido.": {
+   "a": "assets/audio/reina_matar_02.m4a",
+   "ms": 2069,
+   "boca": "000111011110100011110011110111000000000000"
+  },
+  "Avisa antes, que me despeinas.": {
+   "a": "assets/audio/reina_matar_03.m4a",
+   "ms": 2027,
+   "boca": "00111100111100111100111101001111011000000"
+  },
+  "Ese no había hecho nada. En fin.": {
+   "a": "assets/audio/reina_matar_04.m4a",
+   "ms": 2645,
+   "boca": "00011101111011110111101101000000000000011100110000000"
+  },
+  "Qué mirada. Así me enamoraste.": {
+   "a": "assets/audio/reina_matar_05.m4a",
+   "ms": 2667,
+   "boca": "000111101101110110000000001111011110111101110001000000"
+  },
+  "¿Era necesario? Sí, claro que sí.": {
+   "a": "assets/audio/reina_matar_06.m4a",
+   "ms": 2667,
+   "boca": "001111010011011011100000000111101110011110011101000000"
+  },
+  "Luego no hay quien pague impuestos.": {
+   "a": "assets/audio/reina_matar_07.m4a",
+   "ms": 1920,
+   "boca": "000111101111011011110111101100000000000"
+  },
+  "Huele a pollo. Qué hambre me entra.": {
+   "a": "assets/audio/reina_matar_08.m4a",
+   "ms": 2901,
+   "boca": "00001111011110011110100000000001111011110111101110110000000"
+  },
+  "El tercero de hoy. Te noto tenso.": {
+   "a": "assets/audio/reina_matar_09.m4a",
+   "ms": 2688,
+   "boca": "000111011100111101111000000000001111001001111000000000"
+  },
+  "A ese le debía dinero. Gracias.": {
+   "a": "assets/audio/reina_matar_10.m4a",
+   "ms": 2560,
+   "boca": "0000111100111101111011100000000000000011110000000000"
+  },
+  "Barred eso antes de la cena.": {
+   "a": "assets/audio/reina_matar_11.m4a",
+   "ms": 2325,
+   "boca": "00000000000011110111101011110110111000000000000"
+  },
+  "Con lo que cuesta criar un súbdito.": {
+   "a": "assets/audio/reina_matar_12.m4a",
+   "ms": 2240,
+   "boca": "000111101110011110111101111011110001100000000"
+  },
+  "Menos rayos y más diálogo. Es broma.": {
+   "a": "assets/audio/reina_matar_13.m4a",
+   "ms": 3051,
+   "boca": "00011110111101111000111101011110100000000000011110111101000000"
+  },
+  "Me has dejado sorda del ojo.": {
+   "a": "assets/audio/reina_matar_14.m4a",
+   "ms": 2048,
+   "boca": "00001111011110111101111001111011001000000"
+  },
+  "Un día te vas a quedar bizco.": {
+   "a": "assets/audio/reina_matar_15.m4a",
+   "ms": 1920,
+   "boca": "000111101111011110110111100000000000000"
+  },
+  "Las botas están bien. Me las quedo.": {
+   "a": "assets/audio/reina_matar_16.m4a",
+   "ms": 2347,
+   "boca": "00011110111101101111010000000011110001100000000"
+  },
+  "No mires así a mi madre el jueves.": {
+   "a": "assets/audio/reina_matar_17.m4a",
+   "ms": 1877,
+   "boca": "00011110111101110111101111011100110000"
+  },
+  "¿Te has quedado a gusto? Pues ya está.": {
+   "a": "assets/audio/reina_matar_18.m4a",
+   "ms": 2837,
+   "boca": "000000000000011100111101111000100000000011110110000000000"
+  },
+  "Qué pena. Tenía buena letra.": {
+   "a": "assets/audio/reina_matar_19.m4a",
+   "ms": 2240,
+   "boca": "000001110011110100000001111011110111100100000"
+  },
+  "Así no llegamos al censo, cariño.": {
+   "a": "assets/audio/reina_matar_20.m4a",
+   "ms": 2240,
+   "boca": "000111011110111101111000111100101111010000000"
+  },
+  "La mazmorra está llena, te lo dije.": {
+   "a": "assets/audio/reina_mazmorra_01.m4a",
+   "ms": 2325,
+   "boca": "00011110111101110111101111000001111011001000000"
+  },
+  "A ese ponedle celda interior.": {
+   "a": "assets/audio/reina_mazmorra_02.m4a",
+   "ms": 1984,
+   "boca": "0001111001101111011100111101111000000000"
+  },
+  "Otro inquilino que no paga.": {
+   "a": "assets/audio/reina_mazmorra_03.m4a",
+   "ms": 1835,
+   "boca": "0011110111101111011110111001000000000"
+  },
+  "Que le den sopa. La de ayer.": {
+   "a": "assets/audio/reina_mazmorra_04.m4a",
+   "ms": 2219,
+   "boca": "001111011110111010000000011110111011000000000"
+  },
+  "Llevadlo despacio, que lo vea bien.": {
+   "a": "assets/audio/reina_mazmorra_05.m4a",
+   "ms": 2517,
+   "boca": "000000001111011110110110000000000111101111010000000"
+  },
+  "Allí abajo hay más gente que arriba.": {
+   "a": "assets/audio/reina_mazmorra_06.m4a",
+   "ms": 2091,
+   "boca": "000111101111000111101100111100111010000000"
+  },
+  "Mi madre visita el jueves. Juntadlos.": {
+   "a": "assets/audio/reina_mazmorra_07.m4a",
+   "ms": 2667,
+   "boca": "000111101111011110111001100000000000011110100000000000"
+  },
+  "Ni matas ni perdonas. Qué tibieza.": {
+   "a": "assets/audio/reina_mazmorra_08.m4a",
+   "ms": 2795,
+   "boca": "00011110111100110111100111101011010000000011110111101100"
+  },
+  "Guardia, espalda recta al arrastrar.": {
+   "a": "assets/audio/reina_mazmorra_09.m4a",
+   "ms": 2880,
+   "boca": "0000000000000111101100000010001111011100111101100111000000"
+  },
+  "A la sombra, que aquí sobra.": {
+   "a": "assets/audio/reina_mazmorra_10.m4a",
+   "ms": 2005,
+   "boca": "00000111101111011000001111011110110000000"
+  },
+  "Ya veremos qué hacemos con él. O no.": {
+   "a": "assets/audio/reina_mazmorra_11.m4a",
+   "ms": 2581,
+   "boca": "0000111101111010110111100111100000000000111101000000"
+  },
+  "Ese canta. Ponedlo lejos de mi torre.": {
+   "a": "assets/audio/reina_mazmorra_12.m4a",
+   "ms": 2816,
+   "boca": "000110110111101100000000111101111011101111011011000000000"
+  },
+  "La llave no la pierdas otra vez.": {
+   "a": "assets/audio/reina_mazmorra_13.m4a",
+   "ms": 2155,
+   "boca": "00011110111101111000111101101111001000000000"
+  },
+  "Un añito allí y sale hecho un sol.": {
+   "a": "assets/audio/reina_mazmorra_14.m4a",
+   "ms": 2304,
+   "boca": "00011110110111101110011101111010111000110000000"
+  },
+  "Qué manera de llenar el sótano.": {
+   "a": "assets/audio/reina_mazmorra_15.m4a",
+   "ms": 1963,
+   "boca": "0001011110111101111011110111100110000000"
+  },
+  "Se lo ha tomado bien. Sospechoso.": {
+   "a": "assets/audio/reina_mazmorra_16.m4a",
+   "ms": 2603,
+   "boca": "00000011110111101111011000000000011100110111000000000"
+  },
+  "Habrá que ampliar. Otra derrama.": {
+   "a": "assets/audio/reina_mazmorra_17.m4a",
+   "ms": 2091,
+   "boca": "000111101111011110000000000111001111010100"
+  },
+  "A pan y agua. Bueno, a agua.": {
+   "a": "assets/audio/reina_mazmorra_18.m4a",
+   "ms": 2539,
+   "boca": "000111011110111101100000000110000000011110000000000"
+  },
+  "No lo juntéis con el bardo. Es cruel.": {
+   "a": "assets/audio/reina_mazmorra_19.m4a",
+   "ms": 2496,
+   "boca": "00011110101111011110111101000000000111011110000000"
+  },
+  "Me da pena. Ya se me ha pasado.": {
+   "a": "assets/audio/reina_mazmorra_20.m4a",
+   "ms": 2219,
+   "boca": "000111101010000000000001111011110110010000000"
+  },
+  "Voy a tomar algo. No me esperes, querido.": {
+   "a": "assets/audio/reina_descanso_sale_01.m4a",
+   "ms": 2453,
+   "boca": "00011110111101101000000011110101111010011110110000"
+  },
+  "Me voy a empolvar la nariz. Y a criticar a alguien.": {
+   "a": "assets/audio/reina_descanso_sale_02.m4a",
+   "ms": 3115,
+   "boca": "000011110111101111011110000000000001111011101011110111000000000"
+  },
+  "Salgo a que me dé el aire. Aquí huele a plebe.": {
+   "a": "assets/audio/reina_descanso_sale_03.m4a",
+   "ms": 2965,
+   "boca": "000001111011110111101111010000000011011110111100011100000000"
+  },
+  "Voy a cambiarme de corona. Esta no pega con el día.": {
+   "a": "assets/audio/reina_descanso_sale_04.m4a",
+   "ms": 3264,
+   "boca": "000011110111101111011110000000000001000111100111100111100110000000"
+  },
+  "Me ha llamado mi madre. Sí, la del volcán.": {
+   "a": "assets/audio/reina_descanso_sale_05.m4a",
+   "ms": 2880,
+   "boca": "0001111011110111101110000000000111100000111101111011010000"
+  },
+  "Voy a mirarme al espejo, a ver qué opina.": {
+   "a": "assets/audio/reina_descanso_sale_06.m4a",
+   "ms": 2411,
+   "boca": "0000111101111011110011000000001111001101100000000"
+  },
+  "Me aburro. Voy a aburrirme a otra sala.": {
+   "a": "assets/audio/reina_descanso_sale_07.m4a",
+   "ms": 2709,
+   "boca": "0000111101110000000000001111011110111101011100000000000"
+  },
+  "Ya estoy, amor. ¿Has fulminado a alguien sin mí?": {
+   "a": "assets/audio/reina_descanso_vuelve_01.m4a",
+   "ms": 3008,
+   "boca": "0001111011110111100000000011101111011110111101111011001100000"
+  },
+  "Ya volví. ¿Me has echado de menos? Di que sí.": {
+   "a": "assets/audio/reina_descanso_vuelve_02.m4a",
+   "ms": 3413,
+   "boca": "000011110111101000000011110101111011110100000000000111101111011100000"
+  },
+  "¡Qué aburrido es ahí fuera! Como aquí, pero con viento.": {
+   "a": "assets/audio/reina_descanso_vuelve_03.m4a",
+   "ms": 3627,
+   "boca": "0001111011110111101111010001111000000001111010111000011110111101101000000"
+  },
+  "Dáselo, que me da pena.": {
+   "a": "assets/audio/reina_consejo_conceder_01.m4a",
+   "ms": 1643,
+   "boca": "011110111101000111101100111100000"
+  },
+  "Dáselo. Es tan poca cosa como él.": {
+   "a": "assets/audio/reina_consejo_conceder_02.m4a",
+   "ms": 2731,
+   "boca": "0011110111101000000001101111011011011110111101111000000"
+  },
+  "Ni se te ocurra, amor.": {
+   "a": "assets/audio/reina_consejo_denegar_01.m4a",
+   "ms": 1579,
+   "boca": "00011110111011001110100111000000"
+  },
+  "Dile que no y ya está.": {
+   "a": "assets/audio/reina_consejo_denegar_02.m4a",
+   "ms": 1536,
+   "boca": "0111101011110101111011001110000"
+  },
+  "Me cae mal. Fulmínalo.": {
+   "a": "assets/audio/reina_consejo_matar_01.m4a",
+   "ms": 2005,
+   "boca": "00011101111011000000000011110111101000000"
+  },
+  "Ese sombrero merece un rayo.": {
+   "a": "assets/audio/reina_consejo_matar_02.m4a",
+   "ms": 1899,
+   "boca": "00011110111101111011101110111000000000"
+  },
+  "Al sótano, y que piense.": {
+   "a": "assets/audio/reina_consejo_mazmorra_01.m4a",
+   "ms": 1941,
+   "boca": "000111101111010000000111101111000000000"
+  },
+  "Enciérralo un ratito.": {
+   "a": "assets/audio/reina_consejo_mazmorra_02.m4a",
+   "ms": 1429,
+   "boca": "00111001111011110101000000000"
+  },
+  "Así me gusta.": {
+   "a": "assets/audio/reina_consejo_seguido_01.m4a",
+   "ms": 1216,
+   "boca": "0001111011110011000110000"
+  },
+  "¡Qué bien me escuchas!": {
+   "a": "assets/audio/reina_consejo_seguido_02.m4a",
+   "ms": 1707,
+   "boca": "00011110111101111000110111100000000"
+  },
+  "Ya no me escuchas.": {
+   "a": "assets/audio/reina_consejo_desoido_01.m4a",
+   "ms": 1131,
+   "boca": "00001111011110010000000"
+  },
+  "Luego hablamos. En privado.": {
+   "a": "assets/audio/reina_consejo_desoido_02.m4a",
+   "ms": 2325,
+   "boca": "00000000111101111000000000000111101111000000000"
+  },
+  "Este me da mala espina, amor.": {
+   "a": "assets/audio/reina_opina_general_01.m4a",
+   "ms": 2027,
+   "boca": "00011100111101111011110011110111101000000"
+  },
+  "Qué zapatos lleva. Deniégaselo por los zapatos.": {
+   "a": "assets/audio/reina_opina_general_02.m4a",
+   "ms": 3392,
+   "boca": "00101001100110111000110100000000011110111101111011110011110000000000"
+  },
+  "A mí me cae bien. No sé por qué, pero bien.": {
+   "a": "assets/audio/reina_opina_general_03.m4a",
+   "ms": 2837,
+   "boca": "001111011011110110000000011110101101111000001111011000000"
+  },
+  "Habla mucho. Yo lo mandaría abajo.": {
+   "a": "assets/audio/reina_opina_general_04.m4a",
+   "ms": 2581,
+   "boca": "0000111101111010000000000111101111011110111100000000"
+  },
+  "Este viene a por tu trono, cari. Se le nota.": {
+   "a": "assets/audio/reina_opina_general_05.m4a",
+   "ms": 3008,
+   "boca": "0001110111101111011011001111010111100000000011110110000000000"
+  },
+  "Precioso. Dale lo que pida, que hoy estoy de buenas.": {
+   "a": "assets/audio/reina_opina_general_06.m4a",
+   "ms": 3413,
+   "boca": "111000011101000000000001111011110011000000111101111011110011000000000"
+  },
+  "Mírale las manos. Este roba.": {
+   "a": "assets/audio/reina_opina_general_07.m4a",
+   "ms": 2133,
+   "boca": "1111010111101100000000011100111101111010000"
+  },
+  "Me recuerda a mi primer marido. Rayo.": {
+   "a": "assets/audio/reina_opina_general_08.m4a",
+   "ms": 2987,
+   "boca": "000111101011110111101111011110100000000000011110110000000000"
+  },
+  "Qué aburrido. Siguiente, amor.": {
+   "a": "assets/audio/reina_opina_general_09.m4a",
+   "ms": 2411,
+   "boca": "0001111011001110000000000001111011011110111000000"
+  },
+  "Ese peinado es una provocación.": {
+   "a": "assets/audio/reina_opina_general_10.m4a",
+   "ms": 2112,
+   "boca": "0011110111101111011110011110111000110000000"
+  },
+  "Cariño, si hoy no fulminas a nadie, me aburro.": {
+   "a": "assets/audio/reina_opina_general_11.m4a",
+   "ms": 3157,
+   "boca": "0001111011110001111011110001111011101111001110011110111000000000"
+  },
+  "Los orcos huelen a guerra, cari.": {
+   "a": "assets/audio/reina_opina_orco_01.m4a",
+   "ms": 1771,
+   "boca": "001111011101111011110110111101001110"
+  },
+  "Este orco me ha guiñado un ojo.": {
+   "a": "assets/audio/reina_opina_orco_02.m4a",
+   "ms": 2005,
+   "boca": "00011001111001111011110111101010000000000"
+  },
+  "No le veo la cara. Bueno, sí: es todo cara.": {
+   "a": "assets/audio/reina_opina_esqueleto_01.m4a",
+   "ms": 3307,
+   "boca": "0011110111101011000000000011110000011100000011110001111001110000000"
+  },
+  "Este necesita comer, amor.": {
+   "a": "assets/audio/reina_opina_esqueleto_02.m4a",
+   "ms": 1899,
+   "boca": "00011101111011110011110111001111000000"
+  },
+  "Que no toque la alfombra, que se le caen cosas.": {
+   "a": "assets/audio/reina_opina_zombi_01.m4a",
+   "ms": 2517,
+   "boca": "000111101011011110001111000011110111100111100000000"
+  },
+  "Este ya viene enterrado de casa.": {
+   "a": "assets/audio/reina_opina_zombi_02.m4a",
+   "ms": 2091,
+   "boca": "000011001111011110110111101111001000000000"
+  },
+  "Los goblins siempre piden algo más. Vigílalo.": {
+   "a": "assets/audio/reina_opina_goblin_01.m4a",
+   "ms": 3200,
+   "boca": "0011110111101111011110111011110111100100000000001111011110000000"
+  },
+  "Este es primo de tu escriba. No te fíes.": {
+   "a": "assets/audio/reina_opina_goblin_02.m4a",
+   "ms": 2816,
+   "boca": "000111001111001111011011101111000000001111011001110000000"
+  },
+  "No cabe por la puerta y aun así pide.": {
+   "a": "assets/audio/reina_opina_troll_01.m4a",
+   "ms": 2368,
+   "boca": "000111101111011110011101110111101110111001100000"
+  },
+  "Qué grandote. Me lo quedo de mueble.": {
+   "a": "assets/audio/reina_opina_troll_02.m4a",
+   "ms": 2837,
+   "boca": "000000000101111011000110010000000111101111011110111100000"
+  },
+  "Los elfos se creen más guapos que tú. Ni caso.": {
+   "a": "assets/audio/reina_opina_elfo_01.m4a",
+   "ms": 3179,
+   "boca": "0000111101100110111101111011110011001000000000001111011100000000"
+  },
+  "Este canta. Lo sé. No le dejes.": {
+   "a": "assets/audio/reina_opina_elfo_02.m4a",
+   "ms": 2987,
+   "boca": "000111001011110001000000001111011110000001111011110010000000"
+  },
+  "Habla con la barba, amor. No se le entiende.": {
+   "a": "assets/audio/reina_opina_enano_01.m4a",
+   "ms": 2688,
+   "boca": "000111101111011110111101110000000111101111001100000000"
+  },
+  "Este trae oro en los bolsillos. Me lo huelo.": {
+   "a": "assets/audio/reina_opina_enano_02.m4a",
+   "ms": 2816,
+   "boca": "000111001101111011110111100111011000000000011110111101000"
+  },
+  "Qué mono. No le veo desde aquí, pero qué mono.": {
+   "a": "assets/audio/reina_opina_mediano_01.m4a",
+   "ms": 3392,
+   "boca": "00101111011101110000000111101111011110110111100011100111101111010000"
+  },
+  "Este ya ha desayunado dos veces.": {
+   "a": "assets/audio/reina_opina_mediano_02.m4a",
+   "ms": 2453,
+   "boca": "00011100111101111011110111101101111001100000000000"
+  },
+  "Un fantasma en mi salón. Qué vergüenza, amor.": {
+   "a": "assets/audio/reina_opina_fantasma_01.m4a",
+   "ms": 3477,
+   "boca": "0001110011110111101111011110111100000000011110110111100111101111000000"
+  },
+  "Ese es el de ayer. Qué insistente.": {
+   "a": "assets/audio/reina_opina_fantasma_02.m4a",
+   "ms": 2624,
+   "boca": "00011110111101111010000000001011110111000111100000000"
+  },
+  "Vienen todos juntos para que no los fulmines. Listos.": {
+   "a": "assets/audio/reina_opina_grupo_01.m4a",
+   "ms": 3691,
+   "boca": "00011110110011110001110110011101111011100110000000000000000111100000000000"
+  },
+  "A estos los mandaba abajo a todos, cari.": {
+   "a": "assets/audio/reina_opina_grupo_02.m4a",
+   "ms": 2304,
+   "boca": "00011110100110111101111011110101100100000011100"
+  },
+  "Otro elegido, amor. Este mes van tres.": {
+   "a": "assets/audio/reina_heroe_01.m4a",
+   "ms": 3029,
+   "boca": "0011110111101011110111101100000000011011110101111001110000000"
+  },
+  "Qué espada más pequeña. Me da hasta pena.": {
+   "a": "assets/audio/reina_heroe_02.m4a",
+   "ms": 3029,
+   "boca": "0001111010011110111101101111011100000011110111011001111000000"
+  },
+  "Amor, ni te levantes. No lo merece.": {
+   "a": "assets/audio/reina_heroe_03.m4a",
+   "ms": 2795,
+   "boca": "00011110100000111101111011000000000001111011010000000000"
+  },
+  "El del mes pasado por lo menos traía caballo.": {
+   "a": "assets/audio/reina_heroe_04.m4a",
+   "ms": 2624,
+   "boca": "00011110111101111011101111011110011110101111001000000"
+  },
+  "Qué capa más vulgar. Se la habrá prestado su madre.": {
+   "a": "assets/audio/reina_heroe_05.m4a",
+   "ms": 3456,
+   "boca": "0011100111011110111101110111100000000011110110111011110011110000000000"
+  },
+  "No preguntes de qué, querido.": {
+   "a": "assets/audio/reina_respuesta_limpiado_trono_01.m4a",
+   "ms": 1728,
+   "boca": "00111011110111101101100011110100000"
+  },
+  "El mío es comodísimo. Lo elegí yo.": {
+   "a": "assets/audio/reina_respuesta_trono_incomodo_01.m4a",
+   "ms": 2432,
+   "boca": "0011110111101000111100100000000000011110100110100"
+  },
+  "Cenarás cuando acabes con todos, amor.": {
+   "a": "assets/audio/reina_respuesta_la_cena_01.m4a",
+   "ms": 2581,
+   "boca": "1000000001111011100111101111011110011000010111100000"
+  },
+  "Te dije que conquistaras uno más pequeño.": {
+   "a": "assets/audio/reina_respuesta_para_esto_01.m4a",
+   "ms": 2624,
+   "boca": "00001111010011011110111011110111101110011011110100000"
+  },
+  "En la tintorería. Tenía sangre. De otro.": {
+   "a": "assets/audio/reina_respuesta_capa_buena_01.m4a",
+   "ms": 3477,
+   "boca": "0000111101111011110000000000000111101100110010000000000011110000000000"
+  },
+  "Pues quítatelo, amor. Ah, no, que no sale.": {
+   "a": "assets/audio/reina_respuesta_duele_el_yelmo_01.m4a",
+   "ms": 3456,
+   "boca": "0001110001101101111011110111000000001111001111000000111101111010000000"
+  },
+  "Descansarás cuando seas un espectro, querido.": {
+   "a": "assets/audio/reina_respuesta_el_mal_no_descansa_01.m4a",
+   "ms": 2603,
+   "boca": "11110111101110111101111010111100110000100111101000000"
+  },
+  "Lo prometiste en la boda. Yo lo oí.": {
+   "a": "assets/audio/reina_respuesta_audiencias_diarias_01.m4a",
+   "ms": 2517,
+   "boca": "001110111101110111101111000000011110111101110000000"
+  },
+  "Te miro como me da la gana, cari.": {
+   "a": "assets/audio/reina_respuesta_reina_mia_01.m4a",
+   "ms": 1856,
+   "boca": "00011110110011110111101110110010001100"
+  },
+  "No te miro a ti. Miro la cola que queda.": {
+   "a": "assets/audio/reina_respuesta_reina_mia_02.m4a",
+   "ms": 2731,
+   "boca": "0001111011110110110000000011110111101111001001000000000"
+  },
+  "Así miraba mi madre. Y conquistó tres reinos.": {
+   "a": "assets/audio/reina_respuesta_reina_mia_03.m4a",
+   "ms": 3755,
+   "boca": "0011110111101111011110101000000000001111010111011100011110100110000000000000"
+  },
+  "No me des ideas, amor.": {
+   "a": "assets/audio/reina_respuesta_derrocarme_01.m4a",
+   "ms": 1771,
+   "boca": "000111101111011011100001111000000000"
+  }
  }
 };

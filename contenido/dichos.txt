@@ -2327,3 +2327,168 @@ goblin_mi_senor_el_reino_vecino_922b.m4a	goblin	Mi señor, el reino vecino ha re
 goblin_mi_senor_el_reino_vecino_a275.m4a	goblin	Mi señor, el reino vecino ha cambiado sus planes secretos. Los nuevos nos los mandan el lunes
 goblin_mi_senor_el_rey_vecino_7ee8.m4a	goblin	Mi señor, el rey vecino os ha mandado una pulsera de la amistad. Negra, por respeto
 goblin_mi_senor_el_rey_vecino_a70e.m4a	goblin	Mi señor, el rey vecino ha marcado él solo la casilla de «ya veremos»
+reina_cartas_01.m4a	reina	Los vecinos. Siempre con sus cosas, amor.
+reina_cartas_02.m4a	reina	Esa reina vecina me copia los vestidos.
+reina_cartas_03.m4a	reina	Contéstales mal, cari. Que se note quién manda.
+reina_reposo_01.m4a	reina	La sopa se enfría. Como tú.
+reina_reposo_02.m4a	reina	Este trono es más bajo que el tuyo.
+reina_reposo_03.m4a	reina	Me aburro. Fulmina a alguien.
+reina_reposo_04.m4a	reina	Esa antorcha está torcida.
+reina_reposo_05.m4a	reina	Tu escriba me mira raro.
+reina_reposo_06.m4a	reina	Cuánta gente y qué poca ropa buena.
+reina_reposo_07.m4a	reina	Me voy. Bueno, me quedo un rato.
+reina_reposo_08.m4a	reina	¿Has visto al visir? Yo tampoco. Malo.
+reina_reposo_09.m4a	reina	Siéntate recto, que te miran.
+reina_reposo_10.m4a	reina	Cuánto esqueleto. Parece mi familia.
+reina_reposo_11.m4a	reina	Mi madre viene el jueves. Avisado estás.
+reina_reposo_12.m4a	reina	Ese bicho de la pared me cae bien.
+reina_conceder_01.m4a	reina	Querido, te estás ablandando.
+reina_conceder_02.m4a	reina	¿Otra vez sí? Luego se acostumbran.
+reina_conceder_03.m4a	reina	Mi madre ya me lo advirtió: es bueno.
+reina_conceder_04.m4a	reina	Qué generoso. Qué asco.
+reina_conceder_05.m4a	reina	A mí nunca me concedes nada.
+reina_conceder_06.m4a	reina	Eso lo pagamos nosotros, ¿lo sabes?
+reina_conceder_07.m4a	reina	Anota, escriba: hoy ha sonreído.
+reina_conceder_08.m4a	reina	Por menos fulminaste a mi primo.
+reina_conceder_09.m4a	reina	El mal ya no es lo que era.
+reina_conceder_10.m4a	reina	Muy bien. ¿Y lo mío para cuándo?
+reina_conceder_11.m4a	reina	Que no se entere el otro reino.
+reina_conceder_12.m4a	reina	Me ha gustado. Que no se repita.
+reina_conceder_13.m4a	reina	Un día te van a pedir el trono.
+reina_conceder_14.m4a	reina	Vaya, hoy has desayunado bien.
+reina_conceder_15.m4a	reina	Concedido, concedido… ¡Qué ordinariez!
+reina_conceder_16.m4a	reina	Si yo fuera Señor Oscuro… En fin.
+reina_conceder_17.m4a	reina	Te van a perder el miedo, cariño.
+reina_conceder_18.m4a	reina	Ese me caía bien. Raro en mí.
+reina_conceder_19.m4a	reina	Aplaudo porque toca, no por ganas.
+reina_conceder_20.m4a	reina	¿Ves? Cuando quieres, eres un encanto.
+reina_denegar_01.m4a	reina	Bien dicho. Que trabaje.
+reina_denegar_02.m4a	reina	Yo le habría dicho que no más alto.
+reina_denegar_03.m4a	reina	Pobre. En fin, ¿qué hay de cenar?
+reina_denegar_04.m4a	reina	¿No? Pues a mí me parecía razonable.
+reina_denegar_05.m4a	reina	Así me gusta: firme y antipático.
+reina_denegar_06.m4a	reina	Se ha ido sin hacer reverencia.
+reina_denegar_07.m4a	reina	Ni que fuéramos una beneficencia.
+reina_denegar_08.m4a	reina	Lo mismo me dijiste de la boda.
+reina_denegar_09.m4a	reina	Ese vuelve mañana, ya verás.
+reina_denegar_10.m4a	reina	Tanto «no» me da sueño, querido.
+reina_denegar_11.m4a	reina	Un no elegante. Casi me emociono.
+reina_denegar_12.m4a	reina	Ese «no» te ha quedado precioso.
+reina_denegar_13.m4a	reina	Mira qué carita ha puesto. Delicioso.
+reina_denegar_14.m4a	reina	Eso, que se busque otro Señor Oscuro.
+reina_denegar_15.m4a	reina	Denegar es gratis. Me encanta.
+reina_denegar_16.m4a	reina	Qué petición más vulgar, por favor.
+reina_denegar_17.m4a	reina	Yo no digo nada, pero lo habría dado.
+reina_denegar_18.m4a	reina	Otro disgustado. Ya van cuarenta.
+reina_denegar_19.m4a	reina	Has estado seco. Como tu madre.
+reina_denegar_20.m4a	reina	No es no. Eso lo aprendiste de mí.
+reina_matar_01.m4a	reina	¡La alfombra, querido, la alfombra!
+reina_matar_02.m4a	reina	Otra vez ceniza en mi vestido.
+reina_matar_03.m4a	reina	Avisa antes, que me despeinas.
+reina_matar_04.m4a	reina	Ese no había hecho nada. En fin.
+reina_matar_05.m4a	reina	Qué mirada. Así me enamoraste.
+reina_matar_06.m4a	reina	¿Era necesario? Sí, claro que sí.
+reina_matar_07.m4a	reina	Luego no hay quien pague impuestos.
+reina_matar_08.m4a	reina	Huele a pollo. Qué hambre me entra.
+reina_matar_09.m4a	reina	El tercero de hoy. Te noto tenso.
+reina_matar_10.m4a	reina	A ese le debía dinero. Gracias.
+reina_matar_11.m4a	reina	Barred eso antes de la cena.
+reina_matar_12.m4a	reina	Con lo que cuesta criar un súbdito.
+reina_matar_13.m4a	reina	Menos rayos y más diálogo. Es broma.
+reina_matar_14.m4a	reina	Me has dejado sorda del ojo.
+reina_matar_15.m4a	reina	Un día te vas a quedar bizco.
+reina_matar_16.m4a	reina	Las botas están bien. Me las quedo.
+reina_matar_17.m4a	reina	No mires así a mi madre el jueves.
+reina_matar_18.m4a	reina	¿Te has quedado a gusto? Pues ya está.
+reina_matar_19.m4a	reina	Qué pena. Tenía buena letra.
+reina_matar_20.m4a	reina	Así no llegamos al censo, cariño.
+reina_mazmorra_01.m4a	reina	La mazmorra está llena, te lo dije.
+reina_mazmorra_02.m4a	reina	A ese ponedle celda interior.
+reina_mazmorra_03.m4a	reina	Otro inquilino que no paga.
+reina_mazmorra_04.m4a	reina	Que le den sopa. La de ayer.
+reina_mazmorra_05.m4a	reina	Llevadlo despacio, que lo vea bien.
+reina_mazmorra_06.m4a	reina	Allí abajo hay más gente que arriba.
+reina_mazmorra_07.m4a	reina	Mi madre visita el jueves. Juntadlos.
+reina_mazmorra_08.m4a	reina	Ni matas ni perdonas. Qué tibieza.
+reina_mazmorra_09.m4a	reina	Guardia, espalda recta al arrastrar.
+reina_mazmorra_10.m4a	reina	A la sombra, que aquí sobra.
+reina_mazmorra_11.m4a	reina	Ya veremos qué hacemos con él. O no.
+reina_mazmorra_12.m4a	reina	Ese canta. Ponedlo lejos de mi torre.
+reina_mazmorra_13.m4a	reina	La llave no la pierdas otra vez.
+reina_mazmorra_14.m4a	reina	Un añito allí y sale hecho un sol.
+reina_mazmorra_15.m4a	reina	Qué manera de llenar el sótano.
+reina_mazmorra_16.m4a	reina	Se lo ha tomado bien. Sospechoso.
+reina_mazmorra_17.m4a	reina	Habrá que ampliar. Otra derrama.
+reina_mazmorra_18.m4a	reina	A pan y agua. Bueno, a agua.
+reina_mazmorra_19.m4a	reina	No lo juntéis con el bardo. Es cruel.
+reina_mazmorra_20.m4a	reina	Me da pena. Ya se me ha pasado.
+reina_descanso_sale_01.m4a	reina	Voy a tomar algo. No me esperes, querido.
+reina_descanso_sale_02.m4a	reina	Me voy a empolvar la nariz. Y a criticar a alguien.
+reina_descanso_sale_03.m4a	reina	Salgo a que me dé el aire. Aquí huele a plebe.
+reina_descanso_sale_04.m4a	reina	Voy a cambiarme de corona. Esta no pega con el día.
+reina_descanso_sale_05.m4a	reina	Me ha llamado mi madre. Sí, la del volcán.
+reina_descanso_sale_06.m4a	reina	Voy a mirarme al espejo, a ver qué opina.
+reina_descanso_sale_07.m4a	reina	Me aburro. Voy a aburrirme a otra sala.
+reina_descanso_vuelve_01.m4a	reina	Ya estoy, amor. ¿Has fulminado a alguien sin mí?
+reina_descanso_vuelve_02.m4a	reina	Ya volví. ¿Me has echado de menos? Di que sí.
+reina_descanso_vuelve_03.m4a	reina	¡Qué aburrido es ahí fuera! Como aquí, pero con viento.
+reina_consejo_conceder_01.m4a	reina	Dáselo, que me da pena.
+reina_consejo_conceder_02.m4a	reina	Dáselo. Es tan poca cosa como él.
+reina_consejo_denegar_01.m4a	reina	Ni se te ocurra, amor.
+reina_consejo_denegar_02.m4a	reina	Dile que no y ya está.
+reina_consejo_matar_01.m4a	reina	Me cae mal. Fulmínalo.
+reina_consejo_matar_02.m4a	reina	Ese sombrero merece un rayo.
+reina_consejo_mazmorra_01.m4a	reina	Al sótano, y que piense.
+reina_consejo_mazmorra_02.m4a	reina	Enciérralo un ratito.
+reina_consejo_seguido_01.m4a	reina	Así me gusta.
+reina_consejo_seguido_02.m4a	reina	¡Qué bien me escuchas!
+reina_consejo_desoido_01.m4a	reina	Ya no me escuchas.
+reina_consejo_desoido_02.m4a	reina	Luego hablamos. En privado.
+reina_opina_general_01.m4a	reina	Este me da mala espina, amor.
+reina_opina_general_02.m4a	reina	Qué zapatos lleva. Deniégaselo por los zapatos.
+reina_opina_general_03.m4a	reina	A mí me cae bien. No sé por qué, pero bien.
+reina_opina_general_04.m4a	reina	Habla mucho. Yo lo mandaría abajo.
+reina_opina_general_05.m4a	reina	Este viene a por tu trono, cari. Se le nota.
+reina_opina_general_06.m4a	reina	Precioso. Dale lo que pida, que hoy estoy de buenas.
+reina_opina_general_07.m4a	reina	Mírale las manos. Este roba.
+reina_opina_general_08.m4a	reina	Me recuerda a mi primer marido. Rayo.
+reina_opina_general_09.m4a	reina	Qué aburrido. Siguiente, amor.
+reina_opina_general_10.m4a	reina	Ese peinado es una provocación.
+reina_opina_general_11.m4a	reina	Cariño, si hoy no fulminas a nadie, me aburro.
+reina_opina_orco_01.m4a	reina	Los orcos huelen a guerra, cari.
+reina_opina_orco_02.m4a	reina	Este orco me ha guiñado un ojo.
+reina_opina_esqueleto_01.m4a	reina	No le veo la cara. Bueno, sí: es todo cara.
+reina_opina_esqueleto_02.m4a	reina	Este necesita comer, amor.
+reina_opina_zombi_01.m4a	reina	Que no toque la alfombra, que se le caen cosas.
+reina_opina_zombi_02.m4a	reina	Este ya viene enterrado de casa.
+reina_opina_goblin_01.m4a	reina	Los goblins siempre piden algo más. Vigílalo.
+reina_opina_goblin_02.m4a	reina	Este es primo de tu escriba. No te fíes.
+reina_opina_troll_01.m4a	reina	No cabe por la puerta y aun así pide.
+reina_opina_troll_02.m4a	reina	Qué grandote. Me lo quedo de mueble.
+reina_opina_elfo_01.m4a	reina	Los elfos se creen más guapos que tú. Ni caso.
+reina_opina_elfo_02.m4a	reina	Este canta. Lo sé. No le dejes.
+reina_opina_enano_01.m4a	reina	Habla con la barba, amor. No se le entiende.
+reina_opina_enano_02.m4a	reina	Este trae oro en los bolsillos. Me lo huelo.
+reina_opina_mediano_01.m4a	reina	Qué mono. No le veo desde aquí, pero qué mono.
+reina_opina_mediano_02.m4a	reina	Este ya ha desayunado dos veces.
+reina_opina_fantasma_01.m4a	reina	Un fantasma en mi salón. Qué vergüenza, amor.
+reina_opina_fantasma_02.m4a	reina	Ese es el de ayer. Qué insistente.
+reina_opina_grupo_01.m4a	reina	Vienen todos juntos para que no los fulmines. Listos.
+reina_opina_grupo_02.m4a	reina	A estos los mandaba abajo a todos, cari.
+reina_heroe_01.m4a	reina	Otro elegido, amor. Este mes van tres.
+reina_heroe_02.m4a	reina	Qué espada más pequeña. Me da hasta pena.
+reina_heroe_03.m4a	reina	Amor, ni te levantes. No lo merece.
+reina_heroe_04.m4a	reina	El del mes pasado por lo menos traía caballo.
+reina_heroe_05.m4a	reina	Qué capa más vulgar. Se la habrá prestado su madre.
+reina_respuesta_limpiado_trono_01.m4a	reina	No preguntes de qué, querido.
+reina_respuesta_trono_incomodo_01.m4a	reina	El mío es comodísimo. Lo elegí yo.
+reina_respuesta_la_cena_01.m4a	reina	Cenarás cuando acabes con todos, amor.
+reina_respuesta_para_esto_01.m4a	reina	Te dije que conquistaras uno más pequeño.
+reina_respuesta_capa_buena_01.m4a	reina	En la tintorería. Tenía sangre. De otro.
+reina_respuesta_duele_el_yelmo_01.m4a	reina	Pues quítatelo, amor. Ah, no, que no sale.
+reina_respuesta_el_mal_no_descansa_01.m4a	reina	Descansarás cuando seas un espectro, querido.
+reina_respuesta_audiencias_diarias_01.m4a	reina	Lo prometiste en la boda. Yo lo oí.
+reina_respuesta_reina_mia_01.m4a	reina	Te miro como me da la gana, cari.
+reina_respuesta_reina_mia_02.m4a	reina	No te miro a ti. Miro la cola que queda.
+reina_respuesta_reina_mia_03.m4a	reina	Así miraba mi madre. Y conquistó tres reinos.
+reina_respuesta_derrocarme_01.m4a	reina	No me des ideas, amor.

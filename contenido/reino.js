@@ -27,7 +27,7 @@ const REINO = {
   colea: { conspiracion: "La conspiración en la Torre", resistencia: "La revuelta de la Resistencia del Bien", elegido: "Tobías el Elegido se despierta",
     bancarrota: "El motín de la tropa", tension: "La guerra con el reino vecino", nostalgicos: "La guerra pequeña de los veteranos", huelga: "La huelga general",
     hambre: "La hambruna", corrupcion: "El agujero del arca" },
-  arca: [[0, "Vacía. El tesorero cuenta los botones."], [150, "Casi vacía. Suena a hueco."], [600, "Da para ir tirando."], [2000, "Bien llena."], [Infinity, "Rebosa. El tesorero duerme encima."]],
+  arca: [[0, "Vacía. El tesorero cuenta los botones."], [15000, "Casi vacía. Suena a hueco."], [60000, "Da para ir tirando."], [200000, "Bien llena."], [Infinity, "Rebosa. El tesorero duerme encima."]],
   impuestos: [[30, "Hacienda casi no cobra: se le escapan hasta las multas."], [45, "Hacienda cobra flojito."], [60, "Hacienda cobra lo de siempre."], [75, "Hacienda aprieta."], [101, "Hacienda cobra hasta por respirar fuerte."]],
   miedo: [[15, "Nadie os teme. Un niño os imita en la plaza y le sale muy bien."], [35, "Os temen poco."], [60, "Os temen lo justo."], [80, "Os temen mucho."], [101, "Os temen tanto que las madres usan vuestro nombre para dormir a los niños."]],
 

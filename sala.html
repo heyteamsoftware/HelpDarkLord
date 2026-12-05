@@ -139,10 +139,12 @@
   #libroHoja .colea b { color: #5a2a12; }
   /* Cada pueblo, una fila de tres columnas fijas (nombre · monedas · cara) que nunca salta de línea: así las monedas y las
      caras quedan alineadas en columna aunque el nombre sea largo. */
-  #libroHoja .pueblo { display: grid; grid-template-columns: minmax(0, 1fr) auto 1.9em; align-items: center; column-gap: calc(var(--u) * 2.4); margin: 0; padding: calc(var(--u) * .9) 0;
+  #libroHoja .pueblo { display: grid; grid-template-columns: minmax(0, 1fr) auto 4.6em; align-items: center; column-gap: calc(var(--u) * 2.4); margin: 0; padding: calc(var(--u) * .9) 0;
     border-bottom: calc(var(--u) * .3) dashed #c9b07a; }
   #libroHoja .pueblo span { font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: .9em; white-space: nowrap; }
-  #libroHoja .pueblo b { margin: 0; line-height: 0; font-size: 1.15em; justify-self: end; }
+  #libroHoja .pueblo b { margin: 0; line-height: 0; font-size: 1.15em; justify-self: center; }
+  #libroHoja .pueblo.cab { padding: 0 0 calc(var(--u) * .6); }
+  #libroHoja .pueblo.cab em, #libroHoja .pueblo.cab b { font-size: .72em; line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; color: #8a7242; font-weight: 700; font-style: normal; }
   #libroHoja .cara { display: block; width: 1.9em; height: 1.9em; background-size: 500% 1000%; image-rendering: pixelated; }
   #libroHoja .moneda { width: 1.1em; height: 1.1em; vertical-align: -.2em; image-rendering: pixelated; }
   #libroHoja .pueblo .paga { justify-self: end; white-space: nowrap; font-size: .9em; font-style: normal; font-weight: 700; color: #6e5a32; }
@@ -1397,6 +1399,7 @@ const CARAS_PUEBLO = ["😡", "😠", "😒", "😐", "🙂", "😊", "😍"];  
 // manía/recelo, ni fu ni fa, aprecian/quieren, adoran). Mientras no esté la hoja (assets/iso/caras_pueblos.png), emojis.
 const FILA_CARA = ["humano", "orco", "goblin", "enano", "elfo", "mediano", "troll", "esqueleto", "zombi", "fantasma"], COL_CARA = [0, 1, 1, 2, 3, 3, 4];
 const hojaCaras = new Image(); let carasOk = false; hojaCaras.onload = () => { carasOk = hojaCaras.naturalWidth > 0; }; hojaCaras.src = "assets/iso/caras_pueblos.png?v=" + VERSION;
+const cifra = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");   // 12345 → «12.345»: el reino cuenta en grande
 const MONEDA = '<img class="moneda" src="assets/iso/moneda.png?v=' + VERSION + '" alt="monedas">';   // la moneda hecha en Gemini
 const asombran = new Set(); let asombroHasta = 0;   // al matar, todos con la boca en «:O» un momento (la Reina no)
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
@@ -1512,7 +1515,10 @@ function tintinea() {                      // chapas de armadura: tres parciales
 // un 1 o un 0 por cada PASO_BOCA milisegundos del clip). De la corte solo suena uno a la vez, y si habla el Señor
 // Oscuro se callan.
 const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
-const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin" };   // por id de la ficha (la Reina, sin voz)
+const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin", reina: "reina" };   // por id de la ficha (la Reina, con la voz «Engracia - Sassy and Theatrical» de ElevenLabs; lo nuevo que diga sin clip va solo en texto)
+// El clip de una frase: tal cual, o sin mayúsculas ni signos (la Reina grita en mayúsculas en el juego y los clips se apuntaron en minúsculas).
+const claveDicho = f => f.toLowerCase().normalize("NFD").replace(/[^a-z0-9ñ]/g, ""), DICHO_N = {};
+const dichoDe = (voz, frase) => { const D = DICHO[voz]; if (!D) return null; if (D[frase]) return D[frase]; const N = DICHO_N[voz] || (DICHO_N[voz] = Object.fromEntries(Object.entries(D).map(([k, v]) => [claveDicho(k), v]))); return N[claveDicho(frase)] || null; };
 // Los cuatro goblins comparten voz grabada, pero cada uno la dice en su tono: el clip suena algo más rápido y agudo
 // o más lento y grave (playbackRate sin conservar el tono), y sus pitidos igual. Tachón es la voz tal cual; el
 // tesorero, que sufre, más grave; el político, zalamero, un poco más vivo; el músico, el más agudo.
@@ -1521,9 +1527,9 @@ const vocesCorte = {};                     // los audios ya pedidos («voz|frase
 const SIN_VOZ = new Set(["teclista"]);     // el músico habla solo en bocadillos (con sus pitidos de goblin), sin voz grabada
 function clipDe(quien, frase) {            // el audio de esa frase en la voz de quien la dice, si lo hay
   if (SIN_VOZ.has(quien.id) && capaTutorial.hidden) return null;   // en el manual del trono, el músico sí dice su hoja de viva voz
-  const voz = VOZ_DE[quien.id], d = voz && DICHO[voz] && DICHO[voz][frase];
+  const voz = VOZ_DE[quien.id], d = voz && dichoDe(voz, frase);
   if (!d) return null;
-  const k = voz + "|" + frase;
+  const k = voz + "|" + d.a;
   if (!vocesCorte[k]) { vocesCorte[k] = new Audio(d.a + "?v=" + VERSION); vocesCorte[k].preload = "auto"; }
   return vocesCorte[k];
 }
@@ -1876,7 +1882,7 @@ function dice(quien, frase, t, deCorte = false) {
   const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
   const v = clipDe(quien, frase);
   if (v) {                                 // tiene voz grabada: suena, y el bocadillo va a su compás
-    const d = DICHO[VOZ_DE[quien.id]][frase], fin = b.h.cuando[b.h.cuando.length - 1] || 1, tono = TONO_DE[quien.id] || 1;
+    const d = dichoDe(VOZ_DE[quien.id], frase), fin = b.h.cuando[b.h.cuando.length - 1] || 1, tono = TONO_DE[quien.id] || 1;
     b.h.cuando = b.h.cuando.map(c => c * d.ms * 0.88 / fin);   // en tiempo del clip (letras y boca siguen a currentTime)
     b.hasta = Math.max(b.hasta, t + d.ms / tono + 900); b.voz = v; b.boca = d.boca;
     if (vozCorte) vozCorte.pause();
@@ -2849,7 +2855,7 @@ const A_ENFRENTADA = 0.12;                 // probabilidad de que una petición 
 const ESPERA_CADENA = 3;                   // peticiones que pasan antes de que vuelva el siguiente capítulo de una cadena
 const SILENCIO_GUARDIAS = 14000;           // ms que los guardias se quedan en la sala cuando el Señor pide silencio
 const J = typeof JORNADA !== "undefined" ? JORNADA : { edictos: [], rachas: {}, consejos: {}, corte: [], enfrentadas: [] };
-const DIN = typeof DINERO !== "undefined" ? DINERO : { tasa: 2, premio: 25, pagare: [], quiebra: [], saldado: [] };   // contenido/dinero.js
+const DIN = typeof DINERO !== "undefined" ? DINERO : { tasa: 200, premio: 2500, pagare: [], quiebra: [], saldado: [] };   // contenido/dinero.js
 J.edictos = typeof EDICTOS !== "undefined" ? EDICTOS : J.edictos || [];
 // --- El edicto del día (contenido/edictos.js): cada regla dice a quién toca (`si`) y qué sentencias le prohíbe o le deja.
 // El expediente es lo que el edicto puede mirar de quien pide: su figura de verdad (no la hoja con la que sale) y su petición.
@@ -3105,6 +3111,13 @@ function reparteLaPartida() {
 }
 reparteLaPartida();
 if (CON_REINO && !partida.reino) partida.reino = reinoNuevo();
+// Cambio de escala del dinero (usuario, 05-12-2026): el reino cuenta ahora en cientos de miles. Las partidas guardadas de antes se pasan a la escala nueva (×100).
+if (CON_REINO && partida.reino && !partida.reino.escala) {
+  const R = partida.reino; R.escala = 100;
+  for (const k of ["tesoro", "pagares", "compromisos"]) if (R[k]) R[k] *= 100;
+  if (partida.arcaHist) partida.arcaHist = partida.arcaHist.map(v => v * 100);
+  const h = partida.hoy; if (h) { if (h.tasas) h.tasas *= 100; if (h.premio) h.premio *= 100; (h.gastos || []).forEach(g => { g.monedas *= 100; }); }
+}
 Object.values(partida.cadenas).forEach(c => { c.turno = -99; });
 let diaAbierto = false;                     // hay un día de audiencias en marcha (se guarda con la partida)
 // CUÁNDO SE GUARDA (usuario, 03-12-2026: «guardaremos la partida en cada súbdito atendido»). Tras cada sentencia se
@@ -3640,7 +3653,7 @@ function opinan(c, d) {
   const deDinero = esDeDinero(c);
   const enRojo = d === "conceder" && deDinero && CON_REINO && partida.reino && saldoArca() < 0 && DIN.pagare.length;
   const cuanto = enRojo && hoy.gastos.length ? hoy.gastos[hoy.gastos.length - 1].monedas : 0;
-  const gasto = enRojo ? [(hoy.quiebra === "ahora" ? DIN.quiebra : DIN.pagare).map(f => f.replace("{monedas}", `${cuanto} monedas`)), 1]
+  const gasto = enRojo ? [(hoy.quiebra === "ahora" ? DIN.quiebra : DIN.pagare).map(f => f.replace("{monedas}", `${cifra(cuanto)} monedas`)), 1]
               : d === "conceder" ? (deDinero ? [T[temas.find(x => T[x])] || T.conceder, 0.9] : null)
               : d === "mazmorra" ? [T.mazmorra, 0.4] : d === "matar" ? [T.matar, 0.3] : deDinero ? [T.ahorro, 0.3] : null;
   const lleva = hoy.registro.filter(r => r.raza === c.nombre && r.d === d).length;      // contando esta
@@ -4505,6 +4518,7 @@ function pintaLibro() {
     linea("Los pueblos", "titulo");
     if (CON_REINO && partida.reino) {
       const R = partida.reino, Q = REINO.quieren, paga = MOTOR.aportes(R);
+      const cab = el("p", "pueblo cab"); cab.append(el("span", "", ""), el("em", "paga", "Recaudación"), el("b", "", "Relación")); h.push(cab);   // qué es cada columna: el dinero y la carita (usuario, 05-12-2026)
       for (const p of Object.keys(REINO.pueblos).filter(p => p in paga).sort((a, b) => R.pueblos[b] - R.pueblos[a])) {
         // el nombre y una flechita (usuario, 02-12-2026): hacia arriba, os quieren; de lado, ni fu ni fa; hacia
         // abajo, os odian. Gira según el nivel (de 180° el peor a 0° el mejor) y lleva su color; la frase, de rótulo.
@@ -4514,7 +4528,7 @@ function pintaLibro() {
         if (carasOk && fila >= 0) { const cara = el("i", "cara"); cara.style.backgroundImage = `url(${hojaCaras.src})`; cara.style.backgroundPosition = `${COL_CARA[q] * 25}% ${fila * 100 / 9}%`; flecha.append(cara); }   // la cara de su raza, expresiva
         else flecha.textContent = CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)];   // mientras, un emoji
         flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
-        const dinero = el("em", "paga", p in paga ? `+${paga[p]} ` : "—");
+        const dinero = el("em", "paga", p in paga ? `+${cifra(paga[p])} ` : "—");
         if (p in paga) dinero.insertAdjacentHTML("beforeend", MONEDA);
         f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
         h.push(f);
@@ -4523,25 +4537,25 @@ function pintaLibro() {
     } else linea("Aún no he hecho la ronda por los pueblos.", "gris");
   } else if (pestana === "arca") {         // el tesorero: una sola frase con cómo está el arca
     linea("El arca", "titulo");
-    const total = gastadoHoy(), monedas = `${total} ${total === 1 ? "moneda" : "monedas"}`, R = CON_REINO && partida.reino;
+    const total = gastadoHoy(), monedas = `${cifra(total)} ${total === 1 ? "moneda" : "monedas"}`, R = CON_REINO && partida.reino;
     const mov = (txt, cant, clase) => { const f = el("p", "mov " + (clase || "")); f.append(el("span", "", txt), el("b", "", cant)); h.push(f); };
     if (R) {
       const saldo = saldoArca(), deuda = deudaArca();
-      linea(deuda > 0 ? `Pagarés: debemos ${deuda}` : `Saldo: ${saldo} ${saldo === 1 ? "moneda" : "monedas"}`, deuda > 0 ? "saldo rojo" : "saldo");
+      linea(deuda > 0 ? `Pagarés: debemos ${cifra(deuda)}` : `Saldo: ${cifra(saldo)} ${saldo === 1 ? "moneda" : "monedas"}`, deuda > 0 ? "saldo rojo" : "saldo");
       const hist = [...(partida.arcaHist || []), Math.max(0, saldo)].slice(-14), tope = Math.max(1, ...hist);
       const barras = el("div", "barras");
-      hist.forEach((v, i) => { const b = el("i", i === hist.length - 1 ? "hoy" : ""); b.style.height = Math.max(4, Math.round(v / tope * 100)) + "%"; b.title = `${v} monedas`; barras.append(b); });
+      hist.forEach((v, i) => { const b = el("i", i === hist.length - 1 ? "hoy" : ""); b.style.height = Math.max(4, Math.round(v / tope * 100)) + "%"; b.title = `${cifra(v)} monedas`; barras.append(b); });
       h.push(barras);
       if (deuda <= 0 && REINO.arca) linea(segun(R.tesoro, REINO.arca), "gris centro");
       linea("Entradas", "sub");
       const C = R.cuentas;
       mov("Impuestos de anoche", C ? `+${C.recauda}` : "—");
-      mov(`Tasas de hoy (${hoy.n} formularios)`, `+${hoy.tasas || 0}`);
+      mov(`Tasas de hoy (${hoy.n} formularios)`, `+${cifra(hoy.tasas || 0)}`);
       linea("Salidas", "sub");
       const caja = hoy.gastos.filter(g => g.d !== "matar");
-      for (const g of caja) mov(`${g.concepto} · ${g.quien}`, `−${g.monedas}`);
+      for (const g of caja) mov(`${g.concepto} · ${g.quien}`, `−${cifra(g.monedas)}`);
       if (!caja.length) linea("Hoy no ha salido ni una moneda.", "gris");
-      if (R.compromisos >= 1) mov("Pensiones y subvenciones, cada noche", `−${Math.round(R.compromisos)}`);
+      if (R.compromisos >= 1) mov("Pensiones y subvenciones, cada noche", `−${cifra(R.compromisos)}`);
       if (hoy.premio) mov("Premio por cumplir el edicto", `+${hoy.premio}`);
     }
     const F = R && REINO.arcaFrase ? segun(R.tesoro, REINO.arcaFrase) : null;
@@ -4756,7 +4770,7 @@ const CORREGIDO = {
   "escriba.conceder": (h, a, r = 0) => alFin(h, h.conceder, r, .6) < .45, "escriba.denegar": (h, a, r = 0) => alFin(h, h.denegar, r, .6) < .45,
   "escriba.matar": (h, a, r = 0) => alFin(h, h.matar, r, .35) < .2,
   "escriba.mazmorra": (h, a, r = 0) => h.llena + r * .25 <= 2, "escriba.edictos": (h, a, r = 0) => !h.rotas && !(r && h.tocadas < 3),   // sin edicto que mirar, no hay nada que celebrar
-  "tesorero.mucho_conceder": (h, a, r = 0) => alFin(h, concedido(h), r, 2.5) * POR_DIA < 40,   // 2,5 monedas por sentencia: las 50 al día del consejo
+  "tesorero.mucho_conceder": (h, a, r = 0) => alFin(h, concedido(h), r, 2.5) * POR_DIA < 4000,   // 250 monedas por sentencia: las 5.000 al día del consejo
   "tesorero.mucho_matar": (h, a, r = 0) => alFin(h, h.matar, r, .35) * POR_DIA <= 6,
   "politico.maltratada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),   // un «sí» a los suyos ya no se deshace
   "politico.ninguneada": (h, a) => h.registro.some(r => r.raza === a.raza && r.d === "conceder"),

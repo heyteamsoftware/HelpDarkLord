@@ -784,11 +784,11 @@ respuestas: {
 //   mazmorra: la sopa y la paja de un preso, cada día que pasa abajo (el día que entra y cada amanecer que sigue).
 //   matar:    los impuestos que ese súbdito ya no va a pagar.
 arca: {
-  conceder: { subvención: 40, pensiones: 30, impuestos: 25, paga: 20, tesoro: 50, multas: 15, seguros: 30, herencia: 35, otro: 20 },
+  conceder: { subvención: 4200, pensiones: 3100, impuestos: 2600, paga: 1900, tesoro: 5200, multas: 1450, seguros: 3000, herencia: 3600, otro: 2100 },
   concepto: { subvención: "Subvención concedida", pensiones: "Pensión concedida", impuestos: "Impuestos perdonados", paga: "Paga concedida",
               tesoro: "Pago a cuenta del tesoro", multas: "Multa perdonada", seguros: "Seguro pagado", herencia: "Herencia pagada", otro: "Gasto concedido" },
-  mazmorra: 4,
-  matar: 10,
+  mazmorra: 400,
+  matar: 1000,
 },
 
 // TESORO: lo que dice el tesorero cuando una sentencia le cuesta dinero al estado. Conceder algo que se paga
