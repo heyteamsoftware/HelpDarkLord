@@ -4961,7 +4961,7 @@ function bucle(t) {
   if (dormido && !alba && !siesta && puedeAmanecer(t)) amanece();   // ya se han ido todos y es la hora
   // Llegadas: si quedan pocos, entra otro enseguida; si la petición lleva rato sin respuesta, gotean hasta el tope del día
   // (los primeros días, poco más que la fila; desde el día RODAJE, hasta llenar la sala)
-  if (t > llegada && !desalojando && !cerrando && !anuncio) {
+  if (t > llegada && !desalojando && !cerrando && !anuncio && !porBarrer.length) {     // hasta que el limpiador no deja la sala limpia, no entra nadie
     if (fila.length < MINIMA) { entra(t); llegada = t + 900; }
     else if (sinResponder > PACIENCIA * calmaDeHoy() && fila.length < topeDeHoy()) { entra(t); llegada = t + entre(...LLEGA) * calmaDeHoy(); }
   }
