@@ -4618,6 +4618,46 @@ tutorialSalta.addEventListener("click", ev => { ev.stopPropagation(); sigueTutor
 // ====================================================================================================
 //  BUCLE
 // ====================================================================================================
+// --- LA BANDERA ROJA (usuario, 05-12-2026): la larga que cuelga a la izquierda de la sala ondea despacio. Se saca de la
+// propia sala: se mide dónde está la tela fila a fila, se tapa con la pared y cada fila de tela se pinta desplazada
+// un píxel o dos a un lado y a otro, más cuanto más abajo (la barra de arriba no se mueve) y con un desfase por fila.
+const BANDERA = { x0: 8, y0: 15, w: 32, h: 120, barra: 14 };
+let banderaLista = null, banderaFondo = null, banderaTela = null, banderaFilas = [];
+function preparaBandera() {
+  banderaLista = false;
+  try {
+    const B = BANDERA, c = document.createElement("canvas"); c.width = B.w; c.height = B.h;
+    const q = c.getContext("2d", { willReadFrequently: true }); q.drawImage(img.sala, B.x0, B.y0, B.w, B.h, 0, 0, B.w, B.h);
+    const d = q.getImageData(0, 0, B.w, B.h), P = d.data;
+    banderaFilas = [];
+    for (let y = 0; y < B.h; y++) {
+      let l = -1, r = -1;
+      for (let x = 0; x < B.w; x++) { const i = (y * B.w + x) * 4, R = P[i], G = P[i + 1], Z = P[i + 2]; if (R > 70 && R > G * 1.7 && R > Z * 1.5) { if (l < 0) l = x; r = x; } }
+      banderaFilas.push(l < 0 ? null : [Math.max(1, l - 1), Math.min(B.w - 2, r + 1)]);
+    }
+    banderaTela = c;
+    const f = document.createElement("canvas"); f.width = B.w; f.height = B.h;
+    const k = f.getContext("2d", { willReadFrequently: true }), D = k.createImageData(B.w, B.h);
+    D.data.set(P);
+    banderaFilas.forEach((fila, y) => {      // donde estaba la tela, el color de la pared de al lado
+      if (!fila) return;
+      const o = (y * B.w + Math.max(0, fila[0] - 2)) * 4;
+      for (let x = fila[0]; x <= fila[1]; x++) { const i = (y * B.w + x) * 4; D.data[i] = P[o]; D.data[i + 1] = P[o + 1]; D.data[i + 2] = P[o + 2]; D.data[i + 3] = 255; }
+    });
+    k.putImageData(D, 0, 0); banderaFondo = f; banderaLista = true;
+  } catch (e) { banderaLista = false; }      // sin poder leer la sala, la bandera se queda quieta
+}
+function pintaBandera(t) {
+  if (banderaLista === null) preparaBandera();
+  if (!banderaLista) return;
+  const B = BANDERA;
+  g.drawImage(banderaFondo, B.x0, B.y0);
+  banderaFilas.forEach((fila, y) => {
+    if (!fila) return;
+    const k = Math.max(0, (y - B.barra) / (B.h - B.barra)), dx = Math.round((Math.sin(t / 1100 + y * 0.085) + 0.5 * Math.sin(t / 530 + y * 0.17)) * 1.25 * k);
+    g.drawImage(banderaTela, fila[0], y, fila[1] - fila[0] + 1, 1, B.x0 + fila[0] + dx, B.y0 + y, fila[1] - fila[0] + 1, 1);
+  });
+}
 let antes = 0;
 function bucle(t) {
   if (pausado) { antes = t; requestAnimationFrame(bucle); return; }   // el libro del escriba está abierto
@@ -4662,6 +4702,7 @@ function bucle(t) {
   g.setTransform(1, 0, 0, 1, 0, ARRIBA);   // (0, 0) sigue siendo la esquina de la sala; el techo queda en y < 0
   if (img.techo) g.drawImage(img.techo, 0, -ARRIBA);
   g.drawImage(img.sala, 0, 0);
+  pintaBandera(t);
   pintaRotulos();
   arde(t); pintaAntorchas(); pintaBichos(t, dt);
   // quién está hablando ahora mismo (para moverle la boca) y cuánto lleva dicho cada uno
