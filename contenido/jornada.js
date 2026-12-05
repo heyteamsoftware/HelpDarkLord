@@ -87,7 +87,7 @@ rachas: {
 
 // MÚSICA: lo que pregunta el músico al Señor Oscuro cada vez que empieza una pieza. Si no le gusta, el jugador toca
 // al músico y el Señor manda callar.
-musica: ["Mi señor, ¿os gusta la música?", "Mi malignidad, ¿os agrada esta pieza?", "Vuestra Oscuridad, ¿va bien así la música?", "Mi señor, ¿es de vuestro gusto? La he compuesto yo", "Mi tenebroso señor, esta se llama Sentencia en re menor."],
+musica: ["Mi señor, ¿os gusta? Es un réquiem, pero con ritmo", "Mi malignidad, ¿os agrada? La compuse para un funeral que se suspendió", "Vuestra Oscuridad, ¿así está bien? Tengo otra más triste", "Mi señor, ¿es de vuestro gusto? La he compuesto yo", "Mi tenebroso señor, esta se llama Sentencia en re menor."],
 
 // LA NOCHE: al acabar la jornada la corte se va a dormir y el Señor Oscuro se queda dormido en el trono hasta la
 // mañana (entre las 8 y las 10). Si el jugador entra antes, el goblin pregonero sale a decírselo ({cuando}: «42
@@ -483,7 +483,7 @@ noche: {
   // mañana) o despachados todos
   medianoche: ["Las doce de la noche, mi señor. Se acabaron las audiencias"],
   cena: ["Fin de las audiencias por hoy. ¡Todos a cenar!"],
-  despedida: ["Que descanséis, mi señor", "Buenas noches, Vuestra Oscuridad", "Mañana más, mi señor. Por desgracia", "Apago la vela del tintero. Hasta mañana"],
+  despedida: ["Que tengáis pesadillas bonitas, mi señor", "Buenas noches, Vuestra Oscuridad. No os mordáis la capa", "Mañana más, mi señor. Por desgracia", "Apago la vela del tintero. Hasta mañana"],
 },
 
 // PORTADA: en el menú principal, el escriba de la mesa de primer plano le pide al Señor Oscuro, cada poco, que firme
@@ -501,18 +501,18 @@ portada: ["27-B bis", "4-Z para respirar en la sala", "B-52 de quejas por las qu
 // Reina ni para el guardia, que hablan a su manera (en mayúsculas).
 descanso: {
   sale: {
-    todos: ["Voy a tomar algo. Que nadie toque mi silla", "Salgo a fumar. Ya sé que no fumo: por eso tardo poco",
+    todos: ["Voy a tomar algo. Que nadie toque mi silla", "Salgo a fumar. No fumo, pero el descanso es el mismo",
       "Cinco minutos de descanso. Lo dice el convenio", "Voy al baño. Si pregunta alguien, estoy en una reunión",
       "Bajo a por un café. ¿Alguien quiere uno? ¿Con murciélago?", "Voy a estirar las piernas. Las dos",
-      "Salgo un momento. Si pasa algo, que no pase", "Me voy a por pipas. Vuelvo enseguida",
+      "Salgo un momento. Si pasa algo, que no pase", "Me voy a por pipas. Esto se está poniendo interesante",
       "Pausa reglamentaria. Formulario 9-P, sellado y todo", "Voy a ver si han llegado los cuervos del correo",
       "Salgo a tomar el aire. Aquí huele a súbdito", "Voy a llamar a mi madre, que se preocupa",
       "Me acerco a la máquina de calaveras. ¿Alguien tiene suelto?", "Me han llamado de Recursos Inhumanos. Ahora vuelvo",
-      "Voy a echar la quiniela de ejecuciones. Hoy llevo un pleno", "Descanso de cinco minutos. O de diez. Ya veremos",
+      "Voy a echar la quiniela de ejecuciones. Hoy llevo un pleno", "Voy a fingir que me necesitan en otra sala",
       "Voy a por un vaso de agua. Del foso, que es gratis", "Bajo a la taberna. Es por trabajo, lo juro",
-      "Voy a mirar el horóscopo. Ayer decía «fulminación»", "Salgo a ver llover. Bueno, aún no llueve, pero me adelanto",
+      "Voy a mirar el horóscopo. Ayer decía «fulminación»", "Salgo a ver si llueve sangre. Lo anunciaron para hoy",
       "Voy a echarme una siesta de pie. En el pasillo", "Salgo a fumar. Con este humo, nadie lo nota",
-      "Me voy a por un bocadillo. ¿Alguien quiere uno? De lo que sobre en la cocina",
+      "Me voy a por un bocadillo. De lo que sobró del banquete. Del año pasado",
       "Voy a dar una vuelta a la torre. Por dentro, que fuera hay dragones"],
     escriba: ["Se me ha acabado la tinta. Voy a por más. O a por un café, lo que encuentre antes",
       "Voy a sacarle punta a la pluma. Y a mi paciencia", "Calambre en la mano de escribir. Voy a sacudirla fuera",
@@ -525,17 +525,17 @@ descanso: {
       "Me voy a cobrarle a un moroso. Vuelvo con el dinero o con su sombrero"],
     abogado: ["Receso de cinco minutos. Lo pido yo, lo concedo yo", "Voy a consultar con mi cliente. Ah, no, que lo fulminaron",
       "Salgo a recurrir algo. Lo que sea, me da igual", "Voy a por un café. Sin protestar. Bueno, protestando un poco"],
-    reina: ["VOY A TOMAR ALGO. NO ME ESPERES, AMOR", "ME VOY A EMPOLVAR LA NARIZ. Y A CRITICAR A ALGUIEN",
+    reina: ["VOY A TOMAR ALGO. NO ME ESPERES, QUERIDO", "ME VOY A EMPOLVAR LA NARIZ. Y A CRITICAR A ALGUIEN",
       "SALGO A QUE ME DÉ EL AIRE. AQUÍ HUELE A PLEBE", "VOY A CAMBIARME DE CORONA. ESTA NO PEGA CON EL DÍA",
       "ME HA LLAMADO MI MADRE. SÍ, LA DEL VOLCÁN", "VOY A MIRARME AL ESPEJO, A VER QUÉ OPINA",
       "ME ABURRO. VOY A ABURRIRME A OTRA SALA"],
-    guardiaIzq: ["¡VOY AL BAÑO! ¡VIGILAD VOSOTROS!", "¡CAMBIO DE GUARDIA! ¡AUNQUE NO VIENE NADIE!",
+    guardiaIzq: ["¡VOY AL BAÑO! ¡VIGILAD VOSOTROS!", "¡CAMBIO DE GUARDIA! ¡ME CAMBIO POR NADIE!",
       "¡SALGO A FUMAR! ¡CON EL CASCO PUESTO!", "¡VOY A ENGRASAR LA ARMADURA! ¡CHIRRÍA!",
       "¡VOY A POR UN BOCADILLO! ¡QUE NADIE ASALTE EL TRONO HASTA QUE VUELVA!", "¡ME VOY A HACER LA RONDA! ¡LA RONDA DE CERVEZAS!"],
   },
   vuelve: {
     todos: ["Ya estoy. ¿Me he perdido algo?", "Ya he vuelto. Había cola en la máquina", "Ya estoy aquí. No he tardado nada. Bueno, algo",
-      "¿Qué ha pasado aquí? Hay una mancha nueva", "Ya vuelvo. El café estaba frío. Como mi corazón",
+      "¿Qué ha pasado aquí? Hay una mancha nueva", "Ya estoy. El café estaba frío. Como mi corazón",
       "Perdón, perdón. Me entretuvo un fantasma", "Ya estoy. Traigo pipas para todos. Para mí, quiero decir",
       "Ya estoy. ¿Quién se ha sentado en mi silla? Está calentita"],
     escriba: ["Ya estoy. He traído tinta. Y un bollo", "Ya estoy. El archivo sigue en su sitio. Por desgracia"],
@@ -553,9 +553,9 @@ descanso: {
 // las elecciones.
 amanecer: {
   escriba:  ["Pluma mojada y hoja en blanco. Que pasen", "Edicto leído. El que lo incumpla va a mi lista", "Día {dia}. Lo apunto arriba, con buena letra", "Veinte súbditos y un solo tintero. Veremos", "Abrid la puerta: ya se les oye quejarse", "Mi señor, he apuntado vuestro suspiro. Por triplicado."],
-  politico: ["Faltan {faltan} días para las elecciones. Sonreíd", "Quedan {faltan} días de campaña. Hoy toca caer bien", "Lo que se sentencie hoy se recordará en las urnas", "Buen edicto. Diré que fue idea de todos", "Hoy conviene no enfadar a nadie que vote", "Vuestra Oscuridad, los esqueletos os apoyan. No tienen lengua para decir lo contrario."],
-  teclista: ["¿Hoy toco algo alegre o algo de mazmorra?", "Traigo una melodía nueva. Dura veinte súbditos", "Si hoy hay ejecuciones, toco en menor", "Afinado. Más o menos"],
-  tesorero: ["El arca amanece llena. A ver cuánto dura", "Hoy no se concede nada caro. Es una sugerencia", "He contado las monedas al alba. Están todas. De momento", "Otro día, otro agujero en las cuentas", "Cada edicto gasta un pergamino. Lo apunto"],
+  politico: ["Faltan {faltan} días para las elecciones. Sonreíd", "Quedan {faltan} días de campaña. Hoy toca caer bien", "Lo que se sentencie hoy se recordará en las urnas", "Buen edicto. Diré que fue idea de todos", "Hoy conviene no fulminar a nadie que vote. O sea, a nadie", "Vuestra Oscuridad, los esqueletos os apoyan. No tienen lengua para decir lo contrario."],
+  teclista: ["¿Hoy toco algo alegre o algo de mazmorra?", "Traigo una melodía nueva. Dura veinte súbditos", "Si hoy hay ejecuciones, toco en menor", "Afinado. Más o menos. Más menos que más"],
+  tesorero: ["El arca amanece llena. A ver cuánto dura", "Hoy no se concede nada caro. Es una sugerencia", "He contado las monedas al alba. Están todas. De momento", "Otro día, otro agujero en las cuentas", "Cada edicto gasta un pergamino. Lo apunto en otro pergamino"],
 },
 
 // CUENTA: lo que dice el escriba cada cuatro sentencias y cuando el Señor Oscuro pregunta «¿Cuántos quedan?». {n} es el número de
@@ -575,29 +575,29 @@ respuestas: {
   // «¿Desde cuándo admitimos a sabandijas en el reino?»
   sabandijas: [["politico", "Mi señor, desde que votan. Fue idea vuestra"], ["escriba", "Mi malignidad, desde el edicto doce. Lo firmasteis"], ["tesorero", "Vuestra Oscuridad, las sabandijas también tributan"]],
   // «¿Alguien ha limpiado el trono esta mañana?»
-  limpiado_trono: [["escriba", "Mi señor, yo no. Yo soy de letras"], ["tesorero", "Mi malignidad, despedimos al de la limpieza. Ahorro"], ["guardias", "¡MI SEÑOR, LE TOCABA AL OTRO GUARDIA!"], ["reina", "YO NO PIENSO TOCARLO, CARI"]],
+  limpiado_trono: [["escriba", "Mi señor, yo no. Yo soy de letras"], ["tesorero", "Mi malignidad, despedimos al de la limpieza. Ahorro"], ["guardias", "¡MI SEÑOR, LE TOCABA AL OTRO GUARDIA!"], ["reina", "NO PREGUNTES DE QUÉ, QUERIDO"]],
   // «¿Quién ha dejado entrar a tanta gente?»
   tanta_gente: [["escriba", "Mi señor, vos. Firmasteis «puertas abiertas»"], ["politico", "Mi malignidad, cada uno de esos es un voto"], ["guardias", "¡MI SEÑOR, TRAÍAN TODOS CITA!"]],
   // «¡Recordadme por qué no los matamos a todos!»
   matamos_a_todos: [["tesorero", "Mi malignidad, porque los muertos no pagan impuestos"], ["politico", "Mi señor, porque los muertos no votan. Aún"], ["escriba", "Mi tenebroso señor, serían demasiadas actas de defunción"]],
   // «Este trono no se inventó para estar cómodo.»
-  trono_incomodo: [["tesorero", "Mi señor, un cojín no entra en el presupuesto"], ["escriba", "Mi malignidad, son calaveras. No dan más de sí"], ["reina", "PUES EL MÍO ES COMODÍSIMO, CARI"]],
+  trono_incomodo: [["tesorero", "Mi señor, un cojín no entra en el presupuesto"], ["escriba", "Mi malignidad, son calaveras. No dan más de sí"], ["reina", "EL MÍO ES COMODÍSIMO. LO ELEGÍ YO"]],
   // «¿Falta mucho para la cena?»
   la_cena: [["escriba", "Mi señor, faltan {n} súbditos. Y luego, la cena"], ["tesorero", "Mi malignidad, hoy hay sopa. Es lo que da el arca"], ["reina", "CENARÁS CUANDO ACABES CON TODOS, AMOR"]],
   // «En mis tiempos el pueblo temblaba. Ahora rellena formularios.»
   formularios: [["escriba", "Mi señor, tiemblan igual. Mirad qué letra traen"], ["politico", "Mi malignidad, el formulario asusta más que la maza"], ["tesorero", "Vuestra Oscuridad, cada formulario lleva tasa. Cobramos"]],
   // «Que alguien abra una ventana, huele a aldeano.»
-  huele_a_aldeano: [["escriba", "Mi señor, las tapiasteis en el último asedio"], ["teclista", "Mi malignidad, yo creía que era el político"], ["guardias", "¡MI SEÑOR, LA TORRE NO TIENE VENTANAS!"]],
+  huele_a_aldeano: [["escriba", "Mi señor, las ventanas las tapiasteis en el último asedio"], ["teclista", "Mi malignidad, yo creía que era el político"], ["guardias", "¡MI SEÑOR, LA TORRE NO TIENE VENTANAS!"]],
   // «¿Conquisté el reino para esto?»
   para_esto: [["politico", "Mi señor, conquistar es fácil. Lo difícil es gobernar"], ["escriba", "Mi malignidad, para esto y para {n} más"], ["reina", "TE DIJE QUE CONQUISTARAS UNO MÁS PEQUEÑO"]],
   // «¿A quién hay que fulminar para que me traigan vino?»
-  vino: [["tesorero", "Mi señor, a mí no. El vino ya viene de camino"], ["teclista", "Mi malignidad, a mí tampoco: yo solo toco"], ["guardias", "¡MI SEÑOR, AL COPERO YA LO FULMINASTEIS AYER!"]],
+  vino: [["tesorero", "Mi señor, a nadie. El vino viene de camino. Andando"], ["teclista", "Mi malignidad, a mí no, por favor. Os toco algo para brindar"], ["guardias", "¡MI SEÑOR, AL COPERO YA LO FULMINASTEIS AYER!"]],
   // «El siguiente que me llame Majestad va a la mazmorra.»
   majestad: [["politico", "Mi señor, ¿y «Alteza»? Pregunto por un amigo"], ["escriba", "Mi malignidad, apuntado: «Majestad», mazmorra"], ["guardias", "¡MI SEÑOR, YA HAY CELDA PREPARADA!"]],
   // «Yo quería ser un tirano, no un funcionario.»
   tirano_funcionario: [["politico", "Mi señor, hoy en día viene a ser lo mismo"], ["escriba", "Mi malignidad, el funcionario soy yo. Vos firmáis"], ["tesorero", "Vuestra Oscuridad, el funcionario al menos cobra"]],
   // «¿Alguien sabe dónde he puesto mi capa buena?»
-  capa_buena: [["escriba", "Mi señor, la lleváis puesta"], ["tesorero", "Mi malignidad, la empeñamos. Era algo temporal"], ["reina", "EN LA TINTORERÍA, CARI. TENÍA SANGRE"]],
+  capa_buena: [["escriba", "Mi señor, la lleváis puesta"], ["tesorero", "Mi malignidad, la empeñamos. Era algo temporal"], ["reina", "EN LA TINTORERÍA. TENÍA SANGRE. DE OTRO"]],
   // «Hoy me he levantado magnánimo. ¡Se me pasará!»
   magnanimo: [["politico", "Mi señor, aguantad así hasta las elecciones"], ["tesorero", "Mi malignidad, que se os pase pronto: sale caro"], ["escriba", "Vuestra Oscuridad, lo apunto por si no se repite"]],
   // «Escriba, apunta: mañana no viene nadie.»
@@ -607,15 +607,15 @@ respuestas: {
   // «Me duele el yelmo.»
   duele_el_yelmo: [["escriba", "Mi señor, eso es la cabeza. El yelmo no duele"], ["teclista", "Mi malignidad, ¿toco más bajito?"], ["reina", "PUES QUÍTATELO, AMOR. AH, NO, QUE NO SALE"]],
   // «Que conste que yo avisé de que gobernar era aburrido.»
-  gobernar_aburrido: [["escriba", "Mi señor, consta. Folio tres, con buena letra"], ["politico", "Mi malignidad, por eso lo llaman «legislatura»"], ["teclista", "Mi señor, para eso estoy yo. ¿Otra pieza?"]],
+  gobernar_aburrido: [["escriba", "Mi señor, consta. Folio tres, con buena letra"], ["politico", "Mi malignidad, aburrido, pero vitalicio. Si ganamos"], ["teclista", "Mi señor, para eso estoy yo. ¿Otra pieza?"]],
   // «¿Seguro que no se puede hacer esto por carta?»
   por_carta: [["escriba", "Mi señor, las cartas tendría que leerlas yo"], ["tesorero", "Mi malignidad, cada carta es un cuervo. Sale caro"], ["politico", "Vuestra Oscuridad, al votante le gusta veros el yelmo"]],
   // «El mal no descansa. Y por lo visto yo tampoco.»
-  el_mal_no_descansa: [["escriba", "Mi señor, el mal no tiene vacaciones. Lo miré"], ["tesorero", "Mi malignidad, descansar no da monedas. Seguid"], ["reina", "DESCANSARÁS CUANDO SEAS UN ESPECTRO, CARI"]],
+  el_mal_no_descansa: [["escriba", "Mi señor, el mal no tiene vacaciones. Lo miré"], ["tesorero", "Mi malignidad, descansar no da monedas. Seguid"], ["reina", "DESCANSARÁS CUANDO SEAS UN ESPECTRO, QUERIDO"]],
   // «A ver, el siguiente, que se me enfría la sopa.»
   la_sopa: [["tesorero", "Mi señor, la sopa fría alimenta igual y ahorra leña"], ["escriba", "Mi malignidad, quedan {n} súbditos y una sopa"], ["guardias", "¡MI SEÑOR, YA PASA EL SIGUIENTE!"]],
   // «No recuerdo haber prometido audiencias diarias.»
-  audiencias_diarias: [["politico", "Mi señor, lo prometí yo en vuestro nombre. Campaña"], ["escriba", "Mi malignidad, lo firmasteis. Sin leerlo, como todo"], ["reina", "LO PROMETISTE EN LA BODA, CARI"]],
+  audiencias_diarias: [["politico", "Mi señor, lo prometí yo en vuestro nombre. Campaña"], ["escriba", "Mi malignidad, lo firmasteis. Sin leerlo, como todo"], ["reina", "LO PROMETISTE EN LA BODA. YO LO OÍ"]],
   // «Si vuelvo a oír la palabra "vaca", arraso una aldea.»
   vaca: [["escriba", "Mi señor, ¿y «res»? Lo pregunto por el registro"], ["tesorero", "Mi malignidad, arrasar aldeas baja la recaudación"], ["politico", "Mi señor, lo llamaremos «incidente bovino»"]],
   // «¿Desde cuándo los esqueletos tienen quejas?»
@@ -703,13 +703,13 @@ respuestas: {
   // «Quiero un retrato mío. Más alto. Y con más rayos.»
   retrato: [["tesorero", "Mi señor, los rayos se cobran aparte"], ["politico", "Mi malignidad, lo colgaremos en cada aldea"], ["escriba", "Vuestra Oscuridad, el pintor huyó. Dejó la tela"]],
   // «¿Me darán este año el premio al malvado del mes?»
-  malvado_del_mes: [["politico", "Mi señor, quedasteis segundo. Detrás del recaudador"], ["escriba", "Mi malignidad, el jurado está en la mazmorra"], ["tesorero", "Vuestra Oscuridad, el premio no trae dinero. No merece"]],
+  malvado_del_mes: [["politico", "Mi señor, quedasteis segundo. Detrás del recaudador"], ["escriba", "Mi malignidad, el jurado está en la mazmorra"], ["tesorero", "Vuestra Oscuridad, el premio no trae dinero. No merece la pena"]],
   // «Si llueve, ¿también es culpa mía?»
   lluvia: [["politico", "Mi señor, según el pueblo, sí"], ["escriba", "Mi malignidad, hay doce quejas por la lluvia. Firmadas"], ["tesorero", "Vuestra Oscuridad, la lluvia no tributa. Una pena"]],
   // «Esta torre tiene humedades. Y eso que es de pura maldad.»
   humedades: [["tesorero", "Mi señor, el albañil también era malvado"], ["escriba", "Mi malignidad, la maldad no impermeabiliza. Lo miré"], ["teclista", "Mi señor, la humedad me desafina las teclas"]],
   // «Tengo poder absoluto y no puedo cerrar antes la ventanilla.»
-  poder_absoluto: [["escriba", "Mi señor, el horario lo marca el reglamento"], ["politico", "Mi malignidad, el poder absoluto también tiene horario"], ["tesorero", "Vuestra Oscuridad, cerrar antes no ahorra nada"]],
+  poder_absoluto: [["escriba", "Mi señor, el horario lo marca el reglamento"], ["politico", "Mi malignidad, el poder absoluto también tiene horario"], ["tesorero", "Vuestra Oscuridad, cerrar antes ahorra una vela. Lo apruebo"]],
   // «¿Dónde está mi cartel de "no molestar"?»
   no_molestar: [["escriba", "Mi señor, lo usamos de formulario. Faltaba papel"], ["tesorero", "Mi malignidad, era de pergamino del caro"], ["politico", "Vuestra Oscuridad, la mitad no sabe leer. Da igual"]],
   // «En el infierno, al menos, había calefacción.»
@@ -739,7 +739,7 @@ respuestas: {
   // «¿Los goblins pedís paga extra? ¿Extra de qué?»
   paga_extra: [["tesorero", "Mi señor, de aguantaros. Con todo respeto"], ["escriba", "Mi malignidad, de horas. Llevo ciento doce"], ["teclista", "Mi señor, de música. Cada nota cuesta lo suyo"]],
   // «Esta noche hay luna llena. Mis enemigos se esconderán.»
-  luna_llena: [["escriba", "Mi señor, vuestros enemigos están en la cola"], ["politico", "Mi malignidad, se esconden en las encuestas"], ["teclista", "Mi señor, la luna llena me inspira. Compondré algo"]],
+  luna_llena: [["escriba", "Mi señor, apunto «aullar» en la agenda. Después de cenar"], ["politico", "Mi malignidad, aullad bajito. Los lobos también votan"], ["teclista", "Mi señor, la luna llena me inspira. Compondré algo"]],
   // «¿Me huele el aliento a azufre? Sinceramente.»
   azufre: [["escriba", "Mi señor, un poquito. Lo justo para imponer"], ["tesorero", "Mi malignidad, el azufre está carísimo este año"], ["politico", "Vuestra Oscuridad, con un toque de menta ganáis votos"]],
   // «Echo de menos cabalgar a lomos de una pesadilla.»
@@ -757,9 +757,9 @@ respuestas: {
   // «Quiero más telarañas en el techo. Esto parece una biblioteca.»
   telaranas: [["escriba", "Mi señor, las bibliotecas tienen más telarañas"], ["tesorero", "Mi malignidad, las arañas trabajan gratis. Me gustan"], ["teclista", "Mi señor, las arañas no se quejan de mi música"]],
   // «¿Con quién firmé el pacto de sangre? No me acuerdo.»
-  pacto: [["escriba", "Mi señor, con el banco. A plazos"], ["tesorero", "Mi malignidad, con el banco. Vence el viernes"], ["politico", "Vuestra Oscuridad, conmigo. Era para la campaña"]],
+  pacto: [["escriba", "Mi señor, con un tal Belcebú. Firmó con una cruz"], ["tesorero", "Mi malignidad, con el banco. Vence el viernes"], ["politico", "Vuestra Oscuridad, conmigo. Era para la campaña"]],
   // «¿A qué hora era el ritual de medianoche? Ah, a medianoche.»
-  ritual: [["escriba", "Mi señor, lo apunté para que no se os olvide"], ["teclista", "Mi malignidad, llevo toda la semana ensayando el cántico"], ["tesorero", "Vuestra Oscuridad, las velas del ritual corren de vuestra cuenta"]],
+  ritual: [["escriba", "Mi señor, lo apunté a medianoche, para no equivocarme"], ["teclista", "Mi malignidad, llevo toda la semana ensayando el cántico"], ["tesorero", "Vuestra Oscuridad, las velas del ritual corren de vuestra cuenta"]],
   // «Algo se mueve en el sótano. Algo mío.»
   sotano: [["escriba", "Mi señor, son los presos. Se están mudando de celda"], ["tesorero", "Mi malignidad, es el sótano. Ya cobramos alquiler"], ["teclista", "Mi señor, era yo. Buscaba el atril"]],
   // «Recé a los dioses oscuros y no contestan.»
@@ -812,12 +812,12 @@ politica: {
   campesino: {
     conceder: ["Bien: un aldeano contento son seis vecinos tranquilos", "Las aldeas lo contarán en la taberna, y eso nos conviene"],
     denegar:  ["Las aldeas refunfuñarán, pero refunfuñar aún no es delito", "En las aldeas se acordarán de este «no» cuando toque pagar"],
-    matar:    ["Cada aldeano muerto es un surco sin arar", "Los aldeanos son los que pagan los impuestos", "En las aldeas ya te llaman cosas, y ninguna es «justo»"],
+    matar:    ["Cada aldeano muerto es un surco sin arar", "Los aldeanos son los que pagan los impuestos", "En las aldeas ya os llaman cosas, y ninguna es «justo»"],
     mazmorra: ["Un aldeano preso no siembra, y encima hay que darle sopa", "En su aldea preguntarán por él en la próxima romería"],
     insiste: {
       conceder: ["Si se lo concedemos todo, mañana las aldeas pedirán el doble", "Tanto mimar a los aldeanos pondrá celosos a los orcos"],
       denegar:  ["Con tantos noes, las aldeas dejarán de venir… y de pagar", "Si se lo negamos todo, echarán de menos al rey anterior"],
-      matar:    ["Si sigues matando aldeanos, podría costarnos la cosecha de este año", "Otro aldeano más y habrá que segar el trigo con los guardias", "A este paso, en invierno nos comeremos los discursos"],
+      matar:    ["Si seguís matando aldeanos, este año la cosecha la recogerán los cuervos", "Otro aldeano más y habrá que segar el trigo con los guardias", "A este paso, en invierno nos comeremos los discursos"],
       mazmorra: ["Si seguimos encerrando aldeanos, ¿quién recogerá la cosecha?", "Media aldea en la mazmorra: la otra media dejará de pagar"],
     },
   },
@@ -829,19 +829,19 @@ politica: {
     insiste: {
       conceder: ["Si los orcos lo consiguen todo, creerán que mandan ellos", "Tantos favores a los orcos pondrán nerviosas a las aldeas"],
       denegar:  ["Con tantas negativas, los orcos dejarán de pedir y empezarán a coger", "El líder orco ya tiene una lista de agravios. Es larga."],
-      matar:    ["Si sigues matando orcos, nos quedaremos sin ejército para la próxima guerra", "Otro orco más y los clanes cruzarán el río, y no de visita"],
+      matar:    ["Si seguís matando orcos, nos quedaremos sin ejército para la próxima guerra", "Otro orco más y los clanes cruzarán el río, y no de visita"],
       mazmorra: ["Con tantos orcos presos, la mazmorra ya parece un cuartel enemigo", "Si seguimos encerrando orcos, el clan vendrá a por todos a la vez"],
     },
   },
   esqueleto: {
-    conceder: ["Los no-muertos son votantes muy fieles: llevan siglos en el censo", "El cementerio entero hablará bien de ti. Bajito, pero bien."],
+    conceder: ["Los no-muertos son votantes muy fieles: llevan siglos en el censo", "El cementerio entero hablará bien de vos. Bajito, pero bien."],
     denegar:  ["Los no-muertos tienen toda la eternidad para guardárnosla", "El gremio de no-muertos protestará. Despacio, pero protestará."],
     matar:    ["Matar a un muerto queda muy feo en los pregones", "El gremio de no-muertos pedirá explicaciones por escrito"],
     mazmorra: ["Un esqueleto preso no come, pero el cementerio entero se entera", "Los nigromantes dirán que les encerramos la mano de obra"],
     insiste: {
       conceder: ["Si los muertos lo consiguen todo, los vivos pedirán morirse", "Tanto favor a los no-muertos enfadará a los que aún respiran"],
       denegar:  ["Con tantas negativas, los no-muertos volverán a sus tumbas… con nuestros impuestos", "El cementerio ya murmura, y son muchísimos más que nosotros"],
-      matar:    ["Si sigues deshaciendo esqueletos, ¿quién hará el turno de noche?", "Los nigromantes cobran por cada uno que hay que volver a levantar"],
+      matar:    ["Si seguís deshaciendo esqueletos, ¿quién hará el turno de noche?", "Los nigromantes cobran por cada uno que hay que volver a levantar"],
       mazmorra: ["Si seguimos encerrando esqueletos, nos quedamos sin quien trabaje gratis", "Otro esqueleto abajo y el gremio de no-muertos irá a la huelga. Eterna."],
     },
   },
@@ -853,17 +853,17 @@ politica: {
     insiste: {
       conceder: ["Si las brujas lo consiguen todo, mañana gobernará el aquelarre", "Tanto favor a las brujas asustará a las aldeas"],
       denegar:  ["Con tantas negativas, el aquelarre dejará de pedir permiso", "Otra bruja despechada y nos lloverán sapos hasta primavera"],
-      matar:    ["Si sigues fulminando brujas, las cosechas nacerán malditas", "Otra bruja más y el aquelarre entero nos echará el mal de ojo"],
+      matar:    ["Si seguís fulminando brujas, las cosechas nacerán malditas", "Otra bruja más y el aquelarre entero nos echará el mal de ojo"],
       mazmorra: ["Si seguimos encerrando brujas, la mazmorra acabará embrujada", "Con tantas brujas juntas ahí abajo, ya tienen aquelarre propio"],
     },
   },
   general: {
     conceder: ["Bien: los suyos hablarán bien de nosotros", "Un favor hoy es un apoyo mañana"],
-    denegar:  ["Los suyos tomarán nota de la negativa"],
-    matar:    ["Los suyos no estarán contentos con eso", "Eso no nos hará más queridos"],
-    mazmorra: ["Los suyos preguntarán por él"],
+    denegar:  ["Los suyos apuntarán este «no». Tienen muy buena memoria"],
+    matar:    ["Los suyos no estarán contentos con eso", "Esto no sale en ningún manual de campaña"],
+    mazmorra: ["Los suyos preguntarán por él. Diremos que está de retiro"],
     insiste: {
-      matar:    ["Si sigues así, nos quedaremos sin súbditos a los que gobernar"],
+      matar:    ["Si seguís así, nos quedaremos sin súbditos a los que gobernar"],
       mazmorra: ["Si seguimos así, habrá más gente abajo que arriba"],
     },
   },
@@ -872,9 +872,9 @@ politica: {
 // CONSEJOS: a veces la Reina o el visir opinan antes de que decidas. Hacerles caso (o no) mueve su lealtad.
 consejos: {
   reina: {
-    conceder: ["DÁSELO, QUE ME DA PENA", "YO SE LO DARÍA, CARI"],
+    conceder: ["DÁSELO, QUE ME DA PENA", "DÁSELO. ES TAN POCA COSA COMO ÉL"],
     denegar:  ["NI SE TE OCURRA, AMOR", "DILE QUE NO Y YA ESTÁ"],
-    matar:    ["ME CAE MAL. FULMÍNALO", "A ESTE, RAYO, CARI"],
+    matar:    ["ME CAE MAL. FULMÍNALO", "ESE SOMBRERO MERECE UN RAYO"],
     mazmorra: ["AL SÓTANO, Y QUE PIENSE", "ENCIÉRRALO UN RATITO"],
   },
   visir: {
@@ -884,7 +884,7 @@ consejos: {
     mazmorra: ["A LA MAZMORRA, POR SI ACASO", "QUE LO PIENSE A OSCURAS"],
   },
   respuesta: {
-    reina: { seguido: ["ASÍ ME GUSTA", "¡QUÉ BIEN ME ESCUCHAS!"], desoido: ["YA NO ME ESCUCHAS", "LUEGO HABLAMOS, CARI"] },
+    reina: { seguido: ["ASÍ ME GUSTA", "¡QUÉ BIEN ME ESCUCHAS!"], desoido: ["YA NO ME ESCUCHAS", "LUEGO HABLAMOS. EN PRIVADO"] },
     visir: { seguido: ["SABIA DECISIÓN", "COMO DEBE SER"], desoido: ["COMO GUSTÉIS…", "LO APUNTO. POR NADA"] },
   },
 },

@@ -11145,6 +11145,81 @@ const DICHOS = {
    "a": "assets/audio/goblin_protesto_mi_cliente_ya_estaba_68ac.m4a",
    "ms": 3251,
    "boca": "110110010000000000000000000001101111001111001111011101011011000000"
+  },
+  "Mi señor, las ventanas las tapiasteis en el último asedio": {
+   "a": "assets/audio/goblin_mi_senor_las_ventanas_las_e6a9.m4a",
+   "ms": 3088,
+   "boca": "11110111101000000111101111010110110111011110111101111011100000"
+  },
+  "Mi señor, a nadie. El vino viene de camino. Andando": {
+   "a": "assets/audio/goblin_mi_senor_a_nadie_el_08b1.m4a",
+   "ms": 4807,
+   "boca": "1111011110100000111101110000000000000000000001111011110111101000000000000000000000000001111010000"
+  },
+  "Mi malignidad, a mí no, por favor. Os toco algo para brindar": {
+   "a": "assets/audio/goblin_mi_malignidad_a_mi_no_5319.m4a",
+   "ms": 4342,
+   "boca": "111101111011110000011110111000001110111100000000000000000000001110110111101111000001100"
+  },
+  "Mi malignidad, aburrido, pero vitalicio. Si ganamos": {
+   "a": "assets/audio/goblin_mi_malignidad_aburrido_pero_vitalicio_fa9c.m4a",
+   "ms": 4156,
+   "boca": "111101111011110000011110111100000001111011110001000000000000000000000001111011100000"
+  },
+  "Vuestra Oscuridad, el premio no trae dinero. No merece la pena": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_el_premio_no_8944.m4a",
+   "ms": 4365,
+   "boca": "0111011110011110110000011101111011101111010000000000000000000000000001111011011110100000"
+  },
+  "Vuestra Oscuridad, cerrar antes ahorra una vela. Lo apruebo": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_cerrar_antes_ahorra_15f2.m4a",
+   "ms": 4272,
+   "boca": "01110111100111101100000001111011011110111101111010000000000000000000000000111101110000"
+  },
+  "Mi señor, apunto «aullar» en la agenda. Después de cenar": {
+   "a": "assets/audio/goblin_mi_senor_apunto_aullar_en_a0cd.m4a",
+   "ms": 4551,
+   "boca": "11110111101000001111011110001111011110001111010111100000000000000000000000111011110111101000"
+  },
+  "Mi malignidad, aullad bajito. Los lobos también votan": {
+   "a": "assets/audio/goblin_mi_malignidad_aullad_bajito_los_8ec5.m4a",
+   "ms": 3947,
+   "boca": "1111011110111100000111101101001001000000000000000000000011110111001111011101000"
+  },
+  "Mi señor, con un tal Belcebú. Firmó con una cruz": {
+   "a": "assets/audio/goblin_mi_senor_con_un_tal_d65f.m4a",
+   "ms": 3715,
+   "boca": "111101111010000001111001111000101000000000000000000000001111010111100111000"
+  },
+  "Mi señor, lo apunté a medianoche, para no equivocarme": {
+   "a": "assets/audio/goblin_mi_senor_lo_apunte_a_5af3.m4a",
+   "ms": 3181,
+   "boca": "1111011110100000011110110111101111011100000001111011011101100000"
+  },
+  "Mi señor, ¿os gusta? Es un réquiem, pero con ritmo": {
+   "a": "assets/audio/goblin_mi_senor_os_gusta_es_384e.m4a",
+   "ms": 3947,
+   "boca": "1111011110100000111101111000000000000000000000111101111011100000011110111100000"
+  },
+  "Mi malignidad, ¿os agrada? La compuse para un funeral que se suspendió": {
+   "a": "assets/audio/goblin_mi_malignidad_os_agrada_la_4009.m4a",
+   "ms": 4528,
+   "boca": "1111011110111100000111101111000000000000000000000011110101111011110011110111101111011001100"
+  },
+  "Vuestra Oscuridad, ¿así está bien? Tengo otra más triste": {
+   "a": "assets/audio/goblin_vuestra_oscuridad_asi_esta_bien_3426.m4a",
+   "ms": 3924,
+   "boca": "0111011110011110110000011110101111011000000000000000000000111101111010011100100"
+  },
+  "Que tengáis pesadillas bonitas, mi señor": {
+   "a": "assets/audio/goblin_que_tengais_pesadillas_bonitas_mi_a8b4.m4a",
+   "ms": 2090,
+   "boca": "111101110111101110111101100000001111011100"
+  },
+  "Buenas noches, Vuestra Oscuridad. No os mordáis la capa": {
+   "a": "assets/audio/goblin_buenas_noches_vuestra_oscuridad_no_9e5b.m4a",
+   "ms": 3924,
+   "boca": "0111101111001000000011101110011110000000000000000000000111101111011101101101000"
   }
  }
 };

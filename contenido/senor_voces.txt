@@ -4,7 +4,7 @@ senor_conceder_03.m4a	Hágase.
 senor_conceder_04.m4a	Sea. Por esta vez.
 senor_conceder_05.m4a	¡Concedido! No te acostumbres.
 senor_conceder_06.m4a	Aprobado. Qué remedio.
-senor_conceder_07.m4a	Que así conste.
+senor_conceder_07.m4a	Concedido. Lo apunto en mi libro de debilidades.
 senor_conceder_08.m4a	Tómalo y vete.
 senor_conceder_09.m4a	¡Concedido! Antes de que me arrepienta.
 senor_conceder_10.m4a	Lo tendrás. Y me deberás una.
@@ -12,11 +12,11 @@ senor_conceder_11.m4a	Está bien. Pero sin sonreír.
 senor_conceder_12.m4a	Firmado. Desaparece.
 senor_conceder_13.m4a	Hoy estoy generoso. ¡Concedido!
 senor_conceder_14.m4a	Concedido. Y no se lo cuentes a nadie.
-senor_conceder_15.m4a	Vale. Sello y fuera.
+senor_conceder_15.m4a	Vale. Sello, firma y desaparece.
 senor_conceder_16.m4a	¡Concedido! Qué pereza me das.
-senor_conceder_17.m4a	Que se cumpla. Rápido.
+senor_conceder_17.m4a	Que se cumpla. Y que nadie me vea sonreír.
 senor_conceder_18.m4a	Te lo concedo. Por aburrimiento.
-senor_conceder_19.m4a	¡Sí! Y ahora, silencio.
+senor_conceder_19.m4a	Concedido. Mi abuela se revuelve en la tumba.
 senor_conceder_20.m4a	Concedido. El tesorero llorará.
 senor_denegar_01.m4a	¡Denegado!
 senor_denegar_02.m4a	No.
@@ -24,20 +24,20 @@ senor_denegar_03.m4a	¡Ni hablar!
 senor_denegar_04.m4a	Denegado. Siguiente.
 senor_denegar_05.m4a	Jamás.
 senor_denegar_06.m4a	¡Denegado! Y da gracias.
-senor_denegar_07.m4a	Ni en mil años.
+senor_denegar_07.m4a	Ni en mil años. Y yo los cumplo.
 senor_denegar_08.m4a	No. Y no insistas.
-senor_denegar_09.m4a	¡Rechazado!
+senor_denegar_09.m4a	Denegado. Rellena el formulario de llorar.
 senor_denegar_10.m4a	Qué gracioso. No.
 senor_denegar_11.m4a	¡Denegado! Con todo mi desprecio.
 senor_denegar_12.m4a	Ni lo sueñes.
-senor_denegar_13.m4a	Ni hoy ni nunca.
+senor_denegar_13.m4a	No. Ni hoy, ni mañana, ni en tu próxima vida.
 senor_denegar_14.m4a	No. Lárgate.
 senor_denegar_15.m4a	Me lo he pensado. No.
 senor_denegar_16.m4a	¡Denegado! Vuelve el siglo que viene.
 senor_denegar_17.m4a	¡Ja! No.
 senor_denegar_18.m4a	Por encima de mi cadáver. Y no pienso morirme.
 senor_denegar_19.m4a	Denegado. Fuera de mi vista.
-senor_denegar_20.m4a	¿Eso pides? Denegado.
+senor_denegar_20.m4a	¿Para esto has hecho cola? Denegado.
 senor_si_01.m4a	¡Sí!
 senor_si_02.m4a	Sí. Y no me lo vuelvas a preguntar.
 senor_si_03.m4a	Que sí. Siguiente.
@@ -91,12 +91,12 @@ senor_otro_10.m4a	Siempre lo otro. Nunca lo uno.
 senor_mazmorra_01.m4a	¡Llévatelo!
 senor_mazmorra_02.m4a	¡A la mazmorra!
 senor_mazmorra_03.m4a	¡Encerradlo!
-senor_mazmorra_04.m4a	¡Sal de mi vista!
+senor_mazmorra_04.m4a	¡Sal de mi vista! Hacia abajo.
 senor_mazmorra_05.m4a	Que se pudra abajo.
 senor_mazmorra_06.m4a	¡Guardia! Este, abajo.
 senor_mazmorra_07.m4a	A pensar un rato a oscuras.
 senor_mazmorra_08.m4a	¡Abajo con él!
-senor_mazmorra_09.m4a	¡Fuera! A la celda.
+senor_mazmorra_09.m4a	A la celda catorce. La de las goteras.
 senor_mazmorra_10.m4a	Celda con vistas a nada.
 senor_mazmorra_11.m4a	Una temporadita a la sombra.
 senor_mazmorra_12.m4a	¡Guardia, sácalo de aquí!
@@ -107,7 +107,7 @@ senor_mazmorra_16.m4a	Allí abajo hay ratas. Os llevaréis bien.
 senor_mazmorra_17.m4a	Encerradlo hasta que se me olvide.
 senor_mazmorra_18.m4a	¡Abajo! Y cerrad bien.
 senor_mazmorra_19.m4a	Te sentará bien la humedad.
-senor_mazmorra_20.m4a	¡Que lo bajen! Ya.
+senor_mazmorra_20.m4a	Bajadlo. Y que firme en el libro de visitas.
 senor_verdugo_01.m4a	¡Verdugo, haz lo tuyo!
 senor_verdugo_02.m4a	¡Verdugo! Tienes trabajo.
 senor_verdugo_03.m4a	Verdugo, este es para ti.
@@ -124,10 +124,10 @@ senor_reflexion_01.m4a	¡Salid todos! Quiero reflexionar.
 senor_trabajo_01.m4a	¡Volved al trabajo, gandules!
 senor_suelta_cuenta.m4a	¿Cuántos quedan?
 senor_suelta_sabandijas.m4a	¿Desde cuándo admitimos a sabandijas en el reino?
-senor_suelta_limpiado_trono.m4a	¿Alguien ha limpiado el trono esta mañana?
+senor_suelta_limpiado_trono.m4a	¿Alguien ha limpiado el trono? Está pegajoso.
 senor_suelta_tanta_gente.m4a	¿Quién ha dejado entrar a tanta gente?
 senor_suelta_matamos_a_todos.m4a	¡Recordadme por qué no los matamos a todos!
-senor_suelta_trono_incomodo.m4a	Este trono no se inventó para estar cómodo.
+senor_suelta_trono_incomodo.m4a	Trono de calaveras. Precioso. Y se me clava una muela.
 senor_suelta_la_cena.m4a	¿Falta mucho para la cena?
 senor_suelta_formularios.m4a	En mis tiempos el pueblo temblaba. Ahora rellena formularios.
 senor_suelta_huele_a_aldeano.m4a	Que alguien abra una ventana, huele a aldeano.
@@ -139,7 +139,7 @@ senor_suelta_capa_buena.m4a	¿Alguien sabe dónde he puesto mi capa buena?
 senor_suelta_magnanimo.m4a	Hoy me he levantado magnánimo. ¡Se me pasará!
 senor_suelta_manana_nadie.m4a	Escriba, apunta: mañana no viene nadie.
 senor_suelta_oh_senor_oscuro.m4a	¿Por qué todos empiezan con «Oh, Señor Oscuro»?
-senor_suelta_duele_el_yelmo.m4a	Me duele el yelmo.
+senor_suelta_duele_el_yelmo.m4a	Me duele el yelmo. Y llevo trescientos años sin quitármelo.
 senor_suelta_gobernar_aburrido.m4a	Que conste que yo avisé de que gobernar era aburrido.
 senor_suelta_por_carta.m4a	¿Seguro que no se puede hacer esto por carta?
 senor_suelta_el_mal_no_descansa.m4a	El mal no descansa. Y por lo visto yo tampoco.
@@ -157,7 +157,7 @@ senor_suelta_derrocarme.m4a	Otro día sin que nadie intente derrocarme. ¡Qué d
 senor_suelta_sin_prisa.m4a	¡Que pase el siguiente! Despacio. Sin prisa ninguna.
 senor_suelta_pocion.m4a	¿Quién se ha bebido mi poción de la eternidad? Estaba en la despensa.
 senor_suelta_dragon.m4a	¿Alguien ha dado de comer al dragón?
-senor_suelta_firmar.m4a	Me duele la mano de tanto firmar.
+senor_suelta_firmar.m4a	He firmado tanto hoy que mi firma ya firma sola.
 senor_suelta_torre_alta.m4a	Construí la torre más alta del reino y subo andando.
 senor_suelta_profecia.m4a	Según la profecía, a estas horas yo ya dominaba el mundo.
 senor_suelta_heroe.m4a	¿No venía hoy un héroe a matarme? Me había arreglado.
@@ -177,10 +177,10 @@ senor_suelta_nigromante.m4a	Llamad al nigromante. Quiero un consejero que no hab
 senor_suelta_frio.m4a	¿Hace frío o es mi alma?
 senor_suelta_ojos_rojos.m4a	¿Se me ven bien los ojos hoy? Brillan poco.
 senor_suelta_foso.m4a	¿Quién ha llenado el foso de patos?
-senor_suelta_vacaciones.m4a	¿Cuándo me tocan vacaciones?
+senor_suelta_vacaciones.m4a	¿Cuándo me tocan vacaciones? Llevo tres siglos sin ver el mar.
 senor_suelta_maldicion.m4a	Lancé una maldición esta mañana y aún no ha hecho efecto.
 senor_suelta_granjero.m4a	He leído que los señores oscuros siempre caen ante un granjero.
-senor_suelta_caldero.m4a	¿Por qué burbujea solo el caldero?
+senor_suelta_caldero.m4a	El caldero burbujea solo. Y nadie ha encendido el fuego.
 senor_suelta_ejercito.m4a	¿Dónde está mi ejército? Hoy no he oído ni un grito.
 senor_suelta_olvido.m4a	Si me hago un hechizo de olvido, ¿se me olvida el día de hoy?
 senor_suelta_sangre.m4a	Firmo con sangre por tradición. Me estoy quedando pálido.
@@ -206,7 +206,7 @@ senor_suelta_humanos.m4a	Los humanos son tan… húmedos.
 senor_suelta_la_muerte.m4a	Ayer vino la Muerte a tomar el té. Y no dejó ni una galleta.
 senor_suelta_que_hora.m4a	¿Qué hora es? Y no me digáis «la hora del mal».
 senor_suelta_paga_extra.m4a	¿Los goblins pedís paga extra? ¿Extra de qué?
-senor_suelta_luna_llena.m4a	Esta noche hay luna llena. Mis enemigos se esconderán.
+senor_suelta_luna_llena.m4a	Esta noche hay luna llena. Saldré a aullar un poco. Por imagen.
 senor_suelta_azufre.m4a	¿Me huele el aliento a azufre? Sinceramente.
 senor_suelta_pesadilla.m4a	Echo de menos cabalgar a lomos de una pesadilla.
 senor_suelta_pergamino_largo.m4a	Este pergamino llega hasta el suelo. Y sigue.
@@ -226,3 +226,80 @@ senor_suelta_hasta_diez.m4a	Estoy contando hasta diez. Por el bien de todos.
 senor_suelta_abuela.m4a	Mi abuela fue la primera Señora Oscura. Ella sí que daba miedo.
 senor_suelta_tutor.m4a	Mi tutor de maldad estaría orgulloso. O avergonzado. No sé.
 senor_suelta_formulario_b12.m4a	Siguiente. Y que traiga el formulario B-12.
+senor_reaccion_trabajo_01.m4a	¿Trabajo? Yo despacho veinte audiencias al día y nadie me aplaude.
+senor_reaccion_trabajo_02.m4a	Trabajar está sobrevalorado. Lo sé porque lo hago.
+senor_reaccion_trabajo_03.m4a	¿Buscas empleo? Hay plaza de sacrificio humano. Media jornada.
+senor_reaccion_trabajo_04.m4a	Mis goblins trabajan gratis y no se quejan. Bueno, se quejan.
+senor_reaccion_comercio_01.m4a	¿Negocios? Yo solo comercio con almas. Y regateo.
+senor_reaccion_comercio_02.m4a	Mi tesorero ya está llorando y aún no has terminado.
+senor_reaccion_comercio_03.m4a	Si es una estafa, quiero mi parte.
+senor_reaccion_comercio_04.m4a	¿Me estás vendiendo algo? Tienes cara de vendérmelo.
+senor_reaccion_comida_01.m4a	No me hables de comida, que no he desayunado.
+senor_reaccion_comida_02.m4a	¿Comida? Aquí lo único que se come es mi paciencia.
+senor_reaccion_comida_03.m4a	Si hay hambre, que se coman los formularios. Hay muchos.
+senor_reaccion_comida_04.m4a	Huele a guiso. Ah, no, que eres tú.
+senor_reaccion_impuestos_01.m4a	¿Impuestos? Mi palabra favorita después de «arrodíllate».
+senor_reaccion_impuestos_02.m4a	Cuidado. El tesorero tiene el oído muy fino.
+senor_reaccion_impuestos_03.m4a	Pagar impuestos es un honor. Para ti, no para mí.
+senor_reaccion_impuestos_04.m4a	¿Bajar impuestos? ¿Y mi torre quién la paga?
+senor_reaccion_familia_01.m4a	Ah, la familia. La mía intentó envenenarme tres veces.
+senor_reaccion_familia_02.m4a	Cuidado con hablar de familia. La Reina está escuchando.
+senor_reaccion_familia_03.m4a	Mi suegra vive en un volcán. Tú no tienes problemas.
+senor_reaccion_familia_04.m4a	Los asuntos de familia, al foso. Como hacemos todos.
+senor_reaccion_fiestas_01.m4a	¿Una fiesta? A la que no me vais a invitar, claro.
+senor_reaccion_fiestas_02.m4a	La última fiesta que di acabó en asedio. Fue preciosa.
+senor_reaccion_fiestas_03.m4a	Ruido, farolillos y alguien cantando. Qué horror.
+senor_reaccion_fiestas_04.m4a	Si hay fiesta, que toquen algo lúgubre. Para bailar.
+senor_reaccion_censo_01.m4a	¿El censo? Cada vez que cuento, salen menos.
+senor_reaccion_censo_02.m4a	Me encanta el censo. Es una lista de sospechosos.
+senor_reaccion_censo_03.m4a	Escriba, apúntalo. Y apunta que lo has apuntado.
+senor_reaccion_ejercito_01.m4a	Por fin alguien que habla mi idioma: la guerra.
+senor_reaccion_ejercito_02.m4a	¿El ejército? Mis orcos acaban de descubrir la siesta.
+senor_reaccion_ejercito_03.m4a	Si es para invadir algo, cuenta conmigo.
+senor_reaccion_ejercito_04.m4a	Mis soldados desfilan fatal. Pero desfilan con miedo.
+senor_reaccion_obras_01.m4a	¿Obras? Mi torre lleva en obras tres siglos.
+senor_reaccion_obras_02.m4a	¿Otra obra? Con un foso basta para todo.
+senor_reaccion_obras_03.m4a	Construir es lo contrario de arrasar. No me convence.
+senor_reaccion_obras_04.m4a	Cada obra que apruebo, al tesorero se le cae un pelo.
+senor_reaccion_justicia_01.m4a	¿Justicia? Aquí la justicia soy yo. Y tengo sueño.
+senor_reaccion_justicia_02.m4a	Quieres justicia. Mira esos cuatro botones.
+senor_reaccion_justicia_03.m4a	La justicia es ciega. Yo no. Te estoy viendo.
+senor_reaccion_justicia_04.m4a	Mi abogado de oficio ya protesta. Y no sabe de qué.
+senor_reaccion_cultura_01.m4a	¿Cultura? Yo leí un libro una vez. Luego lo quemé.
+senor_reaccion_cultura_02.m4a	Si es poesía, el verdugo está libre.
+senor_reaccion_cultura_03.m4a	El arte me conmueve. Normalmente, hacia la mazmorra.
+senor_reaccion_cultura_04.m4a	Cultura. Eso que usan los elfos para mirarme mal.
+senor_reaccion_animales_01.m4a	Si es otra vez la vaca, arraso la aldea.
+senor_reaccion_animales_02.m4a	¿Un animal? Mi dragón tiene hambre. Lo digo por nada.
+senor_reaccion_animales_03.m4a	Yo también tuve un bicho. Se comió a un héroe.
+senor_reaccion_animales_04.m4a	Los animales no piden audiencia. Este, por lo visto, sí.
+senor_reaccion_honor_01.m4a	¿Honor? Lo perdí en mi primera conquista. No lo echo de menos.
+senor_reaccion_honor_02.m4a	El honor no se come. Bueno, el tuyo quizá sí.
+senor_reaccion_honor_03.m4a	¿Un duelo? Tengo la agenda llena de sellos.
+senor_reaccion_honor_04.m4a	Tu honor me importa lo mismo que tu nombre.
+senor_reaccion_salud_01.m4a	No te acerques, que eso suena contagioso.
+senor_reaccion_salud_02.m4a	¿Estás enfermo? Pues tose hacia el escriba.
+senor_reaccion_salud_03.m4a	Mi médico es un nigromante. Sus pacientes no se quejan.
+senor_reaccion_salud_04.m4a	Yo llevo tres siglos muerto por dentro y aquí estoy.
+senor_reaccion_vivienda_01.m4a	¿Debajo de un puente? Yo vivo en un volcán y no me quejo.
+senor_reaccion_vivienda_02.m4a	¿Una casa? En la mazmorra quedan habitaciones.
+senor_reaccion_vivienda_03.m4a	Yo vivo en una torre con humedades. Aguántate.
+senor_reaccion_vivienda_04.m4a	¿Goteras? Mi techo llora más que mis súbditos.
+senor_reaccion_todos_01.m4a	Ajá. Sigue. Estoy fingiendo que escucho.
+senor_reaccion_todos_02.m4a	Qué interesante. No, mentira: no lo es.
+senor_reaccion_todos_03.m4a	¿Y para esto has hecho cola?
+senor_reaccion_todos_04.m4a	Escriba, ¿esto ya lo habíamos oído?
+senor_reaccion_todos_05.m4a	Huele a petición absurda. Me encanta.
+senor_reaccion_todos_06.m4a	¿Todo eso cabe en un formulario?
+senor_reaccion_todos_07.m4a	Qué historia tan conmovedora. Casi siento algo.
+senor_reaccion_todos_08.m4a	Habla más despacio, que el escriba no llega.
+senor_reaccion_todos_09.m4a	¿Has terminado? ¿Seguro? Vale.
+senor_reaccion_todos_10.m4a	Esto me lo guardo para mi próxima pesadilla.
+senor_reaccion_todos_11.m4a	Trescientos años de maldad para acabar oyendo esto.
+senor_reaccion_todos_12.m4a	Reina mía, ¿has oído lo que me pide?
+senor_reaccion_todos_13.m4a	Tienes valor. O muy poco sentido común.
+senor_reaccion_todos_14.m4a	Mi abuela ya te habría convertido en sapo.
+senor_reaccion_todos_15.m4a	Déjame pensarlo. Ya está. Ya lo he pensado.
+senor_reaccion_todos_16.m4a	Otra petición. Qué sorpresa tan poco sorprendente.
+senor_reaccion_todos_17.m4a	Si lo pides con esa cara, va a ser peor.
+senor_reaccion_todos_18.m4a	Sigue hablando. Así el verdugo te toma medidas.

@@ -110,6 +110,9 @@ def main():
             quiero[f"senor_{g}_{i + 1:02d}.m4a"] = t
     for clave, t in S["sueltas"]:
         quiero[f"senor_suelta_{clave}.m4a"] = t
+    for asunto, frases in S.get("reacciones", {}).items():   # al oír una petición: senor_reaccion_<asunto>_<nn>.m4a
+        for i, t in enumerate(frases):
+            quiero[f"senor_reaccion_{asunto}_{i + 1:02d}.m4a"] = t
     hecho = {}
     if LISTA.exists():
         for linea in LISTA.read_text(encoding="utf8").splitlines():

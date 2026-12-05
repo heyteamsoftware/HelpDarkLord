@@ -2033,6 +2033,21 @@ function preparaVoz(d) {                   // deja elegida y cargándose la sigu
   proximaVoz[d] = eligeVoz(d); clipSenor(VOCES[d][proximaVoz[d]]);
 }
 for (const d in VOCES) preparaVoz(d);
+// REACCIONES (usuario, 05-12-2026): al oír algunas peticiones el Señor Oscuro suelta una frase graciosa según el asunto
+// (SENOR.reacciones[asunto], o una de «todos»), antes de que el jugador decida. No se precargan: se piden al decirlas.
+for (const [as, l] of Object.entries(SEN.reacciones || {})) VOCES["reaccion_" + as] = l.map((_, i) => `assets/audio/senor_reaccion_${as}_${dosCifras(i)}.m4a`);
+const A_REACCION = 0.25;                   // de cada cuatro peticiones, más o menos una
+function reacciona(p) {
+  const as = p.pide && p.pide.asunto, g = VOCES["reaccion_" + as] && Math.random() < 0.7 ? "reaccion_" + as : "reaccion_todos";
+  if (!VOCES[g] || !VOCES[g].length) return;
+  setTimeout(() => {                         // cuando ya se ha leído un poco la petición, y si nadie habla
+    if (fila[0] !== p || ocupado || pausado || anuncio || dormido || reflexion || conVoz() || (sonando && !sonando.paused && !sonando.ended)) return;
+    suena(g);
+    const s = actor("senor"), dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200;
+    if (s && !s.ocupado) { s.cola = [[0, dura]]; s.hasta = 0; }
+    bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
+  }, 2800);
+}
 let sonando = null, turnoVoz = 0;          // turnoVoz: cuántas voces han sonado (para saber si a una la cortó otra)
 function suena(d, i) {                     // i: cuál de la lista (si no se dice, la que estaba preparada)
   const lista = VOCES[d];
@@ -3549,6 +3564,7 @@ function presenta(p, t) {
   }
   p.rival = null;
   if (Math.random() < A_CONSEJO) aconseja(p);
+  else if (!G && Math.random() < A_REACCION) reacciona(p);
 }
 function aconseja(p) {
   const quien = azar(["reina", "visir"].filter(actor)), a = actor(quien), l = (J.consejos || {})[quien];   // solo aconseja quien está en la sala

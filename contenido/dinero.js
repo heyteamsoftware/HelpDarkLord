@@ -8,7 +8,7 @@ const DINERO = {
   pagare: [
     "Mi malignidad, sin monedas, pero con pagaré: vale por {monedas}",
     "Mi señor, he firmado un pagaré por {monedas}. Con letra muy bonita, para que parezca dinero",
-    "Vuestra Oscuridad, os lo pago con un vale. Que sea de buen papel, ya os digo",
+    "Vuestra Oscuridad, os lo pago con un vale. En papel del bueno, eso sí",
     "Mi tenebroso señor, apunto {monedas} a deber. Ya me las pagará el futuro",
     "Mi señor, otro pagaré. Ya hay tantos que empapelo con ellos el despacho",
   ],

@@ -2230,3 +2230,18 @@ goblin_oid_oid_hoy_queda_prohibido_e193.m4a	goblin	¡Oíd, oíd! Hoy queda prohi
 goblin_mi_senor_he_apuntado_vuestro_7895.m4a	goblin	Mi señor, he apuntado vuestro suspiro. Por triplicado.
 goblin_vuestra_oscuridad_los_esqueletos_os_564f.m4a	goblin	Vuestra Oscuridad, los esqueletos os apoyan. No tienen lengua para decir lo contrario.
 goblin_protesto_mi_cliente_ya_estaba_68ac.m4a	goblin	¡Protesto! Mi cliente ya estaba muerto por dentro.
+goblin_mi_senor_las_ventanas_las_e6a9.m4a	goblin	Mi señor, las ventanas las tapiasteis en el último asedio
+goblin_mi_senor_a_nadie_el_08b1.m4a	goblin	Mi señor, a nadie. El vino viene de camino. Andando
+goblin_mi_malignidad_a_mi_no_5319.m4a	goblin	Mi malignidad, a mí no, por favor. Os toco algo para brindar
+goblin_mi_malignidad_aburrido_pero_vitalicio_fa9c.m4a	goblin	Mi malignidad, aburrido, pero vitalicio. Si ganamos
+goblin_vuestra_oscuridad_el_premio_no_8944.m4a	goblin	Vuestra Oscuridad, el premio no trae dinero. No merece la pena
+goblin_vuestra_oscuridad_cerrar_antes_ahorra_15f2.m4a	goblin	Vuestra Oscuridad, cerrar antes ahorra una vela. Lo apruebo
+goblin_mi_senor_apunto_aullar_en_a0cd.m4a	goblin	Mi señor, apunto «aullar» en la agenda. Después de cenar
+goblin_mi_malignidad_aullad_bajito_los_8ec5.m4a	goblin	Mi malignidad, aullad bajito. Los lobos también votan
+goblin_mi_senor_con_un_tal_d65f.m4a	goblin	Mi señor, con un tal Belcebú. Firmó con una cruz
+goblin_mi_senor_lo_apunte_a_5af3.m4a	goblin	Mi señor, lo apunté a medianoche, para no equivocarme
+goblin_mi_senor_os_gusta_es_384e.m4a	goblin	Mi señor, ¿os gusta? Es un réquiem, pero con ritmo
+goblin_mi_malignidad_os_agrada_la_4009.m4a	goblin	Mi malignidad, ¿os agrada? La compuse para un funeral que se suspendió
+goblin_vuestra_oscuridad_asi_esta_bien_3426.m4a	goblin	Vuestra Oscuridad, ¿así está bien? Tengo otra más triste
+goblin_que_tengais_pesadillas_bonitas_mi_a8b4.m4a	goblin	Que tengáis pesadillas bonitas, mi señor
+goblin_buenas_noches_vuestra_oscuridad_no_9e5b.m4a	goblin	Buenas noches, Vuestra Oscuridad. No os mordáis la capa
