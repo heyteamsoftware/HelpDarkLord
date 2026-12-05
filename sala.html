@@ -520,6 +520,7 @@ window.AUDIOS_SONANDO = new Set(); { const pl = HTMLMediaElement.prototype.play;
 <script src="contenido/objetos.js?v=__VERSION__"></script>
 <script src="contenido/crisis.js?v=__VERSION__"></script>
 <script src="contenido/rarezas.js?v=__VERSION__"></script>
+<script src="contenido/cartas.js?v=__VERSION__"></script>
 <script src="assets/iso/objetos.js?v=__VERSION__"></script>
 <script src="assets/iso/llamas.js?v=__VERSION__"></script>
 <script src="juego/motor.js?v=__VERSION__"></script>
@@ -2037,7 +2038,7 @@ for (const d in VOCES) preparaVoz(d);
 // (SENOR.reacciones[asunto], o una de «todos»), antes de que el jugador decida. No se precargan: se piden al decirlas.
 for (const [as, l] of Object.entries(SEN.reacciones || {})) VOCES["reaccion_" + as] = l.map((_, i) => `assets/audio/senor_reaccion_${as}_${dosCifras(i)}.m4a`);
 const A_REACCION = 0.25;                   // de cada cuatro peticiones, más o menos una
-function reacciona(p) {
+function reaccionaSenor(p) {             // (antes también se llamaba «reacciona» y tapaba la de la corte: 05-12-2026)
   const as = p.pide && p.pide.asunto, g = VOCES["reaccion_" + as] && Math.random() < 0.7 ? "reaccion_" + as : "reaccion_todos";
   if (!VOCES[g] || !VOCES[g].length) return;
   setTimeout(() => {                         // cuando ya se ha leído un poco la petición, y si nadie habla
@@ -2514,6 +2515,37 @@ function peticionTroll() {
   return { hoja: troll, raza, clase, sexo, rara: "troll", quien: "Un troll, con su intérprete", saludo: azar(T.saludo), texto: P.texto, responde: "conceder",
     grupo: { tipo: "troll", hojas: [interprete], despues: P.despues, grunidos: T.grunidos } };
 }
+// EL HÉROE QUE VIENE A MATARLO (usuario, 05-12-2026): la heroína o el caballero de contenido/npcs.js, con su espada,
+// que viene a acabar con el Señor Oscuro y se atasca en la burocracia (frases en RAREZAS.heroe). Entra como una rara
+// más (hoy.raras), nunca el día 1, y como mucho una vez cada HEROE_CADA días (partida.heroeDia). Las cuatro sentencias
+// tienen su salida: conceder, el formulario de duelo de cuarenta páginas; denegar, se va indignado; matar, el rayo de
+// siempre (y la profecía sin cumplir); mazmorra, a la cola de la mazmorra.
+const HEROE_CADA = 4, A_HEROE = 0.4;       // días que pasan como poco entre dos héroes · probabilidad de que venga, pasados esos
+function peticionHeroe() {
+  const H = R_ && R_.heroe, hoja = azar([hojaDeRaza("humano", "heroe"), hojaDeRaza("humano", "caballero")].filter(Boolean)) || hojaDeRaza("humano", "soldado");
+  if (!H || !hoja) return null;
+  const [raza, clase, sexo] = figuraDe(hoja);
+  return { hoja, raza, clase, sexo, rara: "heroe", quien: azar(H.quien[sexo === "f" ? "f" : "m"]), saludo: azar(H.saludo), texto: azar(H.texto), responde: "conceder" };
+}
+function llegaHeroe(c) {                   // al pie del trono: la cola se asombra, la Reina lo mira por encima del hombro y el escriba busca el impreso
+  const H = R_.heroe, r = actor("reina"), f = r && nuevaDe("reina", H.reina);
+  comentaCola(H.cola, 1400);
+  if (f) dicho(r, f, 2600, { aguanta: 7000, vale: () => fila[0] === c && !ocupado });
+  dicho(actor("escriba"), azar(H.escribaLlega), 6500, { aguanta: 7000, vale: () => fila[0] === c && !ocupado });
+}
+function despuesHeroe(c, d) {
+  const H = R_.heroe, e = actor("escriba");
+  if (d === "matar") {                     // rayo (o verdugo) como siempre; luego, la cola y la corte
+    comentaCola(H.colaMatar, 2600);
+    dicho(e, azar(H.escriba.matar), 3200, { aguanta: 8000 });
+    const r = actor("reina"), f = r && Math.random() < 0.6 && nuevaDe("reina", H.reinaDespues);
+    if (f) dicho(r, f, 7000, { aguanta: 6000 });
+    return;
+  }
+  if (d === "conceder") { c.brinca = false; c.vel = VEL * 0.5; }   // se va despacio, cargando con el formulario
+  if (H.escriba[d]) dicho(e, azar(H.escriba[d]), 300, { aguanta: 8000 });
+  grita_(c, azar(H.despues[d]), d === "denegar" ? 700 : 2600);
+}
 const A_RAREZA = { gremio: 0.3, pareja: 0.3, troll: 0.2 };   // probabilidad de cada una al día
 function preparaRarezas() {
   hoy.raras = [];
@@ -2528,13 +2560,17 @@ function preparaRarezas() {
   if (Math.random() < A_RAREZA.gremio) pon(peticionGremio(), entero(3, 16));
   if (Math.random() < A_RAREZA.pareja) pon(peticionPareja(), entero(2, 16));
   if (Math.random() < A_RAREZA.troll) pon(peticionTroll(), entero(4, 16));
+  if (dia - (partida.heroeDia || -99) >= HEROE_CADA && Math.random() < A_HEROE) {   // el héroe (ver peticionHeroe)
+    const p = peticionHeroe();
+    if (p) { partida.heroeDia = dia; pon(p, entero(4, 15)); }
+  }
   partida.difuntos = partida.difuntos.filter(d => dia - d.dia <= 7);
 }
 let forzarRara = null;                     // window.__rareza("troll"): la próxima que entre (para probar)
 function siguienteRara() {
   if (!R_) return null;
   if (forzarRara) {
-    const f = { gremio: peticionGremio, pareja: peticionPareja, troll: peticionTroll, vaciar: peticionVaciar, heredero: () => peticionHeredero(partida.difuntos.slice(-1)[0] || { raza: "humano", figura: "Campesino" }),
+    const f = { gremio: peticionGremio, pareja: peticionPareja, troll: peticionTroll, vaciar: peticionVaciar, heroe: peticionHeroe, heredero: () => peticionHeredero(partida.difuntos.slice(-1)[0] || { raza: "humano", figura: "Campesino" }),
       difunto: () => peticionFantasma(partida.difuntos.slice(-1)[0] || { hoja: azarHoja(), figura: "Un cualquiera" }) }[forzarRara];
     forzarRara = null;
     const p = f && f();
@@ -2551,6 +2587,7 @@ function despuesRara(c, d, t) {
   // pide voluntarios, el capitán sin tripulación…) también se los llevan al concederlas, como las raras de «vaciar»
   const p = c.pide, k = p.rara || (p.vacia ? "vaciar" : null);
   if (!k || !R_) return;
+  if (k === "heroe") { despuesHeroe(c, d); return; }
   if (k === "difunto" && d !== "matar") grita_(c, azar(R_.difunto.despues[d] || [""]), 900);
   if (k === "heredero" && d !== "matar") grita_(c, azar(R_.herederos.despues[d] || [""]), 900);
   if (k === "vaciar") {
@@ -3551,6 +3588,7 @@ function presenta(p, t) {
   if (G && G.tipo === "troll") grita_(p, azar(G.grunidos), 150);                      // el troll gruñe; el pergamino lo lee el intérprete
   if (G && G.segundo && p.sequito) grita_(p.sequito[0], azar(G.segundo), 5200);       // la pareja: el otro mete baza
   if (p.fantasma && R_) comentaCola(R_.difunto.cola, 1600);
+  if (p.pide.rara === "heroe" && R_ && R_.heroe) { llegaHeroe(p); return; }        // el héroe: la corte ya tiene bastante que decir
   if (R_ && !hoy.disculpa && hoy.n === hoy.total - 1 && !G) { hoy.disculpa = true; grita_(p, azar(R_.hora.ultimo), 200); }   // el último, de noche
   const r = p.rival;
   if (r && fila[1] === r && p.pide.rival) {
@@ -3564,7 +3602,7 @@ function presenta(p, t) {
   }
   p.rival = null;
   if (Math.random() < A_CONSEJO) aconseja(p);
-  else if (!G && Math.random() < A_REACCION) reacciona(p);
+  else if (!G && Math.random() < A_REACCION) reaccionaSenor(p);
 }
 function aconseja(p) {
   const quien = azar(["reina", "visir"].filter(actor)), a = actor(quien), l = (J.consejos || {})[quien];   // solo aconseja quien está en la sala
@@ -3669,6 +3707,7 @@ function anota(c, d, t) {
   if (!hablaLaCorte && !c.consejo && recuerdaConsejo(n)) hablaLaCorte = true;          // lo que dijo el consejo de ministros, de vez en cuando
   if (!hablaLaCorte && !c.consejo && faltanFormulario(n)) hablaLaCorte = true;       // una vez al día, sin falta
   if (!hablaLaCorte && !c.consejo && formularioDelDia(n)) hablaLaCorte = true;       // el formulario absurdo de hoy, para el álbum
+  if (!hablaLaCorte && !c.consejo && vueltaCarta(n)) hablaLaCorte = true;          // lo que ha contestado el reino vecino (ver LAS CARTAS)
   if (!hablaLaCorte && horaEnLaCola(n)) hablaLaCorte = true;                         // la hora de comer, los bostezos de la tarde
   if (!hablaLaCorte && !c.consejo && faltanSuelta > 1 && opinan(c, d)) hablaLaCorte = true;   // si no habla ya el escriba, el consejero o el Señor
   if (d === "mazmorra") {
@@ -3723,6 +3762,7 @@ function pideLaCorte(t) {
 }
 function decideCorte(d) {
   if (ocupado) return;
+  if (audiencia.carta) { decideCarta(d); return; }          // la carta del reino vecino: valen los cuatro botones
   const { def, a } = audiencia;
   if (d !== "conceder" && d !== "denegar") { dicho(actor("escriba"), "A la corte no se la toca, mi señor. Aún."); return; }
   ocupado = true;
@@ -3735,6 +3775,119 @@ function decideCorte(d) {
     dicho(a, (def.responde || {})[d], 350);
     audiencia = null; ocupado = false; guarda();
   }, 750);
+}
+
+// --- LAS CARTAS DEL REINO VECINO (usuario, 05-12-2026). Más o menos una vez al día (A_CARTA de los días, desde el 2),
+// entre un súbdito y el siguiente, llega el cuervo con una carta absurda del vecino (contenido/cartas.js). Va como las
+// audiencias de la corte: el escriba la lee en el pergamino y el Señor Oscuro contesta con los botones (CONCEDER
+// acepta, DENEGAR rechaza; MATAR y MAZMORRA, el escriba verá cómo lo hace). Lo contestado se apunta en el acta del día
+// (hoy.registro) y deja una consecuencia pequeña: otro día el escriba cuenta lo que ha respondido el vecino
+// (partida.cartas.vuelta, ver vueltaCarta). Las ya leídas no se repiten hasta que se acaban (partida.cartas.leidas).
+const CAR = typeof CARTAS !== "undefined" ? CARTAS : null;
+const A_CARTA = 0.85;
+let forzarCarta = false;                   // window.__carta(): la próxima ocasión, carta (para probar)
+function llegaCarta(t) {
+  if (!CAR || !capaTutorial.hidden || hoy.carta || (partida.dia < 2 && !forzarCarta)) return false;
+  hoy.cartaEn ??= Math.random() < A_CARTA ? entero(2, Math.max(3, hoy.total - 3)) : -1;   // en qué súbdito llega hoy (-1: hoy no)
+  if (!forzarCarta && (hoy.cartaEn < 0 || hoy.n < hoy.cartaEn || hoy.n >= hoy.total - 1)) return false;
+  const e = actor("escriba");
+  if (!e || e.ausente || e.oculto) return false;
+  forzarCarta = false;
+  partida.cartas = partida.cartas || { leidas: [], vuelta: null };
+  let quedan = CAR.cartas.filter(x => !partida.cartas.leidas.includes(x.id));
+  if (!quedan.length) { partida.cartas.leidas = []; quedan = CAR.cartas; }
+  const carta = azar(quedan);
+  partida.cartas.leidas.push(carta.id); hoy.carta = carta.id;
+  audiencia = { carta, a: e, pide: { saludo: azar(CAR.remite), texto: carta.texto, quien: "Carta del reino vecino" } };
+  dicho(e, azar(CAR.llega), 0, { antes: true, aguanta: 6000 });
+  const r = actor("reina"), f = r && Math.random() < 0.35 && nuevaDe("reina", CAR.reina);
+  if (f) dicho(r, f, 5500, { aguanta: 6000, vale: () => !!audiencia && audiencia.carta === carta });
+  return true;
+}
+function decideCarta(d) {
+  const { carta, a } = audiencia;
+  ocupado = true;
+  reacciona(d); suena(d); estampa(d);
+  setTimeout(() => {
+    sello.classList.remove("ya"); escribe(null);
+    hoy.registro.push({ n: hoy.n, d, raza: "escriba", quien: "Carta del reino vecino", texto: carta.texto, cumple: null });
+    const vuelta = d === "conceder" ? carta.si : d === "denegar" ? carta.no : azar((CAR.vuelta || {})[d] || [""]);
+    partida.cartas.vuelta = vuelta ? { frase: vuelta, dia: partida.dia } : null;
+    quitaCorte(); dicho(a, azar(CAR.responde[d]), 350, { antes: true, aguanta: 8000 });
+    audiencia = null; ocupado = false; guarda();
+  }, 750);
+}
+// Otro día, lo que ha contestado el vecino: lo dice el escriba entre dos súbditos (si no habla ya otro de la corte)
+function vueltaCarta(n) {
+  const V = partida.cartas && partida.cartas.vuelta;
+  if (!V || V.dia >= partida.dia || n < 2 || n >= hoy.total - 1 || n % CADA_CUENTA === 0) return false;
+  const e = actor("escriba");
+  if (!e || e.ausente || e.oculto) return false;
+  pide(e, V.frase, { aguanta: 9000, luego: () => { if (partida.cartas.vuelta === V) partida.cartas.vuelta = null; } });
+  return true;
+}
+
+// --- LOS QUE SE CUELAN (usuario, 05-12-2026). De vez en cuando (A_COLADO de los días, desde el 2, una vez como mucho)
+// un goblin bajito o un mediano entra y se mete el segundo de la cola, justo detrás del que tiene la palabra. Los de
+// detrás protestan, el guardia de la derecha va, lo señala y lo manda al final. Solo animación y bocadillos (frases
+// en RAREZAS.colado): trae una petición de las de siempre, que dirá cuando le toque, como cualquiera.
+const A_COLADO = 0.5;
+let forzarColado = false;                  // window.__colado(): que se cuele uno en cuanto se pueda (para probar)
+function cuela(t) {
+  if (!R_ || !R_.colado || hoy.colado || !capaTutorial.hidden || (partida.dia < 2 && !forzarColado)) return;
+  hoy.coladoEn ??= Math.random() < A_COLADO ? entero(3, Math.max(4, hoy.total - 4)) : -1;   // tras qué sentencia lo intenta (-1: hoy no)
+  if (!forzarColado && (hoy.coladoEn < 0 || hoy.n < hoy.coladoEn)) return;
+  if (anuncio || audiencia || ocupado || cerrando || cerrado || dormido || reflexion || pausado || desalojando || reforzado) return;
+  const p = fila[0];
+  if (!p || !p.presentado || fila.length < 3 || fila.some(c => c.anda || c.colado)) return;   // con la cola quieta, mientras habla el primero
+  const hoja = azar([hojaDeRaza("goblin"), hojaDeRaza("mediano")].filter(Boolean));
+  if (!hoja) return;
+  hoy.colado = true; forzarColado = false;
+  const C = R_.colado, c = nuevo(hoja, 0, false);
+  Object.assign(c, { colado: true, vel: VEL * 1.3 });
+  [c.x, c.y] = ENTRADA; c.espera = t + 200;
+  fila.splice(1, 0, c);                    // delante de todos, menos del que habla
+  avanza(0);
+  const detras = fila[2], otro = fila[3];
+  let hecho = false;
+  const alFinal = () => {                  // al final de la cola (si sigue en ella), y ya es uno más
+    if (hecho) return;
+    if (fila[0] === c) { c.suerte(); return; }   // ya le tocaba a él: se queda
+    hecho = true;
+    c.colado = false;
+    const i = fila.indexOf(c);
+    if (i < 0) return;
+    fila.splice(i, 1); fila.push(c); c.vel = VEL * 0.7; c.gesto = null; c.suerte = null;
+    avanza(0);
+    setTimeout(() => { if (fila.includes(c)) grita(c, azar(C.vuelve)); }, 2200);
+  };
+  c.suerte = () => {                       // despachan al primero antes de que llegue el guardia: le ha salido bien, y habla él
+    if (hecho) return; hecho = true;
+    c.colado = false; c.suerte = null;
+    grita(c, azar(C.suerte || ["¡ME HA SALIDO BIEN!"]));
+  };
+  const llega = (n = 0) => {               // cuando ya está en su sitio robado: lo suelta y empiezan las protestas
+    if (hecho) return;
+    if ((c.anda || c.ruta.length || c.espera > performance.now()) && n < 40) { setTimeout(() => llega(n + 1), 200); return; }
+    grita(c, azar(C.cuela));
+    setTimeout(() => { if (!hecho && detras && fila.includes(detras)) { detras.gesto = "salto"; detras.hasta = performance.now() + 500; grita(detras, azar(C.protesta)); } }, 1600);
+    setTimeout(() => { if (!hecho && otro && fila.includes(otro)) { otro.gesto = "salto"; otro.hasta = performance.now() + 500; grita(otro, azar(C.otra)); } }, 3800);
+    const gd = actor("guardiaDer");
+    if (!gd || gd.ausente || gd.oculto || gd.ruta.length) { setTimeout(alFinal, 5200); return; }   // sin guardia a mano: se va él solo, con la cabeza gacha
+    setTimeout(() => {
+      if (hecho || gd.ruta.length || !fila.includes(c)) { alFinal(); return; }
+      gd.cola = []; gd.hasta = 0;
+      gd.ruta = [[c.x + 9, c.y - 2, () => {   // llega, lo señala y lo manda atrás
+        if (hecho || fila[0] === c) { if (!hecho) c.suerte(); gd.ruta = [[gd.casa[0] + 14, gd.casa[1] + 6], [gd.casa[0], gd.casa[1]]]; return; }   // ya no hace falta: de vuelta
+        gd.cola = [[10, 500], [11, 900], [10, 400]]; gd.hasta = 0; gd.ocupado = true;
+        quitaCorte(); dice(gd, azar(C.guardia), performance.now(), true);   // el guardia manda: se calla quien hablara en la corte
+        setTimeout(alFinal, 700);
+        setTimeout(() => { if (!gd.ruta.length) gd.ruta = [[gd.casa[0] + 14, gd.casa[1] + 6], [gd.casa[0], gd.casa[1]]]; }, 1800);
+      }]];
+    }, 3000);
+  };
+  llega();
+  setTimeout(alFinal, 16000);              // por si algo se tuerce (lo de la mazmorra le quita el guardia, un desalojo...)
 }
 
 // --- «¡Silencio!» también saca a los guardias: se plantan en el cordón (o, si ya estaban, echan atrás a la gente)
@@ -4654,7 +4807,8 @@ function bucle(t) {
   if (anuncio) escribe(null);              // el edicto del día está en primer plano: hasta que se quite, nadie pide nada
   else if (audiencia) escribe(audiencia.pide, audiencia.a);
   else if (p && !p.anda && p.espera <= t && !ocupado && !cerrando) {
-    if (!p.presentado && !pideLaCorte(t)) presenta(p, t);  // antes de que hable, puede colarse un cortesano
+    if (p.colado) { if (p.suerte) p.suerte(); }            // el que se coló ya es el primero: le ha salido bien (ver cuela)
+    else if (!p.presentado && !pideLaCorte(t) && !llegaCarta(t)) presenta(p, t);  // antes de que hable, puede colarse un cortesano (o llegar carta del reino vecino)
     if (p.presentado && deRodillas(p, t)) { escribe(p.pide, p.habla || p); sinResponder += dt; }   // habla: el intérprete del troll   // primero se arrodilla (si su hoja sabe)
   }
   if (relojManda() && !dormido && !cerrando && !cerrado && !hoy.medianoche && !hoy.aMano && deMadrugada()) medianoche(t);   // han dado las doce
@@ -4674,6 +4828,7 @@ function bucle(t) {
     else if (t - llenoDesde > AGUANTE && !ocupado) desaloja(t);
   }
   murmura(t, dt);
+  cuela(t);                                // de vez en cuando, uno intenta colarse (ver LOS QUE SE CUELAN)
 
   g.setTransform(1, 0, 0, 1, 0, ARRIBA);   // (0, 0) sigue siendo la esquina de la sala; el techo queda en y < 0
   if (img.techo) g.drawImage(img.techo, 0, -ARRIBA);
@@ -4739,6 +4894,7 @@ Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]),
   window.__estado = () => ({ fila: fila.map(c => [c.nombre, Math.round(c.x), Math.round(c.y), c.estado]), fuera: fuera.map(c => [c.nombre, c.estado, Math.round(c.x), Math.round(c.y)]),
     corte: corte.map(a => [a.id, a.f, Math.round(a.x), Math.round(a.y)]), bichos: bichos.map(b => b.tipo), bocadillos: bocadillos.map(b => b.e.textContent), pergamino: window.__pergamino });
   window.__decide = decide; window.__hoy = () => hoy; window.__rareza = k => { forzarRara = k; }; window.__averia = (v = true) => { hoy.averia = v; }; window.__protesto = v => { forzarProtesta = v; }; window.__barre = k => { forzarBarre = k; }; window.__bicho = tipo => sueltaBicho(performance.now(), tipo);
+  window.__heroe = () => { forzarRara = "heroe"; }; window.__carta = () => { forzarCarta = true; hoy.carta = null; }; window.__colado = () => { forzarColado = true; hoy.colado = false; };   // (05-12-2026) el héroe entra el próximo; la carta, en la próxima ocasión; el colado, en cuanto la cola esté quieta
   window.__llena = (n = AFORO) => { while (fila.length < Math.min(n, AFORO)) entra(performance.now()); };   // para probar el gentío sin esperar
   window.__noche = () => { hoy.n = hoy.total; cerrando = performance.now(); };   // para probar el final del día sin despachar a los veinte
   window.__medianoche = () => medianoche(performance.now());                    // y el corte de las doce

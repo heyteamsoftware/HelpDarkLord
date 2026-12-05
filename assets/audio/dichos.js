@@ -11220,6 +11220,416 @@ const DICHOS = {
    "a": "assets/audio/goblin_buenas_noches_vuestra_oscuridad_no_9e5b.m4a",
    "ms": 3924,
    "boca": "0111101111001000000011101110011110000000000000000000000111101111011101101101000"
+  },
+  "Mi señor, ¿tiene cita previa para mataros?": {
+   "a": "assets/audio/goblin_mi_senor_tiene_cita_previa_02b1.m4a",
+   "ms": 2299,
+   "boca": "1111011110100000011110011110111101111001111000"
+  },
+  "Mi señor, otro elegido. Voy buscando el impreso": {
+   "a": "assets/audio/goblin_mi_senor_otro_elegido_voy_a6e5.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000111011110011110000000000000000000000011110101111011011100100"
+  },
+  "Mi señor, este viene a mataros. Lo apunto en «varios»": {
+   "a": "assets/audio/goblin_mi_senor_este_viene_a_168c.m4a",
+   "ms": 4110,
+   "boca": "11110111101000001110111101111001111000000000000000000000011110111101110000111100000"
+  },
+  "Mi señor, le he dado el formulario de duelo. Cuarenta páginas, por triplicado": {
+   "a": "assets/audio/goblin_mi_senor_le_he_dado_d3fc.m4a",
+   "ms": 5132,
+   "boca": "1111011110100000011110111100111101111010111000000000000000000000000111101111001110000000110110110110000"
+  },
+  "Mi señor, el formulario de duelo. Que lo traiga firmado por su madre": {
+   "a": "assets/audio/goblin_mi_senor_el_formulario_de_f3ed.m4a",
+   "ms": 4481,
+   "boca": "111101111010000011100111101111011110000000000000000000000001111011110011110110111101100000"
+  },
+  "Mi señor, a la cola de la mazmorra. Tiene el número cuarenta y tres": {
+   "a": "assets/audio/goblin_mi_senor_a_la_cola_7c4e.m4a",
+   "ms": 4296,
+   "boca": "11110111101000001111011110111100011110000000000000000000000011110111101011110110110000"
+  },
+  "Mi señor, a la mazmorra. Allí abajo hay otros tres elegidos": {
+   "a": "assets/audio/goblin_mi_senor_a_la_mazmorra_9a38.m4a",
+   "ms": 4342,
+   "boca": "111101111010000011110101111010000000000000000000000111101111011110011001111010011010000"
+  },
+  "Mi señor, apunto: profecía no cumplida. Otra más": {
+   "a": "assets/audio/goblin_mi_senor_apunto_profecia_no_4341.m4a",
+   "ms": 4110,
+   "boca": "11110111101000001101111011000011110011110011011110000000000000000000000111101110000"
+  },
+  "Mi señor, carta del reino vecino. La leo": {
+   "a": "assets/audio/goblin_mi_senor_carta_del_reino_a32d.m4a",
+   "ms": 3437,
+   "boca": "111101111010000001111011110111101011000000000000000000000000111101100"
+  },
+  "Mi señor, ha llegado el cuervo del reino vecino": {
+   "a": "assets/audio/goblin_mi_senor_ha_llegado_el_0db7.m4a",
+   "ms": 2554,
+   "boca": "1111011110100000111101111010111101111011110100100000"
+  },
+  "Mi señor, correo del reino vecino. Huele a lavanda. Mala señal": {
+   "a": "assets/audio/goblin_mi_senor_correo_del_reino_1dd8.m4a",
+   "ms": 5503,
+   "boca": "111101111010000001111011110111101100100000000000000000000000001111011110001000000000000000000000011110111010000"
+  },
+  "Mi señor, contesto que sí. Con lacre negro y mi mejor letra": {
+   "a": "assets/audio/goblin_mi_senor_contesto_que_si_693d.m4a",
+   "ms": 4180,
+   "boca": "111101111010000001111010101111000000000000000000000011110011110111101111011101100100"
+  },
+  "Mi señor, firmado y al cuervo. Que vuele": {
+   "a": "assets/audio/goblin_mi_senor_firmado_y_al_9ca5.m4a",
+   "ms": 3320,
+   "boca": "1111011110100000001111011110110111011000000000000000000000111101100"
+  },
+  "Mi señor, aceptado. Lo mando antes de que os arrepintáis": {
+   "a": "assets/audio/goblin_mi_senor_aceptado_lo_mando_d465.m4a",
+   "ms": 4156,
+   "boca": "111101111010000011010011110000000000000000000001111011110111101011110111010011000000"
+  },
+  "Mi señor, contesto que no. Con educación y un poco de veneno": {
+   "a": "assets/audio/goblin_mi_senor_contesto_que_no_2a32.m4a",
+   "ms": 4133,
+   "boca": "11110111101000000111011011010100000000000000000000001111001101111011011011110010000"
+  },
+  "Mi señor, «no» en tres idiomas. Para que no haya dudas": {
+   "a": "assets/audio/goblin_mi_senor_no_en_tres_03d1.m4a",
+   "ms": 4389,
+   "boca": "1111011110100000011110000000011101111011101000000000000000000000000111011110111101110000"
+  },
+  "Mi señor, rechazado. Les mando también una mancha de tinta, por si acaso": {
+   "a": "assets/audio/goblin_mi_senor_rechazado_les_mando_6af9.m4a",
+   "ms": 4899,
+   "boca": "11110111101000000111011110100000000000000000000011110111101111011110110111101101100001111010110000"
+  },
+  "¿Al cuervo, mi señor? Es el único que sabe el camino": {
+   "a": "assets/audio/goblin_al_cuervo_mi_senor_es_7f45.m4a",
+   "ms": 3599,
+   "boca": "110111101100011110101100000000000000000000011110111101111011110011000000"
+  },
+  "Mi señor, es una carta. No se puede fulminar. Bueno, ya no está": {
+   "a": "assets/audio/goblin_mi_senor_es_una_carta_8bbe.m4a",
+   "ms": 5759,
+   "boca": "11110111101000001111011011101100000000000000000000011110101111011110111000000000000000000000001111000000011110101100"
+  },
+  "Mi señor, la carta ha ardido. Contesto «fuego», entonces": {
+   "a": "assets/audio/goblin_mi_senor_la_carta_ha_9db0.m4a",
+   "ms": 4807,
+   "boca": "1111011110100000011110101111011110000000000000000000000011110110110000000111101000001101110110000"
+  },
+  "Mi señor, ¿la carta a la mazmorra? Vale. Celda tres, junto al calcetín": {
+   "a": "assets/audio/goblin_mi_senor_la_carta_a_b119.m4a",
+   "ms": 6014,
+   "boca": "1111011110100000011011110111100111100000000000000000000000111100000000000000000000001111001111000000000111101011011010000"
+  },
+  "Mi señor, carta encerrada. No creo que se escape: no tiene piernas": {
+   "a": "assets/audio/goblin_mi_senor_carta_encerrada_no_ea99.m4a",
+   "ms": 4807,
+   "boca": "1111011110100000011101110111100000000000000000000000111101111011110011110000000111011101110000000"
+  },
+  "Mi señor, el reino vecino pregunta por su cuervo. Les he dicho que está de vacaciones": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_6e60.m4a",
+   "ms": 5224,
+   "boca": "111101111010000011110111101111001111011101111011101000000000000000000000011110111101011011110111011100000"
+  },
+  "Mi señor, el reino vecino dice que su carta llegó tostada. Esperan que fuera un sí": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_0ad4.m4a",
+   "ms": 5248,
+   "boca": "111101111010000011110111100011110101101111011110011110110110100000000000000000000001101111011011110011110"
+  },
+  "Mi señor, el reino vecino reclama la carta que encerramos. Dicen que no ha hecho nada": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_dc66.m4a",
+   "ms": 5317,
+   "boca": "11110111101000001111011110101111010111101101101101000111100000000000000000000000000011110111101110111100100"
+  },
+  "Mi señor, el reino vecino pide visitar a su carta en la mazmorra. Los domingos": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_10cd.m4a",
+   "ms": 5085,
+   "boca": "111101111010000011110111100111100111101101111010111010010100011010000000000000000000000111101111010000"
+  },
+  "Mi señor, el reino vecino agradece que aceptarais la guerra de los martes. Este martes no pueden: tienen boda": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_f8a6.m4a",
+   "ms": 6618,
+   "boca": "1111011110100000111101111010111101111001101101001111001101111011100110000000000000000000000000011011110011110011110000000111101110000"
+  },
+  "Mi señor, el reino vecino retira la guerra de los martes. Dicen que la pasan a los jueves": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_ff2e.m4a",
+   "ms": 5573,
+   "boca": "1111011110100000111101111010111101011110111101111010110001000000000000000000000000011011110111101111011011010000"
+  },
+  "Mi señor, la gallina ya tiene pasaporte del reino vecino. Os manda un huevo de recuerdo": {
+   "a": "assets/audio/goblin_mi_senor_la_gallina_ya_f2a5.m4a",
+   "ms": 5364,
+   "boca": "111101111010000001111011110110111011110110111101111010010000000000000000000000001111011110111101111001100000"
+  },
+  "Mi señor, la gallina ha vuelto. Dice que allí no la entendían": {
+   "a": "assets/audio/goblin_mi_senor_la_gallina_ha_adbe.m4a",
+   "ms": 4203,
+   "boca": "1111011110100000011110011110111001000000000000000000000000110111100111101100111100000"
+  },
+  "Mi señor, el reino vecino nos devuelve la sal. Con un poco de pimienta, de intereses": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_efa8.m4a",
+   "ms": 5642,
+   "boca": "11110111101000001111011110101111011110111101110110000000000000000000000001111001111010111100110000001110111000000"
+  },
+  "Mi señor, el reino vecino ha comido soso toda la semana. Dicen que ahora nos odian un poquito más": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_7125.m4a",
+   "ms": 6014,
+   "boca": "1111011110100000111101111001111010111101111011011110111011000000000000000000000000011110111101111011110111101010110100000"
+  },
+  "Mi señor, el reino vecino dice que la torre sigue en pie y que eso no era lo hablado": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_5afd.m4a",
+   "ms": 4272,
+   "boca": "11110111101000001111011110101111010110111011110111101110111100111101111011110110110000"
+  },
+  "Mi señor, el reino vecino ha construido una torre más alta. Por despecho": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_cfe3.m4a",
+   "ms": 4853,
+   "boca": "11110111101000001111011110011110011100111101110111100110110000000000000000000000000011110011010000"
+  },
+  "Mi señor, la boda del príncipe vecino con el dragón se aplaza. El dragón quiere conocerle antes": {
+   "a": "assets/audio/goblin_mi_senor_la_boda_del_8763.m4a",
+   "ms": 5782,
+   "boca": "11110111101000000111101111011110111101111011110111101111011000000000000000000000000011110111101111011101111010000000"
+  },
+  "Mi señor, el príncipe del reino vecino os da las gracias. Mucho. Por escrito y llorando": {
+   "a": "assets/audio/goblin_mi_senor_el_principe_del_3bb1.m4a",
+   "ms": 6525,
+   "boca": "11110111101000001110111101111011110111011110111101101110000000000000000000000000001110111000000000000000000001111001111011110100100"
+  },
+  "Mi señor, el reino vecino dice que el órgano ya suena más bajito. Pero más triste": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_957c.m4a",
+   "ms": 5387,
+   "boca": "111101111010000011110111101011110111100111101111001111011110111100100000000000000000000000001111011011100100"
+  },
+  "Mi señor, el reino vecino ha contratado a un gaitero. Lo notaréis por la tarde": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_184e.m4a",
+   "ms": 4992,
+   "boca": "1111011110100000111101111010111100111101111011101001100000000000000000000000011110111100111101110000"
+  },
+  "Mi señor, ya somos dueños de medio pozo. De la mitad seca": {
+   "a": "assets/audio/goblin_mi_senor_ya_somos_duenos_151b.m4a",
+   "ms": 4180,
+   "boca": "111101111010000000111101110111101111011011000000000000000000000000111101111010110100"
+  },
+  "Mi señor, el reino vecino se queda el pozo entero. Dice que ya lo ha decorado": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_e3dd.m4a",
+   "ms": 5016,
+   "boca": "11110111101000001111011110101111011011110011011001101000000000000000000000001101101111011110011110100"
+  },
+  "Mi señor, el reino vecino no vino a invadirnos el jueves. Se les pasó la hora": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_e477.m4a",
+   "ms": 5132,
+   "boca": "1111011110100000111101111000111101111011110111101111001100000000000000000000000000011110011110111101000"
+  },
+  "Mi señor, el reino vecino ha movido la invasión al año que viene. Por cortesía": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_d312.m4a",
+   "ms": 4992,
+   "boca": "1111011110100000111101111001111011110111101111011110111101111000000000000000000000000011011011110100"
+  },
+  "Mi señor, los cuervos han vuelto a nuestras almenas. Ahora opinan de nosotros": {
+   "a": "assets/audio/goblin_mi_senor_los_cuervos_han_37ac.m4a",
+   "ms": 4853,
+   "boca": "11110111101000000111011110111101111011101111011000000000000000000000000001111011011110110010000000"
+  },
+  "Mi señor, el reino vecino ha puesto espantapájaros. Los cuervos se han hecho amigos suyos": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_309b.m4a",
+   "ms": 5550,
+   "boca": "111101111010000011110111100111100011011011110110010000000000000000000000000011101111011110110111101111011011000"
+  },
+  "Mi señor, la visita del rey vecino se comió la despensa entera. Dejaron una nota muy amable": {
+   "a": "assets/audio/goblin_mi_senor_la_visita_del_9921.m4a",
+   "ms": 5805,
+   "boca": "111101111010000001111011110111101110111101110111101111011110100101000000000000000000000001111011110111101111011100000"
+  },
+  "Mi señor, el rey vecino dice que se ha ofendido, pero que en el fondo se alegra: la cuesta es muy empinada": {
+   "a": "assets/audio/goblin_mi_senor_el_rey_vecino_78bc.m4a",
+   "ms": 5573,
+   "boca": "1111011110100000111101111011110110100111101011011110000000111011110011110111101110000011001101111011110010110100"
+  },
+  "Mi señor, ya no está el cartel. Ahora el camino dice «Bienvenidos». Asusta más": {
+   "a": "assets/audio/goblin_mi_senor_ya_no_esta_9475.m4a",
+   "ms": 6478,
+   "boca": "1111011110100000001111010111011001100000000000000000000011110111101111011011000000111101101000000000000000000000001111010111100000"
+  },
+  "Mi señor, el reino vecino ha puesto otro cartel enfrente: «Aquí sí hay esperanza». Qué provocación": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_55bb.m4a",
+   "ms": 5968,
+   "boca": "111101111010000011110111101111011011101111011110111101110010000110111101110111100010000000000000000000000101111010111000"
+  },
+  "Mi señor, nos devuelven la niebla. Algo más fina: la han lavado": {
+   "a": "assets/audio/goblin_mi_senor_nos_devuelven_la_a749.m4a",
+   "ms": 4505,
+   "boca": "1111011110100000011110111101111010000000000000000000000000011110111101111000011110111100000"
+  },
+  "Mi señor, la boda del reino vecino salió soleada. Dicen que fue horrible": {
+   "a": "assets/audio/goblin_mi_senor_la_boda_del_70be.m4a",
+   "ms": 4853,
+   "boca": "11110111101000000111101111011110110011110111101111010000000000000000000000000011110010011110100000"
+  },
+  "Mi señor, el archivero vecino os agradece la tinta azul. Se ha desmayado igual, de la emoción": {
+   "a": "assets/audio/goblin_mi_senor_el_archivero_vecino_b133.m4a",
+   "ms": 6084,
+   "boca": "11110111101000001111001111011101111011110111101111011110100110000000000000000000000011110111101111011110000011110100111000"
+  },
+  "Mi señor, el archivero del reino vecino ha dimitido. Por fin": {
+   "a": "assets/audio/goblin_mi_senor_el_archivero_del_bfe8.m4a",
+   "ms": 4203,
+   "boca": "1111011110100000111100111101111011110110111100111001010000000000000000000000110011100"
+  },
+  "Mi señor, quedasteis segundo en el concurso de risas malvadas. Ganó la tetera otra vez": {
+   "a": "assets/audio/goblin_mi_senor_quedasteis_segundo_en_1147.m4a",
+   "ms": 5457,
+   "boca": "11110111101000000111100111101111011101110111101111011011110010000000000000000000000000111101111011110011010000"
+  },
+  "Mi señor, la tetera ganó el concurso de risas malvadas. Sin rival": {
+   "a": "assets/audio/goblin_mi_senor_la_tetera_gano_24d8.m4a",
+   "ms": 4667,
+   "boca": "1111011110100000011110111101111011101111011110110011110100000000000000000000000001111011110000"
+  },
+  "Mi señor, el topo ha movido la frontera otro palmo. Tenemos un granero más": {
+   "a": "assets/audio/goblin_mi_senor_el_topo_ha_7a1b.m4a",
+   "ms": 4899,
+   "boca": "11110111101000001110110111101111010111011110011011000000000000000000000000011110111101111010110000"
+  },
+  "Mi señor, el reino vecino ha detenido al topo. Le acusan de espionaje": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_c80a.m4a",
+   "ms": 4690,
+   "boca": "1111011110100000111101111010111101101111010011000000000000000000000000011110111101110111100000"
+  },
+  "Mi señor, la semana de paz con el reino vecino ha ido bien. Proponen otra, sin compromiso": {
+   "a": "assets/audio/goblin_mi_senor_la_semana_de_4343.m4a",
+   "ms": 5828,
+   "boca": "111101111010000001111011110101100011110111101101111011110110000000000000000000000001101111011110000011110110111100100"
+  },
+  "Mi señor, el reino vecino dice que sin paz tampoco tienen prisa": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_d8a2.m4a",
+   "ms": 3529,
+   "boca": "11110111101000001111011110001111010111101100110011101101101110000000100"
+  },
+  "Mi señor, el perro ya lleva bozal. Dos de las cabezas lo aceptan": {
+   "a": "assets/audio/goblin_mi_senor_el_perro_ya_7398.m4a",
+   "ms": 4528,
+   "boca": "1111011110100000111101111011110111001110000000000000000000000001101111011110110110110011000"
+  },
+  "Mi señor, el reino vecino se ha comprado un gato de tres cabezas. Hay tensión": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_0abf.m4a",
+   "ms": 5178,
+   "boca": "11110111101000001111011110011110111101111011110111011110111101110010000000000000000000000011110110011100"
+  },
+  "Mi señor, el verdugo ha vuelto del reino vecino. Ahora cuenta un chiste antes de cada cabeza": {
+   "a": "assets/audio/goblin_mi_senor_el_verdugo_ha_262c.m4a",
+   "ms": 5550,
+   "boca": "111101111010000011110111101011101011110110100100000000000000000000000001111001111011101110111101010111101100010"
+  },
+  "Mi señor, el bufón vecino ha venido igual. Está en la puerta haciendo malabares": {
+   "a": "assets/audio/goblin_mi_senor_el_bufon_vecino_6947.m4a",
+   "ms": 4946,
+   "boca": "111101111010000011110101111001111011110110110000000000000000000000110111101011110101111011110100000"
+  },
+  "Mi señor, el reino vecino agradece los rayos más discretos. Las gallinas vuelven a poner": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_05b1.m4a",
+   "ms": 5526,
+   "boca": "111101111010000011110111101011110111100111101111001111010110010000000000000000000000011110111101011110110111000"
+  },
+  "Mi señor, las gallinas del reino vecino ponen huevos negros. Os echan la culpa": {
+   "a": "assets/audio/goblin_mi_senor_las_gallinas_del_8ddc.m4a",
+   "ms": 5155,
+   "boca": "11110111101000000111101111001111011110011110011110111101011001000000000000000000000001111011110011101100"
+  },
+  "Mi señor, en el reino vecino ya sois candidato. Os votan por miedo. Como aquí": {
+   "a": "assets/audio/goblin_mi_senor_en_el_reino_2508.m4a",
+   "ms": 6200,
+   "boca": "1111011110100000111101111011101111001111011110111100000000000000000000000001111011110111100010000000000000000000000111100110"
+  },
+  "Mi señor, el reino vecino ha elegido rey a una cabra. Les va bien": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_3814.m4a",
+   "ms": 4598,
+   "boca": "11110111101000001111011110101111011110111101111011110011000000000000000000000000111101111000"
+  },
+  "Mi señor, el troll vecino ya cobra en nuestro puente. Más caro, pero con simpatía": {
+   "a": "assets/audio/goblin_mi_senor_el_troll_vecino_3f7f.m4a",
+   "ms": 5387,
+   "boca": "111101111010000011101111010111101101111001101101100000000000000000000000001111011110000001111011110111011000"
+  },
+  "Mi señor, el troll vecino se ha montado un puente propio. Sin río": {
+   "a": "assets/audio/goblin_mi_senor_el_troll_vecino_b715.m4a",
+   "ms": 4551,
+   "boca": "11110111101000001110111101011110111101111011011110011100000000000000000000000001111011110100"
+  },
+  "Mi señor, la guerra fría va bien. Nos han mandado una bufanda": {
+   "a": "assets/audio/goblin_mi_senor_la_guerra_fria_103c.m4a",
+   "ms": 4342,
+   "boca": "111101111010000001111011110111101011000000000000000000000000111101111011110111101100110"
+  },
+  "Mi señor, el reino vecino ha cambiado la guerra fría por una templada. De primavera": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_3609.m4a",
+   "ms": 5178,
+   "boca": "11110111101000001111011110101111001111011110111100011110111100100011010000000000000000000000111101111000"
+  },
+  "Mi señor, la reina vecina sirvió la sopa de la mazmorra en su banquete. Se rindieron tres duques": {
+   "a": "assets/audio/goblin_mi_senor_la_reina_vecina_252a.m4a",
+   "ms": 5991,
+   "boca": "111101111010000001111011110011110111101111011110111100111101001110001000000000000000000000000001111011110111100010010000"
+  },
+  "Mi señor, la reina vecina se ha inventado su propia sopa triste. Es peor": {
+   "a": "assets/audio/goblin_mi_senor_la_reina_vecina_68f5.m4a",
+   "ms": 4992,
+   "boca": "1111011110100000011110111100111100011110101111011001101111011101100100000000000000000000000110011110"
+  },
+  "Mi señor, el reino vecino ya tiene nuestra hora. Ahora allí también es siempre de noche": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_c4ef.m4a",
+   "ms": 5317,
+   "boca": "11110111101000001111011110101111001101111011011110000000000000000000000011110111101111011110111101111000000"
+  },
+  "Mi señor, el reino vecino sigue una hora por delante. Y presume": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_74fb.m4a",
+   "ms": 4412,
+   "boca": "11110111101000001111011110011110111101111011101101110000000000000000000000000111101111000"
+  },
+  "Mi señor, el dragón ya ha vuelto. Trae una multa en la cola": {
+   "a": "assets/audio/goblin_mi_senor_el_dragon_ya_ee40.m4a",
+   "ms": 4180,
+   "boca": "111101111010000011110111101111011100100000000000000000000000111101111010111100110000"
+  },
+  "Mi señor, el dragón sigue en la plaza del reino vecino. Le han puesto una fuente alrededor": {
+   "a": "assets/audio/goblin_mi_senor_el_dragon_sigue_6cbb.m4a",
+   "ms": 5480,
+   "boca": "11110111101000001111011110111101111011101111011110110110000000000000000000000001111001110111100111101110111100"
+  },
+  "Mi señor, el reino vecino nos devuelve el libro de reclamaciones. Lleno": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_c7e3.m4a",
+   "ms": 4667,
+   "boca": "1111011110100000111101111001111011110111101111011011101010011000000000000000000000000001111000"
+  },
+  "Mi señor, el reino vecino ha empezado otro libro de reclamaciones. Solo para vos": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_fd0c.m4a",
+   "ms": 5317,
+   "boca": "11110111101000001111011110101111011011011110111101111011101010011000000000000000000000000001111011110110000"
+  },
+  "Mi señor, el reino vecino ha recibido sus planes secretos. Ya no son secretos, pero gracias": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_922b.m4a",
+   "ms": 5968,
+   "boca": "111101111010000011110111100011110110111101111011110110110000000000000000000000000001111011110011101000000011110100100000"
+  },
+  "Mi señor, el reino vecino ha cambiado sus planes secretos. Los nuevos nos los mandan el lunes": {
+   "a": "assets/audio/goblin_mi_senor_el_reino_vecino_a275.m4a",
+   "ms": 5759,
+   "boca": "11110111101000001111011110001111001111011110011110010010000000000000000000000000001111011110111101111011110110000000"
+  },
+  "Mi señor, el rey vecino os ha mandado una pulsera de la amistad. Negra, por respeto": {
+   "a": "assets/audio/goblin_mi_senor_el_rey_vecino_7ee8.m4a",
+   "ms": 5480,
+   "boca": "11110111101000000111101101111011110111101111010111101101110000111000000000000000000000111101100001111010110100"
+  },
+  "Mi señor, el rey vecino ha marcado él solo la casilla de «ya veremos»": {
+   "a": "assets/audio/goblin_mi_senor_el_rey_vecino_a70e.m4a",
+   "ms": 3785,
+   "boca": "1111011110100000111101111011110111011110111101111011101101000000111101000000"
   }
  }
 };

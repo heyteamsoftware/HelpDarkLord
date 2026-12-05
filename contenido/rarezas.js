@@ -273,6 +273,52 @@ const RAREZAS = (() => {
       gracias: ["GRACIAS. CREO", "ASÍ MEJOR. VEO OTRA VEZ", "QUE NO SE REPITA"],
       brazo: ["¿Y ESTE BRAZO? AL CUBO DE LO ORGÁNICO", "SE HAN DEJADO UN BRAZO. A OBJETOS PERDIDOS", "UN BRAZO. YA VAN TRES ESTA SEMANA"],
     },
+    // --- EL HÉROE QUE VIENE A MATARLO (usuario, 05-12-2026): de vez en cuando (nunca el día 1, y como mucho una vez
+    // cada pocos días) entra en la cola un héroe con espada que viene a acabar con el Señor Oscuro... y se atasca en la
+    // burocracia. La figura: la heroína o el caballero de contenido/npcs.js. Lo del escriba al Señor («Mi señor, …»)
+    // tiene voz (tools/voz_goblin.py); lo de la Reina, solo texto; lo del héroe y la cola, bocadillo.
+    heroe: {
+      quien: { m: ["El caballero de la profecía", "Un héroe con espada", "El elegido, según él"], f: ["La heroína de la profecía", "Una heroína con espada", "La elegida, según ella"] },
+      saludo: ["¡Tiembla, Señor Oscuro!", "¡Tu reinado de terror acaba hoy!", "¡En guardia, tirano!", "¡Ha llegado tu hora, Señor Oscuro!"],
+      texto: [
+        "Vengo a mataros. Solicito el formulario de duelo.",
+        "La profecía dice que hoy os derroto. ¿Dónde me sellan la profecía?",
+        "He venido a acabar con vos. En la puerta me han dicho que antes tengo que coger número.",
+        "Vengo a mataros, pero me piden el impreso de intenciones hostiles. ¿Me dais uno?",
+        "Solicito un duelo a muerte. Antes de comer, si puede ser: he dejado el caballo mal aparcado.",
+        "He cruzado siete reinos para mataros. Pido que me sellen el pasaporte de héroe, que lo llevo vacío.",
+        "Me ha elegido la profecía para mataros. ¿Hace falta cita previa o vale con la espada?",
+        "Desafío al Señor Oscuro a combate singular. Traigo la espada. El certificado de héroe, no.",
+      ],
+      // al llegar al pie del trono
+      cola: ["¡UN HÉROE!", "¿ESE NO ES EL DE LOS CARTELES?", "YO SOLO VENÍA POR UNA LICENCIA DE PESCA", "QUE ESPERE SU TURNO, COMO TODOS"],
+      reina: ["OTRO ELEGIDO, AMOR. ESTE MES VAN TRES", "QUÉ ESPADA MÁS PEQUEÑA. ME DA HASTA PENA", "AMOR, NI TE LEVANTES. NO LO MERECE",
+        "EL DEL MES PASADO POR LO MENOS TRAÍA CABALLO", "QUÉ CAPA MÁS VULGAR. SE LA HABRÁ PRESTADO SU MADRE"],
+      escribaLlega: ["Mi señor, ¿tiene cita previa para mataros?", "Mi señor, otro elegido. Voy buscando el impreso", "Mi señor, este viene a mataros. Lo apunto en «varios»"],
+      // tras la sentencia: lo que dice el héroe (bocadillo) y lo que dice el escriba (con voz)
+      despues: {
+        conceder: ["¿CUARENTA PÁGINAS? …VUELVO EN UN AÑO", "¿POR TRIPLICADO? ¡LA PROFECÍA NO DECÍA NADA DE ESTO!", "VALE. LO RELLENO Y OS MATO. EN ESE ORDEN"],
+        denegar: ["¡ESTO NO QUEDA ASÍ! ¡VOLVERÉ CON MÁS ESPADA!", "¡ME QUEJARÉ A LA PROFECÍA!", "¿DENEGADO? ¡PERO SI SOY EL ELEGIDO!"],
+        mazmorra: ["¿TAMBIÉN HAY COLA EN LA MAZMORRA?", "¡UN HÉROE NO HACE COLA! …¿QUÉ NÚMERO TENGO?"],
+      },
+      escriba: {
+        conceder: ["Mi señor, le he dado el formulario de duelo. Cuarenta páginas, por triplicado", "Mi señor, el formulario de duelo. Que lo traiga firmado por su madre"],
+        mazmorra: ["Mi señor, a la cola de la mazmorra. Tiene el número cuarenta y tres", "Mi señor, a la mazmorra. Allí abajo hay otros tres elegidos"],
+        matar: ["Mi señor, apunto: profecía no cumplida. Otra más"],
+      },
+      colaMatar: ["PUES VAYA PROFECÍA", "ERA EL ELEGIDO… ¿Y AHORA QUÉ?", "YO SABÍA QUE NO ERA ESE"],
+      reinaDespues: ["NI UN RASGUÑO. QUÉ DECEPCIÓN DE HÉROE", "LOS HÉROES DE AHORA YA NO SON LO QUE ERAN, AMOR"],
+    },
+    // --- LOS QUE SE CUELAN (usuario, 05-12-2026): un goblin bajito o un mediano se mete delante en la cola, los de
+    // detrás protestan, el guardia va, lo señala y lo manda al final. Solo bocadillos: no cambia nada de la partida.
+    colado: {
+      cuela: ["PERDÓN, SOLO ES UNA PREGUNTA", "VENGO CON ESE", "ES QUE TENGO PRISA", "YO ESTABA AQUÍ ANTES. EN ESPÍRITU", "NO ME VEIS, SOY MUY BAJITO"],
+      protesta: ["¡EH, A LA COLA!", "¡OIGA, QUE HAY COLA!", "¡QUE YO ESTABA ANTES!", "¡LISTILLO!", "¡GUARDIA, QUE SE HA COLADO!"],
+      otra: ["¡TODOS A LA COLA!", "¡SIEMPRE LOS MISMOS!", "¡Y ENCIMA SONRÍE!"],
+      guardia: ["¡AL FINAL, LISTILLO!", "¡A LA COLA, COMO TODOS!", "¡CIRCULE HACIA ATRÁS!"],
+      vuelve: ["PUES NADA, AL FINAL", "MERECÍA LA PENA INTENTARLO", "LA PRÓXIMA VEZ ME DISFRAZO"],
+      suerte: ["¡ME HA SALIDO BIEN!", "¡LO HE CONSEGUIDO! ¿Y AHORA QUÉ PIDO?"],   // despachan al de delante antes de que llegue el guardia
+    },
   };
 })();
 if (typeof module !== "undefined") module.exports = RAREZAS;

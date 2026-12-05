@@ -74,6 +74,10 @@ if (RE) {
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
 const RZ = fs.existsSync("contenido/rarezas.js") ? new Function(fs.readFileSync("contenido/rarezas.js", "utf8") + ";return RAREZAS")() : null;   // contenido/rarezas.js
 if (RZ) todas.push(...RZ.formularios.map(f => f.dice), ...RZ.rayos.averiaEscriba, ...RZ.vaciarEscriba, ...RZ.hora.tarde);   // el álbum, la avería, la mazmorra vacía, la tarde
+if (RZ && RZ.heroe) { hondo(RZ.heroe.escribaLlega); hondo(RZ.heroe.escriba); }   // el héroe que viene a matarlo (05-12-2026): lo del escriba
+// las cartas del reino vecino (contenido/cartas.js, 05-12-2026): lo que dice el escriba al llegar, al contestar y otro día, la vuelta
+const CA = fs.existsSync("contenido/cartas.js") ? new Function(fs.readFileSync("contenido/cartas.js", "utf8") + ";return CARTAS")() : null;
+if (CA) { hondo(CA.llega); hondo(CA.responde); hondo(CA.vuelta); for (const x of CA.cartas) todas.push(x.si, x.no); }
 const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof o === "object" ? Object.values(o).forEach(h) : typeof o === "string" && alto.push(o); })(J.noche);
 // los edictos (contenido/edictos.js): el pregonero los lee enteros a toda la sala
 const E = fs.existsSync("contenido/edictos.js") ? new Function(fs.readFileSync("contenido/edictos.js", "utf8") + ";return EDICTOS")() : [];

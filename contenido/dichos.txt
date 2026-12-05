@@ -2245,3 +2245,85 @@ goblin_mi_malignidad_os_agrada_la_4009.m4a	goblin	Mi malignidad, ¿os agrada? La
 goblin_vuestra_oscuridad_asi_esta_bien_3426.m4a	goblin	Vuestra Oscuridad, ¿así está bien? Tengo otra más triste
 goblin_que_tengais_pesadillas_bonitas_mi_a8b4.m4a	goblin	Que tengáis pesadillas bonitas, mi señor
 goblin_buenas_noches_vuestra_oscuridad_no_9e5b.m4a	goblin	Buenas noches, Vuestra Oscuridad. No os mordáis la capa
+goblin_mi_senor_tiene_cita_previa_02b1.m4a	goblin	Mi señor, ¿tiene cita previa para mataros?
+goblin_mi_senor_otro_elegido_voy_a6e5.m4a	goblin	Mi señor, otro elegido. Voy buscando el impreso
+goblin_mi_senor_este_viene_a_168c.m4a	goblin	Mi señor, este viene a mataros. Lo apunto en «varios»
+goblin_mi_senor_le_he_dado_d3fc.m4a	goblin	Mi señor, le he dado el formulario de duelo. Cuarenta páginas, por triplicado
+goblin_mi_senor_el_formulario_de_f3ed.m4a	goblin	Mi señor, el formulario de duelo. Que lo traiga firmado por su madre
+goblin_mi_senor_a_la_cola_7c4e.m4a	goblin	Mi señor, a la cola de la mazmorra. Tiene el número cuarenta y tres
+goblin_mi_senor_a_la_mazmorra_9a38.m4a	goblin	Mi señor, a la mazmorra. Allí abajo hay otros tres elegidos
+goblin_mi_senor_apunto_profecia_no_4341.m4a	goblin	Mi señor, apunto: profecía no cumplida. Otra más
+goblin_mi_senor_carta_del_reino_a32d.m4a	goblin	Mi señor, carta del reino vecino. La leo
+goblin_mi_senor_ha_llegado_el_0db7.m4a	goblin	Mi señor, ha llegado el cuervo del reino vecino
+goblin_mi_senor_correo_del_reino_1dd8.m4a	goblin	Mi señor, correo del reino vecino. Huele a lavanda. Mala señal
+goblin_mi_senor_contesto_que_si_693d.m4a	goblin	Mi señor, contesto que sí. Con lacre negro y mi mejor letra
+goblin_mi_senor_firmado_y_al_9ca5.m4a	goblin	Mi señor, firmado y al cuervo. Que vuele
+goblin_mi_senor_aceptado_lo_mando_d465.m4a	goblin	Mi señor, aceptado. Lo mando antes de que os arrepintáis
+goblin_mi_senor_contesto_que_no_2a32.m4a	goblin	Mi señor, contesto que no. Con educación y un poco de veneno
+goblin_mi_senor_no_en_tres_03d1.m4a	goblin	Mi señor, «no» en tres idiomas. Para que no haya dudas
+goblin_mi_senor_rechazado_les_mando_6af9.m4a	goblin	Mi señor, rechazado. Les mando también una mancha de tinta, por si acaso
+goblin_al_cuervo_mi_senor_es_7f45.m4a	goblin	¿Al cuervo, mi señor? Es el único que sabe el camino
+goblin_mi_senor_es_una_carta_8bbe.m4a	goblin	Mi señor, es una carta. No se puede fulminar. Bueno, ya no está
+goblin_mi_senor_la_carta_ha_9db0.m4a	goblin	Mi señor, la carta ha ardido. Contesto «fuego», entonces
+goblin_mi_senor_la_carta_a_b119.m4a	goblin	Mi señor, ¿la carta a la mazmorra? Vale. Celda tres, junto al calcetín
+goblin_mi_senor_carta_encerrada_no_ea99.m4a	goblin	Mi señor, carta encerrada. No creo que se escape: no tiene piernas
+goblin_mi_senor_el_reino_vecino_6e60.m4a	goblin	Mi señor, el reino vecino pregunta por su cuervo. Les he dicho que está de vacaciones
+goblin_mi_senor_el_reino_vecino_0ad4.m4a	goblin	Mi señor, el reino vecino dice que su carta llegó tostada. Esperan que fuera un sí
+goblin_mi_senor_el_reino_vecino_dc66.m4a	goblin	Mi señor, el reino vecino reclama la carta que encerramos. Dicen que no ha hecho nada
+goblin_mi_senor_el_reino_vecino_10cd.m4a	goblin	Mi señor, el reino vecino pide visitar a su carta en la mazmorra. Los domingos
+goblin_mi_senor_el_reino_vecino_f8a6.m4a	goblin	Mi señor, el reino vecino agradece que aceptarais la guerra de los martes. Este martes no pueden: tienen boda
+goblin_mi_senor_el_reino_vecino_ff2e.m4a	goblin	Mi señor, el reino vecino retira la guerra de los martes. Dicen que la pasan a los jueves
+goblin_mi_senor_la_gallina_ya_f2a5.m4a	goblin	Mi señor, la gallina ya tiene pasaporte del reino vecino. Os manda un huevo de recuerdo
+goblin_mi_senor_la_gallina_ha_adbe.m4a	goblin	Mi señor, la gallina ha vuelto. Dice que allí no la entendían
+goblin_mi_senor_el_reino_vecino_efa8.m4a	goblin	Mi señor, el reino vecino nos devuelve la sal. Con un poco de pimienta, de intereses
+goblin_mi_senor_el_reino_vecino_7125.m4a	goblin	Mi señor, el reino vecino ha comido soso toda la semana. Dicen que ahora nos odian un poquito más
+goblin_mi_senor_el_reino_vecino_5afd.m4a	goblin	Mi señor, el reino vecino dice que la torre sigue en pie y que eso no era lo hablado
+goblin_mi_senor_el_reino_vecino_cfe3.m4a	goblin	Mi señor, el reino vecino ha construido una torre más alta. Por despecho
+goblin_mi_senor_la_boda_del_8763.m4a	goblin	Mi señor, la boda del príncipe vecino con el dragón se aplaza. El dragón quiere conocerle antes
+goblin_mi_senor_el_principe_del_3bb1.m4a	goblin	Mi señor, el príncipe del reino vecino os da las gracias. Mucho. Por escrito y llorando
+goblin_mi_senor_el_reino_vecino_957c.m4a	goblin	Mi señor, el reino vecino dice que el órgano ya suena más bajito. Pero más triste
+goblin_mi_senor_el_reino_vecino_184e.m4a	goblin	Mi señor, el reino vecino ha contratado a un gaitero. Lo notaréis por la tarde
+goblin_mi_senor_ya_somos_duenos_151b.m4a	goblin	Mi señor, ya somos dueños de medio pozo. De la mitad seca
+goblin_mi_senor_el_reino_vecino_e3dd.m4a	goblin	Mi señor, el reino vecino se queda el pozo entero. Dice que ya lo ha decorado
+goblin_mi_senor_el_reino_vecino_e477.m4a	goblin	Mi señor, el reino vecino no vino a invadirnos el jueves. Se les pasó la hora
+goblin_mi_senor_el_reino_vecino_d312.m4a	goblin	Mi señor, el reino vecino ha movido la invasión al año que viene. Por cortesía
+goblin_mi_senor_los_cuervos_han_37ac.m4a	goblin	Mi señor, los cuervos han vuelto a nuestras almenas. Ahora opinan de nosotros
+goblin_mi_senor_el_reino_vecino_309b.m4a	goblin	Mi señor, el reino vecino ha puesto espantapájaros. Los cuervos se han hecho amigos suyos
+goblin_mi_senor_la_visita_del_9921.m4a	goblin	Mi señor, la visita del rey vecino se comió la despensa entera. Dejaron una nota muy amable
+goblin_mi_senor_el_rey_vecino_78bc.m4a	goblin	Mi señor, el rey vecino dice que se ha ofendido, pero que en el fondo se alegra: la cuesta es muy empinada
+goblin_mi_senor_ya_no_esta_9475.m4a	goblin	Mi señor, ya no está el cartel. Ahora el camino dice «Bienvenidos». Asusta más
+goblin_mi_senor_el_reino_vecino_55bb.m4a	goblin	Mi señor, el reino vecino ha puesto otro cartel enfrente: «Aquí sí hay esperanza». Qué provocación
+goblin_mi_senor_nos_devuelven_la_a749.m4a	goblin	Mi señor, nos devuelven la niebla. Algo más fina: la han lavado
+goblin_mi_senor_la_boda_del_70be.m4a	goblin	Mi señor, la boda del reino vecino salió soleada. Dicen que fue horrible
+goblin_mi_senor_el_archivero_vecino_b133.m4a	goblin	Mi señor, el archivero vecino os agradece la tinta azul. Se ha desmayado igual, de la emoción
+goblin_mi_senor_el_archivero_del_bfe8.m4a	goblin	Mi señor, el archivero del reino vecino ha dimitido. Por fin
+goblin_mi_senor_quedasteis_segundo_en_1147.m4a	goblin	Mi señor, quedasteis segundo en el concurso de risas malvadas. Ganó la tetera otra vez
+goblin_mi_senor_la_tetera_gano_24d8.m4a	goblin	Mi señor, la tetera ganó el concurso de risas malvadas. Sin rival
+goblin_mi_senor_el_topo_ha_7a1b.m4a	goblin	Mi señor, el topo ha movido la frontera otro palmo. Tenemos un granero más
+goblin_mi_senor_el_reino_vecino_c80a.m4a	goblin	Mi señor, el reino vecino ha detenido al topo. Le acusan de espionaje
+goblin_mi_senor_la_semana_de_4343.m4a	goblin	Mi señor, la semana de paz con el reino vecino ha ido bien. Proponen otra, sin compromiso
+goblin_mi_senor_el_reino_vecino_d8a2.m4a	goblin	Mi señor, el reino vecino dice que sin paz tampoco tienen prisa
+goblin_mi_senor_el_perro_ya_7398.m4a	goblin	Mi señor, el perro ya lleva bozal. Dos de las cabezas lo aceptan
+goblin_mi_senor_el_reino_vecino_0abf.m4a	goblin	Mi señor, el reino vecino se ha comprado un gato de tres cabezas. Hay tensión
+goblin_mi_senor_el_verdugo_ha_262c.m4a	goblin	Mi señor, el verdugo ha vuelto del reino vecino. Ahora cuenta un chiste antes de cada cabeza
+goblin_mi_senor_el_bufon_vecino_6947.m4a	goblin	Mi señor, el bufón vecino ha venido igual. Está en la puerta haciendo malabares
+goblin_mi_senor_el_reino_vecino_05b1.m4a	goblin	Mi señor, el reino vecino agradece los rayos más discretos. Las gallinas vuelven a poner
+goblin_mi_senor_las_gallinas_del_8ddc.m4a	goblin	Mi señor, las gallinas del reino vecino ponen huevos negros. Os echan la culpa
+goblin_mi_senor_en_el_reino_2508.m4a	goblin	Mi señor, en el reino vecino ya sois candidato. Os votan por miedo. Como aquí
+goblin_mi_senor_el_reino_vecino_3814.m4a	goblin	Mi señor, el reino vecino ha elegido rey a una cabra. Les va bien
+goblin_mi_senor_el_troll_vecino_3f7f.m4a	goblin	Mi señor, el troll vecino ya cobra en nuestro puente. Más caro, pero con simpatía
+goblin_mi_senor_el_troll_vecino_b715.m4a	goblin	Mi señor, el troll vecino se ha montado un puente propio. Sin río
+goblin_mi_senor_la_guerra_fria_103c.m4a	goblin	Mi señor, la guerra fría va bien. Nos han mandado una bufanda
+goblin_mi_senor_el_reino_vecino_3609.m4a	goblin	Mi señor, el reino vecino ha cambiado la guerra fría por una templada. De primavera
+goblin_mi_senor_la_reina_vecina_252a.m4a	goblin	Mi señor, la reina vecina sirvió la sopa de la mazmorra en su banquete. Se rindieron tres duques
+goblin_mi_senor_la_reina_vecina_68f5.m4a	goblin	Mi señor, la reina vecina se ha inventado su propia sopa triste. Es peor
+goblin_mi_senor_el_reino_vecino_c4ef.m4a	goblin	Mi señor, el reino vecino ya tiene nuestra hora. Ahora allí también es siempre de noche
+goblin_mi_senor_el_reino_vecino_74fb.m4a	goblin	Mi señor, el reino vecino sigue una hora por delante. Y presume
+goblin_mi_senor_el_dragon_ya_ee40.m4a	goblin	Mi señor, el dragón ya ha vuelto. Trae una multa en la cola
+goblin_mi_senor_el_dragon_sigue_6cbb.m4a	goblin	Mi señor, el dragón sigue en la plaza del reino vecino. Le han puesto una fuente alrededor
+goblin_mi_senor_el_reino_vecino_c7e3.m4a	goblin	Mi señor, el reino vecino nos devuelve el libro de reclamaciones. Lleno
+goblin_mi_senor_el_reino_vecino_fd0c.m4a	goblin	Mi señor, el reino vecino ha empezado otro libro de reclamaciones. Solo para vos
+goblin_mi_senor_el_reino_vecino_922b.m4a	goblin	Mi señor, el reino vecino ha recibido sus planes secretos. Ya no son secretos, pero gracias
+goblin_mi_senor_el_reino_vecino_a275.m4a	goblin	Mi señor, el reino vecino ha cambiado sus planes secretos. Los nuevos nos los mandan el lunes
+goblin_mi_senor_el_rey_vecino_7ee8.m4a	goblin	Mi señor, el rey vecino os ha mandado una pulsera de la amistad. Negra, por respeto
+goblin_mi_senor_el_rey_vecino_a70e.m4a	goblin	Mi señor, el rey vecino ha marcado él solo la casilla de «ya veremos»
