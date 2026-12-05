@@ -2527,16 +2527,16 @@ function llenaDeHuelga() {
   manif = [];
   const B = (partida.reino && partida.reino.boicot) || {}, razas = Object.keys(B).filter(r => B[r] > 0);
   if (!razas.length) return;
-  const libres = PLAZAS.filter((_, i) => i % 2 === 0);
+  const libres = PLAZAS;      // llenan la zona de la fila: todos los sitios del gentío
   libres.forEach(([x, y], i) => {
     const h = hojaDeRaza(razas[i % razas.length]);
     if (!h || !ENT[h]) return;
     const m = nuevo(h, 0, false, { saludo: "", texto: "…", quien: "Huelguista" });
-    Object.assign(m, { x, y, tx: x, ty: y, estado: "manif", raza: razas[i % razas.length], espejo: i % 2 === 0, cartel: i * 3 + Math.floor(Math.random() * 8), sale: 0 });
+    Object.assign(m, { x, y, tx: x, ty: y, estado: "manif", raza: razas[i % razas.length], espejo: i % 2 === 0, cartel: i % 4 === 1 ? i + Math.floor(Math.random() * 8) : -1, sale: 0 });      // solo algunos traen cartel
     manif.push(m);
   });
 }
-const CARTELES = [["ABAJO EL", "SEÑOR OSCURO"], ["NI UNA", "MONEDA MÁS"], ["EL REINO", "NOS ROBA"], ["FUERA", "EL TIRANO"], ["TASAS", "DE LOCOS"], ["REINO", "INJUSTO"], ["SEÑOR: NOS", "DEBÉIS FORMULARIO"], ["QUE SE VAYA", "EL OSCURO"]];
+const CARTELES = [["ABAJO", "EL SEÑOR"], ["NI UNA", "MONEDA"], ["EL REINO", "NOS ROBA"], ["FUERA", "TIRANO"], ["TASAS", "DE LOCOS"], ["REINO", "INJUSTO"], ["MENOS", "TASAS"], ["QUE SE", "VAYA YA"]];
 function pintaManif(m, t) {
   if (m.sale && t > m.sale) { manif = manif.filter(o => o !== m); return; }
   if (m.estado === "ausente") return;
@@ -2544,13 +2544,13 @@ function pintaManif(m, t) {
   const E = ENT[m.nombre], f = fotograma(m, t), alto = E.h / K;
   sombra(m.x, m.y);
   sprite(m.nombre, E, f, m.x, m.y, m.espejo, 0);
+  if (m.cartel < 0) return;
   const [l1, l2] = CARTELES[m.cartel % CARTELES.length], bal = Math.round(Math.sin(t / 380 + m.fase * 3) * 1.2), lado = m.espejo ? -1 : 1;
-  g.font = "bold 6px monospace"; g.textAlign = "center"; g.textBaseline = "alphabetic";
-  const ancho = Math.ceil(Math.max(g.measureText(l1).width, g.measureText(l2).width)) + 6, X = px(m.x + lado * 4) + bal, tope = px(m.y - alto) - 17, base = px(m.y) - Math.round(E.h * 0.45);
-  g.fillStyle = "#4a2e18"; g.fillRect(X, tope + 16, 1, base - tope - 16);              // el palo
-  g.fillStyle = "#26000d"; g.fillRect(X - ancho / 2 - 1, tope - 1, ancho + 2, 18);      // el cartón, con su borde
-  g.fillStyle = "#f2d9a6"; g.fillRect(X - ancho / 2, tope, ancho, 16);
-  g.fillStyle = "#8a1c2a"; g.fillText(l1, X, tope + 7); g.fillText(l2, X, tope + 14);
+  g.font = "10px Tiny5, monospace"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  const ancho = Math.ceil(Math.max(g.measureText(l1).width, g.measureText(l2).width)) + 6, X = px(m.x + lado * 4) + bal, tope = px(m.y - alto) - 27;
+  g.fillStyle = "#26000d"; g.fillRect(X - ancho / 2 - 1, tope - 1, ancho + 2, 26);              // el cartón, con su borde
+  g.fillStyle = "#f6e2b3"; g.fillRect(X - ancho / 2, tope, ancho, 24);
+  g.fillStyle = "#5a0f1c"; g.fillText(l1, X, tope + 10); g.fillText(l2, X, tope + 21);
 }
 // --- LAS PETICIONES RARAS DEL DÍA (hoy.raras): se preparan al empezar el día y entran en su turno (`en`)
 function peticionFantasma(d) {
@@ -2642,7 +2642,7 @@ function preparaRarezas() {
   const antes = partida.difuntos.filter(d => dia - d.dia >= 2 && dia - d.dia <= 6 && !d.heredado);
   if (antes.length && Math.random() < 0.35) { const d = azar(antes); d.heredado = true; pon(peticionHeredero(d), entero(3, 15)); }
   partida.protestaDe = null;
-  for (const r of Object.keys((partida.reino && partida.reino.boicot) || {})) if (partida.reino.boicot[r] > 0) { pon(peticionBoicot(r), 2); break; }   // cada mañana de huelga, los huelguistas vuelven a pedir
+  for (const r of Object.keys((partida.reino && partida.reino.boicot) || {})) if (partida.reino.boicot[r] > 0) { pon(peticionBoicot(r), 0); break; }   // cada mañana de huelga, el primero al que se atiende es su representante (se quedan un día y una noche enteros en la sala)
   if (Math.random() < A_RAREZA.gremio) pon(peticionGremio(), entero(3, 16));
   if (Math.random() < A_RAREZA.pareja) pon(peticionPareja(), entero(2, 16));
   if (Math.random() < A_RAREZA.troll) pon(peticionTroll(), entero(4, 16));
@@ -4264,7 +4264,6 @@ function duerme() {                         // el Señor Oscuro se queda dormido
   bso.pause();                             // el músico se ha ido: sin música
 }
 function seAcuesta() {
-  manif = [];
   partida.duerme = despiertaA ?? (DESPIERTO ? Date.now() : horaDeDespertar()); despiertaA = null; guarda();
   const t = performance.now(), D = J.noche || {};
   cerrando = 0; cerrado = true; deDescanso = null;
@@ -4966,7 +4965,7 @@ function bucle(t) {
     else if (sinResponder > PACIENCIA * calmaDeHoy() && fila.length < topeDeHoy()) { entra(t); llegada = t + entre(...LLEGA) * calmaDeHoy(); }
   }
   if (!desalojando) {
-    if (!reforzado && fila.length >= GENTIO) refuerza(true); else if (reforzado && fila.length <= CALMA && t > guardiasHasta) refuerza(false);
+    if (!reforzado && (fila.length >= GENTIO || manif.length)) refuerza(true); else if (reforzado && !manif.length && fila.length <= CALMA && t > guardiasHasta) refuerza(false);   // con huelga, los guardias salen a controlarla
     if (reforzado) gentio(t, dt);
     if (fila.length < AFORO) llenoDesde = 0; else if (!llenoDesde) llenoDesde = t;
     else if (t - llenoDesde > AGUANTE && !ocupado) desaloja(t);
