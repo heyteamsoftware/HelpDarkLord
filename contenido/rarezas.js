@@ -104,9 +104,9 @@ const RAREZAS = (() => {
     boicot: {
       saludo: ["¡Señor Oscuro, escuchadnos!", "Mi señor, venimos todos. TODOS", "¡Abrid, que traemos pancartas!"],
       texto: [
-        "{pueblo} venimos en masa a protestar. No pagaremos ni una moneda hasta que nos escuchéis. Y ya estamos todos aquí, escuchad.",
-        "Nos tratáis fatal. {pueblo} hemos decidido dejar de pagar impuestos. Es una protesta. Traemos pancartas.",
-        "{pueblo} nos declaramos en huelga de impuestos. Concedednos algo y volvemos a pagar. Quizá. Vamos a verlo.",
+        "{pueblo} venimos en masa a protestar. No pagaremos ni una moneda hasta que nos escuchéis. Y ya estamos todos aquí, escuchad. Contentarnos os costará {coste} monedas.",
+        "Nos tratáis fatal. {pueblo} hemos decidido dejar de pagar impuestos. Es una protesta. Traemos pancartas. O nos pagáis {coste} monedas, o seguimos en huelga.",
+        "{pueblo} nos declaramos en huelga de impuestos. Pagadnos {coste} monedas y volvemos a pagar. Quizá. Si no, la huelga sigue.",
       ],
       quien: "{pueblo}, en protesta",
       despues: {

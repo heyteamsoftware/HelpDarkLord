@@ -615,7 +615,7 @@ const AFORO = LINEA + PLAZAS.length;
 // (con sus refuerzos y su desalojo). Sube un poco cada día: 5 (la fila), 6, 8, 10 (ya hacen falta refuerzos), 12, 15 y 18.
 const RODAJE = 7;                          // día del mandato en que la sala ya se llena del todo
 const rodaje = () => Math.min(1, Math.max(0, (partida.dia - 1) / (RODAJE - 1)));
-const topeDeHoy = () => Math.round(LINEA + (AFORO - LINEA) * rodaje() ** 1.5);   // cuántos llegan a juntarse hoy esperando
+const topeDeHoy = () => Math.round(LINEA + (AFORO - LINEA - (typeof manif !== "undefined" ? manif.length : 0)) * rodaje() ** 1.5);   // cuántos llegan a juntarse hoy esperando
 const calmaDeHoy = () => 2 - rodaje();    // cuánto más tardan en llegar: el doble el día 1, lo de siempre desde el día RODAJE
 // Por dónde se va cada uno, siempre hacia la derecha. Los despachados (concedido o denegado) se van por su pie en
 // línea recta, en diagonal: pasan POR DELANTE del guardia de la derecha y por detrás de los secretarios. A los
@@ -2495,6 +2495,35 @@ function despuesGrupo(c, d, t, conVerdugo) {
   // si no, van con él adonde vaya: a la calle o, la pareja, a la mazmorra (ocupando sus celdas, ver anota)
 }
 
+// --- LA HUELGA: mientras un pueblo está en huelga (R.boicot) su gente llena la sala con carteles de protesta (decorado:
+// no hacen cola). Cada mañana vuelven a pedir (peticionBoicot): conceder cuesta COSTE_HUELGA y acaba la huelga; denegar la alarga.
+let manif = [];
+function llenaDeHuelga() {
+  manif = [];
+  const B = (partida.reino && partida.reino.boicot) || {}, razas = Object.keys(B).filter(r => B[r] > 0);
+  if (!razas.length) return;
+  const libres = PLAZAS.filter((_, i) => i % 2 === 0);
+  libres.forEach(([x, y], i) => {
+    const h = hojaDeRaza(razas[i % razas.length]);
+    if (!h || !ENT[h]) return;
+    const m = nuevo(h, 0, false, { saludo: "", texto: "…", quien: "Huelguista" });
+    Object.assign(m, { x, y, tx: x, ty: y, estado: "manif", raza: razas[i % razas.length], espejo: i % 2 === 0, cartel: i % 4, sale: 0 });
+    manif.push(m);
+  });
+}
+const CARTELES = [["#fdddaa", "#8a1c2a", "!"], ["#f2c98a", "#26000d", "NO"], ["#fdddaa", "#2a1a6a", "$0"], ["#e8d0a0", "#8a1c2a", "¡YA!"]];
+function pintaManif(m, t) {
+  if (m.sale && t > m.sale) { manif = manif.filter(o => o !== m); return; }
+  const E = ENT[m.nombre], f = fotograma(m, t), alto = E.h / K;
+  sombra(m.x, m.y);
+  sprite(m.nombre, E, f, m.x, m.y, m.espejo, 0);
+  const [fondo, tinta, txt] = CARTELES[m.cartel], bal = Math.round(Math.sin(t / 380 + m.fase * 3) * 1.2), lado = m.espejo ? -1 : 1;
+  const X = px(m.x + lado * 4) + bal, base = px(m.y) - Math.round(E.h * 0.45), tope = px(m.y - alto) - 9;
+  g.fillStyle = "#4a2e18"; g.fillRect(X, tope + 8, 1, base - tope - 8);          // el palo
+  g.fillStyle = "#26000d"; g.fillRect(X - 10, tope - 1, 20, 10);                       // el cartón, con su borde
+  g.fillStyle = fondo; g.fillRect(X - 9, tope, 18, 8);
+  g.fillStyle = tinta; g.font = "bold 7px monospace"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillText(txt, X, tope + 7);
+}
 // --- LAS PETICIONES RARAS DEL DÍA (hoy.raras): se preparan al empezar el día y entran en su turno (`en`)
 function peticionFantasma(d) {
   const D = R_.difunto;
@@ -2521,11 +2550,12 @@ function peticionGremio() {
   const hojas = Array.from({ length: x.n - 1 }, () => hojaDeRaza(x.raza, x.clase));
   return { hoja, raza, clase, sexo, rara: "gremio", quien: x.quien, saludo: x.saludo, texto: x.texto, grupo: { tipo: "gremio", hojas } };
 }
+const COSTE_HUELGA = 9000;                  // lo que cuesta contentar a un pueblo en huelga (o sigue la huelga)
 function peticionBoicot(raza) {            // un pueblo harto viene en masa a protestar: deja de pagar impuestos unos días (MOTOR, R.boicot)
   const B = R_.boicot, pueblo = conMayuscula(REINO.pueblos[raza] || raza), hoja = hojaDeRaza(raza);
   if (!hoja) return null;
   const hojas = Array.from({ length: 4 }, () => hojaDeRaza(raza)), [r, clase, sexo] = figuraDe(hoja);
-  return { hoja, raza: r, clase, sexo, rara: "boicot", quien: B.quien.replace("{pueblo}", pueblo), saludo: azar(B.saludo), texto: azar(B.texto).replace("{pueblo}", pueblo), grupo: { tipo: "gremio", hojas } };
+  return { hoja, raza: r, clase, sexo, rara: "boicot", quien: B.quien.replace("{pueblo}", pueblo), saludo: azar(B.saludo), texto: azar(B.texto).replace("{pueblo}", pueblo).replace("{coste}", cifra(COSTE_HUELGA)), grupo: { tipo: "gremio", hojas } };
 }
 function peticionPareja() {
   const L = R_.parejas.filter(x => hojaDeRaza(x.raza, x.clase) && hojaDeRaza(x.raza2, x.clase2));
@@ -2583,7 +2613,8 @@ function preparaRarezas() {
   if (ayer.length && Math.random() < 0.6) { const d = azar(ayer); d.recurrio = true; pon(peticionFantasma(d), entero(2, 12)); }
   const antes = partida.difuntos.filter(d => dia - d.dia >= 2 && dia - d.dia <= 6 && !d.heredado);
   if (antes.length && Math.random() < 0.35) { const d = azar(antes); d.heredado = true; pon(peticionHeredero(d), entero(3, 15)); }
-  if (partida.protestaDe) { pon(peticionBoicot(partida.protestaDe), 2); partida.protestaDe = null; }   // el pueblo harto que anunció el parte de la mañana
+  partida.protestaDe = null;
+  for (const r of Object.keys((partida.reino && partida.reino.boicot) || {})) if (partida.reino.boicot[r] > 0) { pon(peticionBoicot(r), 2); break; }   // cada mañana de huelga, los huelguistas vuelven a pedir
   if (Math.random() < A_RAREZA.gremio) pon(peticionGremio(), entero(3, 16));
   if (Math.random() < A_RAREZA.pareja) pon(peticionPareja(), entero(2, 16));
   if (Math.random() < A_RAREZA.troll) pon(peticionTroll(), entero(4, 16));
@@ -2616,7 +2647,10 @@ function despuesRara(c, d, t) {
   if (!k || !R_) return;
   if (k === "heroe") { despuesHeroe(c, d); return; }
   if (k === "boicot") {                    // conceder a los que protestan acaba la huelga de impuestos
-    if (d === "conceder" && partida.reino && partida.reino.boicot) partida.reino.boicot[p.raza] = 0;
+    if (partida.reino && partida.reino.boicot) {
+      if (d === "conceder") { partida.reino.boicot[p.raza] = 0; manif.filter(m => m.raza === p.raza).forEach((m, i) => { if (!i) grita_(m, azar(R_.boicot.despues.conceder), 400); m.sale = performance.now() + 900 + i * 150; }); }
+      else if (d === "denegar") partida.reino.boicot[p.raza] = Math.min(6, (partida.reino.boicot[p.raza] || 0) + 1);   // seguirán en huelga
+    }
     if (d !== "matar") grita_(c, azar(R_.boicot.despues[d] || R_.boicot.despues.denegar), 900);
     return;
   }
@@ -2999,6 +3033,7 @@ function pintaRotulos() {                        // tras pintar la sala: si el q
   if (!ROTULOS[q] || !img.sala) return;
   ROTULOS[q].forEach((r, i) => {
     const lado = i ? "denegar" : "conceder";
+    if (img["placa_" + r]) { g.drawImage(img["placa_" + r], PLACAS[lado].x0, 300); return; }      // placas pintadas aparte (Gemini)
     const cv = placas[r] || (placas[r] = placa(lado, SELLOS[r][0]));
     g.drawImage(cv, PLACAS[lado].x0, PLACA_Y[0]);
   });
@@ -3511,7 +3546,7 @@ function empiezaDia() {
   diaAbierto = true;
   const v = actor("verdugo");
   if (v && verdugoDeBaja) { verdugoDeBaja = false; v.oculto = false; v.ausente = false; v.ruta = []; [v.x, v.y] = v.casa; }
-  pintaDia(); guarda();
+  llenaDeHuelga(); pintaDia(); guarda();
   if (sigue && hoy.n >= hoy.total) { anuncio = null; capaEdicto.hidden = true; llegada = Infinity; cerrando = performance.now() + 800; return; }   // ya estaban todos oídos: el acta
   if (sigue && hoy.n > 0) { anuncio = null; capaEdicto.hidden = true; llegada = performance.now() + 900; return; }   // a medias (se guarda tras cada súbdito): sigue la cola, sin volver a pregonar
   // El día empieza con la sala vacía y el pergamino de la mañana: «Día 1 de 365 para las elecciones» y el edicto.
@@ -3684,6 +3719,7 @@ function cuesta(c, d) {
     const tema = (c.pide.temas || []).find(x => precios[x]) || "otro";
     return precios[tema] ? { concepto: (A.concepto || {})[tema] || "Gasto concedido", monedas: precios[tema] } : null;
   }
+  if (c.pide.rara === "boicot" && d === "conceder") return { concepto: "Contentar a la huelga", monedas: COSTE_HUELGA };
   if (d === "mazmorra" && A.mazmorra) return { concepto: "Sopa y paja del preso, por hoy", monedas: A.mazmorra };
   if (d === "matar" && A.matar) return { concepto: "Impuestos que ya no pagará", monedas: A.matar };
   return null;
@@ -4200,6 +4236,7 @@ function duerme() {                         // el Señor Oscuro se queda dormido
   bso.pause();                             // el músico se ha ido: sin música
 }
 function seAcuesta() {
+  manif = [];
   partida.duerme = despiertaA ?? (DESPIERTO ? Date.now() : horaDeDespertar()); despiertaA = null; guarda();
   const t = performance.now(), D = J.noche || {};
   cerrando = 0; cerrado = true; deDescanso = null;
@@ -4935,6 +4972,7 @@ function bucle(t) {
   // todo lo que pisa el suelo se pinta de atrás adelante
   mueveCucas(t, dt);
   const escena = [...fila, ...fuera].flatMap(c => [c, ...(c.sequito || [])]).map(c => ({ y: c.y, pinta: () => pintaSubdito(c, t) }))
+    .concat(manif.map(m => ({ y: m.y, pinta: () => pintaManif(m, t) })))
     .concat(corte.map(a => ({ y: a.y, pinta: () => pintaActor(a) })), cucas.map(c => ({ y: c.y, pinta: () => pintaCuca(c, t) })));
   escena.sort((a, b) => a.y - b.y).forEach(o => o.pinta());
   pintaEfectos(t); pintaChispas(t, dt);
@@ -4965,7 +5003,7 @@ const MANIQUIES = new URLSearchParams(location.search).has("maniquies") ? { seno
 const DE_PIE = new Set(Object.values(PIE));                 // hojas de andar de la corte: están en ENT, pero no son súbditos
 const nombres = Object.keys(ENT).filter(n => !DE_PIE.has(n));
 const hojas = [...new Set(CORTE.filter(d => !DE_BAJA.includes(d.id)).flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
-Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "techo", "llamas", "delante", "cucaracha", ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
+Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "placa_si", "placa_no", "placa_uno", "placa_otro", "techo", "llamas", "delante", "cucaracha", ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
   nombres.forEach(midaCabezas);
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
   despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
