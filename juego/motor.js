@@ -60,7 +60,7 @@ const MOTOR = (() => {
     const vivos = Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p)), pob = vivos.reduce((s, p) => s + POBLACION[p], 0);
     const base = RECAUDA * (R.impuestos / 50) * (R.censo / 100) * (1 + Math.max(-30, Math.min(60, R.comercio)) / 100);
     const o = {};
-    for (const p of vivos) o[p] = R.boicot && R.boicot[p] > 0 ? 0 : Math.round(base * POBLACION[p] / pob * (0.3 + 1.4 * R.pueblos[p] / 100));   // en huelga de impuestos: ni una moneda
+    for (const p of vivos) o[p] = (R.boicot && R.boicot[p] > 0) || (R.permanente && R.permanente[p]) ? 0 : Math.round(base * POBLACION[p] / pob * (0.3 + 1.4 * R.pueblos[p] / 100));   // en huelga de impuestos: ni una moneda
     return o;
   };
   // PAGARÉS, la bancarrota creativa (usuario, 04-12-2026): el arca nunca baja de cero; lo que falta se debe en pagarés
@@ -213,7 +213,7 @@ const MOTOR = (() => {
     R.boicot = R.boicot || {}; R.enfado = R.enfado || {};
     for (const k in R.boicot) if (R.boicot[k] > 0) R.boicot[k]--;
     for (const k in R.enfado) if (R.enfado[k] > 0) R.enfado[k]--;
-    const harto = vivo("pueblos") && dia > 7 ? Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p) && R.pueblos[p] < 25 && !(R.boicot[p] > 0) && !(R.enfado[p] > 0)).sort((a, b) => R.pueblos[a] - R.pueblos[b])[0] : null;
+    const harto = vivo("pueblos") && dia > 7 ? Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p) && R.pueblos[p] < 25 && !(R.boicot[p] > 0) && !(R.permanente && R.permanente[p]) && !(R.enfado[p] > 0)).sort((a, b) => R.pueblos[a] - R.pueblos[b])[0] : null;
     if (harto) { R.boicot[harto] = 4; R.enfado[harto] = 12; }
 
     // Avisos y crisis

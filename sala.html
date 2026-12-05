@@ -2676,7 +2676,13 @@ function despuesRara(c, d, t) {
   if (k === "heroe") { despuesHeroe(c, d); return; }
   if (k === "boicot") {                    // conceder a los que protestan acaba la huelga de impuestos
     if (partida.reino && partida.reino.boicot) {
-      if (d === "conceder") { partida.reino.boicot[p.raza] = 0; manif.filter(m => m.raza === p.raza).forEach((m, i) => { if (!i) grita_(m, azar(R_.boicot.despues.conceder), 400); m.sale = performance.now() + 900 + i * 150; }); }
+      if (d === "matar") {                   // matar empeora la huelga: vuelven mañana; a la cuarta matanza, huelga permanente
+        const R = partida.reino; R.matas = R.matas || {}; R.permanente = R.permanente || {};
+        R.matas[p.raza] = (R.matas[p.raza] || 0) + 1;
+        if (R.matas[p.raza] >= 4) { R.permanente[p.raza] = true; R.boicot[p.raza] = 0; dicho(actor("tesorero") || actor("escriba"), `Mi señor, ${(REINO.pueblos[p.raza] || p.raza).toLowerCase()}: huelga permanente. No pagarán impuestos nunca más.`, 2500); }
+        else R.boicot[p.raza] = Math.min(8, (R.boicot[p.raza] || 0) + 3);
+      }
+      else if (d === "conceder") { partida.reino.boicot[p.raza] = 0; manif.filter(m => m.raza === p.raza).forEach((m, i) => { if (!i) grita_(m, azar(R_.boicot.despues.conceder), 400); m.sale = performance.now() + 900 + i * 150; }); }
       else if (d === "denegar") partida.reino.boicot[p.raza] = Math.min(6, (partida.reino.boicot[p.raza] || 0) + 1);   // seguirán en huelga
     }
     if (d !== "matar") grita_(c, azar(R_.boicot.despues[d] || R_.boicot.despues.denegar), 900);
@@ -4656,8 +4662,8 @@ function pintaLibro() {
         if (carasOk && fila >= 0) { const cara = el("i", "cara"); cara.style.backgroundImage = `url(${hojaCaras.src})`; cara.style.backgroundPosition = `${COL_CARA[q] * 25}% ${fila * 100 / 9}%`; flecha.append(cara); }   // la cara de su raza, expresiva
         else flecha.textContent = CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)];   // mientras, un emoji
         flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
-        const huelga = R.boicot && R.boicot[p] > 0;
-        const dinero = el("em", "paga", huelga ? "en huelga" : p in paga ? `+${cifra(paga[p])} ` : "—");
+        const perm = R.permanente && R.permanente[p], huelga = perm || (R.boicot && R.boicot[p] > 0);
+        const dinero = el("em", "paga", perm ? "huelga permanente" : huelga ? "en huelga" : p in paga ? `+${cifra(paga[p])} ` : "—");
         if (p in paga && !huelga) dinero.insertAdjacentHTML("beforeend", MONEDA);
         f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
         h.push(f);
