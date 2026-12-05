@@ -4086,13 +4086,40 @@ function mejoraDeHoy() {                    // [clave, raza] de lo que más conv
   }
   return null;
 }
+// La opinión del día de cada ministro (los mismos veredictos del consejo semanal, con las cuentas de hoy), en una sola frase.
+const OPINA = {
+  escriba: { conceder: "dice que concedéis demasiado", denegar: "dice que negáis demasiado", matar: "dice que fulmináis demasiado", mazmorra: "dice que abajo ya no cabe nadie", edictos: "dice que los edictos se rompen más que se cumplen", bien: "está contento con las sentencias" },
+  tesorero: { mucho_conceder: "llora por el arca", mucho_matar: "llora por los contribuyentes fritos", ahorro: "se ha comprado un candado nuevo", bien: "cuenta las monedas y le salen" },
+  politico: { maltratada: "dice que {pueblo} os odian", ninguneada: "dice que a {pueblo} nadie les hace caso", mimada: "dice que a {pueblo} los mimáis demasiado", bien: "ve a los pueblos tranquilos" },
+  musico: { desalojos: "no oye otra cosa que desalojos", reina_mal: "dice que la Reina está harta", miedo: "dice que en la sala se respira miedo", reina_bien: "dice que la Reina está encantada", bien: "toca tan tranquilo" },
+};
+function opinionDeLosMinistros(T) {
+  const n = Math.max(1, hoy.n), parte = d => hoy[d] / n, sinMuestra = hoy.n < 8;
+  const escriba = sinMuestra ? "bien" : parte("matar") >= .35 ? "matar" : parte("conceder") >= .6 ? "conceder" : parte("denegar") >= .6 ? "denegar" : hoy.rotas >= 3 && hoy.rotas > hoy.tocadas / 2 ? "edictos" : hoy.llena >= 6 ? "mazmorra" : "bien";
+  const gastoPor = d => hoy.gastos.filter(g => g.d === d).reduce((s, g) => s + g.monedas, 0), total = hoy.gastos.reduce((s, g) => s + g.monedas, 0);
+  const tesorero = gastoPor("matar") > 12000 ? "mucho_matar" : gastoPor("conceder") > 5000 ? "mucho_conceder" : total < 1200 ? "ahorro" : "bien";
+  const razas = {};
+  for (const r of hoy.registro) if (nombres.includes(r.raza) && ["conceder", "denegar", "matar", "mazmorra"].includes(r.d)) { const z = razas[r.raza] || (razas[r.raza] = { n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0 }); z.n++; z[r.d]++; }
+  const zs = Object.entries(razas).filter(([, z]) => z.n >= 2), mas = f => zs.map(([k, z]) => [k, f(z)]).sort((a, b) => b[1] - a[1])[0] || [null, 0];
+  let [raza, v] = mas(z => (z.matar + z.mazmorra) / z.n), politico = v >= .5 ? "maltratada" : null;
+  if (!politico) { [raza, v] = mas(z => z.denegar / z.n); politico = v >= .8 ? "ninguneada" : null; }
+  if (!politico) { [raza, v] = mas(z => z.conceder / z.n); politico = v >= .8 && zs.length > 1 ? "mimada" : null; }
+  if (!politico) { politico = "bien"; raza = null; }
+  const da = hoy.reinaDa || 0, caso = da ? (hoy.reinaSigue || 0) / da : 0;
+  const musico = (hoy.desalojos || 0) >= 2 ? "desalojos" : da >= 4 && caso < .1 ? "reina_mal" : escriba !== "matar" && parte("matar") >= .25 ? "miedo" : da >= 3 && caso >= .5 ? "reina_bien" : "bien";
+  const veredictos = { escriba, tesorero, politico, musico };
+  if (Object.entries(veredictos).every(([q, k]) => k === "bien")) return unaDe(T.bien);       // los cuatro contentos
+  const pueblo = (typeof REINO !== "undefined" && REINO.pueblos[raza]) || "algunos", dicen = [];
+  for (const [q, k] of Object.entries(veredictos)) dicen.push(`el ${q === "politico" ? "político" : q === "musico" ? "músico" : q} ${OPINA[q][k].replace("{pueblo}", pueblo)}`);
+  return `Hoy ${dicen.slice(0, -1).join(", ")} y ${dicen[dicen.length - 1]}.`;
+}
 function abreResumen() {
   const T = (typeof REINO !== "undefined" && REINO.resumen) || {}, m = mejoraDeHoy();
   const pueblo = m && m[1] && typeof REINO !== "undefined" ? REINO.pueblos[m[1]] : "algunos", pon = t => (t || "").replace("{pueblo}", pueblo);
   const urge = m && CON_REINO && MOTOR.problemas(partida.reino, partida.dia).some(p => p.peso >= 60);
   hojaResumen.querySelector(".titulo").textContent = `Resumen del día ${partida.dia}`;
-  // Una sola frase, sin apartados ni cuentas de cuántos se concedieron o denegaron (usuario, 05-12-2026): lo que conviene mejorar mañana, o cómo ha ido el día.
-  hojaResumen.querySelector(".hoy").textContent = (!hoy.n ? unaDe(T.nadie) : m ? pon((T.mejora || {})[m[0]]) || pon(unaDe(T.seguid)) : unaDe(T.bien)) || "";
+  // Una sola frase, sin apartados ni cuentas de cuántos se concedieron o denegaron (usuario, 05-12-2026): lo que opinan los cuatro ministros del día.
+  hojaResumen.querySelector(".hoy").textContent = (!hoy.n ? unaDe(T.nadie) : opinionDeLosMinistros(T)) || "";
   capaResumen.classList.remove("fuera"); capaResumen.hidden = false;
   const p = actor("politico"), frase = m && CON_REINO && REINO.consejo[m[0]] ? pon(unaDe(REINO.consejo[m[0]].recuerda)) : null;   // con su voz, si la tiene
   if (p && !p.oculto && frase) setTimeout(() => dice(p, frase, performance.now(), true), 500);
@@ -4757,7 +4784,7 @@ function hazConsejo(s, semana) {
   const dias = Math.max(1, s.dias), llena = s.llena || 0, tocadas = s.tocadas || 0;
   const escriba = llena >= 70 ? "mazmorra" : parte("matar") >= .35 ? "matar" : parte("conceder") >= .6 ? "conceder" : parte("denegar") >= .6 ? "denegar"
     : s.rotas >= 3 && s.rotas > tocadas / 2 ? "edictos" : "bien";
-  const tesorero = s.gastoPor.matar / dias > 120 ? "mucho_matar" : s.gastoPor.conceder / dias > 50 ? "mucho_conceder" : s.gastado / dias < 12 ? "ahorro" : "bien";
+  const tesorero = s.gastoPor.matar / dias > 12000 ? "mucho_matar" : s.gastoPor.conceder / dias > 5000 ? "mucho_conceder" : s.gastado / dias < 1200 ? "ahorro" : "bien";
   const zs = Object.entries(s.razas).filter(([, z]) => z.n >= 3);
   const mas = f => zs.map(([r, z]) => [r, f(z)]).sort((a, b) => b[1] - a[1])[0] || [null, 0];
   let [raza, v] = mas(z => (z.matar + z.mazmorra) / z.n), politico = v >= .5 ? "maltratada" : null;
