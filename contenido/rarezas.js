@@ -62,7 +62,7 @@ const RAREZAS = (() => {
       pariente: { m: ["el heredero", "el sobrino", "el viudo", "el primo segundo", "el hijo mayor"], f: ["la viuda", "la heredera", "la sobrina", "la hija mayor", "la prima segunda"] },
       saludo: ["Mi señor, con el debido luto", "Mi señor, traigo el testamento", "Mi señor, vengo de negro, que se vea"],
       texto: [
-        "Soy {pariente} de {quien}. Él ya no necesita la vaca. Yo sí.",
+        "Soy {pariente} de {quien}. Ya no necesita la vaca. Yo sí.",
         "Soy {pariente} de {quien}. Reclamo su casa, su vaca y su sitio en la cola.",
         "Soy {pariente} de {quien}. Me dejó en herencia su turno. Vengo a usarlo.",
         "Soy {pariente} de {quien}. Pido sus zapatos. Ya que no los va a usar, que no se pierdan.",
@@ -102,7 +102,7 @@ const RAREZAS = (() => {
     vaciarDenegar: ["PUES CONTRATARÉ A MI CUÑADO", "OTRA VEZ A HACERLO YO SOLO"],
     // --- Gremios: entran todos juntos, habla el que manda; si se lo llevan, los demás corren
     gremios: [
-      { raza: "humano", clase: "panadero", n: 4, quien: "El gremio de panaderos", saludo: "Mi señor, en nombre del gremio", texto: "Pedimos que el pan duro deje de usarse como arma en las guerras. Nos estropea el oficio." },
+      { raza: "humano", clase: "panadero", n: 4, quien: "El gremio de panaderos", saludo: "Mi señor, en nombre del gremio", texto: "Pedimos que el pan duro deje de usarse como munición. Ya nos encargan barras de asedio y hogazas de dos manos." },
       { raza: "enano", clase: "minero", n: 4, quien: "La hermandad de mineros", saludo: "Mi señor, hablo por todos", texto: "Exigimos que la mina tenga ventanas. Hacia fuera. Las de hacia dentro no sirven." },
       { raza: "esqueleto", clase: "soldado", n: 3, quien: "El sindicato de esqueletos", saludo: "Mi señor, en nombre del sindicato", texto: "Pedimos un plus de peligrosidad. Ya no tenemos carne, pero los perros nos siguen mordiendo." },
       { raza: "zombi", clase: "campesino", n: 4, quien: "La asociación de zombis", saludo: "Mi… señor… hablo… por todos", texto: "Pedimos… que las audiencias… vayan… más despacio. No llegamos… a la sentencia." },
