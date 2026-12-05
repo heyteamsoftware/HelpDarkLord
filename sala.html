@@ -448,7 +448,7 @@
     <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="parte"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
   </div>
   <div id="resumen" hidden role="button" aria-label="Resumen del día: toca para irse a dormir">
-    <div id="resumenHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="quien">del goblin político</div><div class="raya"></div><div class="hoy"></div><div class="cuenta"></div><div class="manana"><b>Para mañana</b><span></span></div><div class="pie">Toca para irse a dormir</div></div></div>
+    <div id="resumenHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="quien">del goblin político</div><div class="raya"></div><div class="hoy"></div><div class="pie">Toca para irse a dormir</div></div></div>
   </div>
   <div id="cuadro" hidden role="button" aria-label="Cuadro: toca para seguir">
     <div id="cuadroMarco"><img id="cuadroPintura" alt=""><img id="cuadroMarcoImg" src="assets/iso/cuadros/marco.webp" alt=""></div>
@@ -4091,12 +4091,8 @@ function abreResumen() {
   const pueblo = m && m[1] && typeof REINO !== "undefined" ? REINO.pueblos[m[1]] : "algunos", pon = t => (t || "").replace("{pueblo}", pueblo);
   const urge = m && CON_REINO && MOTOR.problemas(partida.reino, partida.dia).some(p => p.peso >= 60);
   hojaResumen.querySelector(".titulo").textContent = `Resumen del día ${partida.dia}`;
-  hojaResumen.querySelector(".hoy").textContent = unaDe(!hoy.n ? T.nadie : urge ? T.mal : m ? T.regular : T.bien) || "";
-  const c = [["conceder", "concedisteis"], ["denegar", "denegasteis"], ["mazmorra", "a la mazmorra"], ["matar", "rayos"]].filter(([d]) => hoy[d])
-    .map(([d, t]) => d === "conceder" || d === "denegar" ? `${t} ${hoy[d]}` : `${hoy[d]} ${hoy[d] === 1 && d === "matar" ? "rayo" : t}`);
-  const quedan = Math.max(0, hoy.total - hoy.n);
-  hojaResumen.querySelector(".cuenta").textContent = [c.length ? conMayuscula(c.join(", ")) + "." : "", quedan ? `Quedaron ${quedan} sin oír: mañana, los primeros.` : ""].filter(Boolean).join(" ");
-  hojaResumen.querySelector(".manana span").textContent = pon(m ? (T.mejora || {})[m[0]] : unaDe(T.seguid)) || pon(unaDe(T.seguid));
+  // Una sola frase, sin apartados ni cuentas de cuántos se concedieron o denegaron (usuario, 05-12-2026): lo que conviene mejorar mañana, o cómo ha ido el día.
+  hojaResumen.querySelector(".hoy").textContent = (!hoy.n ? unaDe(T.nadie) : m ? pon((T.mejora || {})[m[0]]) || pon(unaDe(T.seguid)) : unaDe(T.bien)) || "";
   capaResumen.classList.remove("fuera"); capaResumen.hidden = false;
   const p = actor("politico"), frase = m && CON_REINO && REINO.consejo[m[0]] ? pon(unaDe(REINO.consejo[m[0]].recuerda)) : null;   // con su voz, si la tiene
   if (p && !p.oculto && frase) setTimeout(() => dice(p, frase, performance.now(), true), 500);
