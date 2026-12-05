@@ -2683,7 +2683,11 @@ function despuesRara(c, d, t) {
         else R.boicot[p.raza] = Math.min(8, (R.boicot[p.raza] || 0) + 3);
       }
       else if (d === "conceder") { partida.reino.boicot[p.raza] = 0; manif.filter(m => m.raza === p.raza).forEach((m, i) => { if (!i) grita_(m, azar(R_.boicot.despues.conceder), 400); m.sale = performance.now() + 900 + i * 150; }); }
-      else if (d === "denegar") partida.reino.boicot[p.raza] = Math.min(6, (partida.reino.boicot[p.raza] || 0) + 1);   // seguirán en huelga
+      else if (d === "denegar") {             // se van... pero si en una semana no ha mejorado lo que os quieren, vuelven (MOTOR, R.vuelta)
+        const R = partida.reino; R.vuelta = R.vuelta || {};
+        R.vuelta[p.raza] = { dia: partida.dia, rel: R.pueblos[p.raza] }; R.boicot[p.raza] = 0;
+        manif.filter(m => m.raza === p.raza).forEach((m, i) => { m.sale = performance.now() + 900 + i * 150; });
+      }
     }
     if (d !== "matar") grita_(c, azar(R_.boicot.despues[d] || R_.boicot.despues.denegar), 900);
     return;

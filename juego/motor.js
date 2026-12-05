@@ -213,7 +213,14 @@ const MOTOR = (() => {
     R.boicot = R.boicot || {}; R.enfado = R.enfado || {};
     for (const k in R.boicot) if (R.boicot[k] > 0) R.boicot[k]--;
     for (const k in R.enfado) if (R.enfado[k] > 0) R.enfado[k]--;
-    const harto = vivo("pueblos") && dia > 7 ? Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p) && R.pueblos[p] < 25 && !(R.boicot[p] > 0) && !(R.permanente && R.permanente[p]) && !(R.enfado[p] > 0)).sort((a, b) => R.pueblos[a] - R.pueblos[b])[0] : null;
+    // Los que se fueron por un «denegar» vuelven al cabo de una semana si no ha mejorado lo que os quieren (R.vuelta, ver sala.html)
+    R.vuelta = R.vuelta || {};
+    let vuelven = null;
+    for (const k in R.vuelta) if (dia - R.vuelta[k].dia >= 7) {
+      const v = R.vuelta[k]; delete R.vuelta[k];
+      if (!(R.pueblos[k] >= v.rel + 10) && !(R.permanente && R.permanente[k]) && !(R.boicot[k] > 0) && !vuelven) vuelven = k;
+    }
+    const harto = vuelven || (vivo("pueblos") && dia > 7 ? Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p) && R.pueblos[p] < 25 && !(R.boicot[p] > 0) && !(R.permanente && R.permanente[p]) && !(R.enfado[p] > 0)).sort((a, b) => R.pueblos[a] - R.pueblos[b])[0] : null);
     if (harto) { R.boicot[harto] = 4; R.enfado[harto] = 12; }
 
     // Avisos y crisis

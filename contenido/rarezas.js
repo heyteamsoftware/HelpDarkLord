@@ -105,14 +105,14 @@ const RAREZAS = (() => {
       saludo: ["¡Señor Oscuro, escuchadnos!", "Mi señor, venimos todos. TODOS", "¡Abrid, que traemos pancartas!"],
       texto: [
         "{pueblo} venimos en masa a protestar. No pagaremos ni una moneda hasta que nos escuchéis. Y ya estamos todos aquí, escuchad. Contentarnos os costará {coste} monedas.",
-        "Nos tratáis fatal. {pueblo} hemos decidido dejar de pagar impuestos. Es una protesta. Traemos pancartas. O nos pagáis {coste} monedas, o seguimos en huelga.",
-        "{pueblo} nos declaramos en huelga de impuestos. Pagadnos {coste} monedas y volvemos a pagar. Quizá. Si no, la huelga sigue.",
+        "Nos tratáis fatal. {pueblo} hemos decidido dejar de pagar impuestos. Es una protesta. Traemos pancartas. O nos pagáis {coste} monedas, o nos vamos. Y volvemos.",
+        "{pueblo} nos declaramos en huelga de impuestos. Pagadnos {coste} monedas y volvemos a pagar. Quizá. Si no, nos vamos. Y volvemos.",
       ],
       quien: "{pueblo}, en protesta",
       mazmorra: ["¡Mi señor, no caben! La mazmorra es para diez y aquí hay cien", "Mi señor, no hay celdas para tanta gente. Se queda en denegar", "¿Todos a la mazmorra? Mi señor, ni apretando. Lo apunto como denegar"],
       despues: {
         conceder: ["¡VICTORIA! VOLVEMOS A PAGAR. EN CUANTO ENCONTREMOS LA BOLSA", "¡HEMOS GANADO! DEJAMOS LAS PANCARTAS EN LA ENTRADA", "ESTÁ BIEN. SEGUIREMOS PAGANDO. QUEJÁNDONOS, PERO PAGANDO"],
-        denegar: ["¡NI UNA MONEDA! ¡NI UNA!", "¡LA HUELGA SIGUE! ¡CON PANCARTAS NUEVAS!", "PUES NADA. NO PAGAMOS Y TAN CONTENTOS"],
+        denegar: ["NOS VAMOS. PERO VOLVEREMOS. CON MÁS PANCARTAS", "¡PUES NOS VAMOS! ¡EN UNA SEMANA, OTRA VEZ!", "NOS VAMOS, SÍ. PERO SE APUNTA: VOLVEMOS EN SIETE DÍAS"],
         mazmorra: ["¡REPRESIÓN! ¡HAY QUE ANOTARLO!", "¡SE LLEVAN A UNO! ¡EL RESTO SEGUIMOS SIN PAGAR!"],
       },
       escriba: ["Mi señor, la huelga de impuestos sigue. Han traído bocadillos", "Mi malignidad, siguen sin pagar. Con muy buena letra, eso sí"],
