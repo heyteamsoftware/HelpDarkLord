@@ -123,6 +123,16 @@ const REINO = {
     [50, "va bien: los nuestros avanzan."], [Infinity, "va de maravilla: el enemigo pregunta cómo se rinde uno."]],
   victoria: { tension: "¡VICTORIA! El reino vecino firma por fin la rendición. Alguien se ha acordado de traer el formulario." },
   tributo: { tension: "LA PAZ DEL TRIBUTO: la guerra acaba en tablas. El reino vecino se vuelve a su orilla con una bolsa de las vuestras." },
+  // Un pueblo que os odia viene en masa a protestar y deja de pagar impuestos unos días (parte de la mañana)
+  boicot: {
+    humano: "LOS HUMANOS NO PAGAN: cuatro noches sin impuestos. Han pintado «EXIGIMOS» en una sábana y se les ha acabado la imaginación.",
+    orco: "LOS ORCOS NO PAGAN: cuatro noches sin impuestos. Dicen que es una protesta. Gritan que es una protesta.",
+    goblin: "LOS GOBLINS NO PAGAN: cuatro noches sin impuestos. Presentan una reclamación contra la reclamación.",
+    enano: "LOS ENANOS NO PAGAN: cuatro noches sin impuestos. Se han atrincherado en la mina con el oro y el hacha.",
+    elfo: "LOS ELFOS NO PAGAN: cuatro noches sin impuestos. Protestan en verso, lo que tarda muchísimo más.",
+    mediano: "LOS MEDIANOS NO PAGAN: cuatro noches sin impuestos. Protestan sentados, comiendo, con mucho sentimiento.",
+    troll: "LOS TROLLS NO PAGAN: cuatro noches sin impuestos. Nadie se ha atrevido a cobrarles para comprobarlo.",
+  },
   estalla: {
     nostalgicos: "LA GUERRA PEQUEÑA: los orcos veteranos se han ido a invadir un prado. Han ganado. Cuesta dinero.",
     huelga: "HUELGA GENERAL: tres días sin que entre una moneda. Los piquetes, eso sí, muy ordenados.",

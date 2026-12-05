@@ -100,6 +100,22 @@ const RAREZAS = (() => {
     vaciarEscriba: ["Mi señor, se los llevan atados con un lazo", "Mi señor, celdas libres. Las ventilo", "Mi señor, la mazmorra respira. Por fin"],
     vaciarNadie: ["¿NO HAY NADIE? PUES VAYA MAZMORRA", "VUELVO CUANDO TENGÁIS STOCK"],
     vaciarDenegar: ["PUES CONTRATARÉ A MI CUÑADO", "OTRA VEZ A HACERLO YO SOLO"],
+    // --- Protesta de un pueblo que os odia (juego/motor.js, R.boicot): entran en masa, no pagan impuestos unos días; si se les concede, vuelven a pagar
+    boicot: {
+      saludo: ["¡Señor Oscuro, escuchadnos!", "Mi señor, venimos todos. TODOS", "¡Abrid, que traemos pancartas!"],
+      texto: [
+        "{pueblo} venimos en masa a protestar. No pagaremos ni una moneda hasta que nos escuchéis. Y ya estamos todos aquí, escuchad.",
+        "Nos tratáis fatal. {pueblo} hemos decidido dejar de pagar impuestos. Es una protesta. Traemos pancartas.",
+        "{pueblo} nos declaramos en huelga de impuestos. Concedednos algo y volvemos a pagar. Quizá. Vamos a verlo.",
+      ],
+      quien: "{pueblo}, en protesta",
+      despues: {
+        conceder: ["¡VICTORIA! VOLVEMOS A PAGAR. EN CUANTO ENCONTREMOS LA BOLSA", "¡HEMOS GANADO! DEJAMOS LAS PANCARTAS EN LA ENTRADA", "ESTÁ BIEN. SEGUIREMOS PAGANDO. QUEJÁNDONOS, PERO PAGANDO"],
+        denegar: ["¡NI UNA MONEDA! ¡NI UNA!", "¡LA HUELGA SIGUE! ¡CON PANCARTAS NUEVAS!", "PUES NADA. NO PAGAMOS Y TAN CONTENTOS"],
+        mazmorra: ["¡REPRESIÓN! ¡HAY QUE ANOTARLO!", "¡SE LLEVAN A UNO! ¡EL RESTO SEGUIMOS SIN PAGAR!"],
+      },
+      escriba: ["Mi señor, la huelga de impuestos sigue. Han traído bocadillos", "Mi malignidad, siguen sin pagar. Con muy buena letra, eso sí"],
+    },
     // --- Gremios: entran todos juntos, habla el que manda; si se lo llevan, los demás corren
     gremios: [
       { raza: "humano", clase: "panadero", n: 4, quien: "El gremio de panaderos", saludo: "Mi señor, en nombre del gremio", texto: "Pedimos que el pan duro deje de usarse como munición. Ya nos encargan barras de asedio y hogazas de dos manos." },

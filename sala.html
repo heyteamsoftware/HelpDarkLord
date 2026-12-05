@@ -2521,6 +2521,12 @@ function peticionGremio() {
   const hojas = Array.from({ length: x.n - 1 }, () => hojaDeRaza(x.raza, x.clase));
   return { hoja, raza, clase, sexo, rara: "gremio", quien: x.quien, saludo: x.saludo, texto: x.texto, grupo: { tipo: "gremio", hojas } };
 }
+function peticionBoicot(raza) {            // un pueblo harto viene en masa a protestar: deja de pagar impuestos unos días (MOTOR, R.boicot)
+  const B = R_.boicot, pueblo = conMayuscula(REINO.pueblos[raza] || raza), hoja = hojaDeRaza(raza);
+  if (!hoja) return null;
+  const hojas = Array.from({ length: 4 }, () => hojaDeRaza(raza)), [r, clase, sexo] = figuraDe(hoja);
+  return { hoja, raza: r, clase, sexo, rara: "boicot", quien: B.quien.replace("{pueblo}", pueblo), saludo: azar(B.saludo), texto: azar(B.texto).replace("{pueblo}", pueblo), grupo: { tipo: "gremio", hojas } };
+}
 function peticionPareja() {
   const L = R_.parejas.filter(x => hojaDeRaza(x.raza, x.clase) && hojaDeRaza(x.raza2, x.clase2));
   if (!L.length) return null;
@@ -2577,6 +2583,7 @@ function preparaRarezas() {
   if (ayer.length && Math.random() < 0.6) { const d = azar(ayer); d.recurrio = true; pon(peticionFantasma(d), entero(2, 12)); }
   const antes = partida.difuntos.filter(d => dia - d.dia >= 2 && dia - d.dia <= 6 && !d.heredado);
   if (antes.length && Math.random() < 0.35) { const d = azar(antes); d.heredado = true; pon(peticionHeredero(d), entero(3, 15)); }
+  if (partida.protestaDe) { pon(peticionBoicot(partida.protestaDe), 2); partida.protestaDe = null; }   // el pueblo harto que anunció el parte de la mañana
   if (Math.random() < A_RAREZA.gremio) pon(peticionGremio(), entero(3, 16));
   if (Math.random() < A_RAREZA.pareja) pon(peticionPareja(), entero(2, 16));
   if (Math.random() < A_RAREZA.troll) pon(peticionTroll(), entero(4, 16));
@@ -2608,6 +2615,11 @@ function despuesRara(c, d, t) {
   const p = c.pide, k = p.rara || (p.vacia ? "vaciar" : null);
   if (!k || !R_) return;
   if (k === "heroe") { despuesHeroe(c, d); return; }
+  if (k === "boicot") {                    // conceder a los que protestan acaba la huelga de impuestos
+    if (d === "conceder" && partida.reino && partida.reino.boicot) partida.reino.boicot[p.raza] = 0;
+    if (d !== "matar") grita_(c, azar(R_.boicot.despues[d] || R_.boicot.despues.denegar), 900);
+    return;
+  }
   if (k === "difunto" && d !== "matar") grita_(c, azar(R_.difunto.despues[d] || [""]), 900);
   if (k === "heredero" && d !== "matar") grita_(c, azar(R_.herederos.despues[d] || [""]), 900);
   if (k === "vaciar") {
@@ -3989,6 +4001,7 @@ function cuentaDia() {
     partida.arcaHist = [...(partida.arcaHist || []), Math.max(0, partida.reino.tesoro - (partida.reino.pagares || 0))].slice(-14);   // el saldo de las últimas noches (barras del libro del tesorero)
     if (deuda > 0 && !(partida.reino.pagares > 0)) partida.saldado = true;
     parte = r.parte; partida.parte = parte.map(textoParte).filter(Boolean);
+    const b = parte.find(a => a.tipo === "boicot"); if (b) partida.protestaDe = b.clave;   // mañana vienen en masa a protestar
     if (r.caida) partida.caida = r.caida;
   }
   apuntaSemana();
@@ -4556,8 +4569,9 @@ function pintaLibro() {
         if (carasOk && fila >= 0) { const cara = el("i", "cara"); cara.style.backgroundImage = `url(${hojaCaras.src})`; cara.style.backgroundPosition = `${COL_CARA[q] * 25}% ${fila * 100 / 9}%`; flecha.append(cara); }   // la cara de su raza, expresiva
         else flecha.textContent = CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)];   // mientras, un emoji
         flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
-        const dinero = el("em", "paga", p in paga ? `+${cifra(paga[p])} ` : "—");
-        if (p in paga) dinero.insertAdjacentHTML("beforeend", MONEDA);
+        const huelga = R.boicot && R.boicot[p] > 0;
+        const dinero = el("em", "paga", huelga ? "en huelga" : p in paga ? `+${cifra(paga[p])} ` : "—");
+        if (p in paga && !huelga) dinero.insertAdjacentHTML("beforeend", MONEDA);
         f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
         h.push(f);
       }

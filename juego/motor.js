@@ -60,7 +60,7 @@ const MOTOR = (() => {
     const vivos = Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p)), pob = vivos.reduce((s, p) => s + POBLACION[p], 0);
     const base = RECAUDA * (R.impuestos / 50) * (R.censo / 100) * (1 + Math.max(-30, Math.min(60, R.comercio)) / 100);
     const o = {};
-    for (const p of vivos) o[p] = Math.round(base * POBLACION[p] / pob * (0.3 + 1.4 * R.pueblos[p] / 100));
+    for (const p of vivos) o[p] = R.boicot && R.boicot[p] > 0 ? 0 : Math.round(base * POBLACION[p] / pob * (0.3 + 1.4 * R.pueblos[p] / 100));   // en huelga de impuestos: ni una moneda
     return o;
   };
   // PAGARÉS, la bancarrota creativa (usuario, 04-12-2026): el arca nunca baja de cero; lo que falta se debe en pagarés
@@ -208,9 +208,17 @@ const MOTOR = (() => {
       + Object.entries(R.amenazas).filter(([k, v]) => k !== "rival" && v >= 60).length;
     mueve(R, "amenazas.rival", rojos * 0.1 - 0.25);
     for (const k in R.efectos) if (R.efectos[k] > 0) R.efectos[k]--;
+    // Un pueblo que os odia (menos de 25) viene en masa a protestar y deja de pagar impuestos unos días (usuario, 05-12-2026:
+    // «el precio de denegar es que te llevas mal con las razas»). Conceder a los que protestan acaba la huelga; si no, 4 noches.
+    R.boicot = R.boicot || {}; R.enfado = R.enfado || {};
+    for (const k in R.boicot) if (R.boicot[k] > 0) R.boicot[k]--;
+    for (const k in R.enfado) if (R.enfado[k] > 0) R.enfado[k]--;
+    const harto = vivo("pueblos") && dia > 7 ? Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p) && R.pueblos[p] < 25 && !(R.boicot[p] > 0) && !(R.enfado[p] > 0)).sort((a, b) => R.pueblos[a] - R.pueblos[b])[0] : null;
+    if (harto) { R.boicot[harto] = 4; R.enfado[harto] = 12; }
 
     // Avisos y crisis
     const parte = []; let caida = null;
+    if (harto) parte.push({ tipo: "boicot", clave: harto, dias: 4 });
     for (const k of Object.keys(R.tras || {})) if (--R.tras[k] <= 0) delete R.tras[k];
     // La guerra (sistema.md, punto 6: «una guerra es un estado, no un botón»)
     const G = R.guerra;
