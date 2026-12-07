@@ -1,0 +1,23 @@
+# Frases del guardia de la mazmorra (20). Grabar cada una y dejarla en assets/audio con el nombre de la izquierda;
+# luego pasar estas líneas (sin la almohadilla) a contenido/dichos.txt y correr: python -P tools/dichos.py
+#
+# guardia_mazmorra_01.m4a	guardia	¡El primero en la mazmorra, mi señor!
+# guardia_mazmorra_02.m4a	guardia	¡Ya estrenamos celda, mi señor! Aún huele a nuevo.
+# guardia_mazmorra_03.m4a	guardia	¡Uno en la mazmorra! Que no se acostumbre.
+# guardia_mazmorra_04.m4a	guardia	¡Primer cliente en el calabozo, milord!
+# guardia_mazmorra_05.m4a	guardia	¡Dos en la mazmorra, milord, así se harán compañía! ¿Les llevo unas cartas?
+# guardia_mazmorra_06.m4a	guardia	¡Dos dentro, mi señor! Ya pueden echar una partida.
+# guardia_mazmorra_07.m4a	guardia	¡Segundo huésped, milord! Ya hay tertulia.
+# guardia_mazmorra_08.m4a	guardia	¡Van dos, mi señor! Que se cuenten sus penas.
+# guardia_mazmorra_09.m4a	guardia	¡Tres en la mazmorra, ya va oliendo!
+# guardia_mazmorra_10.m4a	guardia	¡Tres, mi señor! Ya empiezan a cantar a coro.
+# guardia_mazmorra_11.m4a	guardia	¡Tres en el calabozo, milord! Se pelean por la esquina buena.
+# guardia_mazmorra_12.m4a	guardia	¡Van tres! Como sigan así montan un sindicato, mi señor.
+# guardia_mazmorra_13.m4a	guardia	¡Es la última celda, mi señor tenebroso!
+# guardia_mazmorra_14.m4a	guardia	¡Última celda ocupada, milord! Ahora sí, completo.
+# guardia_mazmorra_15.m4a	guardia	¡Cuatro dentro, mi señor! No me queda ni un cerrojo libre.
+# guardia_mazmorra_16.m4a	guardia	¡Hasta la última celda, milord! Al siguiente, que espere fuera.
+# guardia_mazmorra_17.m4a	guardia	¡Mazmorra llena, no cabe ni un goblin ahí dentro!
+# guardia_mazmorra_18.m4a	guardia	¡Está llena, mi señor! Ya duermen unos encima de otros.
+# guardia_mazmorra_19.m4a	guardia	¡Ni un hueco, milord! Pruebe con la ventana.
+# guardia_mazmorra_20.m4a	guardia	¡Completo! Que vuelva mañana, que algunos salen al amanecer.

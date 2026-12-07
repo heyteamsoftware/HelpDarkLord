@@ -96,7 +96,6 @@
   /* Jornada: el rótulo del día, las celdas de la mazmorra y el libro del escriba */
   #dia { justify-self: start; font-size: calc(var(--u) * 4.4); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
          color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; pointer-events: none; z-index: 2; }
-  #celdas { position: absolute; left: 83%; top: 90.6%; font-size: calc(var(--u) * 3.4); font-weight: 700; color: #f6ecc9; background: #17131f; padding: 0 calc(var(--u) * 1); pointer-events: none; z-index: 2; }
   .boton.llena { background: rgba(13, 10, 18, .6); }
   #zonaEscriba, #zonaSenor, #zonaVerdugo, #zonaPolitico, #zonaTesorero, #zonaReina, #zonaGuardiaIzq, #zonaGuardiaDer, #zonaSuenos, #zonaAbogado { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
   /* EL ROLLO: los pergaminos que se abren en primer plano (el de la mañana y los papeles de la corte) son un rollo
@@ -445,7 +444,6 @@
   <button id="zonaTesorero" aria-label="Ver las cuentas del arca" hidden></button>
   <button id="zonaPolitico" aria-label="Ver cómo está la corte" hidden></button>
   <button id="zonaSenor" aria-label="Preguntar cuántos quedan" hidden></button>
-  <span id="celdas"></span>
   <div id="edicto" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
     <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="parte"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
   </div>
@@ -515,6 +513,7 @@ window.AUDIOS_SONANDO = new Set(); { const pl = HTMLMediaElement.prototype.play;
 <script src="contenido/npcs.js?v=__VERSION__"></script>
 <script src="contenido/peticiones.js?v=__VERSION__"></script>
 <script src="contenido/comentarios.js?v=__VERSION__"></script>
+<script src="contenido/guardia.js?v=__VERSION__"></script>
 <script src="contenido/jornada.js?v=__VERSION__"></script>
 <script src="juego/sonidos.js?v=__VERSION__"></script>
 <script src="contenido/dinero.js?v=__VERSION__"></script>
@@ -1521,7 +1520,7 @@ function tintinea() {                      // chapas de armadura: tres parciales
 // un 1 o un 0 por cada PASO_BOCA milisegundos del clip). De la corte solo suena uno a la vez, y si habla el Señor
 // Oscuro se callan.
 const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
-const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin", reina: "reina" };   // por id de la ficha (la Reina, con la voz «Engracia - Sassy and Theatrical» de ElevenLabs; lo nuevo que diga sin clip va solo en texto)
+const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin", reina: "reina", guardiaDer: "guardia" };   // por id de la ficha (la Reina, con la voz «Engracia - Sassy and Theatrical» de ElevenLabs; lo nuevo que diga sin clip va solo en texto)
 // El clip de una frase: tal cual, o sin mayúsculas ni signos (la Reina grita en mayúsculas en el juego y los clips se apuntaron en minúsculas).
 const claveDicho = f => f.toLowerCase().normalize("NFD").replace(/[^a-z0-9ñ]/g, ""), DICHO_N = {};
 const dichoDe = (voz, frase) => { const D = DICHO[voz]; if (!D) return null; if (D[frase]) return D[frase]; const N = DICHO_N[voz] || (DICHO_N[voz] = Object.fromEntries(Object.entries(D).map(([k, v]) => [claveDicho(k), v]))); return N[claveDicho(frase)] || null; };
@@ -2149,7 +2148,7 @@ function decide(d) {
   const c = fila[0];
   if (ocupado || cerrando || !c || !c.presentado || c.anda || c.espera > performance.now() || (c.rodilla && c.rodilla.fase === "baja")) return;   // aún arrodillándose: sin pergamino
   if (d === "mazmorra" && partida.presos.length + celdasDe(c) > CELDAS) {   // las parejas ocupan dos celdas
-    hoy.llena++; dicho(actor("guardiaDer") || actor("escriba"), partida.presos.length < CELDAS ? "¡NO CABEN LOS DOS!" : "¡NO CABE NI UNO MÁS!"); return;
+    hoy.llena++; dicho(actor("guardiaDer") || actor("escriba"), partida.presos.length < CELDAS ? "¡NO CABEN LOS DOS!" : (fraseGuardia("llena") || "¡NO CABE NI UNO MÁS!")); return;
   }
   ocupado = true;
   if (window.SFX && SFX[d] && d !== "mazmorra" && d !== "matar") SFX[d]();                      // el suspiro, la mazmorra o el «ooh» de la cola (juego/sonidos.js)
@@ -2279,13 +2278,20 @@ function superrayo(c, t) {
   }, 760 + todos.length * 40);
 }
 // MAZMORRA: el guardia de la derecha va a por él y se lo lleva. Si aún no hay guardia, se va él solo cabizbajo.
+let ultimaGuardia = "";
+function fraseGuardia(clave) {             // una frase de contenido/guardia.js según cuántos hay ya en la mazmorra (o «llena»); nunca la misma dos veces seguidas
+  const l = typeof GUARDIA_MAZMORRA !== "undefined" && GUARDIA_MAZMORRA[clave];
+  if (!l || !l.length) return null;
+  const f = azar(l.length > 1 ? l.filter(x => x !== ultimaGuardia) : l);
+  return (ultimaGuardia = f);
+}
 function detiene(c, t) {
   const gd = actor("guardiaDer");
   c.estado = "preso"; c.vel = VEL * 0.8; c.alMazmorra = true;
   const marcha = () => { c.ruta = RUTA.mazmorra.map(p => [...p]); };
   if (!gd) { c.espera = t + 350; marcha(); return; }
   c.espera = Infinity;
-  gd.ruta = [[c.x + 9, c.y - 2, () => { c.espera = 0; marcha(); avanza(700); const f = fraseCorte("guardias", "mazmorraDerecho"); if (f) dice(gd, f, performance.now(), true); }],
+  gd.ruta = [[c.x + 9, c.y - 2, () => { c.espera = 0; marcha(); avanza(700); const f = fraseGuardia(Math.min(partida.presos.length, CELDAS)) || fraseCorte("guardias", "mazmorraDerecho"); if (f) dice(gd, f, performance.now(), true); }],
              [RUTA.mazmorra[0][0] + 9, RUTA.mazmorra[0][1] - 2], [RUTA.mazmorra[1][0] + 9, RUTA.mazmorra[1][1] - 2],
              [gd.casa[0] + 14, gd.casa[1] + 6], [gd.casa[0], gd.casa[1]]];
 }
@@ -3338,11 +3344,10 @@ let cerrando = 0, cerrado = false;         // despachada la última del día: se
 let pausado = false;                       // con el libro abierto la sala se queda quieta
 let verdugoDeBaja = false, hachaSegura = false, pendienteRival = null, guardiasHasta = 0;
 
-const rotuloDia = document.getElementById("dia"), rotuloCeldas = document.getElementById("celdas");
+const rotuloDia = document.getElementById("dia");
 const botonMazmorra = document.querySelector(".boton[data-d=mazmorra]");
 function pintaDia() {
   rotuloDia.textContent = `Día ${partida.dia}`;        // cuántos quedan por atender lo dice el escriba cuando el Señor Oscuro lo pregunta (ver sueltaFrase)
-  rotuloCeldas.textContent = `${partida.presos.length}/${CELDAS}`;
   botonMazmorra.classList.toggle("llena", partida.presos.length >= CELDAS);
 }
 const quitaCorte = () => { bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; }); };
