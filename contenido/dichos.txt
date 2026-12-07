@@ -2756,3 +2756,11 @@ goblin_mi_senor_los_goblins_se_3f53.m4a	goblin	Mi señor, los goblins se han pla
 goblin_mi_senor_no_les_firmasteis_be19.m4a	goblin	Mi señor, no les firmasteis y los goblins se han amotinado. Han cambiado la cerradura de la Torre y os han dejado fuera, con un pagaré por las molestias. El trono lo gobierna ahora una comisión de goblins.
 goblin_mi_senor_mientras_dormiais_los_4f75.m4a	goblin	Mi señor, mientras dormíais, los goblins cambiaron la cerradura de la Torre.
 goblin_mi_senor_llamasteis_a_la_dceb.m4a	goblin	Mi señor, llamasteis a la puerta. Os contestaron por debajo, con un pagaré.
+goblin_mi_senor_los_pueblos_se_7144.m4a	goblin	Mi señor, los pueblos se juntaron en la plaza con laúdes, flores y muchas ganas.
+goblin_mi_senor_os_sacaron_de_9542.m4a	goblin	Mi señor, os sacaron de la Torre en volandas. Cantando. Fue casi bonito.
+goblin_mi_senor_la_tropa_llevaba_cdaf.m4a	goblin	Mi señor, la tropa llevaba meses sin cobrar y se fue a pescar.
+goblin_mi_senor_los_vecinos_entraron_cfd5.m4a	goblin	Mi señor, los vecinos entraron en fila, muy ordenados, con su formulario de entrada.
+goblin_mi_senor_tobias_el_aprendiz_2d0e.m4a	goblin	Mi señor, Tobías, el aprendiz de la cola, volvió hecho un príncipe. Con espada.
+goblin_mi_senor_os_pidio_el_22d5.m4a	goblin	Mi señor, os pidió el trono por favor. Y no había formulario para decirle que no.
+goblin_mi_senor_el_recuento_duro_b4e3.m4a	goblin	Mi señor, el recuento duró toda la noche. Las papeletas del rubio no cabían en la caja.
+goblin_mi_senor_el_rubio_repartio_9a1d.m4a	goblin	Mi señor, el rubio repartió caramelos a todos. A vos os dio la llave de la salida.

@@ -3446,8 +3446,14 @@ function muestraCuadros(ids, luego) {
 // LOS CUADROS QUE SE MUEVEN (usuario, 07-12-2026): encima de algunos, unos efectos pintados por código en #cuadroFx
 // (posiciones en % de la pintura). Las antorchas, de todos los finales; lo demás, de cada uno.
 const fxCuadro = document.getElementById("cuadroFx");
-const LLAMAS_CUADRO = { "15": [[7.5, 34], [30.3, 32.5], [70, 32.5], [93, 34]] };
+const LLAMAS_CUADRO = { "15": [[7.5, 34], [30.3, 32.5], [70, 32.5], [93, 34]], "17": [[27.3, 40.5], [72.5, 40.5]] };
 const ANIMA_CUADRO = {
+  "17": f => {                                 // el Elegido: la espada de Tobías echa chispas doradas
+    for (let i = 0; i < 14; i++) { const c = el("span", "vahoFinal"); c.style.background = "#ffe27a"; c.style.width = c.style.height = "calc(var(--u) * .9)"; c.style.filter = "none";
+      c.style.boxShadow = "0 0 calc(var(--u) * 1.4) #ffcf40"; c.style.left = (40 + i * 1.6) + "%"; c.style.top = "50%"; f.appendChild(c);
+      c.animate([{ transform: "translate(-50%, 0) scale(.4)", opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${-50 + (i % 2 ? 120 : -120)}%, -500%) scale(1)`, opacity: 0 }],
+        { duration: 1600 + (i % 4) * 300, delay: i * 230, iterations: Infinity }); }
+  },
   "15": f => {                                 // el motín: vaho de las sopas y pagarés que caen
     for (const [x, y] of [[15, 44], [34, 43], [43, 64], [46, 79], [35, 52], [18, 58]])
       for (let i = 0; i < 4; i++) { const v = el("span", "vahoFinal"); v.style.left = x + "%"; v.style.top = y + "%"; f.appendChild(v);
@@ -4316,7 +4322,24 @@ function muestraFinal(id, luego) {
   capaIntro.classList.remove("fuera", "sacude"); capaIntro.classList.add("final"); capaIntro.hidden = false; mide();
   const textoSalta = salta.textContent; salta.textContent = "Saltar";
   let i = -1, voz = null, espera = null, fin = false;
+  const sello = (f, texto, color, x, y, giro, ms) => { const s = el("div", "selloIntro", texto); s.style.color = color; s.style.setProperty("--giro", giro + "deg");
+    s.style.left = x + "%"; s.style.top = y + "%"; setTimeout(() => { if (!fin) f.appendChild(s); }, ms); };
+  // cosas que caen o suben por la viñeta (pétalos, notas, papeletas): [x, y] de salida y [dx, dy] en % de la viñeta
+  const suelta = (f, n, hazlo, x0, x1, y, dy, ms) => { for (let k = 0; k < n; k++) setTimeout(() => {
+    if (fin) return; const e = hazlo(k), x = x0 + Math.random() * (x1 - x0); e.style.position = "absolute"; e.style.left = x + "%"; e.style.top = y + "%"; f.appendChild(e);
+    e.animate([{ transform: "translate(-50%, -50%) rotate(0)", opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .75 },
+      { transform: `translate(calc(-50% + ${(Math.random() - .5) * 60}px), calc(-50% + ${dy * f.clientHeight / 100}px)) rotate(${(Math.random() - .5) * 400}deg)`, opacity: 0 }],
+      { duration: ms, easing: "ease-in-out", fill: "forwards" }).onfinish = () => e.remove(); }, 400 + k * 180); };
+  const letraFx = (txt, color, tam) => k => { const e = el("span", "letraIntro", txt[k % txt.length]); e.style.color = color[k % color.length]; e.style.fontSize = `calc(var(--u) * ${tam})`; return e; };
   const efectos = {
+    flores: f => suelta(f, 26, letraFx("✿❀✿", ["#ff8fb8", "#ffd24a", "#f3f0e6"], 4), 5, 95, -5, 110, 3800),
+    notas: f => suelta(f, 16, letraFx("♪♫", ["#ffe9a8"], 5), 20, 80, 70, -70, 2800),
+    sinPaga: f => sello(f, "Sin paga", "#8a1a1a", 74, 22, -8, 1300),
+    entrada: f => sello(f, "Entrada aprobada", "#1f5a2a", 66, 24, 6, 1500),
+    brillo: f => { const b = el("div", "brilloIntro"); b.style.left = "34%"; b.style.top = "56%"; setTimeout(() => { if (!fin) f.appendChild(b); }, 800); },
+    concedido: f => sello(f, SELLOS.conceder[0], SELLOS.conceder[1], 70, 28, -10, 1600),
+    papeletas: f => suelta(f, 22, () => el("span", "papelFinal"), 58, 92, 12, 55, 2600),
+    desalojo: f => sello(f, "Desalojado", "#2a1d52", 30, 26, -9, 1500),
     llave: f => { const s = el("div", "selloIntro", "Cerrado por motín"); s.style.color = "#8a1a1a"; s.style.setProperty("--giro", "-9deg"); s.style.left = "70%"; s.style.top = "24%";
       setTimeout(() => f.appendChild(s), 1300); },
     pagare: f => { const p = el("div", "selloIntro", "Pagaré"); p.style.color = "#2a1d52"; p.style.setProperty("--giro", "6deg"); p.style.left = "40%"; p.style.top = "82%";
@@ -4334,7 +4357,8 @@ function muestraFinal(id, luego) {
     const c = dichoDe("goblin", v.texto);
     voz = c ? new Audio(c.a + "?v=" + VERSION) : null;
     const pasa = ms => { espera = setTimeout(siguiente, ms); };
-    if (voz) { voz.onended = () => pasa(1200); voz.play().catch(() => pasa(4500)); } else pasa(Math.max(3500, v.texto.length * 70));
+    pasa(Math.max(5000, v.texto.length * 95));                       // por si la voz no llega a sonar o a acabar
+    if (voz) { voz.onended = () => { clearTimeout(espera); pasa(1200); }; voz.play().catch(() => {}); }
   };
   const toca = e => { e.stopPropagation(); siguiente(); };
   function acaba(rapido) {

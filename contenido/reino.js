@@ -201,6 +201,22 @@ const REINO = {
       { img: "motin_1", texto: "Mi señor, mientras dormíais, los goblins cambiaron la cerradura de la Torre.", efecto: "llave" },
       { img: "motin_2", texto: "Mi señor, llamasteis a la puerta. Os contestaron por debajo, con un pagaré.", efecto: "pagare" },
     ],
+    revuelta: [
+      { img: "revuelta_1", texto: "Mi señor, los pueblos se juntaron en la plaza con laúdes, flores y muchas ganas.", efecto: "flores" },
+      { img: "revuelta_2", texto: "Mi señor, os sacaron de la Torre en volandas. Cantando. Fue casi bonito.", efecto: "notas" },
+    ],
+    invasion: [
+      { img: "invasion_1", texto: "Mi señor, la tropa llevaba meses sin cobrar y se fue a pescar.", efecto: "sinPaga" },
+      { img: "invasion_2", texto: "Mi señor, los vecinos entraron en fila, muy ordenados, con su formulario de entrada.", efecto: "entrada" },
+    ],
+    elegido: [
+      { img: "elegido_1", texto: "Mi señor, Tobías, el aprendiz de la cola, volvió hecho un príncipe. Con espada.", efecto: "brillo" },
+      { img: "elegido_2", texto: "Mi señor, os pidió el trono por favor. Y no había formulario para decirle que no.", efecto: "concedido" },
+    ],
+    elecciones: [
+      { img: "elecciones_1", texto: "Mi señor, el recuento duró toda la noche. Las papeletas del rubio no cabían en la caja.", efecto: "papeletas" },
+      { img: "elecciones_2", texto: "Mi señor, el rubio repartió caramelos a todos. A vos os dio la llave de la salida.", efecto: "desalojo" },
+    ],
   },
   deCero: { titulo: "Desde cero", texto: "Mi señor, he encontrado un trono de repuesto en el sótano y un reino de segunda mano que nadie quería. Es el vuestro. Empezamos de cero: día uno, pueblos nuevos y el arca recién barrida." },
 

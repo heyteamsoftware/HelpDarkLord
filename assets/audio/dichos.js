@@ -12410,6 +12410,46 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_senor_llamasteis_a_la_dceb.m4a",
    "ms": 5178,
    "boca": "11110111101000000011110011110110110011000000000000000000001110111100111100110111101110000001111001110100"
+  },
+  "Mi señor, los pueblos se juntaron en la plaza con laúdes, flores y muchas ganas.": {
+   "a": "assets/audio/goblin_mi_senor_los_pueblos_se_7144.m4a",
+   "ms": 4296,
+   "boca": "11110111101000000111011110111011011110110111010111101110000000001111011110111011000000"
+  },
+  "Mi señor, os sacaron de la Torre en volandas. Cantando. Fue casi bonito.": {
+   "a": "assets/audio/goblin_mi_senor_os_sacaron_de_9542.m4a",
+   "ms": 5875,
+   "boca": "1111011110100000111101011110111011110111101100100000000000000000000000111101000000000000000000000000011011110111101100"
+  },
+  "Mi señor, la tropa llevaba meses sin cobrar y se fue a pescar.": {
+   "a": "assets/audio/goblin_mi_senor_la_tropa_llevaba_cdaf.m4a",
+   "ms": 3251,
+   "boca": "111101111010000001111011110111101111011110111101111001110101011000"
+  },
+  "Mi señor, los vecinos entraron en fila, muy ordenados, con su formulario de entrada.": {
+   "a": "assets/audio/goblin_mi_senor_los_vecinos_entraron_cfd5.m4a",
+   "ms": 4667,
+   "boca": "1111011110100000011110011110110111101001111000000111101111011000000011110011110111101100110100"
+  },
+  "Mi señor, Tobías, el aprendiz de la cola, volvió hecho un príncipe. Con espada.": {
+   "a": "assets/audio/goblin_mi_senor_tobias_el_aprendiz_2d0e.m4a",
+   "ms": 5503,
+   "boca": "111101111010000001111010000000111101111011110111100000000111101101110011001000000000000000000000000111100110100"
+  },
+  "Mi señor, os pidió el trono por favor. Y no había formulario para decirle que no.": {
+   "a": "assets/audio/goblin_mi_senor_os_pidio_el_22d5.m4a",
+   "ms": 5016,
+   "boca": "11110111101000000111011110101111011011110000000000000000000001111011110111101111010111100111100111000"
+  },
+  "Mi señor, el recuento duró toda la noche. Las papeletas del rubio no cabían en la caja.": {
+   "a": "assets/audio/goblin_mi_senor_el_recuento_duro_b4e3.m4a",
+   "ms": 5387,
+   "boca": "111101111010000011110011101111010111101100000000000000000000000001110110111101111011110111011110100101100100"
+  },
+  "Mi señor, el rubio repartió caramelos a todos. A vos os dio la llave de la salida.": {
+   "a": "assets/audio/goblin_mi_senor_el_rubio_repartio_9a1d.m4a",
+   "ms": 5155,
+   "boca": "11110111101000001111011110111100111101111010110000000000000000000000000111101111011110111101111011101000"
   }
  },
  "reina": {
