@@ -71,6 +71,7 @@ if (RE) {
   const pr = Object.values(RE.pueblos), conP = f => f.includes("{pueblo}") ? pr.map(x => f.replace("{pueblo}", x)) : [f];
   for (const h of Object.values(RE.consejo)) for (const f of [h.texto, ...h.recuerda]) todas.push(...conP(f));
   for (const h of [...Object.values(RE.caidas), RE.deCero, RE.elecciones.portada, RE.elecciones.gana, RE.elecciones.premio, RE.elecciones.pierde]) todas.push(h.texto);
+for (const l of Object.values(RE.finales || {})) for (const v of l) todas.push(v.texto);   // los finales en cómic
 }
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
 const RZ = fs.existsSync("contenido/rarezas.js") ? new Function(fs.readFileSync("contenido/rarezas.js", "utf8") + ";return RAREZAS")() : null;   // contenido/rarezas.js

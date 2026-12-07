@@ -211,6 +211,14 @@
   #cuadroMarcoImg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
   #cuadro .pie { margin-top: calc(var(--u) * 3); font-weight: 700; font-size: calc(var(--u) * 4.4); letter-spacing: .06em; text-transform: uppercase; color: #c9b98f; }
   @keyframes cuelga { from { transform: translateY(-6%) scale(.92); opacity: 0; } }
+  #cuadroFx { position: absolute; left: 10.9%; top: 13.6%; width: 78.2%; height: 79.8%; overflow: hidden; pointer-events: none; }
+  /* LOS FINALES EN CÓMIC (muestraFinal): la capa de la intro con una página de dos viñetas que se tocan para seguir */
+  #intro.final .pagIntro { cursor: pointer; }
+  .papelFinal { position: absolute; width: calc(var(--u) * 3.4); height: calc(var(--u) * 2.4); background: #efe3c2; border: calc(var(--u) * .3) solid #6b5233; }
+  .vahoFinal { position: absolute; width: calc(var(--u) * 2.4); height: calc(var(--u) * 2.4); border-radius: 50%; background: rgba(240, 236, 228, .55); filter: blur(calc(var(--u) * .5)); }
+  .llamaFinal { position: absolute; width: 9%; height: 6%; border-radius: 50%; background: radial-gradient(#ffd46b, rgba(255, 120, 20, .5) 45%, transparent 70%);
+                mix-blend-mode: screen; transform: translate(-50%, -50%); animation: llamaFinal .5s steps(3) infinite alternate; }
+  @keyframes llamaFinal { to { opacity: .55; transform: translate(-50%, -54%) scale(1.15, 1.25); } }
 
   /* LA INTRO (contenido/intro.js y muestraIntro): el cómic del Señor Oscuro con su narración, antes del primer día de la
      partida nueva. Las viñetas van en una tira que baja; la que toca, encendida y en grande; las de antes, en penumbra. */
@@ -460,7 +468,7 @@
     <div id="resumenHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="quien">del goblin político</div><div class="raya"></div><div class="hoy"></div><div class="pie">Toca para irse a dormir</div></div></div>
   </div>
   <div id="cuadro" hidden role="button" aria-label="Cuadro: toca para seguir">
-    <div id="cuadroMarco"><img id="cuadroPintura" alt=""><img id="cuadroMarcoImg" src="assets/iso/cuadros/marco.webp" alt=""></div>
+    <div id="cuadroMarco"><img id="cuadroPintura" alt=""><div id="cuadroFx"></div><img id="cuadroMarcoImg" src="assets/iso/cuadros/marco.webp" alt=""></div>
     <div class="pie">Toca para seguir</div>
   </div>
   <div id="intro" hidden>
@@ -3426,11 +3434,32 @@ function muestraCuadros(ids, luego) {
     trasCuadro = () => muestraCuadros(l, luego);
     capaCuadro.classList.remove("fuera"); capaCuadro.hidden = false;
     const m = document.getElementById("cuadroMarco"); m.style.animation = "none"; void m.offsetWidth; m.style.animation = "";   // que cuelgue otra vez
+    animaCuadro(id);
     if (l.length) new Image().src = rutaCuadro(l[0]);          // el siguiente, ya cargándose
   };
   pinturaCuadro.onload = ok; pinturaCuadro.onerror = () => muestraCuadros(l, luego);
   if (pinturaCuadro.getAttribute("src") === rutaCuadro(id) && pinturaCuadro.complete && pinturaCuadro.naturalWidth) { pinturaCuadro.onload = null; ok(); }   // el mismo de la otra vez: no vuelve a cargar
   else pinturaCuadro.src = rutaCuadro(id);
+}
+// LOS CUADROS QUE SE MUEVEN (usuario, 07-12-2026): encima de algunos, unos efectos pintados por código en #cuadroFx
+// (posiciones en % de la pintura). Las antorchas, de todos los finales; lo demás, de cada uno.
+const fxCuadro = document.getElementById("cuadroFx");
+const LLAMAS_CUADRO = { "15": [[7.5, 34], [30.3, 32.5], [70, 32.5], [93, 34]] };
+const ANIMA_CUADRO = {
+  "15": f => {                                 // el motín: vaho de las sopas y pagarés que caen
+    for (const [x, y] of [[15, 44], [34, 43], [43, 64], [46, 79], [35, 52], [18, 58]])
+      for (let i = 0; i < 4; i++) { const v = el("span", "vahoFinal"); v.style.left = x + "%"; v.style.top = y + "%"; f.appendChild(v);
+        v.animate([{ transform: "translate(-50%, 0) scale(.5)", opacity: 0 }, { opacity: .8, offset: .3 }, { transform: `translate(${-50 + (i % 2 ? 30 : -30)}%, -260%) scale(1.6)`, opacity: 0 }],
+          { duration: 2600, delay: i * 650 + x * 13, iterations: Infinity }); }
+    for (let i = 0; i < 9; i++) { const p = el("span", "papelFinal"); p.style.left = (8 + i * 10.5) + "%"; p.style.top = "-6%"; f.appendChild(p);
+      p.animate([{ transform: "translateY(0) rotate(0)" }, { transform: `translate(${i % 2 ? 30 : -30}%, 900%) rotate(${i % 2 ? 160 : -200}deg)`, offset: .5 },
+        { transform: `translate(${i % 2 ? -20 : 25}%, 2000%) rotate(${i % 2 ? 340 : -380}deg)` }], { duration: 5200 + i * 400, delay: i * 700, iterations: Infinity }); }
+  },
+};
+function animaCuadro(id) {
+  fxCuadro.replaceChildren();
+  for (const [x, y] of LLAMAS_CUADRO[id] || []) { const a = el("span", "llamaFinal"); a.style.left = x + "%"; a.style.top = y + "%"; a.style.animationDelay = (-Math.random()) + "s"; fxCuadro.appendChild(a); }
+  if (ANIMA_CUADRO[id]) try { ANIMA_CUADRO[id](fxCuadro); } catch (e) { /* un efecto que falla no tapa el cuadro */ }
 }
 capaCuadro.addEventListener("click", () => {
   if (capaCuadro.classList.contains("fuera") || !trasCuadro) return;
@@ -4237,10 +4266,71 @@ function caeDelTrono() {
     for (const a of corte) if (a.planta) a.planta = false;
     guarda(); empiezaDia();
   };
-  muestraCuadros([FINALES[id] || FINALES.golpe], () => {   // primero, el cuadro de cómo os tumbaron
+  muestraFinal(id, () => muestraCuadros([FINALES[id] || FINALES.golpe], () => {   // primero, el cómic y el cuadro de cómo os tumbaron
     trasHojas = deCero;
     if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.deCero }], () => {}, "")) { trasHojas = null; deCero(); }
+  }));
+}
+// LOS FINALES EN CÓMIC (usuario, 07-12-2026): antes del cuadro de la caída, una página de viñetas (REINO.finales[id]) en la
+// capa de la intro. Cada viñeta entra con su frase dicha por el escriba; se pasa sola al acabar la voz, o tocando.
+// Sin viñetas para ese final (o si no cargan), se va directo al cuadro.
+function muestraFinal(id, luego) {
+  const V = (REINO.finales || {})[id];
+  if (!V || !V.length || introEnMarcha) { luego(); return; }
+  const $ = i => document.getElementById(i), tira = $("introTira"), sub = $("introSub"), salta = $("introSalta");
+  introEnMarcha = true; callaCorte(true); if (sonando) sonando.pause();
+  const pag = el("div", "pagIntro"), vin = V.map((v, i) => {
+    const d = el("div", "vin"), im = new Image(); im.src = `assets/iso/finales/${v.img}.webp?v=${VERSION}`; im.alt = "";
+    d.style.setProperty("--g", (i % 2 ? .8 : -.7) + "deg"); d.append(im, el("div", "fx")); pag.appendChild(d); return d;
   });
+  tira.replaceChildren(pag);
+  const mide = () => {
+    const alto = capaIntro.clientHeight, ancho = capaIntro.clientWidth, n = V.length, hueco = Math.max(8, alto * .03);
+    const libre = alto * .74, w = Math.min(ancho * .92, (libre - (n - 1) * hueco) / (n * 402 / 698));
+    pag.style.width = w + "px"; pag.style.gap = hueco + "px"; pag.style.top = (alto * .05 + Math.max(0, (libre - (n * w * 402 / 698 + (n - 1) * hueco)) / 2)) + "px";
+  };
+  addEventListener("resize", mide);
+  $("introTitulo").classList.remove("si"); $("introOscuro").classList.remove("si"); $("introToca").hidden = true;
+  capaIntro.classList.remove("fuera", "sacude"); capaIntro.classList.add("final"); capaIntro.hidden = false; mide();
+  const textoSalta = salta.textContent; salta.textContent = "Saltar";
+  let i = -1, voz = null, espera = null, fin = false;
+  const efectos = {
+    llave: f => { const s = el("div", "selloIntro", "Cerrado por motín"); s.style.color = "#8a1a1a"; s.style.setProperty("--giro", "-9deg"); s.style.left = "70%"; s.style.top = "24%";
+      setTimeout(() => f.appendChild(s), 1300); },
+    pagare: f => { const p = el("div", "selloIntro", "Pagaré"); p.style.color = "#2a1d52"; p.style.setProperty("--giro", "6deg"); p.style.left = "40%"; p.style.top = "82%";
+      setTimeout(() => { f.appendChild(p); p.animate([{ transform: "translate(-130%, -50%) rotate(6deg)" }, { transform: "translate(-50%, -50%) rotate(6deg)" }], { duration: 900, easing: "ease-out" }); }, 1500); },
+  };
+  const siguiente = () => {
+    if (fin) return;
+    clearTimeout(espera); if (voz) voz.pause();
+    if (++i >= V.length) { acaba(); return; }
+    const v = V[i], d = vin[i];
+    vin.forEach(x => x.classList.remove("ya")); d.classList.add("vista", "ya");
+    const img = d.querySelector("img"); img.animate([{ transform: "scale(1.02)" }, { transform: "scale(1.1)" }], { duration: 7000, easing: "ease-in-out", fill: "forwards" });
+    sub.textContent = v.texto; sub.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+    if (efectos[v.efecto]) try { efectos[v.efecto](d.querySelector(".fx")); } catch (e) { /* sin efecto */ }
+    const c = dichoDe("goblin", v.texto);
+    voz = c ? new Audio(c.a + "?v=" + VERSION) : null;
+    const pasa = ms => { espera = setTimeout(siguiente, ms); };
+    if (voz) { voz.onended = () => pasa(1200); voz.play().catch(() => pasa(4500)); } else pasa(Math.max(3500, v.texto.length * 70));
+  };
+  const toca = e => { e.stopPropagation(); siguiente(); };
+  function acaba(rapido) {
+    if (fin) return;
+    fin = true; introEnMarcha = false; clearTimeout(espera); if (voz) voz.pause();
+    capaIntro.removeEventListener("click", toca); salta.onclick = null;
+    capaIntro.classList.add("fuera");
+    setTimeout(() => {
+      capaIntro.hidden = true; capaIntro.classList.remove("fuera", "sacude", "final"); tira.replaceChildren(); sub.textContent = ""; salta.textContent = textoSalta;
+      removeEventListener("resize", mide); luego();
+    }, rapido ? 400 : 900);
+  }
+  capaIntro.addEventListener("click", toca);
+  salta.onclick = e => { e.stopPropagation(); acaba(true); };
+  // si la primera viñeta no carga (aún no está pintada), directo al cuadro
+  const prueba = vin[0].querySelector("img");
+  prueba.onerror = () => { if (i <= 0) acaba(true); };
+  setTimeout(siguiente, 350);
 }
 
 // ====================================================================================================

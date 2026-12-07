@@ -194,6 +194,14 @@ const REINO = {
     elecciones: { titulo: "El rival en el trono", texto: "Mi señor, ayer perdisteis las elecciones y el rival ha dormido en vuestro trono. Ha dejado migas." },
   },
   // Desde el 07-12-2026 (usuario) toda derrota empieza el mandato de cero; solo ganar las elecciones deja seguir
+  // LOS FINALES EN CÓMIC (usuario, 07-12-2026): antes del cuadro de cada caída, unas viñetas (assets/iso/finales/<img>.webp,
+  // apaisadas como las de la intro) que cuenta el escriba con su voz. efecto: lo que pinta encima muestraFinal (sala.html).
+  finales: {
+    motin: [
+      { img: "motin_1", texto: "Mi señor, mientras dormíais, los goblins cambiaron la cerradura de la Torre.", efecto: "llave" },
+      { img: "motin_2", texto: "Mi señor, llamasteis a la puerta. Os contestaron por debajo, con un pagaré.", efecto: "pagare" },
+    ],
+  },
   deCero: { titulo: "Desde cero", texto: "Mi señor, he encontrado un trono de repuesto en el sótano y un reino de segunda mano que nadie quería. Es el vuestro. Empezamos de cero: día uno, pueblos nuevos y el arca recién barrida." },
 
   // --- El resumen del día (el pergamino del político al acabar las audiencias): cómo ha ido y una cosa para mañana.

@@ -2754,3 +2754,5 @@ goblin_avisamos_mi_senor_si_seguis_9d54.m4a	goblin	Avisamos, mi señor: si segu�
 goblin_hacedle_caso_al_consejo_una_093e.m4a	goblin	Hacedle caso al consejo una semana, mi señor, y vuelve. Si no, mañana falta otro, y luego, motín.
 goblin_mi_senor_los_goblins_se_3f53.m4a	goblin	Mi señor, los goblins se han plantado del todo. Durante tres días solo vendrán ellos, a pedir dinero y mejores condiciones. Hay que firmarles doce peticiones y volverán a sus mesas. Si no, os quitan el trono, y el motín goblin no se arregla con sopa.
 goblin_mi_senor_no_les_firmasteis_be19.m4a	goblin	Mi señor, no les firmasteis y los goblins se han amotinado. Han cambiado la cerradura de la Torre y os han dejado fuera, con un pagaré por las molestias. El trono lo gobierna ahora una comisión de goblins.
+goblin_mi_senor_mientras_dormiais_los_4f75.m4a	goblin	Mi señor, mientras dormíais, los goblins cambiaron la cerradura de la Torre.
+goblin_mi_senor_llamasteis_a_la_dceb.m4a	goblin	Mi señor, llamasteis a la puerta. Os contestaron por debajo, con un pagaré.
