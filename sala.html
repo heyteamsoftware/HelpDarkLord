@@ -2338,10 +2338,11 @@ function linea(x0, y0, x1, y1, color, grosor) {            // línea de píxel d
   g.fillStyle = color;
   for (;;) { g.fillRect(x0, y0, grosor, grosor); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
 }
-function pintaEfectos(t) {
+// Lo que ya está tirado en el suelo (la ceniza y el brazo del zombi) se pinta antes que la gente: quien pasa, lo pisa.
+function pintaEfectos(t, suelo = false) {
   efectos = efectos.filter(e => t < e.fin);
   for (const e of efectos) {
-    if (t < e.ini) continue;
+    if (t < e.ini || suelo !== (e.tipo === "ceniza" || (e.tipo === "brazo" && !e.lleva && t - e.ini > 450))) continue;
     if (e.tipo === "rayos") {
       const k = Math.min(1, (t - e.ini) / 160) * (e.atraviesa ? 1.9 : 1), alto = ENT[e.c.nombre].h / K * (e.c.rodilla ? 0.42 : 0.62);   // de rodillas, el pecho queda más abajo
       for (const [ox, oy] of OJOS) {
@@ -5415,6 +5416,7 @@ function bucle(t) {
   const escena = [...fila, ...fuera].flatMap(c => [c, ...(c.sequito || [])]).map(c => ({ y: c.y, pinta: () => pintaSubdito(c, t) }))
     .concat((muevenManif(t, dt), manif).map(m => ({ y: m.y, pinta: () => pintaManif(m, t) })))
     .concat(corte.map(a => ({ y: a.y, pinta: () => pintaActor(a) })), cucas.map(c => ({ y: c.y, pinta: () => pintaCuca(c, t) })));
+  pintaEfectos(t, true);
   escena.sort((a, b) => a.y - b.y).forEach(o => o.pinta());
   pintaEfectos(t); pintaChispas(t, dt);
   ilumina();
