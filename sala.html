@@ -138,14 +138,15 @@
   #libroHoja .colea b { color: #5a2a12; }
   /* Cada pueblo, una fila de tres columnas fijas (nombre · monedas · cara) que nunca salta de línea: así las monedas y las
      caras quedan alineadas en columna aunque el nombre sea largo. */
-  #libroHoja .pueblo { display: grid; grid-template-columns: minmax(0, 1fr) auto 4.6em; align-items: center; column-gap: calc(var(--u) * 2.4); margin: 0; padding: calc(var(--u) * .9) 0;
+  #libroHoja .pueblo { display: grid; grid-template-columns: minmax(0, 1fr) 3.6em 2.2em; font-size: .86em; align-items: center; column-gap: calc(var(--u) * 1); margin: 0; padding: calc(var(--u) * .9) 0;
     border-bottom: calc(var(--u) * .3) dashed #c9b07a; }
   #libroHoja .pueblo span { font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: .9em; white-space: nowrap; }
   #libroHoja .pueblo b { margin: 0; line-height: 0; font-size: 1.15em; justify-self: center; }
-  #libroHoja .pueblo.cab { padding: 0 0 calc(var(--u) * .6); }
-  #libroHoja .pueblo.cab em, #libroHoja .pueblo.cab b { font-size: .72em; line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; color: #8a7242; font-weight: 700; font-style: normal; }
+  #libroHoja .pueblo.cab { display: flex; justify-content: flex-end; column-gap: .7em; padding: 0 0 calc(var(--u) * .6); }   /* los dos rótulos, a su aire: son más anchos que sus columnas */
+  #libroHoja .pueblo.cab em, #libroHoja .pueblo.cab b { font-size: .66em; line-height: 1.1; text-transform: uppercase; letter-spacing: 0; color: #8a7242; font-weight: 700; font-style: normal; }
   #libroHoja .cara { display: block; width: 1.9em; height: 1.9em; background-size: 500% 1000%; image-rendering: pixelated; }
   #libroHoja .moneda { width: 1.1em; height: 1.1em; vertical-align: -.2em; image-rendering: pixelated; }
+  #libroHoja .pueblo .paga.parada { font-size: .68em; }
   #libroHoja .pueblo .paga.tachada { position: relative; opacity: .75; }
   #libroHoja .pueblo .paga.tachada::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; border-top: 2px solid #8a1c2a; transform: rotate(-4deg); }
   #libroHoja .pueblo .paga { justify-self: end; white-space: nowrap; font-size: .9em; font-style: normal; font-weight: 700; color: #6e5a32; }
@@ -1575,7 +1576,19 @@ function daLaPalabra(t) {                  // cada fotograma: si está libre el 
   quitaCorte(); dice(p.a, p.frase, t, true);
   if (p.luego) p.luego();
 }
-function callaCorte() {                    // habla el Señor Oscuro: quien estuviera hablando se calla (lo ya dicho se queda)
+// EL AVISO DE LA MAZMORRA MANDA (usuario, 07-12-2026): corta a quien esté hablando (el Señor Oscuro también) y, hasta que
+// acaba, nadie le corta a él.
+const avisando = b => !!b.aviso && hablando(b);
+function avisaMazmorra(quien, frase) {
+  if (introEnMarcha || !quien || !frase) return;
+  if (sonando && !sonando.paused) sonando.pause();
+  callaCorte(true); quitaCorte();
+  dice(quien, frase, performance.now(), true);
+  const b = bocadillos.find(b => b.deCorte && b.quien === quien);
+  if (b) b.aviso = true;
+}
+function callaCorte(todo = false) {        // habla el Señor Oscuro: quien estuviera hablando se calla (lo ya dicho se queda)
+  if (!todo && bocadillos.some(avisando)) return;
   if (vozCorte) { vozCorte.pause(); vozCorte = null; }
   bocadillos = bocadillos.filter(b => { const fuera = b.deCorte && hablando(b); if (fuera) b.e.remove(); return !fuera; });
 }
@@ -2057,7 +2070,7 @@ function reaccionaSenor(p) {             // (antes también se llamaba «reaccio
     suena(g);
     const s = actor("senor"), dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2200;
     if (s && !s.ocupado) { s.cola = [[0, dura]]; s.hasta = 0; }
-    bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
+    quitaCorte();
   }, 2800);
 }
 let sonando = null, turnoVoz = 0;          // turnoVoz: cuántas voces han sonado (para saber si a una la cortó otra)
@@ -2071,6 +2084,7 @@ function suena(d, i) {                     // i: cuál de la lista (si no se dic
   callaCorte();                            // y si hablaba alguien de la corte, se calla: habla el Señor Oscuro
   turnoVoz++;
   sonando = clipSenor(lista[i]); sonando.currentTime = 0;
+  sonando.muted = bocadillos.some(avisando);   // si el guardia está dando el parte de la mazmorra, no le pisa
   sonando.play().catch(() => {});          // el navegador solo deja sonar tras una pulsación real
   preparaVoz(d);
 }
@@ -2091,7 +2105,7 @@ function sueltaFrase(i, n = hoy.n) {
   if (!s) return;
   const dura = isFinite(clip.duration) ? clip.duration * 1000 : 2200;
   if (!s.ocupado) { s.cola = [[0, dura]]; s.hasta = 0; }   // deja lo que hiciera y habla de frente
-  bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });   // cuando habla él, la corte calla
+  quitaCorte();   // cuando habla él, la corte calla
   if (cual === CUENTA && quedan > 0) preguntaHasta = performance.now() + dura + 2500;
   // le contestan en cuanto acaba de hablar; si lo corta otra voz (una sentencia), se queda sin respuesta
   clip.addEventListener("ended", () => { if (mio === turnoVoz) setTimeout(() => { if (mio === turnoVoz) contestan(cual); }, 250); }, { once: true });
@@ -2148,7 +2162,7 @@ function decide(d) {
   const c = fila[0];
   if (ocupado || cerrando || !c || !c.presentado || c.anda || c.espera > performance.now() || (c.rodilla && c.rodilla.fase === "baja")) return;   // aún arrodillándose: sin pergamino
   if (d === "mazmorra" && partida.presos.length + celdasDe(c) > CELDAS) {   // las parejas ocupan dos celdas
-    hoy.llena++; dicho(actor("guardiaDer") || actor("escriba"), partida.presos.length < CELDAS ? "¡NO CABEN LOS DOS!" : (fraseGuardia("llena") || "¡NO CABE NI UNO MÁS!")); return;
+    hoy.llena++; avisaMazmorra(["guardiaDer", "guardiaIzq", "escriba"].map(actor).find(a => a && !a.ausente && !a.oculto), partida.presos.length < CELDAS ? "¡NO CABEN LOS DOS!" : (fraseGuardia("llena") || "¡NO CABE NI UNO MÁS!")); return;
   }
   ocupado = true;
   if (window.SFX && SFX[d] && d !== "mazmorra" && d !== "matar") SFX[d]();                      // el suspiro, la mazmorra o el «ooh» de la cola (juego/sonidos.js)
@@ -2291,7 +2305,7 @@ function detiene(c, t) {
   const marcha = () => { c.ruta = RUTA.mazmorra.map(p => [...p]); };
   if (!gd) { c.espera = t + 350; marcha(); return; }
   c.espera = Infinity;
-  gd.ruta = [[c.x + 9, c.y - 2, () => { c.espera = 0; marcha(); avanza(700); const f = fraseGuardia(Math.min(partida.presos.length, CELDAS)) || fraseCorte("guardias", "mazmorraDerecho"); if (f) dice(gd, f, performance.now(), true); }],
+  gd.ruta = [[c.x + 9, c.y - 2, () => { c.espera = 0; marcha(); avanza(700); const f = fraseGuardia(Math.min(partida.presos.length, CELDAS)) || fraseCorte("guardias", "mazmorraDerecho"); avisaMazmorra(gd, f); }],
              [RUTA.mazmorra[0][0] + 9, RUTA.mazmorra[0][1] - 2], [RUTA.mazmorra[1][0] + 9, RUTA.mazmorra[1][1] - 2],
              [gd.casa[0] + 14, gd.casa[1] + 6], [gd.casa[0], gd.casa[1]]];
 }
@@ -3350,7 +3364,7 @@ function pintaDia() {
   rotuloDia.textContent = `Día ${partida.dia}`;        // cuántos quedan por atender lo dice el escriba cuando el Señor Oscuro lo pregunta (ver sueltaFrase)
   botonMazmorra.classList.toggle("llena", partida.presos.length >= CELDAS);
 }
-const quitaCorte = () => { bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; }); };
+const quitaCorte = () => { bocadillos = bocadillos.filter(b => { const fuera = b.deCorte && !avisando(b); if (fuera) b.e.remove(); return !fuera; }); };
 const dicho = (a, frase, ms = 0, o) => { const n = hoy.n; setTimeout(() => { if (hoy.n === n) pide(a, frase, o); }, ms); };   // pide la palabra al cabo de ms
 const capaEdicto = document.getElementById("edicto"), hojaEdicto = document.getElementById("edictoHoja");
 const MS_ENROLLA = 230;                    // lo que tarda un pergamino en enrollarse al cerrarlo
@@ -3408,7 +3422,7 @@ const KB_INTRO = { 1: [50, 72, 1.22], 2: [72, 30, 1.16], 3: [78, 35, 1.2], 4: [3
 function muestraIntro(luego) {
   if (typeof INTRO === "undefined" || !INTRO.guion || introEnMarcha) { if (luego) luego(); return; }
   introEnMarcha = true;
-  callaCorte(); if (sonando) sonando.pause();               // lo que se estuviera diciendo en la sala, se corta
+  callaCorte(true); if (sonando) sonando.pause();           // lo que se estuviera diciendo en la sala, se corta
   const G = INTRO.guion, E = INTRO.efectos || [], $ = id => document.getElementById(id);
   const tira = $("introTira"), sub = $("introSub"), titulo = $("introTitulo"), oscuro = $("introOscuro"), flash = $("introFlash"), toca = $("introToca");
   const azarEntre = (a, b) => a + Math.random() * (b - a);
@@ -4473,7 +4487,7 @@ function reflexiona(intentos = 0) {
   suena("reflexion", 0);
   const dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2400;
   s.cola = [[0, dura]]; s.hasta = 0;
-  bocadillos = bocadillos.filter(b => { if (b.deCorte) b.e.remove(); return !b.deCorte; });
+  quitaCorte();
   const vacia = () => {                      // despejados los súbditos: se va la corte y se echa a dormir
     const van = corte.filter(a => deLaCorte(a) && !a.oculto);
     van.forEach((a, i) => setTimeout(() => {
@@ -4711,7 +4725,7 @@ function pintaLibro() {
         else flecha.textContent = CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)];   // mientras, un emoji
         flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
         const perm = R.permanente && R.permanente[p], huelga = perm || (R.boicot && R.boicot[p] > 0);
-        const dinero = el("em", "paga", perm ? "+0 " : huelga ? "en huelga" : p in paga ? `+${cifra(paga[p])} ` : "—");
+        const dinero = el("em", "paga" + (huelga && !perm ? " parada" : ""), perm ? "+0 " : huelga ? "en huelga" : p in paga ? `+${cifra(paga[p])} ` : "—");
         if ((p in paga && !huelga) || perm) dinero.insertAdjacentHTML("beforeend", MONEDA);
         if (perm) dinero.classList.add("tachada");      // huelga permanente: las monedas, tachadas
         f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
