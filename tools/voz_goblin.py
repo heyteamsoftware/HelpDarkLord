@@ -59,7 +59,7 @@ const G = %s, todas = [];
 const hondo = o => Array.isArray(o) ? o.forEach(hondo) : o && typeof o === "object" ? Object.values(o).forEach(hondo) : typeof o === "string" && todas.push(o);
 for (const r of Object.values(J.respuestas || {})) for (const [q, f] of r) if (G.includes(q)) todas.push(f);
 hondo(J.cuenta); hondo(J.musica); hondo(J.tesoro); hondo(J.politica); hondo(J.noche);   // la noche: lo del pregonero y las despedidas
-hondo(J.teletrabajo);
+hondo(J.teletrabajo); hondo(J.planton);
 for (const p of J.tutorial || []) if (["escriba", "tesorero", "politico", "musico"].includes(p.foco)) todas.push(p.texto);   // el manual del trono: cada goblin dice su hoja
 const M = J.ministros || {}, pueblos = Object.values(M.pueblos || {});   // el consejo de ministros: cada goblin su hoja, y lo que recuerda el político
 const conPueblo = f => f.includes("{pueblo}") ? pueblos.map(x => f.replace("{pueblo}", x)) : [f];
@@ -70,7 +70,7 @@ const RE = fs.existsSync("contenido/reino.js") ? new Function(fs.readFileSync("c
 if (RE) {
   const pr = Object.values(RE.pueblos), conP = f => f.includes("{pueblo}") ? pr.map(x => f.replace("{pueblo}", x)) : [f];
   for (const h of Object.values(RE.consejo)) for (const f of [h.texto, ...h.recuerda]) todas.push(...conP(f));
-  for (const h of [...Object.values(RE.caidas), RE.defecto, RE.elecciones.portada, RE.elecciones.gana, RE.elecciones.pierde]) todas.push(h.texto);
+  for (const h of [...Object.values(RE.caidas), RE.deCero, RE.elecciones.portada, RE.elecciones.gana, RE.elecciones.premio, RE.elecciones.pierde]) todas.push(h.texto);
 }
 for (const g of G) { hondo((J.amanecer || {})[g]); hondo(C[g]); }
 const RZ = fs.existsSync("contenido/rarezas.js") ? new Function(fs.readFileSync("contenido/rarezas.js", "utf8") + ";return RAREZAS")() : null;   // contenido/rarezas.js

@@ -84,7 +84,7 @@ const REINO = {
     huelga: "Los gremios han comprado pancartas. De momento, en blanco.",
     hambre: "En las aldeas se comen ya la sopa de mañana.",
     corrupcion: "Las cuentas del arca cuadran demasiado bien. Mal asunto.",
-    bancarrota: "La tropa pregunta por su paga. Con educación, de momento.",
+    bancarrota: "Los goblins de la Torre cobran en pagarés y ya no les caben en los bolsillos. Ensayan consignas.",
   },
   encuesta: "Empieza la campaña electoral: el candidato rival ya reparte panfletos y besa bebés.",
   empieza: {
@@ -92,21 +92,21 @@ const REINO = {
     resistencia: "REVUELTA: la Resistencia del Bien ha tomado la plaza. Traen antorchas y bocadillos.",
     elegido: "TOBÍAS EL ELEGIDO SE DESPEREZA. Ha pedido el desayuno y una espada.",
     tension: "GUERRA EN LA FRONTERA: el reino vecino ha cruzado el río. Con flotadores.",
-    bancarrota: "MOTÍN EN EL CUARTEL: la tropa no cobra y canta canciones feas sobre vos.",
+    bancarrota: "HUELGA GOBLIN: los goblins de la Torre no cobran y se han plantado. Hoy solo vienen ellos, a pedir. Firmad doce peticiones en tres días o habrá motín.",
   },
   crisis: {
     conspiracion: ["Los conspiradores ya han medido el trono.", "Los conspiradores se reúnen en la cocina. Ya han elegido cortinas.", "Alguien ha probado vuestra corona. Le queda grande, dicen."],
     resistencia: ["La revuelta sigue: han montado un mercadillo solidario en la plaza.", "Los de la revuelta cantan canciones con moraleja. Toda la noche.", "La Resistencia ha pedido audiencia. Con antorchas."],
     elegido: ["Tobías el Elegido ha hecho estiramientos.", "Tobías el Elegido ha preguntado por el camino a la Torre.", "Tobías el Elegido se ha comprado botas nuevas."],
     tension: ["Parte de guerra: el frente está en el río. El río, indeciso.", "Parte de guerra: los del otro lado han tomado un molino. El molinero, encantado: le pagan.", "Parte de guerra: sin novedad. Bueno, con algo de novedad."],
-    bancarrota: ["Sigue el motín: la tropa ha cerrado el cuartel con vosotros fuera.", "Sigue el motín: los soldados cobran ahora en abrazos. No basta.", "Sigue el motín: el sargento ha preguntado cuánto cuesta un trono."],
+    bancarrota: ["Sigue la huelga goblin: llevan {firmas} firmas de doce. Os quedan dos días.", "Último día de huelga goblin: {firmas} firmas de doce. Si hoy no llegan, motín."],
   },
   superada: {
     conspiracion: "Se acabó la conspiración: los conjurados se han peleado por quién se sentaba primero.",
     resistencia: "Se disuelve la revuelta: se acabaron los bocadillos.",
     elegido: "Tobías el Elegido se ha vuelto a dormir. Que nadie haga ruido.",
     tension: "El reino vecino se vuelve a su orilla. Se dejan los flotadores.",
-    bancarrota: "La tropa ha cobrado. Ya canta las canciones bonitas.",
+    bancarrota: "Se acabó la huelga goblin: convenio firmado. La deuda se aplaza y los goblins vuelven a trabajar. A su ritmo, que es lento.",
   },
   // La guerra con el reino vecino: es un estado, no un botón (sistema.md, punto 6). Dura de 10 a 20 días; cada mañana,
   // el parte según cómo vaya el frente; y cómo acaba: victoria, la paz del tributo o la invasión (caidas.invasion).
@@ -143,14 +143,16 @@ const REINO = {
   // --- El consejo de ministros: lo que va mal en el reino, con su remedio. Primero lo claro, luego la cosilla.
   // {pueblo}: el pueblo del que se habla. `recuerda`: lo que el político repite en la sala durante la semana.
   consejo: {
-    bancarrota: { titulo: "El arca: va muy mal", texto: "Mi señor, el arca está vacía y la tropa no cobra. Si sigue así, se amotinan. Denegad lo que cueste dinero unos días. Yo ya he empezado a contar también los botones.",
-      recuerda: ["Mi señor, lo que cueste dinero, mejor que no. La tropa no cobra", "Mi señor, la tropa pregunta por su paga. Otra vez"] },
+    bancarrota: { titulo: "El arca: va muy mal", texto: "Mi señor, debemos tanto en pagarés que los goblins de la Torre hablan de huelga. Denegad lo que cueste dinero unos días. Yo ya he empezado a contar también los botones.",
+      recuerda: ["Mi señor, lo que cueste dinero, mejor que no. Se huele huelga", "Mi señor, los goblins de abajo ensayan consignas. Riman con pagaré"] },
+    huelga_goblin: { titulo: "La huelga goblin", texto: "Mi señor, los goblins se han plantado. Durante tres días solo vendrán ellos, a pedir dinero y mejores condiciones. Hay que firmarles doce peticiones. Si no, motín, y el motín goblin no se arregla con sopa.",
+      recuerda: ["Mi señor, firmad a los goblins. Hacen falta doce", "Mi señor, cada «concedido» a un huelguista es una firma. Doce, mi señor"] },
     arca: { titulo: "El arca: va mal", texto: "Mi señor, el arca se vacía deprisa. Si concedéis menos cosas que cuesten dinero, aguanta. Si no, pronto pagaremos a la tropa con abrazos.",
       recuerda: ["Mi señor, el arca se vacía. Menos cosas que cuesten dinero", "Mi señor, el tesorero ha empezado a llorar en verso"] },
     conspiracion: { titulo: "La Torre: va mal", texto: "Mi señor, en la Torre se conspira: nadie os tiene miedo y hay quien ya se prueba la corona. Que os teman un poco: un rayo de vez en cuando, o la mazmorra. Yo toco algo tenso para ambientar.",
       recuerda: ["Mi señor, se conspira. Un rayo de vez en cuando no viene mal", "Mi señor, alguien se prueba vuestra corona. Un poco de miedo, por favor"] },
-    resistencia: { titulo: "Los pueblos: van mal", texto: "Mi señor, la Resistencia del Bien crece: los humanos y los elfos están hartos. Conceded algo a los humanos y a los elfos, y, si podéis, perdonad algún impuesto. Lo de las antorchas va en serio.",
-      recuerda: ["Mi señor, algo para los humanos y los elfos. Lo de las antorchas va en serio", "Mi señor, la Resistencia ya vende camisetas. Algo para los humanos"] },
+    resistencia: { titulo: "Los pueblos: van mal", texto: "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a {pueblo} y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.",
+      recuerda: ["Mi señor, algo para {pueblo}. Lo de las antorchas va en serio", "Mi señor, la Resistencia ya vende camisetas. Algo para {pueblo}"] },
     elegido: { titulo: "Las profecías: van mal", texto: "Mi señor, Tobías el Elegido se está despertando: os ven como un usurpador. Conceded lo de cultura, honor, escuelas y fiestas, y no fulminéis a más héroes, que cada mártir lo despierta un poco. Tengo la profecía archivada, por si acaso.",
       recuerda: ["Mi señor, nada de fulminar héroes. Y algo de cultura, por favor", "Mi señor, Tobías ha bostezado. Fiestas y escuelas, que eso duerme a cualquiera"] },
     tension: { titulo: "La frontera: va mal", texto: "Mi señor, el reino vecino se crece: el ejército está flojo y al otro lado del río no os temen. Conceded lo que pidan los soldados. Allí ya han comprado flotadores.",
@@ -177,17 +179,22 @@ const REINO = {
       recuerda: ["Mi señor, la encuesta va mal. Algo para {pueblo}", "Mi señor, el rival ha besado otro bebé. Algo para {pueblo}"] },
   },
 
+  // --- La huelga goblin: el tesorero lleva la cuenta de las firmas ({n} de {total})
+  huelgaGoblin: { firmas: ["Convenio: {n} firmas de {total}.", "Van {n} firmas de {total}, mi señor.", "Apunto la firma: {n} de {total}."], firmado: "¡Convenio firmado, mi señor! Mañana vuelven al trabajo." },
+  // Las relaciones (el libro del político): el ejército y cuántos pueblos están hartos
+  relaciones: { ejercito: "Ejército", paga: "La tropa cobra cada noche según lo chulos que estén los vecinos.", hartos: "{n} pueblos hartos. Con {revuelta}, revuelta." },
+
   // --- Las caídas (al amanecer del día siguiente) y el defecto de forma que lo arregla: se elige entre repetir el mes o empezar de cero
   caidas: {
-    golpe: { titulo: "Golpe palaciego", texto: "Mi señor, esta noche os han derrocado. Los conjurados entraron por la puerta de la cocina, que no vigila nadie, y os han sentado en un taburete. El trono ya tiene otro culo." },
+    golpe: { titulo: "Golpe de estado goblin", texto: "Mi señor, os avisamos: no nos hacíais caso. Esta noche los goblins de la corte hemos votado y habéis perdido. Por unanimidad. El trono es ahora de una comisión de goblins. Vuestra silla tiene ya tres subcomisiones." },
     revuelta: { titulo: "La revuelta", texto: "Mi señor, la Resistencia del Bien ha tomado la Torre. Han cantado canciones con moraleja, han abierto la mazmorra y os han dejado el trono lleno de flores. Es horrible." },
-    motin: { titulo: "El motín", texto: "Mi señor, la tropa llevaba días sin cobrar y se ha amotinado. Os han cambiado por un sargento que paga en sopa. Y la sopa está buena." },
+    motin: { titulo: "El motín goblin", texto: "Mi señor, la huelga no se arregló y los goblins se han amotinado. Han cambiado la cerradura de la Torre y os han dejado fuera, con un pagaré por las molestias." },
     invasion: { titulo: "La invasión", texto: "Mi señor, el reino vecino ha ganado la guerra. Han colgado su bandera en la Torre. Es blanca y pone «Bien»." },
     elegido: { titulo: "La batalla final, esta vez sí", texto: "Mi señor, Tobías el Elegido se ha despertado del todo, ha desenvainado y os ha vencido en el patio. Luego se ha vuelto a dormir. La profecía estaba bien archivada." },
     elecciones: { titulo: "El rival en el trono", texto: "Mi señor, ayer perdisteis las elecciones y el rival ha dormido en vuestro trono. Ha dejado migas." },
   },
-  defecto: { titulo: "Defecto de forma", texto: "Mi señor, un momento: lo he revisado y le falta un sello. Es nulo. Así os ganasteis vos el trono y así lo conserváis. Eso sí, el trámite os deja elegir: repetir el mes desde su primer día o empezar el mandato desde cero." },
-  opciones: { mes: "Repetir desde el día 1 del mes", cero: "Empezar el mandato desde 0" },
+  // Desde el 07-12-2026 (usuario) toda derrota empieza el mandato de cero; solo ganar las elecciones deja seguir
+  deCero: { titulo: "Desde cero", texto: "Mi señor, he encontrado un trono de repuesto en el sótano y un reino de segunda mano que nadie quería. Es el vuestro. Empezamos de cero: día uno, pueblos nuevos y el arca recién barrida." },
 
   // --- El resumen del día (el pergamino del político al acabar las audiencias): cómo ha ido y una cosa para mañana.
   // `mejora`: por lo que más urge del reino (mismas claves que el consejo) o por el botón del que se ha abusado hoy.
@@ -209,6 +216,7 @@ const REINO = {
       huelga: "Conceded lo de trabajo, gremios y horarios.",
       hambre: "Conceded lo de comida y animales.",
       corrupcion: "Decid que no a algún goblin.",
+      huelga_goblin: "Firmad a los goblins en huelga: doce firmas o motín.",
       pueblo: "Dadles algo a {pueblo}: os odian.",
       reina: "Algo de fiestas para la Reina, y no repitáis tanto la misma sentencia.",
       sin_miedo: "Un poco de mazmorra: ya no os teme nadie.",
@@ -234,7 +242,11 @@ const REINO = {
       impugnaciones: "Os han impugnado media urna por sentencias injustas.",
       miedo: "Mucha gente os ha votado temblando. Cuenta igual, pero se nota en la letra.",
     },
-    gana: { titulo: "¡Reelegido!", texto: "Mi señor, habéis ganado las elecciones. El pueblo os quiere y además os ha votado, que no siempre va junto. Gobernáis otro mandato. ¡Larga vida al Señor Oscuro! Y a la Reina, que está mirando." },
+    gana: { titulo: "¡Reelegido!", texto: "Mi señor, habéis ganado las elecciones. El pueblo os quiere y además os ha votado, que no siempre va junto. Gobernáis otro año, y dentro de un año, otras elecciones. ¡Larga vida al Señor Oscuro! Y a la Reina, que está mirando." },
+    // la primera vez que se ganan: el premio, el Mandato real (un día de juego por cada día de verdad)
+    premio: { titulo: "El Mandato real", texto: "Mi señor, por ganar las elecciones el reglamento os concede un privilegio: el Mandato real. Gobernar al ritmo del calendario, un día de audiencias por cada día de verdad, como los reyes de antes. Lo podéis cambiar cuando queráis en Opciones." },
+    real: "Mandato real: un día por día",
+    seguido: "Seguir como hasta ahora",
     pierde: { titulo: "Derrotado en las urnas", texto: "Mi señor, el rival ha ganado las elecciones. Voy recogiendo las cosas del trono. Mañana ya veremos qué se puede hacer con el reglamento." },
   },
 };

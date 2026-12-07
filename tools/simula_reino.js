@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 // Hey King · simulador del motor del reino (juego/motor.js). Uso:  node tools/simula_reino.js [partidas]
 //
-// Juega mandatos enteros (365 días de 20 peticiones, las de verdad de contenido/peticiones.js, en su día) con varios
-// jugadores de pega y cuenta rumores, crisis, caídas y elecciones. Lo que se busca (sistema.md, punto 0):
-//   · el normal (varía sus sentencias) y el prudente (además hace caso al consejo) llegan al 365 sin caer y ganan;
-//   · nadie cae por sorpresa: antes hay rumor y crisis;
-//   · aporrear un botón no gana: el que lo concede todo se arruina, el que lo niega todo o el tirano pierden.
+// Juega AÑOS (por defecto tres, AÑOS=n) de días de 20 peticiones, las de verdad de contenido/peticiones.js, con varios
+// jugadores de pega, con las reglas del 07-12-2026: elecciones cada 365 días; ganarlas deja seguir otro mandato y
+// cualquier derrota (también perderlas) empieza el reino de cero. Cuenta mandatos ganados y caídas por causa.
+//   · Tobías el Elegido viene cada dos semanas (MOTOR.TOBIAS);
+//   · la huelga goblin (crisis de bancarrota): toda la cola son goblins que piden; firmando MOTOR.HUELGA_FIRMAS se acaba;
+//   · el golpe goblin: cada semana con el consejo desoído se va un secretario; con el consejo seguido vuelve uno; si se
+//     van los cuatro, golpe (como sala.html, LOS GOBLINS SE PLANTAN).
+// Lo que se busca: el normal y el prudente ganan casi siempre; nadie cae por sorpresa; aporrear un botón no gana.
+// Uso:  node tools/simula_reino.js [partidas por jugador] [jugador]
 "use strict";
 const fs = require("fs"), path = require("path");
 const RAIZ = path.join(__dirname, "..");
@@ -14,7 +18,7 @@ const PETICIONES = carga("contenido/peticiones.js", "PETICIONES_BETA"), NPCS = c
 const JORNADA = carga("contenido/jornada.js", "JORNADA"), MOTOR = require(path.join(RAIZ, "juego", "motor.js")), REPARTO = require(path.join(RAIZ, "juego", "reparto.js"));
 // Los implicados de las crisis y de la guerra (si ya están escritos)
 const CRISIS = fs.existsSync(path.join(RAIZ, "contenido/crisis.js")) ? carga("contenido/crisis.js", "CRISIS_PETICIONES") : [];
-const PARTIDAS = +process.argv[2] || 20, POR_DIA = 20, DIAS = 365, CELDAS = 4, SUELTAN = 2;
+const PARTIDAS = +process.argv[2] || 20, AÑOS = +process.env.AÑOS || 3, SOLO = process.argv[3], POR_DIA = 20, DIAS = 365, CELDAS = 4, SUELTAN = 2;
 
 // Lo que cuesta (como cuesta() en sala.html)
 const TEMAS_DINERO = ["subvención", "pensiones", "impuestos", "paga", "tesoro", "multas", "seguros", "herencia"];
@@ -50,62 +54,69 @@ const JUGADORES = {
   concede: () => "conceder", deniega: () => "denegar", tirano: () => reparte({ denegar: 30, mazmorra: 25, matar: 45 }),
 };
 
-function mandato(jugador) {
-  const suya = semilla, porDia = calendario(suya);
-  const R = REPARTO.reinoAlAzar(MOTOR.nuevo(), suya), presos = [], hechos = { rumores: {}, crisis: {}, estallan: {}, caidas: [], partes: 0, guerras: {}, implicados: 0, caja: { recauda: 0, gastado: 0, compromisos: 0 } };
-  let remedios = [];
-  for (let dia = 1; dia <= DIAS; dia++) {
-    if (dia % 7 === 1) remedios = MOTOR.problemas(R, dia).slice(0, 2).map(p => p.remedio);       // el consejo de la semana
-    if (R.crisis) { const c = MOTOR.problemas(R, dia).find(p => p.id === R.crisis.id); if (c && !remedios.includes(c.remedio)) remedios = [c.remedio, ...remedios]; }
-    // los implicados de la crisis o de la guerra ocupan el sitio de los últimos del día
+
+// Lo que se hace con Tobías: los atentos lo calman (conceder o mazmorra); los demás, como con cualquiera
+// El caso que se le hace al consejo en una semana (las sentencias que el remedio tocaba): por debajo de MAL_CASO se va
+// un goblin; desde BUEN_CASO vuelve uno (igual que sala.html)
+const MAL_CASO = 0.3, BUEN_CASO = 0.5;
+const conTobias = (jugador, d) => jugador.includes("atento") || jugador === "prudente" ? (azar() < 0.5 ? "conceder" : "mazmorra") : d;
+function partida(jugador) {
+  const out = { ganadas: 0, caidas: {}, primera: null, rachaMax: 0 };
+  let R = null, porDia = null, presos = [], dm = 0, mandato = 0, racha = 0, remedios = [], semana = { si: 0, no: 0 }, fuera = 0, tobias = -99;
+  const empieza = () => { R = REPARTO.reinoAlAzar(MOTOR.nuevo(), semilla); presos = []; dm = 0; remedios = []; semana = { si: 0, no: 0 }; fuera = 0; tobias = -99; };
+  const cae = (k, dia) => { out.caidas[k] = (out.caidas[k] || 0) + 1; if (!out.primera) out.primera = [k, dia]; racha = 0; empieza(); };
+  empieza();
+  for (let dia = 1; dia <= AÑOS * DIAS; dia++) {
+    dm++;
+    if (dm % DIAS === 1) { porDia = calendario(semilla + dia); mandato++; }
+    const d = ((dm - 1) % DIAS) + 1, dr = dm;                       // d: el día del calendario del año; dr: el del reino
+    if (dr % 7 === 1) {                                             // el consejo de la semana; y los goblins hacen cuentas
+      if (dr > 7 && semana.si + semana.no >= 5) { const caso = semana.si / (semana.si + semana.no); if (caso < MAL_CASO) fuera++; else if (caso >= BUEN_CASO && fuera > 0) fuera--; }
+      semana = { si: 0, no: 0 };
+      if (fuera >= 4) { cae("golpe", dia); continue; }
+      remedios = MOTOR.problemas(R, dr).slice(0, 2).map(p => p.remedio);
+    }
+    if (R.crisis) { const c = MOTOR.problemas(R, dr).find(p => p.id === R.crisis.id || (R.crisis.id === "bancarrota" && p.id === "huelga_goblin")); if (c && !remedios.includes(c.remedio)) remedios = [c.remedio, ...remedios]; }
     const extra = [];
     for (const [k, n] of Object.entries(MOTOR.implicados(R))) { const l = CRISIS.filter(p => p.crisis === k); for (let i = 0; i < n && l.length; i++) extra.push(l[Math.floor(azar() * l.length)]); }
-    hechos.implicados += extra.length;
-    const lista = [...extra, ...(porDia[dia] || [])], veces = {};
-    let gastado = presos.length * JORNADA.arca.mazmorra, racha = { d: null, n: 0 };
+    if (MOTOR.despierto("elegido", dr) && dr - tobias >= 14) { tobias = dr; extra.unshift({ tobias: true, raza: "humano", clase: "heroe" }); }
+    const lista = [...extra, ...(porDia[d] || [])], veces = {};
+    let gastado = presos.length * JORNADA.arca.mazmorra, rach = { d: null, n: 0 }, si = 0, no = 0;
     for (const p of lista.slice(0, POR_DIA)) {
-      const N = NPCS.clases[p.clase] || {}, x = { raza: p.raza, clase: p.clase, estamento: N.estamento, asunto: p.asunto, conNombre: !!p.cadena, monedas: deDinero(p) ? precio(p) : 0,
-        crisis: p.crisis, bien: p.bien, mal: p.mal, aliado: p.aliado };
-      let d = JUGADORES[jugador](x, { remedios, R, dia });
-      if (d === "mazmorra" && presos.length >= CELDAS) d = "denegar";      // llena: el botón no hace nada (y acaba en otra cosa)
-      const monedas = d === "conceder" ? x.monedas : 0;      // lo de matar («impuestos que ya no pagará») ya lo cuenta el censo
+      const N = NPCS.clases[p.clase] || {}, x = { raza: p.raza, clase: p.clase, estamento: N.estamento, asunto: p.asunto, conNombre: !!p.cadena, monedas: p.tobias ? 0 : deDinero(p) ? precio(p) : 0,
+        crisis: p.crisis, bien: p.bien, mal: p.mal, aliado: p.aliado, tobias: p.tobias };
+      let dd = JUGADORES[jugador](x, { remedios, R, dia: dr });
+      if (p.tobias) dd = conTobias(jugador, dd);
+      if (dd === "mazmorra" && presos.length >= CELDAS) dd = "denegar";
+      const rem = remedios.find(r => !r.poco && encaja(r, x));
+      if (rem) { if (rem.d === dd) si++; else no++; }
+      const monedas = dd === "conceder" ? x.monedas : 0;
       gastado += monedas;
-      if (d === "mazmorra") presos.push(dia);
-      const k = p.raza + d; veces[k] = (veces[k] || 0) + 1;
-      racha = racha.d === d ? { d, n: racha.n + 1 } : { d, n: 1 };
+      if (dd === "mazmorra") presos.push(dr);
+      const k = p.raza + dd; veces[k] = (veces[k] || 0) + 1;
+      rach = rach.d === dd ? { d: dd, n: rach.n + 1 } : { d: dd, n: 1 };
       const consejo = azar() < 0.3 ? (azar() < 0.4 ? "seguido" : "desoido") : null;
-      MOTOR.sentencia(R, { ...x, monedas }, d, { dia, veces: veces[k], racha: racha.n, cumple: azar() < 0.5 ? null : azar() < 0.8, consejo });
+      MOTOR.sentencia(R, { ...x, monedas }, dd, { dia: dr, veces: veces[k], racha: rach.n, cumple: azar() < 0.5 ? null : azar() < 0.8, consejo });
     }
-    const r = MOTOR.noche(R, { dia, gastado, tasas: 40, presos: presos.length, azar });
+    semana.si += si; semana.no += no;
+    const r = MOTOR.noche(R, { dia: dr, gastado, tasas: 40, presos: presos.length, azar });
     presos.splice(0, SUELTAN);
-    for (const k in hechos.caja) hechos.caja[k] += R.cuentas[k] / DIAS;
-    for (const a of r.parte) {
-      if (a.tipo === "rumor") hechos.rumores[a.clave] = (hechos.rumores[a.clave] || 0) + 1;
-      if (a.tipo === "empieza") hechos.crisis[a.clave] = (hechos.crisis[a.clave] || 0) + 1;
-      if (a.tipo === "estalla") hechos.estallan[a.clave] = (hechos.estallan[a.clave] || 0) + 1;
-      if (["victoria", "tributo"].includes(a.tipo) || (a.tipo === "desenlace" && a.clave === "tension")) hechos.guerras[a.tipo] = (hechos.guerras[a.tipo] || 0) + 1;
-      hechos.partes++;
+    if (r.caida) { cae(r.caida, dia); continue; }
+    if (dm % DIAS === 0) {                                          // las elecciones
+      const e = MOTOR.elecciones(R, azar);
+      if (e.gana) { out.ganadas++; racha++; out.rachaMax = Math.max(out.rachaMax, racha); MOTOR.reeleccion(R); }
+      else cae("elecciones", dia);
     }
-    if (r.caida) { hechos.caidas.push(`${r.caida}@${dia}`); MOTOR.perdona(R, r.caida); }
   }
-  const e = MOTOR.elecciones(R, azar);
-  return { ...hechos, pct: e.pct, gana: e.gana, R };
+  return out;
 }
 
-const suma = (l, f) => { const o = {}; for (const h of l) for (const [k, v] of Object.entries(f(h))) o[k] = (o[k] || 0) + v; return o; };
-const fmt = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${(v / PARTIDAS).toFixed(1)}`).join(", ") || "-";
-for (const j of Object.keys(JUGADORES)) {
+const fmt = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${(v / n).toFixed(2)}`).join(", ") || "-";
+if (require.main === module) for (const j of SOLO ? [SOLO] : Object.keys(JUGADORES)) {
   const l = [];
-  for (let i = 0; i < PARTIDAS; i++) { semilla = 1000 + i * 7919; l.push(mandato(j)); }
-  const caen = l.filter(h => h.caidas.length).length, ganan = l.filter(h => h.gana).length, pct = l.reduce((s, h) => s + h.pct, 0) / PARTIDAS;
-  const primera = l.filter(h => h.caidas.length).map(h => h.caidas[0]);
-  const R = l[0].R, pu = Object.keys(R.pueblos).map(k => `${k.slice(0, 3)} ${Math.round(l.reduce((s, h) => s + h.R.pueblos[k], 0) / PARTIDAS)}`).join(" ");
-  console.log(`\n== ${j}: caen ${caen}/${PARTIDAS} (${primera.slice(0, 4).join(" ")}) · ganan ${ganan}/${PARTIDAS} · votos ${pct.toFixed(1)} %`);
-  console.log(`   rumores: ${fmt(suma(l, h => h.rumores))}`);
-  console.log(`   guerras: ${fmt(suma(l, h => h.guerras))} · implicados por mandato ${(l.reduce((s, h) => s + h.implicados, 0) / PARTIDAS).toFixed(0)}`);
-  console.log(`   crisis:  ${fmt(suma(l, h => h.crisis))} · estallan: ${fmt(suma(l, h => h.estallan))} · líneas en el parte por mandato ${(l.reduce((s, h) => s + h.partes, 0) / PARTIDAS).toFixed(0)}`);
-  console.log(`   al final (1ª): tesoro ${Math.round(R.tesoro)} · pop ${Math.round(R.popularidad)} · miedo ${Math.round(R.miedo)} · legit ${Math.round(R.legitimidad)} · rival ${Math.round(R.amenazas.rival)} · ${pu}`);
-  const caja = suma(l, h => h.caja);
-  console.log(`   caja al día: recauda ${(caja.recauda / PARTIDAS).toFixed(0)} · gastado ${(caja.gastado / PARTIDAS).toFixed(0)} · compromisos ${(caja.compromisos / PARTIDAS).toFixed(0)} · tropa 15`);
-  console.log(`   amenazas: ${Object.entries(R.amenazas).map(([k, v]) => `${k.slice(0, 5)} ${Math.round(v)}`).join(" ")}`);
+  for (let i = 0; i < PARTIDAS; i++) { semilla = 1000 + (i + (+process.env.DESDE || 0)) * 7919; l.push(partida(j)); }
+  if (process.env.JSON) { fs.writeFileSync(process.env.JSON, JSON.stringify({ j, l })); continue; }
+  const n = l.length, sin = l.filter(p => !p.primera).length, gana1 = l.filter(p => p.ganadas > 0).length;
+  console.log(`== ${j}: en ${AÑOS} años, mandatos ganados ${(l.reduce((s, p) => s + p.ganadas, 0) / n).toFixed(2)} · ganan alguno ${Math.round(100 * gana1 / n)} % · nunca caen ${Math.round(100 * sin / n)} %`);
+  console.log(`   caídas por partida: ${fmt(Object.assign({}, ...[]), 1) && fmt(l.reduce((o, p) => { for (const [k, v] of Object.entries(p.caidas)) o[k] = (o[k] || 0) + v; return o; }, {}), n)}`);
 }

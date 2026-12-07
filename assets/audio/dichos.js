@@ -12095,6 +12095,291 @@ const DICHOS = {
    "a": "assets/audio/goblin_yo_opino_que_bzzz_y_0df3.m4a",
    "ms": 6223,
    "boca": "01111011110011000000000000000000000110111101111011000000000000000000001111011110000000000000000000000011011011110110011110100"
+  },
+  "Mi señor, el músico no ha venido. Dice que si no se hace caso al consejo, para qué tocar. Se ha llevado el laúd y el taburete.": {
+   "a": "assets/audio/goblin_mi_senor_el_musico_no_462d.m4a",
+   "ms": 8336,
+   "boca": "11110111101000001111011101111011110010000000000000000000000011011110111101110101111010110111011000000111010101110000000000000000000000111101111011110111011110111100000"
+  },
+  "Mi señor, el músico se ha plantado. Ha dejado una nota: «Sin caso no hay música». La nota está desafinada.": {
+   "a": "assets/audio/goblin_mi_senor_el_musico_se_94a5.m4a",
+   "ms": 7546,
+   "boca": "1111011110100000111101111011110111101111000000000000000000000011110111101111011000001110111101111011110010000000000000000000000111101111011110101111000"
+  },
+  "Mi señor, el tesorero no ha venido. Dice que el consejo habla y vos ni caso, y que él no cuenta monedas para nadie que no escucha.": {
+   "a": "assets/audio/goblin_mi_senor_el_tesorero_no_5e94.m4a",
+   "ms": 7407,
+   "boca": "11110111101000001110111101111011110100000000000000000000000001101101111011110111101111001011110100000011011110011011110111001111011100111100011001000"
+  },
+  "Mi señor, el tesorero se ha plantado. Se ha llevado la llave del arca. Bueno, la llave buena. La otra abre la despensa.": {
+   "a": "assets/audio/goblin_mi_senor_el_tesorero_se_4629.m4a",
+   "ms": 9265,
+   "boca": "111101111010000011101111011110111011001101000000000000000000000001111011110111101111011110010000000000000000000000001111000001111011110110000000000000000000000001111011110111101011000100"
+  },
+  "Mi señor, el político no ha venido. Dice que lleva semanas recordando cosas a la pared y que la pared le hace más caso.": {
+   "a": "assets/audio/goblin_mi_senor_el_politico_no_d6e8.m4a",
+   "ms": 6711,
+   "boca": "111101111010000011101111010111101111010000000000000000000000011011110111101111011101111011011110111011110101111011101111011110011100100"
+  },
+  "Mi señor, el político se ha plantado. Ha convocado una rueda de prensa en la taberna. Ha ido el tabernero.": {
+   "a": "assets/audio/goblin_mi_senor_el_politico_se_a4ae.m4a",
+   "ms": 7129,
+   "boca": "11110111101000001111011101011110101100110100000000000000000000011011110111101111011110111101111010110010000000000000000000001111011011110110100"
+  },
+  "Avisamos, mi señor: si nos vamos los cuatro, la Torre la gobernamos desde la taberna. Haced caso al consejo y vuelven.": {
+   "a": "assets/audio/goblin_avisamos_mi_senor_si_nos_d340.m4a",
+   "ms": 7105,
+   "boca": "11110111100000001111011110000001111011110111011101100000111011110111101111010111100111100100000000000000000000110111011110111101111011011110000"
+  },
+  "Hacedle caso al consejo una semana, mi señor, y vuelve. Si no, mañana falta otro.": {
+   "a": "assets/audio/goblin_hacedle_caso_al_consejo_una_e68c.m4a",
+   "ms": 5666,
+   "boca": "101111001111010111101111011110111100000111101111000011110100000000000000000000000001111010000011110110111011100100"
+  },
+  "He vuelto, mi señor. Habéis hecho caso al consejo y eso suena mejor que cualquier canción.": {
+   "a": "assets/audio/goblin_he_vuelto_mi_senor_habeis_81be.m4a",
+   "ms": 5317,
+   "boca": "11110011000001111011110000000000000000000001111011110111101101111010111011110111101111001011101111000111000"
+  },
+  "Vuelvo, mi señor. Me han dicho que ahora escucháis. Pues a tocar.": {
+   "a": "assets/audio/goblin_vuelvo_mi_senor_me_han_1f96.m4a",
+   "ms": 5085,
+   "boca": "011110100000111101111000000000000000000001111011110101111011010111100000000000000000000000111101111000"
+  },
+  "He vuelto, mi señor. Habéis hecho caso al consejo. He contado las monedas desde la taberna y salían.": {
+   "a": "assets/audio/goblin_he_vuelto_mi_senor_habeis_cbee.m4a",
+   "ms": 6850,
+   "boca": "11110011000001111011110000000000000000000000111101111010111101010101001100000000000000000000110111101111011110110111100111101111011110000"
+  },
+  "Vuelvo, mi señor. Traigo la llave del arca. La buena.": {
+   "a": "assets/audio/goblin_vuelvo_mi_senor_traigo_la_2752.m4a",
+   "ms": 4737,
+   "boca": "01111010000011110111000000000000000000000011110111101111011110010000000000000000000000111101000"
+  },
+  "He vuelto, mi señor. Por fin alguien me escucha. Seguid así, que me emociono.": {
+   "a": "assets/audio/goblin_he_vuelto_mi_senor_por_7cf8.m4a",
+   "ms": 5991,
+   "boca": "111100110000011110111100000000000000000000011101111011110110110111000000000000000000000001111011110100000011110110111100"
+  },
+  "Vuelvo, mi señor. La pared y yo lo hemos dejado. Me quedo con vos.": {
+   "a": "assets/audio/goblin_vuelvo_mi_senor_la_pared_9ad9.m4a",
+   "ms": 5341,
+   "boca": "01111010000011110111000000000000000000000011011110111101111001011100000000000000000000000111011110111100000"
+  },
+  "No hay músico, mi señor: se ha plantado. Haced caso al consejo y vuelve.": {
+   "a": "assets/audio/goblin_no_hay_musico_mi_senor_57f1.m4a",
+   "ms": 4807,
+   "boca": "1111011110011000001111011110000011110110110000000000000000000000001101100111101011110101111010000"
+  },
+  "El tesorero no está, mi señor: se ha plantado. Con el arca no puedo ayudaros, solo sé contar hasta diez.": {
+   "a": "assets/audio/goblin_el_tesorero_no_esta_mi_53ae.m4a",
+   "ms": 6525,
+   "boca": "11110111101111001100000011110111000000111101100110000000000000000000000001111011011110011110111101000000001111011101101111011010000"
+  },
+  "El político se ha plantado, mi señor. Las relaciones, sin él, ni idea.": {
+   "a": "assets/audio/goblin_el_politico_se_ha_plantado_f1b6.m4a",
+   "ms": 5155,
+   "boca": "11011110111101111011110110000001111011100000000000000000000000111101101111000000011110110000011110111000"
+  },
+  "Mi señor, debemos tanto en pagarés que los goblins de la Torre hablan de huelga. Denegad lo que cueste dinero unos días. Yo ya he empezado a contar también los botones.": {
+   "a": "assets/audio/goblin_mi_senor_debemos_tanto_en_eb21.m4a",
+   "ms": 9845,
+   "boca": "11110111101000000011110101111011110111101111011110011110111101111001101100100000000000000000000000111101011010111011110111101101110000000000000000000000000011110111101111001101111011110101011000000"
+  },
+  "Mi señor, lo que cueste dinero, mejor que no. Se huele huelga": {
+   "a": "assets/audio/goblin_mi_senor_lo_que_cueste_41e7.m4a",
+   "ms": 4528,
+   "boca": "1111011110100000011110111011110110000001111011001010000000000000000000000011110111101101100"
+  },
+  "Mi señor, los goblins de abajo ensayan consignas. Riman con pagaré": {
+   "a": "assets/audio/goblin_mi_senor_los_goblins_de_54d4.m4a",
+   "ms": 4690,
+   "boca": "1111011110100000011110111101111011110111101010011000000000000000000000000000011110111101111010"
+  },
+  "Mi señor, los goblins se han plantado. Durante tres días solo vendrán ellos, a pedir dinero y mejores condiciones. Hay que firmarles doce peticiones. Si no, motín, y el motín goblin no se arregla con sopa.": {
+   "a": "assets/audio/goblin_mi_senor_los_goblins_se_13ef.m4a",
+   "ms": 13677,
+   "boca": "1111011110100000011110111101111011001101000000000000000000000000111101011101111011110111101101100000011011110111101101101111001110011000000000000000000000000011110101111011110111101110111000000000000000000000000001111010000001101111000011110111101111011110111101101011100100"
+  },
+  "Mi señor, firmad a los goblins. Hacen falta doce": {
+   "a": "assets/audio/goblin_mi_senor_firmad_a_los_2e6b.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000001111011110111100000000000000000000000011011101111011100100"
+  },
+  "Mi señor, cada «concedido» a un huelguista es una firma. Doce, mi señor": {
+   "a": "assets/audio/goblin_mi_senor_cada_concedido_a_7133.m4a",
+   "ms": 5782,
+   "boca": "11110111101000000111100000011101111011000000111101111010111101111011001000000000000000000000000110111000001111011110"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los humanos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_551a.m4a",
+   "ms": 13444,
+   "boca": "11110111101000000111101101110111101110111011000001111011110111011110111101001010000000000000000000000000111101111011101100000001111010010000000000000000000000111101111011110111101110111101011011101111011110110111000000000000000000000000001111011110011110111101111000000"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los orcos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_8b62.m4a",
+   "ms": 13491,
+   "boca": "111101111010000001111011011101111011101110110000011110111101110111101111010010100000000000000000000000001111011110111011000000011110100100000000000000000000001110111101111011110011110111101110111011110111101110110000000000000000000000000001111011110011011110111101100000"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los goblins y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_84d6.m4a",
+   "ms": 13468,
+   "boca": "111101111010000001111011011101111011101110110000011110111101110111101111010010100000000000000000000000001111011110111011000000011110100100000000000000000000001110111101111011011110011110101101111011110111101101110000000000000000000000000011110111100111011101111011101100"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los enanos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_6ade.m4a",
+   "ms": 13444,
+   "boca": "11110111101000000111101101110111101110111011000001111011110111011110111101001010000000000000000000000000111101111011101100000001111010010000000000000000000000111101111011110111101101111010111011101111011110110111000000000000000000000000001111011110011110111101111000000"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los elfos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_ec67.m4a",
+   "ms": 13444,
+   "boca": "11110111101000000111101101110111101110111011000001111011110111011110111101001010000000000000000000000000111101111011101100000001111010010000000000000000000000111011110111101111001101111010110111101111011110100110000000000000000000000000001111011110011011101111011100000"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los medianos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_caf7.m4a",
+   "ms": 13560,
+   "boca": "11110111101000000111101101110111101110111011000001111011110111011110111101001010000000000000000000000000111101111011101100000001111010010000000000000000000000111011110111101111011110011110101100111011110111101101110000000000000000000000000011110111100111101101111011000000"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los trolls y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_50d5.m4a",
+   "ms": 13444,
+   "boca": "11110111101000000111101101110111101110111011000001111011110111011110111011011010000000000000000000000000111101111011101100000001111010010000000000000000000000111011110111101101111011110101110111011110111101110111000000000000000000000000001111011110011110111101111000000"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los esqueletos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_572f.m4a",
+   "ms": 13653,
+   "boca": "1111011110100000011110110111011110111011101100000111101111011101111011101100101000000000000000000000000011110111101110110000000111101001000000000000000000000011110111101111011101111011011110101110111011110111101101110000000000000000000000000011110111100111101111010111000000"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los zombis y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_c58a.m4a",
+   "ms": 13421,
+   "boca": "11110111101000000111101101110111101110111011000001111011110111011110111011001010000000000000000000000000111101111011101100000001111010010000000000000000000000111011110111101101111011110110110111011110111101100110000000000000000000000000011110111101111011101111011100100"
+  },
+  "Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los fantasmas y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_del_d364.m4a",
+   "ms": 13607,
+   "boca": "111101111010000001111011011101111011101110110000011110111101110111101110110010100000000000000000000000001111011110111011000000011110100100000000000000000000001110111101111011110011110101111011110111011110111101101110000000000000000000000000011110111100111011101111011100000"
+  },
+  "Mi señor, algo para los humanos. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_0847.m4a",
+   "ms": 4505,
+   "boca": "1111011110100000111101011110111100000000000000000000000000011110111100111011101111001100000"
+  },
+  "Mi señor, algo para los orcos. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_0150.m4a",
+   "ms": 4481,
+   "boca": "111101111010000011110101111011100110000000000000000000000011110111101111011101111011100000"
+  },
+  "Mi señor, algo para los goblins. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_1f59.m4a",
+   "ms": 4481,
+   "boca": "111101111010000011110101111001101000000000000000000000000001111011110011011101111001100000"
+  },
+  "Mi señor, algo para los enanos. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_dd42.m4a",
+   "ms": 4481,
+   "boca": "111101111010000011110111101110111000000000000000000000000011110111101111011101111011100000"
+  },
+  "Mi señor, algo para los elfos. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_0921.m4a",
+   "ms": 4458,
+   "boca": "111101111010000011110101111011000100000000000000000000000011110111100111011101111001100000"
+  },
+  "Mi señor, algo para los medianos. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_4cc3.m4a",
+   "ms": 4551,
+   "boca": "11110111101000001111011110110101110000000000000000000000000011110111100111101111010111000000"
+  },
+  "Mi señor, algo para los trolls. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_c760.m4a",
+   "ms": 4435,
+   "boca": "11110111101000001111010111100111000000000000000000000000011110111101111011101111001100000"
+  },
+  "Mi señor, algo para los esqueletos. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_3a27.m4a",
+   "ms": 4644,
+   "boca": "111101111010000011110101111011101110100000000000000000000000001111011110011110111101000100000"
+  },
+  "Mi señor, algo para los zombis. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_0910.m4a",
+   "ms": 4458,
+   "boca": "111101111010000011110101111001110000000000000000000000000011110110110111011101111001100000"
+  },
+  "Mi señor, algo para los fantasmas. Lo de las antorchas va en serio": {
+   "a": "assets/audio/goblin_mi_senor_algo_para_los_af8a.m4a",
+   "ms": 4644,
+   "boca": "111101111010000011110111101101101100100000000000000000000000001111011110011101111011000100000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los orcos": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_54d9.m4a",
+   "ms": 4690,
+   "boca": "1111011110100000011110111011101111011110111101011000000000000000000000001111011110111100110000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los goblins": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_7b88.m4a",
+   "ms": 4690,
+   "boca": "1111011110100000011110111011101111011110110111011000000000000000000000001111011110110100100000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los enanos": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_d211.m4a",
+   "ms": 4667,
+   "boca": "1111011110100000011110111011101111011110110111011000000000000000000000001111011110111101000000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los elfos": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_8a99.m4a",
+   "ms": 4667,
+   "boca": "1111011110100000011110111011101111011110110111011000000000000000000000001111011110111100010000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los medianos": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_c46d.m4a",
+   "ms": 4760,
+   "boca": "111101111010000001111011101110111101111011110101100000000000000000000000111101111011110111100000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los trolls": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_db6b.m4a",
+   "ms": 4667,
+   "boca": "1111011110100000011110111011101111011110110111011000000000000000000000000111100111100011000000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los esqueletos": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_8f9b.m4a",
+   "ms": 4853,
+   "boca": "11110111101000000111101110111011110111101101110110000000000000000000000011110111101111011110100000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los zombis": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_f11f.m4a",
+   "ms": 4667,
+   "boca": "1111011110100000011110111011101111011110110111011000000000000000000000001111011110110110000000"
+  },
+  "Mi señor, la Resistencia ya vende camisetas. Algo para los fantasmas": {
+   "a": "assets/audio/goblin_mi_senor_la_resistencia_ya_9494.m4a",
+   "ms": 4853,
+   "boca": "11110111101000000111101110111011110111101111010110000000000000000000000001111011110101101100100000"
+  },
+  "Mi señor, os avisamos: no nos hacíais caso. Esta noche los goblins de la corte hemos votado y habéis perdido. Por unanimidad. El trono es ahora de una comisión de goblins. Vuestra silla tiene ya tres subcomisiones.": {
+   "a": "assets/audio/goblin_mi_senor_os_avisamos_no_97a9.m4a",
+   "ms": 14396,
+   "boca": "111101111010000011110111101100000000111101011110011001000000000000000000000110111101111011110101111011110111101111011001111001111001000000000000000000000011110111101000000000000000000001111011110111101110111101111011110110000000000000000000000000000110111101110011110101111000111101100000"
+  },
+  "Mi señor, la huelga no se arregló y los goblins se han amotinado. Han cambiado la cerradura de la Torre y os han dejado fuera, con un pagaré por las molestias.": {
+   "a": "assets/audio/goblin_mi_senor_la_huelga_no_f913.m4a",
+   "ms": 8359,
+   "boca": "111101111010000001111011110111101111011110111100111101110111100000000000000000000000011110111101110111101111010111100111101101111011110000001111011110111010011100000000"
+  },
+  "Mi señor, he encontrado un trono de repuesto en el sótano y un reino de segunda mano que nadie quería. Es el vuestro. Empezamos de cero: día uno, pueblos nuevos y el arca recién barrida.": {
+   "a": "assets/audio/goblin_mi_senor_he_encontrado_un_287c.m4a",
+   "ms": 11494,
+   "boca": "11110111101000001111011110111100111101111011101111011101111011110111101111011110111100011110101011100000000000000000000001111011100110000000000000000000011110011110110111100000000111101100000000111101111010011110011110111101010100"
+  },
+  "Mi señor, habéis ganado las elecciones. El pueblo os quiere y además os ha votado, que no siempre va junto. Gobernáis otro año, y dentro de un año, otras elecciones. ¡Larga vida al Señor Oscuro! Y a la Reina, que está mirando.": {
+   "a": "assets/audio/goblin_mi_senor_habeis_ganado_las_ffe5.m4a",
+   "ms": 15674,
+   "boca": "11110111101000001111010111101111010011000000000000000000000000011101111011001111011110111101110110100000001111011101111001001000000000000000000000000111101111011110100000000111101111011110000000011110111100111000000000000000000000000001111011110111101111001111000000000000000000000111101111011000000111101111000000"
+  },
+  "Mi señor, por ganar las elecciones el reglamento os concede un privilegio: el Mandato real. Gobernar al ritmo del calendario, un día de audiencias por cada día de verdad, como los reyes de antes. Lo podéis cambiar cuando queráis en Opciones.": {
+   "a": "assets/audio/goblin_mi_senor_por_ganar_las_5ba0.m4a",
+   "ms": 14048,
+   "boca": "11110111101000000111101111011100111101111011110101111011101111010111100011000000111101111010111100000000000000000000000011110111101111011110111101111000011110111101111001100110111101111011110100000011110111101101110010000000000000000000000001101111001111011011110111100110011100000"
   }
  },
  "reina": {

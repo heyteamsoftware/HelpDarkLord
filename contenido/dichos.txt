@@ -2693,3 +2693,60 @@ goblin_quien_tenga_la_olla_puesta_f8cc.m4a	goblin	Quien tenga la olla puesta, qu
 goblin_quien_ha_puesto_de_fondo_2547.m4a	goblin	¿Quién ha puesto de fondo una playa? Descontado del sueldo
 goblin_un_momento_que_llaman_a_ad80.m4a	goblin	Un momento, que llaman a la puerta de la cueva
 goblin_yo_opino_que_bzzz_y_0df3.m4a	goblin	Yo opino que. Bzzz. Y por eso. Bzz. Dimito.
+goblin_mi_senor_el_musico_no_462d.m4a	goblin	Mi señor, el músico no ha venido. Dice que si no se hace caso al consejo, para qué tocar. Se ha llevado el laúd y el taburete.
+goblin_mi_senor_el_musico_se_94a5.m4a	goblin	Mi señor, el músico se ha plantado. Ha dejado una nota: «Sin caso no hay música». La nota está desafinada.
+goblin_mi_senor_el_tesorero_no_5e94.m4a	goblin	Mi señor, el tesorero no ha venido. Dice que el consejo habla y vos ni caso, y que él no cuenta monedas para nadie que no escucha.
+goblin_mi_senor_el_tesorero_se_4629.m4a	goblin	Mi señor, el tesorero se ha plantado. Se ha llevado la llave del arca. Bueno, la llave buena. La otra abre la despensa.
+goblin_mi_senor_el_politico_no_d6e8.m4a	goblin	Mi señor, el político no ha venido. Dice que lleva semanas recordando cosas a la pared y que la pared le hace más caso.
+goblin_mi_senor_el_politico_se_a4ae.m4a	goblin	Mi señor, el político se ha plantado. Ha convocado una rueda de prensa en la taberna. Ha ido el tabernero.
+goblin_avisamos_mi_senor_si_nos_d340.m4a	goblin	Avisamos, mi señor: si nos vamos los cuatro, la Torre la gobernamos desde la taberna. Haced caso al consejo y vuelven.
+goblin_hacedle_caso_al_consejo_una_e68c.m4a	goblin	Hacedle caso al consejo una semana, mi señor, y vuelve. Si no, mañana falta otro.
+goblin_he_vuelto_mi_senor_habeis_81be.m4a	goblin	He vuelto, mi señor. Habéis hecho caso al consejo y eso suena mejor que cualquier canción.
+goblin_vuelvo_mi_senor_me_han_1f96.m4a	goblin	Vuelvo, mi señor. Me han dicho que ahora escucháis. Pues a tocar.
+goblin_he_vuelto_mi_senor_habeis_cbee.m4a	goblin	He vuelto, mi señor. Habéis hecho caso al consejo. He contado las monedas desde la taberna y salían.
+goblin_vuelvo_mi_senor_traigo_la_2752.m4a	goblin	Vuelvo, mi señor. Traigo la llave del arca. La buena.
+goblin_he_vuelto_mi_senor_por_7cf8.m4a	goblin	He vuelto, mi señor. Por fin alguien me escucha. Seguid así, que me emociono.
+goblin_vuelvo_mi_senor_la_pared_9ad9.m4a	goblin	Vuelvo, mi señor. La pared y yo lo hemos dejado. Me quedo con vos.
+goblin_no_hay_musico_mi_senor_57f1.m4a	goblin	No hay músico, mi señor: se ha plantado. Haced caso al consejo y vuelve.
+goblin_el_tesorero_no_esta_mi_53ae.m4a	goblin	El tesorero no está, mi señor: se ha plantado. Con el arca no puedo ayudaros, solo sé contar hasta diez.
+goblin_el_politico_se_ha_plantado_f1b6.m4a	goblin	El político se ha plantado, mi señor. Las relaciones, sin él, ni idea.
+goblin_mi_senor_debemos_tanto_en_eb21.m4a	goblin	Mi señor, debemos tanto en pagarés que los goblins de la Torre hablan de huelga. Denegad lo que cueste dinero unos días. Yo ya he empezado a contar también los botones.
+goblin_mi_senor_lo_que_cueste_41e7.m4a	goblin	Mi señor, lo que cueste dinero, mejor que no. Se huele huelga
+goblin_mi_senor_los_goblins_de_54d4.m4a	goblin	Mi señor, los goblins de abajo ensayan consignas. Riman con pagaré
+goblin_mi_senor_los_goblins_se_13ef.m4a	goblin	Mi señor, los goblins se han plantado. Durante tres días solo vendrán ellos, a pedir dinero y mejores condiciones. Hay que firmarles doce peticiones. Si no, motín, y el motín goblin no se arregla con sopa.
+goblin_mi_senor_firmad_a_los_2e6b.m4a	goblin	Mi señor, firmad a los goblins. Hacen falta doce
+goblin_mi_senor_cada_concedido_a_7133.m4a	goblin	Mi señor, cada «concedido» a un huelguista es una firma. Doce, mi señor
+goblin_mi_senor_la_resistencia_del_551a.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los humanos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_8b62.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los orcos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_84d6.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los goblins y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_6ade.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los enanos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_ec67.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los elfos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_caf7.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los medianos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_50d5.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los trolls y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_572f.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los esqueletos y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_c58a.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los zombis y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_la_resistencia_del_d364.m4a	goblin	Mi señor, la Resistencia del Bien crece: hay demasiados pueblos hartos de vos. Si llegan a la mitad, revuelta. Conceded algo a los fantasmas y a los que estén peor en las Relaciones. Lo de las antorchas va en serio.
+goblin_mi_senor_algo_para_los_0847.m4a	goblin	Mi señor, algo para los humanos. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_0150.m4a	goblin	Mi señor, algo para los orcos. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_1f59.m4a	goblin	Mi señor, algo para los goblins. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_dd42.m4a	goblin	Mi señor, algo para los enanos. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_0921.m4a	goblin	Mi señor, algo para los elfos. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_4cc3.m4a	goblin	Mi señor, algo para los medianos. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_c760.m4a	goblin	Mi señor, algo para los trolls. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_3a27.m4a	goblin	Mi señor, algo para los esqueletos. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_0910.m4a	goblin	Mi señor, algo para los zombis. Lo de las antorchas va en serio
+goblin_mi_senor_algo_para_los_af8a.m4a	goblin	Mi señor, algo para los fantasmas. Lo de las antorchas va en serio
+goblin_mi_senor_la_resistencia_ya_54d9.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los orcos
+goblin_mi_senor_la_resistencia_ya_7b88.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los goblins
+goblin_mi_senor_la_resistencia_ya_d211.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los enanos
+goblin_mi_senor_la_resistencia_ya_8a99.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los elfos
+goblin_mi_senor_la_resistencia_ya_c46d.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los medianos
+goblin_mi_senor_la_resistencia_ya_db6b.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los trolls
+goblin_mi_senor_la_resistencia_ya_8f9b.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los esqueletos
+goblin_mi_senor_la_resistencia_ya_f11f.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los zombis
+goblin_mi_senor_la_resistencia_ya_9494.m4a	goblin	Mi señor, la Resistencia ya vende camisetas. Algo para los fantasmas
+goblin_mi_senor_os_avisamos_no_97a9.m4a	goblin	Mi señor, os avisamos: no nos hacíais caso. Esta noche los goblins de la corte hemos votado y habéis perdido. Por unanimidad. El trono es ahora de una comisión de goblins. Vuestra silla tiene ya tres subcomisiones.
+goblin_mi_senor_la_huelga_no_f913.m4a	goblin	Mi señor, la huelga no se arregló y los goblins se han amotinado. Han cambiado la cerradura de la Torre y os han dejado fuera, con un pagaré por las molestias.
+goblin_mi_senor_he_encontrado_un_287c.m4a	goblin	Mi señor, he encontrado un trono de repuesto en el sótano y un reino de segunda mano que nadie quería. Es el vuestro. Empezamos de cero: día uno, pueblos nuevos y el arca recién barrida.
+goblin_mi_senor_habeis_ganado_las_ffe5.m4a	goblin	Mi señor, habéis ganado las elecciones. El pueblo os quiere y además os ha votado, que no siempre va junto. Gobernáis otro año, y dentro de un año, otras elecciones. ¡Larga vida al Señor Oscuro! Y a la Reina, que está mirando.
+goblin_mi_senor_por_ganar_las_5ba0.m4a	goblin	Mi señor, por ganar las elecciones el reglamento os concede un privilegio: el Mandato real. Gobernar al ritmo del calendario, un día de audiencias por cada día de verdad, como los reyes de antes. Lo podéis cambiar cuando queráis en Opciones.

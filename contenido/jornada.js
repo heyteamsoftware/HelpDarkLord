@@ -92,6 +92,23 @@ musica: ["Mi señor, ¿os gusta? Es un réquiem, pero con ritmo", "Mi malignidad
 // EL TELETRABAJO (usuario, 07-12-2026): un día a la semana la corte va por videollamada. «pregon» abre la conexión,
 // «excusas» contestan al «¿Quién ha implantado el teletrabajo hoy?» (una por semana) y «ruido» es lo que se oye
 // de vez en cuando en la llamada. Todo con voz (tools/voz_goblin.py).
+// LOS GOBLINS SE PLANTAN (el golpe goblin; usuario, 07-12-2026). Cada semana que no se hace caso al consejo de
+// ministros se va un goblin de la corte (primero el músico, luego el tesorero y el político; si se va el escriba, golpe).
+// seVa: lo que explica otro al día siguiente · amenaza: el aviso · vuelve: lo que dice el que vuelve · falta: si se le toca
+planton: {
+  seVa: {
+    teclista: ["Mi señor, el músico no ha venido. Dice que si no se hace caso al consejo, para qué tocar. Se ha llevado el laúd y el taburete.", "Mi señor, el músico se ha plantado. Ha dejado una nota: «Sin caso no hay música». La nota está desafinada."],
+    tesorero: ["Mi señor, el tesorero no ha venido. Dice que el consejo habla y vos ni caso, y que él no cuenta monedas para nadie que no escucha.", "Mi señor, el tesorero se ha plantado. Se ha llevado la llave del arca. Bueno, la llave buena. La otra abre la despensa."],
+    politico: ["Mi señor, el político no ha venido. Dice que lleva semanas recordando cosas a la pared y que la pared le hace más caso.", "Mi señor, el político se ha plantado. Ha convocado una rueda de prensa en la taberna. Ha ido el tabernero."],
+  },
+  amenaza: ["Y si seguís sin hacer caso al consejo, el siguiente me planto yo. Si nos vamos todos, os quedáis sin corte. Y sin trono.", "Avisamos, mi señor: si nos vamos los cuatro, la Torre la gobernamos desde la taberna. Haced caso al consejo y vuelven.", "Hacedle caso al consejo una semana, mi señor, y vuelve. Si no, mañana falta otro."],
+  vuelve: {
+    teclista: ["He vuelto, mi señor. Habéis hecho caso al consejo y eso suena mejor que cualquier canción.", "Vuelvo, mi señor. Me han dicho que ahora escucháis. Pues a tocar."],
+    tesorero: ["He vuelto, mi señor. Habéis hecho caso al consejo. He contado las monedas desde la taberna y salían.", "Vuelvo, mi señor. Traigo la llave del arca. La buena."],
+    politico: ["He vuelto, mi señor. Por fin alguien me escucha. Seguid así, que me emociono.", "Vuelvo, mi señor. La pared y yo lo hemos dejado. Me quedo con vos."],
+  },
+  falta: { teclista: "No hay músico, mi señor: se ha plantado. Haced caso al consejo y vuelve.", tesorero: "El tesorero no está, mi señor: se ha plantado. Con el arca no puedo ayudaros, solo sé contar hasta diez.", politico: "El político se ha plantado, mi señor. Las relaciones, sin él, ni idea." },
+},
 teletrabajo: {
   pregon: ["¿Se me oye? ¿Se me ve? ¡Pues allá voy!"],
   excusas: [
@@ -956,7 +973,7 @@ respuestas: {
 //   mazmorra: la sopa y la paja de un preso, cada día que pasa abajo (el día que entra y cada amanecer que sigue).
 //   matar:    los impuestos que ese súbdito ya no va a pagar.
 arca: {
-  conceder: { subvención: 4200, pensiones: 3100, impuestos: 2600, paga: 1900, tesoro: 5200, multas: 1450, seguros: 3000, herencia: 3600, otro: 2100 },
+  conceder: { subvención: 5250, pensiones: 3900, impuestos: 3250, paga: 2400, tesoro: 6500, multas: 1800, seguros: 3750, herencia: 4500, otro: 2600 },   // ×1,25 el 07-12-2026: conceder lo que cuesta dinero, que se note
   concepto: { subvención: "Subvención concedida", pensiones: "Pensión concedida", impuestos: "Impuestos perdonados", paga: "Paga concedida",
               tesoro: "Pago a cuenta del tesoro", multas: "Multa perdonada", seguros: "Seguro pagado", herencia: "Herencia pagada", otro: "Gasto concedido" },
   mazmorra: 400,

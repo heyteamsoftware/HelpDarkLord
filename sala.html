@@ -497,6 +497,7 @@
       <div class="titulo">Opciones</div><div class="raya"></div>
       <button id="opcMusica"></button>
       <button id="opcIntro">Ver la intro</button>
+      <button id="opcModo" hidden></button>
       <button id="opcActualiza" hidden></button>
       <button id="opcBorra" class="gris"></button>
       <button id="opcVuelve">Volver</button>
@@ -1904,7 +1905,7 @@ function parte(frase) {
 function dice(quien, frase, t, deCorte = false) {
   if (introEnMarcha) return;               // durante la intro, la sala no se oye (usuario, 03-12-2026)
   if (!quien || quien.id === "senor" || (CALLADOS.has(quien.id) && capaTutorial.hidden)) return;   // el Señor Oscuro no lleva bocadillos: lo suyo es todo hablado (clips de voz). El músico, en el manual del trono, sí dice su hoja (usuario, 03-12-2026)
-  if (!frase || quien.baja || bocadillos.some(b => b.deCorte === deCorte)) return;   // los de permiso (teletrabajo) no dicen nada
+  if (!frase || quien.baja || quien.planta || bocadillos.some(b => b.deCorte === deCorte)) return;   // los de permiso (teletrabajo) no dicen nada
   if (quien.id === "reina") yaDichas().add(frase);       // ya no la repite hoy
   const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); e.style.setProperty("--tam", tamDe(frase)); juego.appendChild(e);
   const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
@@ -1948,6 +1949,8 @@ const PISTAS = [["assets/audio/bso1.mp3", 1], ["assets/audio/bso2.mp3", 1], ["as
 const PISTA_MENU = 4;                      // el menú principal ya suena (usuario, 03-12-2026): con «The Organist's Lament»; al entrar sigue la lista
 let pista = Math.floor(Math.random() * PISTAS.length), bsoEmpezada = false;      // cada partida abre con una distinta
 const bso = new Audio(); bso.preload = "auto";
+{ const toca = bso.play.bind(bso);         // si el músico se ha plantado (LOS GOBLINS SE PLANTAN), en la sala no suena nada
+  bso.play = () => { try { if (plantado("teclista") && document.getElementById("menu").hidden) return Promise.resolve(); } catch (e) { /* aún arrancando */ } return toca(); }; }
 const ponPista = () => { bso.src = PISTAS[pista][0]; bso.volume = VOLUMEN_BSO * PISTAS[pista][1]; };
 ponPista();
 // Cada vez que empieza una pista (la primera del día y cada cambio), el músico le pregunta al Señor Oscuro si le
@@ -2231,7 +2234,8 @@ function pintaMusica() {
   for (const b of [botonMusica, zonaMusicos]) b.setAttribute("aria-label", conMusica ? "Parar la música" : "Que toque el músico");
 }
 function cambiaMusica() {
-  if (dormido) { avisaQueDuerme(); return; }               // el músico se ha ido a dormir
+  if (dormido) { avisaQueDuerme(); return; }
+  if (avisaPlantado("teclista")) return;               // el músico se ha ido a dormir
   conMusica = !tocando();                  // lo que cuenta es si está sonando de verdad
   try { localStorage.setItem(CLAVE_MUSICA, conMusica ? "1" : "0"); } catch (e) { /* no pasa nada: solo no se recuerda */ }
   pintaMusica();
@@ -2265,6 +2269,7 @@ const laser = new Audio("assets/audio/laser.m4a"); laser.preload = "auto";   // 
 function ejecuta(c, t) {
   const golpe = golpeDe(c);                // al fantasma lo atraviesa, el esqueleto se desmonta, el zombi pierde un brazo (RAREZAS)
   if (golpe === "fantasma") return atraviesa(c, t);
+  if (golpe === "tobias") return rebota(c, t);
   if (golpe === "esqueleto") return desarma(c, t);
   if (golpe === "zombi") return desmiembra(c, t);
   c.estado = "frito";
@@ -2425,7 +2430,7 @@ function comentaCola(lista, ms = 0) {
 }
 
 // --- LOS RAYOS SEGÚN A QUIÉN LE DAN
-const golpeDe = s => s.fantasma ? "fantasma" : ({ esqueleto: "esqueleto", zombi: "zombi" })[expediente(s).raza] || "rayo";
+const golpeDe = s => s.pide && s.pide.tobias ? "tobias" : s.fantasma ? "fantasma" : ({ esqueleto: "esqueleto", zombi: "zombi" })[expediente(s).raza] || "rayo";
 function rayoSolo(c, t, o = {}) {          // el rayo de siempre (sonido, rayos), sin fulminar
   laser.currentTime = 0; laser.play().catch(() => {});
   efectos.push({ tipo: "rayos", c, ini: t + 60, fin: t + 620, ...o });
@@ -2680,6 +2685,22 @@ function despuesHeroe(c, d) {
   if (H.escriba[d]) dicho(e, azar(H.escriba[d]), 300, { aguanta: 8000 });
   grita_(c, azar(H.despues[d]), d === "denegar" ? 700 : 2600);
 }
+// TOBÍAS EL ELEGIDO (contenido/crisis.js, TOBIAS): cada TOBIAS_CADA días desde que despierta la profecía, más crecido
+// según la amenaza del Elegido. Lo que se le sentencia la mueve (MOTOR.TOBIAS); los rayos le rebotan (rebota).
+const TOBIAS_CADA = 14;
+function peticionTobias() {
+  if (typeof TOBIAS === "undefined" || !CON_REINO || !partida.reino) return null;
+  const A = partida.reino.amenazas.elegido, E = TOBIAS.etapas[Math.max(0, Math.min(TOBIAS.etapas.length - 1, Math.floor(A / 20)))];
+  const hoja = (NPCS.hojas || {})[E.figura];
+  if (!hoja || !nombres.includes(hoja)) return null;
+  const [raza, clase, sexo] = E.figura.split("/"), P = azar(E.peticiones);
+  return { hoja, raza, clase, sexo, rara: "tobias", tobias: true, quien: E.quien, saludo: P.saludo, texto: P.texto };
+}
+function rebota(c, t) {                    // TOBÍAS: los rayos le rebotan (y lo crecen)
+  c.estado = "quieto"; rayoSolo(c, t, { atraviesa: true });
+  grita_(c, azar(TOBIAS.despues.matar), 900);
+  setTimeout(() => seVa(c, 0.8), 900 + duraFrase("x".repeat(40)));
+}
 const A_RAREZA = { gremio: 0.3, pareja: 0.3, troll: 0.2 };   // probabilidad de cada una al día
 function preparaRarezas() {
   hoy.raras = [];
@@ -2696,6 +2717,10 @@ function preparaRarezas() {
   if (Math.random() < A_RAREZA.gremio) pon(peticionGremio(), entero(3, 16));
   if (Math.random() < A_RAREZA.pareja) pon(peticionPareja(), entero(2, 16));
   if (Math.random() < A_RAREZA.troll) pon(peticionTroll(), entero(4, 16));
+  if (CON_REINO && partida.reino && MOTOR.despierto("elegido", dia) && dia - (partida.tobiasDia || -99) >= TOBIAS_CADA) {   // Tobías
+    const p = peticionTobias();
+    if (p) { partida.tobiasDia = dia; pon(p, entero(3, 14)); }
+  }
   if (dia - (partida.heroeDia || -99) >= HEROE_CADA && Math.random() < A_HEROE) {   // el héroe (ver peticionHeroe)
     const p = peticionHeroe();
     if (p) { partida.heroeDia = dia; pon(p, entero(4, 15)); }
@@ -2724,6 +2749,7 @@ function despuesRara(c, d, t) {
   const p = c.pide, k = p.rara || (p.vacia ? "vaciar" : null);
   if (!k || !R_) return;
   if (k === "heroe") { despuesHeroe(c, d); return; }
+  if (k === "tobias") { if (d !== "matar" && typeof TOBIAS !== "undefined") grita_(c, azar(TOBIAS.despues[d] || []), d === "denegar" ? 700 : 1600); return; }
   if (k === "boicot") {                    // conceder a los que protestan acaba la huelga de impuestos
     if (partida.reino && partida.reino.boicot) {
       if (d === "matar") {                   // matar empeora la huelga: vuelven mañana; a la cuarta matanza, huelga permanente
@@ -3011,7 +3037,8 @@ document.querySelectorAll(".boton").forEach(b => b.onclick = () => decide(b.data
 //  JORNADA: el día de audiencias, el edicto, la mazmorra, los consejos, las rachas, las cadenas, la corte
 //  que pide la palabra y el libro del escriba. Los textos están en contenido/jornada.js.
 // ====================================================================================================
-const POR_DIA = 20, DIAS = 365;            // peticiones por día de audiencias · días de mandato (al final habrá elecciones: idea pendiente)
+const POR_DIA = 20, DIAS = 365;
+const diaMandato = () => ((partida.dia - 1) % DIAS) + 1;   // el día del año de mandato: a los 365, elecciones (y si se ganan, otro año)            // peticiones por día de audiencias · días de mandato (al final habrá elecciones: idea pendiente)
 const CELDAS = 4, SUELTAN = 2;             // celdas de la mazmorra · presos que quedan libres cada amanecer (los más antiguos)
 const A_CONSEJO = 0.12;                    // de cada cuántas peticiones opina la Reina o el visir
 const A_ENFRENTADA = 0.12;                 // probabilidad de que una petición nueva traiga rival (una al día como mucho)
@@ -3357,7 +3384,7 @@ function ponAlDia() {
     const P = partida.pendientes || { n: 0, textos: [] };
     if (POR_DIA + P.n >= TOPE_DIA) break;  // ya en el tope: no se acumula más y estos días no cuentan
     hoy = nuevoHoy(); hoy.total = POR_DIA + P.n;
-    hoy.fijas = [...(P.textos || []), ...textosDe(fijasDe(partida.dia, null))];
+    hoy.fijas = [...(P.textos || []), ...textosDe(fijasDe(diaMandato(), null))];
     cuentaDia();                           // nadie oído: quedan todas para el siguiente
   }
   partida.fecha = ahora; hoy = nuevoHoy(); guarda();
@@ -3595,10 +3622,12 @@ function quitaEdicto() {                   // leído: se abre la puerta y empiez
 // Mientras entran los primeros, comentan el día dos de los goblins secretarios, uno detrás de otro (nunca a la vez).
 // Frases en contenido/jornada.js (amanecer); {dia} es el día de mandato y {faltan} los que quedan para las elecciones.
 function amanecen() {
-  const A = J.amanecer || {}, faltan = DIAS - partida.dia;
+  const A = J.amanecer || {}, faltan = DIAS - diaMandato();
   const dos = ["escriba", "politico", "tesorero"].filter(id => actor(id) && !actor(id).ausente && (A[id] || []).length)
     .sort(() => Math.random() - 0.5).slice(0, 2);
   let ms = 350;
+  const nov = partida.planton && partida.planton.novedad;   // ayer se fue (o volvió) un goblin: lo cuentan lo primero
+  if (nov) { partida.planton.novedad = null; ms = anunciaPlanton(nov, ms); }
   if (partida.saldado && actor("tesorero") && !actor("tesorero").ausente && DIN.saldado.length) {   // se acabaron los pagarés
     partida.saldado = false; dicho(actor("tesorero"), azar(DIN.saldado), ms); ms += 3600;
   }
@@ -3620,25 +3649,27 @@ function estampa(d) {
 function empiezaDia() {
   alba = false;                                              // ya es de día (si venía del gallo)
   ponAlDia();                                                // si hubo días sin jugar, se cuentan antes (ver arriba)
+  aplicaPlanton();                                           // los goblins que se han plantado no vienen
   ajustaTele();                                              // ¿hoy toca videollamada?
   const sigue = !!(partida.hoy && partida.hoy.dia === partida.dia);   // el día ya había empezado: se sigue por donde iba
   if (!sigue && CON_REINO && partida.caida) { caeDelTrono(); return; }   // os tumbaron anoche: defecto de forma y se repite el mes
-  if (!sigue && CON_REINO) {                                   // el primer día de cada mes se guarda una copia (para el defecto de forma)
-    const mes = MOTOR.mesDe(partida.dia) + 12 * Math.floor((partida.dia - 1) / DIAS);
-    if (partida.mesCopia !== mes) { partida.mesCopia = mes; partida.copiaMes = JSON.stringify({ ...partida, copiaMes: null, hoy: null, parte: [] }); }
-  }
+  partida.copiaMes = null;                                   // (ya no se repite el mes: toda derrota empieza de cero)
   hoy = sigue ? restauraHoy(partida.hoy) : nuevoHoy(); racha = { d: null, n: 0 };
   if (despertadoAMano) { hoy.aMano = true; despertadoAMano = false; }   // despertado con el botón provisional: el reloj no lo corta
   cerrando = 0; cerrado = false; audiencia = null; hachaSegura = false;
   if (!sigue) {
     const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
     if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
-    afinaBaraja(partida.dia);                                // si el de hoy no tocaría a nadie, se cambia por uno que sí (se guarda abajo)
+    afinaBaraja(diaMandato());                                // si el de hoy no tocaría a nadie, se cambia por uno que sí (se guarda abajo)
   }
-  edicto = edictoDe(partida.dia);
+  edicto = edictoDe(diaMandato());
   if (!sigue) {
     if (edicto && !partida.archivo.edictos.includes(edicto.id)) partida.archivo.edictos.push(edicto.id);
-    hoy.fijas = fijasDe(partida.dia, edicto);                // las peticiones con fecha de hoy, por orden (ver siguienteFija)
+    if (huelgaGoblin()) {                                    // LA HUELGA GOBLIN: hoy solo vienen goblins que piden (lo de ayer, a otro día)
+      hoy.fijas = implicadosDeHoy().filter(p => p.crisis === "bancarrota");
+      preparaRarezas(); hoy.raras = [];
+    } else {
+    hoy.fijas = fijasDe(diaMandato(), edicto);                // las peticiones con fecha de hoy, por orden (ver siguienteFija)
     const conj = conjuntaDeHoy();                            // un pueblo que os odia manda una delegación (contenido/pueblos.js)
     if (conj) hoy.fijas.splice(1 + Math.floor(Math.random() * Math.min(16, Math.max(1, hoy.fijas.length - 1))), 0, conj);
     for (const p of implicadosDeHoy()) hoy.fijas.splice(1 + Math.floor(Math.random() * Math.min(16, Math.max(1, hoy.fijas.length - 1))), 0, p);   // los de la crisis, mezclados
@@ -3650,6 +3681,7 @@ function empiezaDia() {
     }
     partida.pendientes = null;
     preparaRarezas();                      // las rarezas de hoy: fantasmas, herederos, grupos, el troll, la avería (ver RAREZAS)
+    }
   }
   if (MANDA_RELOJ || CON_FECHAS) partida.fecha = fechaReal();
   diaAbierto = true;
@@ -3661,9 +3693,9 @@ function empiezaDia() {
   // El día empieza con la sala vacía y el pergamino de la mañana: «Día 1 de 365 para las elecciones» y el edicto.
   // Hasta que se quita no entra nadie (ver quitaEdicto y las llegadas del bucle).
   anuncio = edicto || { texto: "" };
-  const falta = partida.dia <= DIAS;
+  const falta = true;                                        // siempre hay elecciones a la vista (cada 365 días)
   const cuantas = hoy.total > POR_DIA ? ` · hoy, ${hoy.total - hoy.n} audiencias` : "";    // con las acumuladas, se avisa
-  hojaEdicto.querySelector(".dia").replaceChildren(`Día ${partida.dia}${falta ? ` de ${DIAS}` : ""}`, Object.assign(document.createElement("small"), { textContent: (falta ? "para las elecciones" : "de mandato") + cuantas }));
+  hojaEdicto.querySelector(".dia").replaceChildren(`Día ${diaMandato()}${falta ? ` de ${DIAS}` : ""}`, Object.assign(document.createElement("small"), { textContent: (falta ? "para las elecciones" : "de mandato") + cuantas }));
   for (const [clase, texto] of [["titulo", edicto ? "Edicto del día" : ""], ["texto", edicto ? edicto.texto : ""]]) hojaEdicto.querySelector("." + clase).textContent = texto;
   hojaEdicto.querySelector(".parte").replaceChildren(...(partida.parte || []).map(t => el("p", "", t)));   // el parte del reino: lo de anoche
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
@@ -3886,9 +3918,12 @@ function anota(c, d, t) {
   if (gasto && gasto.d !== "matar" && CON_REINO && partida.reino && saldoArca() < 0 && !hoy.quiebra) hoy.quiebra = "ahora";   // el arca a cero: bancarrota creativa
   if (CON_REINO && partida.reino) {          // y el reino se entera (ver juego/motor.js)
     const veces = hoy.registro.filter(r => r.raza === c.nombre && r.d === d).length, reina = c.consejo && c.consejo.quien === "reina";
-    const { crisis, bien, mal, aliado } = c.pide;    // los implicados de una crisis o de la guerra (contenido/crisis.js)
-    MOTOR.sentencia(partida.reino, { ...expediente(c), monedas: d === "conceder" && gasto ? gasto.monedas : 0, conNombre: !!c.pide.cadena, conjunta: !!c.pide.conjunta, crisis, bien, mal, aliado }, d,
+    const { crisis, bien, mal, aliado, tobias } = c.pide;    // los implicados de una crisis o de la guerra (contenido/crisis.js) y Tobías
+    const caso = casoDelConsejo(c, d, cumple);               // para LOS GOBLINS SE PLANTAN
+    if (caso) planton()[caso > 0 ? "si" : "no"]++;
+    MOTOR.sentencia(partida.reino, { ...expediente(c), monedas: d === "conceder" && gasto ? gasto.monedas : 0, conNombre: !!c.pide.cadena, conjunta: !!c.pide.conjunta, crisis, bien, mal, aliado, tobias: !!tobias }, d,
       { dia: partida.dia, veces, racha: racha.d === d ? racha.n + 1 : 1, cumple, consejo: reina ? (c.consejo.d === d ? "seguido" : "desoido") : null });
+    if (crisis === "bancarrota" && d === "conceder" && partida.reino.crisis && partida.reino.crisis.id === "bancarrota") cuentaFirmas(partida.reino.crisis.firmas || 0);
   }
   if (c.consejo) {
     const { quien } = c.consejo, hecho = c.consejo.d === d, l = ((J.consejos || {}).respuesta || {})[quien];
@@ -3912,6 +3947,7 @@ function anota(c, d, t) {
     partida.presos.push({ quien: c.pide.quien || c.nombre, raza: c.nombre, dia: partida.dia });
     if (celdasDe(c) > 1) for (const s of c.sequito) partida.presos.push({ quien: s.pide.quien || s.nombre, raza: s.nombre, dia: partida.dia });   // la pareja, dos celdas
   }
+  if (c.pide.tobias) c.sobrevive = true;   // a Tobías los rayos le rebotan
   if (d === "matar" && c.pide.quien && !c.sobrevive) partida.muertos.push(c.pide.quien);
   if (d === "matar" && !c.sobrevive && !c.fantasma && !c.pide.grupo) {     // los muertos de verdad: mañana, su fantasma puede recurrir; luego, sus herederos
     if (!Array.isArray(partida.difuntos)) partida.difuntos = [];
@@ -4152,6 +4188,7 @@ function cuentaDia() {
   apuntaSemana();
   partida.archivo.dias++; partida.dia++;
   if ((partida.dia - 1) % SEMANA === 0) {     // amanece tras siete días: el consejo de ministros, con lo de esa semana
+    cuentaPlanton();                          // y antes, los goblins: ¿se les ha hecho caso? (LOS GOBLINS SE PLANTAN)
     partida.consejo = partida.semana.n >= 5 ? hazConsejo(partida.semana, (partida.dia - 1) / SEMANA) : null;
     partida.semana = semanaNueva();
   }
@@ -4169,13 +4206,13 @@ const segun = (v, tabla) => (tabla.find(([u]) => v < u) || tabla[tabla.length - 
 const conMayuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
 function textoParte(a) {
   if (a.tipo === "novedad") return unaDe((REINO.novedad[a.clave] || {})[a.dir]);
-  if (a.tipo === "crisis") { const l = REINO.crisis[a.clave] || []; return l.length ? l[(a.dia - 2) % l.length] : null; }
+  if (a.tipo === "crisis") { const l = REINO.crisis[a.clave] || []; return l.length ? l[(a.dia - 2) % l.length].replace("{firmas}", a.firmas || 0) : null; }
   if (a.tipo === "guerra") { const G = REINO.guerra || {}, l = G[a.frente < -15 ? "mal" : a.frente > 15 ? "bien" : "igual"] || []; return l.length ? l[(a.dia - 2) % l.length] : null; }
   if (a.tipo === "encuesta") return REINO.encuesta;
   return unaDe((REINO[a.tipo] || {})[a.clave]);          // rumor, empieza, superada, estalla
 }
 function alertas(parte) {                   // un rumor o una crisis: el político lo recordará en la sala (ver recuerdaConsejo)
-  const ids = parte.filter(a => ["rumor", "empieza", "encuesta"].includes(a.tipo)).map(a => a.tipo === "encuesta" ? "encuesta" : a.tipo === "empieza" && a.clave === "tension" ? "guerra" : a.clave);
+  const ids = parte.filter(a => ["rumor", "empieza", "encuesta"].includes(a.tipo)).map(a => a.tipo === "encuesta" ? "encuesta" : a.tipo === "empieza" && a.clave === "tension" ? "guerra" : a.tipo === "empieza" && a.clave === "bancarrota" ? "huelga_goblin" : a.clave);
   if (!ids.length || !CON_REINO) return;
   const K = partida.consejo || (partida.consejo = { semana: 0, pasos: [], avisos: [], visto: true, ultima: null });
   for (const id of ids) {
@@ -4185,33 +4222,103 @@ function alertas(parte) {                   // un rumor o una crisis: el políti
     K.avisos.unshift({ id: "reino." + id, tema: id, raza: pr && pr.raza, recuerda: C.recuerda.map(f => f.replace("{pueblo}", pueblo)) });
   }
 }
-// Al amanecer tras una caída: lo que pasó y el defecto de forma; el mes se repite desde su primer día (partida.copiaMes)
+// Al amanecer tras una caída: lo que pasó y, desde el 07-12-2026 (usuario), SIEMPRE se empieza de cero: el día 1, un
+// reino nuevo. Solo ganar las elecciones deja seguir. Se guardan las caídas, las elecciones ganadas y si se ha ganado
+// el Mandato real; el modo vuelve a ser el continuo (el real se puede volver a elegir en Opciones).
 function caeDelTrono() {
   const id = partida.caida, C = REINO.caidas[id] || REINO.caidas.golpe, caidas = (partida.caidas || 0) + 1;
   anuncio = null; capaEdicto.hidden = true; llegada = Infinity;
-  const repite = () => {
-    const copia = partida.copiaMes ? JSON.parse(partida.copiaMes) : null;
-    if (copia) partida = { ...copia, copiaMes: partida.copiaMes, fecha: partida.fecha, duerme: null, tutorial: true, hoy: null };
-    if (partida.consejo) partida.consejo.visto = true;
-    partida.caida = null; partida.caidas = caidas;
-    if (partida.reino) MOTOR.perdona(partida.reino, id);
-    guarda(); empiezaDia();
-  };
-  const deCero = () => {                     // un mandato nuevo: día 1, el reino como el primer día (sin el manual, que ya se sabe)
-    partida = { ...partidaNueva(), fecha: partida.fecha, tutorial: true, caidas };
+  const deCero = () => {                     // un mandato nuevo: día 1, el reino como el primer día (sin el manual ni la intro, que ya se saben)
+    partida = { ...partidaNueva(), modo: "continuo", fecha: partida.fecha, tutorial: true, introVista: true, caidas, ganadas: partida.ganadas || 0, mandatoReal: !!partida.mandatoReal };
     reparteLaPartida(); partida.reino = reinoNuevo();
+    for (const a of corte) if (a.planta) a.planta = false;
     guarda(); empiezaDia();
   };
-  const O = REINO.opciones || {};
   muestraCuadros([FINALES[id] || FINALES.golpe], () => {   // primero, el cuadro de cómo os tumbaron
-    trasHojas = repite;                        // si no se puede elegir (sin escriba en la sala), se repite el mes
-    if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.defecto,
-      opciones: [{ texto: O.mes || "Repetir desde el día 1 del mes", hace: repite }, { texto: O.cero || "Empezar el mandato desde 0", hace: deCero }] }], () => {}, "")) { trasHojas = null; repite(); }
+    trasHojas = deCero;
+    if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.deCero }], () => {}, "")) { trasHojas = null; deCero(); }
   });
+}
+
+// ====================================================================================================
+//  LOS GOBLINS SE PLANTAN (el golpe goblin; usuario, 07-12-2026). Cada sentencia que toca lo que dijo el consejo de
+//  ministros cuenta como caso (sigue el remedio) o como desaire (casoDelConsejo). Al cerrar la semana, si se le ha hecho
+//  caso menos de MAL_CASO de las veces, un goblin de la corte se planta y no viene a trabajar (por este orden: el
+//  músico, el tesorero, el político); si más de BUEN_CASO, vuelve uno. Si se planta el cuarto, el escriba: golpe.
+//  Mientras falta, falta lo suyo (la música, el arca, las relaciones). Al día siguiente otro lo explica y amenaza.
+//  Medido con tools/simula_reino.js (los mismos umbrales).
+// ====================================================================================================
+const ORDEN_PLANTON = ["teclista", "tesorero", "politico", "escriba"], MAL_CASO = 0.3, BUEN_CASO = 0.5;
+function planton() { return partida.planton || (partida.planton = { fuera: [], si: 0, no: 0, novedad: null }); }
+function plantado(id) { return !!(partida && partida.planton && partida.planton.fuera.includes(id)); }
+function aplicaPlanton() {
+  for (const a of corte) {
+    if (plantado(a.id)) Object.assign(a, { planta: true, oculto: true, ausente: true, ruta: [], andaNoche: false });
+    else a.planta = false;                    // si ha vuelto, entra con la corte (ver cantaEdicto)
+  }
+  if (plantado("teclista")) bso.pause();
+}
+function avisaPlantado(id) {               // se toca a uno que no está: lo dice otro goblin
+  if (!plantado(id)) return false;
+  const quien = ["escriba", "politico", "tesorero"].map(actor).find(a => a && !a.planta && !a.oculto), f = ((J.planton || {}).falta || {})[id];
+  if (quien && f) dicho(quien, f, 100, { aguanta: 4000 });
+  return true;
+}
+function casoDelConsejo(c, d, cumple) {     // 1: la sentencia sigue al consejo · -1: lo desoye · 0: no venía al caso
+  const K = partida.consejo;
+  if (!K || !K.visto || !CON_REINO || !partida.reino) return 0;
+  const x = expediente(c), caro = !!cuesta(c, "conceder");
+  for (const a of K.avisos || []) {
+    const [quien, que] = a.id.split(".");
+    if (quien === "reino") {
+      const pr = MOTOR.problemas(partida.reino, partida.dia).find(p => p.id === a.tema), m = pr && pr.remedio;
+      if (!m || m.poco || (m.razas && !m.razas.includes(x.raza)) || (m.asuntos && !m.asuntos.includes(x.asunto)) || (m.dinero && !caro)) continue;
+      return m.d === d ? 1 : -1;
+    }
+    if (quien === "escriba" && ["conceder", "denegar", "matar", "mazmorra"].includes(que)) return d === que ? -1 : 1;
+    if (que === "edictos") { if (cumple === null) continue; return cumple ? 1 : -1; }
+    if (que === "mucho_conceder") { if (!caro) continue; return d === "conceder" ? -1 : 1; }
+    if (que === "mucho_matar") return d === "matar" ? -1 : 1;
+    if (quien === "politico" && a.raza) { if (x.raza !== a.raza) continue; return (que === "mimada" ? d !== "conceder" : d === "conceder") ? 1 : -1; }
+  }
+  return 0;
+}
+function cuentaPlanton() {                   // al cerrar la semana (cuentaDia)
+  const P = planton(), n = P.si + P.no;
+  P.novedad = null;
+  if (n >= 5) {
+    const caso = P.si / n;
+    if (caso < MAL_CASO) {
+      const id = ORDEN_PLANTON[P.fuera.length];
+      P.fuera.push(id); P.novedad = { tipo: "seva", id };
+      if (id === "escriba") partida.caida = "golpe";   // se han plantado los cuatro: golpe de estado goblin
+    } else if (caso >= BUEN_CASO && P.fuera.length) P.novedad = { tipo: "vuelve", id: P.fuera.pop() };
+  }
+  P.si = P.no = 0;
+}
+function anunciaPlanton(nov, ms) {          // por la mañana (amanecen): el que vuelve lo dice; si se ha ido, lo explica otro y amenaza
+  const T = J.planton || {};
+  if (nov.tipo === "vuelve") {
+    const a = actor(nov.id), f = azar((T.vuelve || {})[nov.id] || []);
+    if (a && f) { dicho(a, f, ms); ms += duraFrase(f) + 300; }
+    return ms;
+  }
+  const quien = ["politico", "escriba", "tesorero"].map(actor).find(a => a && !a.planta), f = azar((T.seVa || {})[nov.id] || []), g = azar(T.amenaza || []);
+  for (const x of [f, g]) if (quien && x) { dicho(quien, x, ms); ms += duraFrase(x) + 300; }
+  return ms;
+}
+// LA HUELGA GOBLIN (el motín; usuario, 07-12-2026): la crisis de bancarrota del motor. Tres días en que solo vienen
+// goblins que piden dinero y mejores condiciones (contenido/crisis.js); cada «concedido» es una firma y con
+// MOTOR.HUELGA_FIRMAS se acaba. El tesorero lleva la cuenta en voz alta.
+const huelgaGoblin = () => !!(CON_REINO && partida.reino && partida.reino.crisis && partida.reino.crisis.id === "bancarrota");
+function cuentaFirmas(n) {
+  const H = REINO.huelgaGoblin || {}, total = MOTOR.HUELGA_FIRMAS, t = actor("tesorero") && !plantado("tesorero") ? actor("tesorero") : actor("escriba");
+  if (n === total) dicho(t, H.firmado, 900, { aguanta: 6000 });
+  else if (n < total && (n % 3 === 0 || n === total - 1)) dicho(t, azar(H.firmas || []).replace("{n}", n).replace("{total}", total), 900, { aguanta: 5000 });
 }
 // Las elecciones: al acabar las audiencias del último día del mandato, antes del acta. Una sola manera de ganar.
 function abreActa() {
-  if (CON_REINO && partida.reino && partida.dia >= DIAS && !partida.votado) votaciones();
+  if (CON_REINO && partida.reino && partida.dia % DIAS === 0 && !(partida.votado && partida.votado.dia === partida.dia)) votaciones();   // cada 365 días
   else abreResumen();
 }
 // --- El resumen del día: al acabar las audiencias, el goblin político saca su pergamino. Cómo ha ido (una frase y las
@@ -4274,17 +4381,34 @@ capaResumen.addEventListener("click", () => {
   callaTutorial();
   enrolla(capaResumen, siguienteDia);
 });
+// Ganadas las elecciones: otro año de mandato. El rival vuelve a empezar, y el año se baraja de nuevo (qué peticiones
+// vienen cada día, los edictos, las historias); el reino sigue como estaba.
+function nuevoMandato() {
+  partida.ganadas = (partida.ganadas || 0) + 1;
+  MOTOR.reeleccion(partida.reino);
+  if (typeof REPARTO !== "undefined") partida.semilla = REPARTO.nuevaSemilla();
+  reparteLaPartida(); partida.baraja = barajaEdictos();
+  partida.cadenas = {}; partida.muertos = [];
+}
 function votaciones() {
   const E = REINO.elecciones, r = MOTOR.elecciones(partida.reino);
   partida.votado = { pct: r.pct, gana: r.gana, dia: partida.dia };
-  if (!r.gana) partida.caida = "elecciones";            // mañana, el defecto de forma: se repite el último mes
+  if (!r.gana) partida.caida = "elecciones";            // mañana se empieza de cero (caeDelTrono)
+  else nuevoMandato();
   const lineas = Object.entries(r.pueblos).map(([p, v]) => `${conMayuscula(REINO.pueblos[p])} ${segun(v, E.votan)}.`);
   const mitad = Math.ceil(lineas.length / 2);
   const pasos = [{ foco: "escriba", ...E.portada }, { foco: "escriba", titulo: E.recuento, texto: lineas.slice(0, mitad).join(" ") },
     { foco: "escriba", titulo: E.recuento, texto: [...lineas.slice(mitad), E.muertos, ...r.notas.map(n => E.notas[n])].join(" ") },
     { foco: "escriba", ...(r.gana ? E.gana : E.pierde) }];
   guarda();
-  const despues = r.gana ? () => muestraCuadros(["19"], abreResumen) : abreResumen;   // ganadas: su cuadro antes del resumen
+  const premio = r.gana && !partida.mandatoReal;          // la primera vez: el Mandato real (el modo diario, de premio)
+  if (premio) partida.mandatoReal = true;
+  const ofrece = () => {
+    const E2 = REINO.elecciones, real = () => { partida.modo = "diario"; guarda(); abreResumen(); }, sigue = () => { guarda(); abreResumen(); };
+    trasHojas = sigue;
+    if (!abreHojas([{ foco: "escriba", ...E2.premio, opciones: [{ texto: E2.real, hace: real }, { texto: E2.seguido, hace: sigue }] }], () => {}, "")) { trasHojas = null; sigue(); }
+  };
+  const despues = r.gana ? () => muestraCuadros(["19"], premio ? ofrece : abreResumen) : abreResumen;   // ganadas: su cuadro antes del resumen
   trasHojas = despues;
   if (!abreHojas(pasos, () => {}, "Ver el resultado")) { trasHojas = null; despues(); }
 }
@@ -4320,7 +4444,7 @@ const sitioDePie = a => dePie(a) ? [a.casa[0] + (SENTADO[a.id] || [0, 0])[0], a.
 let dormido = false;                       // el Señor Oscuro duerme: la sala, de noche
 let oscuro = 0;                            // lo oscura que está la sala (sube y baja despacio)
 const salidaDe = a => [...(CAMINO[a.id] || []), ...(POR_SU_PUERTA.has(a.id) ? [] : ["teclista", "politico", "tesorero"].includes(a.id) ? PUERTA_MESAS : PUERTA_DER)];
-const deLaCorte = a => a.id !== "senor" && a.id !== "heraldo" && !a.refuerzo && !a.desalojo && !a.deFuera && !a.remoto && !a.baja;   // el limpiador, por su cuenta
+const deLaCorte = a => a.id !== "senor" && a.id !== "heraldo" && !a.refuerzo && !a.desalojo && !a.deFuera && !a.remoto && !a.baja && !a.planta;   // el limpiador, por su cuenta
 function horaDeDespertar(ahora = Date.now()) {
   if (esContinuo()) return ahora;          // sin esperar a mañana: en cuanto se vacía la sala (ver puedeAmanecer)
   if (PRUEBA !== null) return ahora + NOCHE_PRUEBA;
@@ -4717,7 +4841,7 @@ function enciendeTele() {
   deDescanso = null;
   tele = { baja: t, ruido: t + 20000, congelado: null };
   for (const a of corte) {
-    if (REMOTOS.includes(a.id)) { Object.assign(a, { remoto: true, oculto: false, ausente: false, andaNoche: false, ocupado: false, ruta: [], cola: [], hasta: 0, mira: 0 }); [a.x, a.y] = a.casa; }
+    if (REMOTOS.includes(a.id) && !a.planta) { Object.assign(a, { remoto: true, oculto: false, ausente: false, andaNoche: false, ocupado: false, ruta: [], cola: [], hasta: 0, mira: 0 }); [a.x, a.y] = a.casa; }
     else if (DE_PERMISO.includes(a.id)) Object.assign(a, { baja: true, oculto: true, ausente: true, ruta: [], andaNoche: false });
   }
   porBarrer = [];
@@ -4747,7 +4871,7 @@ function planoTele() {
   const intruso = bocadillos.find(b => b.quien && b.quien.remoto && !EN_LLAMADA.includes(b.quien.id));
   if (intruso) return [intruso.quien];
   if (anuncio) return [actor("heraldo")].filter(Boolean);
-  return EN_LLAMADA.map(actor).filter(Boolean);
+  return EN_LLAMADA.map(actor).filter(a => a && !a.planta);
 }
 const compartiendo = () => !!(tele && tele.comparte && anuncio);     // el pregonero, con el edicto en pantalla compartida
 function casillas(plano) {                 // el hueco de cada uno dentro de la pantalla
@@ -4851,8 +4975,8 @@ function vidaTele(t) {
   tele.ruido = t + entre(14000, 28000);
   if (dormido || anuncio || ocupado || cerrando || reflexion || pausado || !capaTutorial.hidden || !libro.hidden) return;
   const T = J.teletrabajo || {}, suerte = Math.random();
-  if (suerte < 0.18) tele.congelado = { id: azar(EN_LLAMADA), hasta: t + 2600 };
-  else pide(actor(azar(EN_LLAMADA)), azar(T.ruido || []), { unico: true });
+  if (suerte < 0.18) tele.congelado = { id: azar(EN_LLAMADA.filter(id => !plantado(id))), hasta: t + 2600 };
+  else pide(actor(azar(EN_LLAMADA.filter(id => !plantado(id)))), azar(T.ruido || []), { unico: true });
 }
 function preguntaTele() {                  // aceptado el edicto: ¿quién ha sido? Y alguien se lo explica
   suena("teletrabajo", 0);
@@ -4889,7 +5013,7 @@ function descansos() {                       // tras cada sentencia (ver decide)
   if (deDescanso) { if (hoy.n >= deDescanso.vuelve) vuelveDelDescanso(); return; }
   if (--faltanDescanso > 0 || hoy.n < 3 || hoy.n > hoy.total - 4) return;
   faltanDescanso = entero(...CADA_DESCANSO);
-  const l = DESCANSAN.filter(id => { const a = actor(id); return a && !a.remoto && !a.baja && !a.oculto && !a.ausente && !a.ruta.length && !a.andaNoche && (id !== "reina" || Math.random() < A_REINA_DESCANSA); });
+  const l = DESCANSAN.filter(id => { const a = actor(id); return a && !a.remoto && !a.baja && !a.planta && !a.oculto && !a.ausente && !a.ruta.length && !a.andaNoche && (id !== "reina" || Math.random() < A_REINA_DESCANSA); });
   if (l.length) seVaUnRato(actor(azar(l)));
 }
 function seVaUnRato(a) {
@@ -4972,7 +5096,7 @@ function cantaEdicto() {
   const pregona = () => {
     trompeta();
     const P = D.pregon || [], llamada = P.length ? (P.length > DIAS && partida.dia % 25 === 0 ? P[P.length - 1] : P[(partida.dia - 1) % P.length]) : null;   // la 366 (usuario, 04-12-2026), cada 25 días
-    const hoyEs = partida.dia <= DIAS ? (D.hoyEs || "").replace("{hoy}", partida.dia) : (D.hoyMandato || "").replace("{dia}", partida.dia);
+    const hoyEs = (D.hoyEs || "").replace("{hoy}", diaMandato());
     const lineas = partida.dia === 1 ? [...(D.bienvenida || []), hoyEs] : [hoyEs, llamada];
     if (teleOn()) lineas.unshift(...((J.teletrabajo || {}).pregon || []));
     if (edicto) lineas.push(D.anuncia);
@@ -5033,7 +5157,7 @@ function pintaLibro() {
   const h = [], linea = (txt, clase) => h.push(el("p", clase, txt));
   libroHoja.className = pestana === "mazmorra" ? "" : "grande";   // los papeles de los goblins, con letra grande (se leen de un vistazo)
   if (pestana === "hoy") {                 // el escriba: el edicto del día y su álbum de formularios absurdos (ver RAREZAS)
-    linea(`Día ${partida.dia} de ${DIAS}`, "titulo");
+    linea(`Día ${diaMandato()} de ${DIAS}`, "titulo");
     linea("Edicto del día", "sub");
     linea(edicto ? edicto.texto : "Hoy no hay edicto. Tachón lo ha buscado debajo de la mesa.", edicto ? "cita" : "gris");
     const F = Array.isArray(partida.formularios) ? partida.formularios : [], todos = R_ ? R_.formularios : [];
@@ -5050,7 +5174,7 @@ function pintaLibro() {
     linea(`Cada amanecer quedan libres los ${SUELTAN} que más tiempo llevan. Con la mazmorra llena no se puede encerrar a nadie.`, "gris");
     if (CON_REINO && partida.reino) { linea("El miedo", "sub"); linea(segun(partida.reino.miedo, REINO.miedo)); }
   } else if (pestana === "corte") {        // el político: cómo os quiere cada pueblo, del que más al que menos
-    linea("Los pueblos", "titulo");
+    linea("Relaciones", "titulo");
     if (CON_REINO && partida.reino) {
       const R = partida.reino, Q = REINO.quieren, paga = MOTOR.aportes(R);
       const cab = el("p", "pueblo cab"); cab.append(el("span", "", ""), el("em", "paga", "Recaudación"), el("b", "", "Relación")); h.push(cab);   // qué es cada columna: el dinero y la carita (usuario, 05-12-2026)
@@ -5070,7 +5194,16 @@ function pintaLibro() {
         f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
         h.push(f);
       }
-      if (MOTOR.despierto("rival", partida.dia) && !partida.votado) linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais.", "aviso");
+      {                                       // EL EJÉRCITO, una relación más (usuario, 07-12-2026): siempre es gasto; cuánto, según los vecinos
+        const RL = REINO.relaciones || {}, nivel = Q.findIndex(([u]) => R.ejercito < u), q = nivel < 0 ? Q.length - 1 : nivel, f = el("p", "pueblo"), dice = segun(R.ejercito, Q);
+        const flecha = el("b", "q" + q, CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)]); flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
+        const dinero = el("em", "paga parada", `-${cifra(MOTOR.pagaTropa(R))} `); dinero.insertAdjacentHTML("beforeend", MONEDA);
+        f.append(el("span", "", RL.ejercito || "Ejército"), dinero, flecha); h.push(f);
+        if (RL.paga) linea(RL.paga, "gris");
+        const n = MOTOR.hartos(R).length;
+        if (n >= 2 && RL.hartos) linea(RL.hartos.replace("{n}", n).replace("{revuelta}", 4), "aviso");
+      }
+      if (MOTOR.despierto("rival", partida.dia)) linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais.", "aviso");
     } else linea("Aún no he hecho la ronda por los pueblos.", "gris");
   } else if (pestana === "arca") {         // el tesorero: una sola frase con cómo está el arca
     linea("El arca", "titulo");
@@ -5105,8 +5238,8 @@ libroCierra.onclick = cierraLibro;
 zonaEscriba.onclick = () => abreLibro("hoy");
 const zonaVerdugo = document.getElementById("zonaVerdugo"), zonaPolitico = document.getElementById("zonaPolitico"), zonaTesorero = document.getElementById("zonaTesorero");
 zonaVerdugo.onclick = () => { const v = actor("verdugo"); if (v && !v.oculto && !v.ruta.length) abreLibro("mazmorra", false, "verdugo"); };   // si ha salido, no hay a quién tocar
-zonaPolitico.onclick = () => abreLibro("corte", false, "politico");
-zonaTesorero.onclick = () => abreLibro("arca", false, "tesorero");
+zonaPolitico.onclick = () => { if (!avisaPlantado("politico")) abreLibro("corte", false, "politico"); };
+zonaTesorero.onclick = () => { if (!avisaPlantado("tesorero")) abreLibro("arca", false, "tesorero"); };
 const zonaSenor = document.getElementById("zonaSenor");
 zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta cuántos quedan (y el escriba se lo dice)
   // dormido: solo el aviso de que duerme. Ya no se le despierta con un toque (usuario, 03-12-2026: «quita ya lo de
@@ -5661,10 +5794,13 @@ function menuPrincipal(entra) {
   const pinta = () => {
     musica.textContent = conMusica ? "Música: sí" : "Música: no";
     borra.hidden = !habiaPartida;
+    const modo = $("opcModo");               // el Mandato real (modo diario): solo si se ha ganado alguna vez unas elecciones
+    modo.hidden = !(habiaPartida && partida.mandatoReal);
+    modo.textContent = esContinuo() ? "Pasar al Mandato real (un día por día)" : "Pasar al modo seguido";
     borra.textContent = seguro ? `¿Borrar la partida (día ${partida.dia})? Toca otra vez` : "Borrar partida";
   };
-  // NUEVA PARTIDA, CON SU MODO (usuario, 03-12-2026): diario o continuo. Sale al pulsar INICIAR sin partida guardada
-  // (ver esContinuo).
+  // NUEVA PARTIDA (usuario, 03-12-2026: diario o continuo; desde el 07-12-2026 se empieza siempre en continuo y el
+  // diario, el «Mandato real», se gana con las primeras elecciones: luego se cambia en Opciones). Ver esContinuo.
   const rOpc = $("rolloOpciones"), rModo = $("rolloModo");
   let alElegir = null;
   const abreModos = luego => { alElegir = luego; rOpc.hidden = true; rModo.hidden = false; hoja.hidden = false; };
@@ -5691,12 +5827,13 @@ function menuPrincipal(entra) {
   if (window.ResizeObserver) new ResizeObserver(midePalabra).observe(ini);   // el menú sale oculto: se mide cuando el botón ya tiene tamaño
   else setInterval(midePalabra, 500);
   ini.onclick = () => {
-    if (!habiaPartida) { abreModos(m => { partida.modo = m; rModo.hidden = true; rOpc.hidden = false; hoja.hidden = true; juega(); }); return; }
+    if (!habiaPartida) { partida.modo = "continuo"; juega(); return; }   // (usuario, 07-12-2026) se empieza siempre seguido: el modo diario es el premio de ganar las elecciones
     juega();
   };
   $("menuOpciones").onclick = () => { seguro = false; pinta(); hoja.hidden = false; };
   $("opcVuelve").onclick = () => { hoja.hidden = true; };
-  $("opcIntro").onclick = () => { hoja.hidden = true; muestraIntro(null); };   // la intro otra vez, encima del menú
+  $("opcIntro").onclick = () => { hoja.hidden = true; muestraIntro(null); };
+  $("opcModo").onclick = () => { partida.modo = esContinuo() ? "diario" : "continuo"; guarda(); pinta(); pintaVersion(); };   // la intro otra vez, encima del menú
   musica.onclick = () => {
     conMusica = !conMusica; pintaMusica(); pinta();
     if (conMusica) suenaMenu(); else bso.pause();
