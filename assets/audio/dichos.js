@@ -11890,6 +11890,211 @@ const DICHOS = {
    "a": "assets/audio/goblin_la_ultima_mi_senor_como_cb66.m4a",
    "ms": 3808,
    "boca": "11110011110000011110111100000000000000000000011110101111011110111101111000000"
+  },
+  "¿Se me oye? ¿Se me ve? ¡Pues allá voy!": {
+   "a": "assets/audio/goblin_se_me_oye_se_me_e0e6.m4a",
+   "ms": 3715,
+   "boca": "111101111010000000000000000000001111011110000000000000000000001111011110100"
+  },
+  "Mi señor, lo votasteis dormido y con la mano levantada": {
+   "a": "assets/audio/goblin_mi_senor_lo_votasteis_dormido_e702.m4a",
+   "ms": 3019,
+   "boca": "1111011110100000011110111011101111011110111101111011100110000"
+  },
+  "Mi señor, lo ha pedido la Reina para no vernos": {
+   "a": "assets/audio/goblin_mi_senor_lo_ha_pedido_b398.m4a",
+   "ms": 2601,
+   "boca": "11110111101000000111101111011110111101111001100000000"
+  },
+  "Mi señor, fue el verdugo, que dice que cortar a distancia relaja": {
+   "a": "assets/audio/goblin_mi_senor_fue_el_verdugo_2c7e.m4a",
+   "ms": 3437,
+   "boca": "111101111010000000111101111010000001111011101101111010111011110100100"
+  },
+  "Mi señor, el castillo huele a ceniza y hay que airear": {
+   "a": "assets/audio/goblin_mi_senor_el_castillo_huele_155c.m4a",
+   "ms": 2879,
+   "boca": "1111011110100000111101101011110111011110011110100110111100"
+  },
+  "Mi señor, lo firmasteis creyendo que era la carta del desayuno": {
+   "a": "assets/audio/goblin_mi_senor_lo_firmasteis_creyendo_d51c.m4a",
+   "ms": 3297,
+   "boca": "111101111010000001111011100111011110111001111010111101101001010000"
+  },
+  "Mi señor, un elfo de recursos goblins dijo que éramos más felices lejos": {
+   "a": "assets/audio/goblin_mi_senor_un_elfo_de_7507.m4a",
+   "ms": 3854,
+   "boca": "111101111010000011110101111001111011110110110110111101111011011110101100110000"
+  },
+  "Mi señor, hay huelga de escaleras y nadie puede subir": {
+   "a": "assets/audio/goblin_mi_senor_hay_huelga_de_1ef2.m4a",
+   "ms": 2879,
+   "boca": "1111011110100000111101111011110111101001111010011110101100"
+  },
+  "Mi señor, se ahorra en velas, lo dijo el tesorero antes de irse a la playa": {
+   "a": "assets/audio/goblin_mi_senor_se_ahorra_en_4f05.m4a",
+   "ms": 4110,
+   "boca": "11110111101000000011110111100111100000001111001111011110111101101111010111001100000"
+  },
+  "Mi señor, la oposición lo prometió y nos adelantamos por si acaso": {
+   "a": "assets/audio/goblin_mi_senor_la_oposicion_lo_702c.m4a",
+   "ms": 3460,
+   "boca": "1111011110100000011101111011110111101111011110111011110011110101110000"
+  },
+  "Mi señor, el troll de la puerta está de baja y no abre nadie": {
+   "a": "assets/audio/goblin_mi_senor_el_troll_de_44b1.m4a",
+   "ms": 3112,
+   "boca": "111101111010000011101111011101110110011110111100011110101000000"
+  },
+  "Mi señor, lo ha implantado un goblin que ya ha sido ascendido a otra cosa": {
+   "a": "assets/audio/goblin_mi_senor_lo_ha_implantado_c046.m4a",
+   "ms": 3646,
+   "boca": "1111011110100000011110101111011110111100011110111101011110111100101100000"
+  },
+  "Mi señor, fumigan el trono contra las polillas del mal": {
+   "a": "assets/audio/goblin_mi_senor_fumigan_el_trono_ff40.m4a",
+   "ms": 2833,
+   "boca": "111101111010000000111101111011110111101100111100010011000"
+  },
+  "Mi señor, en el edicto ponía trabajo en casa del Tele, y Tele no aparece": {
+   "a": "assets/audio/goblin_mi_senor_en_el_edicto_c21f.m4a",
+   "ms": 3994,
+   "boca": "11110111101000001111011101101111011110011100111101101110000000100111101111000000"
+  },
+  "Mi señor, la bola de cristal nueva había que amortizarla": {
+   "a": "assets/audio/goblin_mi_senor_la_bola_de_8361.m4a",
+   "ms": 2879,
+   "boca": "1111011110100000011110111011011110111101110111100101100100"
+  },
+  "Mi señor, es por conciliar: tengo tres mil hijos y una olla al fuego": {
+   "a": "assets/audio/goblin_mi_senor_es_por_conciliar_5e57.m4a",
+   "ms": 3878,
+   "boca": "111101111010000011101111010111100000000111100111101111011001111011011000110000"
+  },
+  "Mi señor, el abogado dice que presentarse en persona es anticonstitucional": {
+   "a": "assets/audio/goblin_mi_senor_el_abogado_dice_cfa6.m4a",
+   "ms": 3808,
+   "boca": "11110111101000001111011110111011110111101111010011110111101101011010100111000"
+  },
+  "Mi señor, el limpiador barrió la hoja de asistencia y no consta nadie": {
+   "a": "assets/audio/goblin_mi_senor_el_limpiador_barrio_cc42.m4a",
+   "ms": 3715,
+   "boca": "111101111010000011110111101111011110110111101100111001001111011001111000000"
+  },
+  "Mi señor, lo recomendó el médico, que también teletrabaja y no lo hemos visto": {
+   "a": "assets/audio/goblin_mi_senor_lo_recomendo_el_7acf.m4a",
+   "ms": 4156,
+   "boca": "111101111010000001111011110111101110010000000111101111010111101110011110111001000000"
+  },
+  "Mi señor, se llama jornada oscura flexible y suena a que mandáis más": {
+   "a": "assets/audio/goblin_mi_senor_se_llama_jornada_3d9f.m4a",
+   "ms": 3762,
+   "boca": "1111011110100000001111011011110111100111011011110111101111001111011100110000"
+  },
+  "Mi señor, nadie lo sabe, pero llegó un cuervo y todos nos fuimos corriendo": {
+   "a": "assets/audio/goblin_mi_senor_nadie_lo_sabe_4740.m4a",
+   "ms": 3971,
+   "boca": "11110111101000000111101111011100000011110111100111101011110111001111001111000000"
+  },
+  "¿Se me oye? ¿Se me oye ahora?": {
+   "a": "assets/audio/goblin_se_me_oye_se_me_666a.m4a",
+   "ms": 2368,
+   "boca": "011110110110000000000000000000000111101111011100"
+  },
+  "¡Alguien se ha dejado el micro abierto!": {
+   "a": "assets/audio/goblin_alguien_se_ha_dejado_el_52b1.m4a",
+   "ms": 1625,
+   "boca": "111101101111001111011101111000100"
+  },
+  "Estás en silencio. Estás en silencio. ¡ESTÁS EN SILENCIO!": {
+   "a": "assets/audio/goblin_estas_en_silencio_estas_en_f091.m4a",
+   "ms": 4807,
+   "boca": "1101111011110001100000000000000000000001101111011110001100000000000000000000001101111011110101110"
+  },
+  "Oigo un eco. Eco. Eco.": {
+   "a": "assets/audio/goblin_oigo_un_eco_eco_eco_d182.m4a",
+   "ms": 3019,
+   "boca": "1111011110110000000000000000000001101000000000000000000011010"
+  },
+  "¿Quién está comiendo patatas?": {
+   "a": "assets/audio/goblin_quien_esta_comiendo_patatas_5396.m4a",
+   "ms": 1184,
+   "boca": "111101111011110111011000"
+  },
+  "Se te ha quedado la cara congelada. Mejor que antes.": {
+   "a": "assets/audio/goblin_se_te_ha_quedado_la_1ac9.m4a",
+   "ms": 3437,
+   "boca": "011011110111101111011100011101000000000000000000000011110101111010000"
+  },
+  "Compartid pantalla. Esa no. ¡Esa no!": {
+   "a": "assets/audio/goblin_compartid_pantalla_esa_no_esa_c1c4.m4a",
+   "ms": 3808,
+   "boca": "11110111011101101000000000000000000000011110111000000000000000000001111011110"
+  },
+  "Perdón, ha pasado mi madre por detrás": {
+   "a": "assets/audio/goblin_perdon_ha_pasado_mi_madre_f49d.m4a",
+   "ms": 1881,
+   "boca": "11110100011011110111101110010000110000"
+  },
+  "¿Esto se está grabando? Retiro lo de antes": {
+   "a": "assets/audio/goblin_esto_se_esta_grabando_retiro_71d7.m4a",
+   "ms": 3065,
+   "boca": "11011110101111011001100000000000000000000111011110111100000000"
+  },
+  "No te oigo, pero te noto equivocado": {
+   "a": "assets/audio/goblin_no_te_oigo_pero_te_3726.m4a",
+   "ms": 1858,
+   "boca": "11110111010000001111011101001110110000"
+  },
+  "Se corta. Sube a una torre más alta": {
+   "a": "assets/audio/goblin_se_corta_sube_a_una_43dc.m4a",
+   "ms": 2902,
+   "boca": "00101110110000000000000000000001111011110011110110011001000"
+  },
+  "¿Alguien puede apagar a ese dragón?": {
+   "a": "assets/audio/goblin_alguien_puede_apagar_a_ese_8fcb.m4a",
+   "ms": 1463,
+   "boca": "111101011110111101111011110100"
+  },
+  "Llevo pantalón, por si preguntáis. Uno. Casi.": {
+   "a": "assets/audio/goblin_llevo_pantalon_por_si_preguntais_22b0.m4a",
+   "ms": 4458,
+   "boca": "011110111101100000000111101111001100000000000000000000000011110000000000000000000011110100"
+  },
+  "Voy a salir y volver a entrar, a ver si mejoro": {
+   "a": "assets/audio/goblin_voy_a_salir_y_volver_2844.m4a",
+   "ms": 2368,
+   "boca": "011110111101111011110011110000011110111100111000"
+  },
+  "¿Veis mi gato? No es un gato. No preguntéis.": {
+   "a": "assets/audio/goblin_veis_mi_gato_no_es_144e.m4a",
+   "ms": 4249,
+   "boca": "0111101111011000000000000000000000111101111010110000000000000000000000111101111011000"
+  },
+  "La conexión va con la velocidad del cuervo": {
+   "a": "assets/audio/goblin_la_conexion_va_con_la_821a.m4a",
+   "ms": 1834,
+   "boca": "1101110111101101111011011101100110000"
+  },
+  "Quien tenga la olla puesta, que se silencie": {
+   "a": "assets/audio/goblin_quien_tenga_la_olla_puesta_f8cc.m4a",
+   "ms": 2159,
+   "boca": "01111011110111100110011000000111101111001000"
+  },
+  "¿Quién ha puesto de fondo una playa? Descontado del sueldo": {
+   "a": "assets/audio/goblin_quien_ha_puesto_de_fondo_2547.m4a",
+   "ms": 3599,
+   "boca": "111101110111011110110011000000000000000000000000011101111011110111100100"
+  },
+  "Un momento, que llaman a la puerta de la cueva": {
+   "a": "assets/audio/goblin_un_momento_que_llaman_a_ad80.m4a",
+   "ms": 2159,
+   "boca": "11110111010000001111011110011101111001101000"
+  },
+  "Yo opino que. Bzzz. Y por eso. Bzz. Dimito.": {
+   "a": "assets/audio/goblin_yo_opino_que_bzzz_y_0df3.m4a",
+   "ms": 6223,
+   "boca": "01111011110011000000000000000000000110111101111011000000000000000000001111011110000000000000000000000011011011110110011110100"
   }
  },
  "reina": {

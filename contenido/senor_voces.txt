@@ -122,6 +122,7 @@ senor_silencio_01.m4a	¡Silencio!
 senor_musica_01.m4a	¡Música!
 senor_reflexion_01.m4a	¡Salid todos! Quiero reflexionar.
 senor_trabajo_01.m4a	¡Volved al trabajo, gandules!
+senor_teletrabajo_01.m4a	¿Quién ha implantado el teletrabajo hoy?
 senor_suelta_cuenta.m4a	¿Cuántos quedan?
 senor_suelta_sabandijas.m4a	¿Desde cuándo admitimos a sabandijas en el reino?
 senor_suelta_limpiado_trono.m4a	¿Alguien ha limpiado el trono? Está pegajoso.

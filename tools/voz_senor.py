@@ -30,7 +30,7 @@ SALA = 1.5             # segundos que tarda en apagarse la reverberación (la mu
 MEZCLA = 0.2           # cuánto de sala (la muestra tenía 0,38)
 FILTRO = 5000          # Hz: el paso bajo, lo oscuro
 VOLUMEN = -20.0        # dB de media, como las voces que tenía antes
-GRUPOS = ["conceder", "denegar", "si", "no", "uno", "otro", "mazmorra", "verdugo", "silencio", "musica", "reflexion", "trabajo"]
+GRUPOS = ["conceder", "denegar", "si", "no", "uno", "otro", "mazmorra", "verdugo", "silencio", "musica", "reflexion", "trabajo", "teletrabajo"]
 
 
 def ffmpeg(args, entrada=None):

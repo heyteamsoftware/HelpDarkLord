@@ -2652,3 +2652,44 @@ goblin_mi_senor_otra_que_he_5241.m4a	goblin	¡Mi señor, otra, que he salido con
 goblin_una_para_el_tablon_de_7ddc.m4a	goblin	¡Una para el tablón de empleado del siglo!
 goblin_para_los_enanos_en_tamano_d4cd.m4a	goblin	¡Para los enanos, en tamaño pequeño!
 goblin_la_ultima_mi_senor_como_cb66.m4a	goblin	¡La última, mi señor! Como las cincuenta y una anteriores.
+goblin_se_me_oye_se_me_e0e6.m4a	goblin	¿Se me oye? ¿Se me ve? ¡Pues allá voy!
+goblin_mi_senor_lo_votasteis_dormido_e702.m4a	goblin	Mi señor, lo votasteis dormido y con la mano levantada
+goblin_mi_senor_lo_ha_pedido_b398.m4a	goblin	Mi señor, lo ha pedido la Reina para no vernos
+goblin_mi_senor_fue_el_verdugo_2c7e.m4a	goblin	Mi señor, fue el verdugo, que dice que cortar a distancia relaja
+goblin_mi_senor_el_castillo_huele_155c.m4a	goblin	Mi señor, el castillo huele a ceniza y hay que airear
+goblin_mi_senor_lo_firmasteis_creyendo_d51c.m4a	goblin	Mi señor, lo firmasteis creyendo que era la carta del desayuno
+goblin_mi_senor_un_elfo_de_7507.m4a	goblin	Mi señor, un elfo de recursos goblins dijo que éramos más felices lejos
+goblin_mi_senor_hay_huelga_de_1ef2.m4a	goblin	Mi señor, hay huelga de escaleras y nadie puede subir
+goblin_mi_senor_se_ahorra_en_4f05.m4a	goblin	Mi señor, se ahorra en velas, lo dijo el tesorero antes de irse a la playa
+goblin_mi_senor_la_oposicion_lo_702c.m4a	goblin	Mi señor, la oposición lo prometió y nos adelantamos por si acaso
+goblin_mi_senor_el_troll_de_44b1.m4a	goblin	Mi señor, el troll de la puerta está de baja y no abre nadie
+goblin_mi_senor_lo_ha_implantado_c046.m4a	goblin	Mi señor, lo ha implantado un goblin que ya ha sido ascendido a otra cosa
+goblin_mi_senor_fumigan_el_trono_ff40.m4a	goblin	Mi señor, fumigan el trono contra las polillas del mal
+goblin_mi_senor_en_el_edicto_c21f.m4a	goblin	Mi señor, en el edicto ponía trabajo en casa del Tele, y Tele no aparece
+goblin_mi_senor_la_bola_de_8361.m4a	goblin	Mi señor, la bola de cristal nueva había que amortizarla
+goblin_mi_senor_es_por_conciliar_5e57.m4a	goblin	Mi señor, es por conciliar: tengo tres mil hijos y una olla al fuego
+goblin_mi_senor_el_abogado_dice_cfa6.m4a	goblin	Mi señor, el abogado dice que presentarse en persona es anticonstitucional
+goblin_mi_senor_el_limpiador_barrio_cc42.m4a	goblin	Mi señor, el limpiador barrió la hoja de asistencia y no consta nadie
+goblin_mi_senor_lo_recomendo_el_7acf.m4a	goblin	Mi señor, lo recomendó el médico, que también teletrabaja y no lo hemos visto
+goblin_mi_senor_se_llama_jornada_3d9f.m4a	goblin	Mi señor, se llama jornada oscura flexible y suena a que mandáis más
+goblin_mi_senor_nadie_lo_sabe_4740.m4a	goblin	Mi señor, nadie lo sabe, pero llegó un cuervo y todos nos fuimos corriendo
+goblin_se_me_oye_se_me_666a.m4a	goblin	¿Se me oye? ¿Se me oye ahora?
+goblin_alguien_se_ha_dejado_el_52b1.m4a	goblin	¡Alguien se ha dejado el micro abierto!
+goblin_estas_en_silencio_estas_en_f091.m4a	goblin	Estás en silencio. Estás en silencio. ¡ESTÁS EN SILENCIO!
+goblin_oigo_un_eco_eco_eco_d182.m4a	goblin	Oigo un eco. Eco. Eco.
+goblin_quien_esta_comiendo_patatas_5396.m4a	goblin	¿Quién está comiendo patatas?
+goblin_se_te_ha_quedado_la_1ac9.m4a	goblin	Se te ha quedado la cara congelada. Mejor que antes.
+goblin_compartid_pantalla_esa_no_esa_c1c4.m4a	goblin	Compartid pantalla. Esa no. ¡Esa no!
+goblin_perdon_ha_pasado_mi_madre_f49d.m4a	goblin	Perdón, ha pasado mi madre por detrás
+goblin_esto_se_esta_grabando_retiro_71d7.m4a	goblin	¿Esto se está grabando? Retiro lo de antes
+goblin_no_te_oigo_pero_te_3726.m4a	goblin	No te oigo, pero te noto equivocado
+goblin_se_corta_sube_a_una_43dc.m4a	goblin	Se corta. Sube a una torre más alta
+goblin_alguien_puede_apagar_a_ese_8fcb.m4a	goblin	¿Alguien puede apagar a ese dragón?
+goblin_llevo_pantalon_por_si_preguntais_22b0.m4a	goblin	Llevo pantalón, por si preguntáis. Uno. Casi.
+goblin_voy_a_salir_y_volver_2844.m4a	goblin	Voy a salir y volver a entrar, a ver si mejoro
+goblin_veis_mi_gato_no_es_144e.m4a	goblin	¿Veis mi gato? No es un gato. No preguntéis.
+goblin_la_conexion_va_con_la_821a.m4a	goblin	La conexión va con la velocidad del cuervo
+goblin_quien_tenga_la_olla_puesta_f8cc.m4a	goblin	Quien tenga la olla puesta, que se silencie
+goblin_quien_ha_puesto_de_fondo_2547.m4a	goblin	¿Quién ha puesto de fondo una playa? Descontado del sueldo
+goblin_un_momento_que_llaman_a_ad80.m4a	goblin	Un momento, que llaman a la puerta de la cueva
+goblin_yo_opino_que_bzzz_y_0df3.m4a	goblin	Yo opino que. Bzzz. Y por eso. Bzz. Dimito.

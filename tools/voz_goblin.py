@@ -59,6 +59,7 @@ const G = %s, todas = [];
 const hondo = o => Array.isArray(o) ? o.forEach(hondo) : o && typeof o === "object" ? Object.values(o).forEach(hondo) : typeof o === "string" && todas.push(o);
 for (const r of Object.values(J.respuestas || {})) for (const [q, f] of r) if (G.includes(q)) todas.push(f);
 hondo(J.cuenta); hondo(J.musica); hondo(J.tesoro); hondo(J.politica); hondo(J.noche);   // la noche: lo del pregonero y las despedidas
+hondo(J.teletrabajo);
 for (const p of J.tutorial || []) if (["escriba", "tesorero", "politico", "musico"].includes(p.foco)) todas.push(p.texto);   // el manual del trono: cada goblin dice su hoja
 const M = J.ministros || {}, pueblos = Object.values(M.pueblos || {});   // el consejo de ministros: cada goblin su hoja, y lo que recuerda el político
 const conPueblo = f => f.includes("{pueblo}") ? pueblos.map(x => f.replace("{pueblo}", x)) : [f];
@@ -78,7 +79,7 @@ if (RZ && RZ.heroe) { hondo(RZ.heroe.escribaLlega); hondo(RZ.heroe.escriba); }  
 // las cartas del reino vecino (contenido/cartas.js, 05-12-2026): lo que dice el escriba al llegar, al contestar y otro día, la vuelta
 const CA = fs.existsSync("contenido/cartas.js") ? new Function(fs.readFileSync("contenido/cartas.js", "utf8") + ";return CARTAS")() : null;
 if (CA) { hondo(CA.llega); hondo(CA.responde); hondo(CA.vuelta); for (const x of CA.cartas) todas.push(x.si, x.no); }
-const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof o === "object" ? Object.values(o).forEach(h) : typeof o === "string" && alto.push(o); })(J.noche);
+const alto = []; (function h(o) { Array.isArray(o) ? o.forEach(h) : o && typeof o === "object" ? Object.values(o).forEach(h) : typeof o === "string" && alto.push(o); })([J.noche, J.teletrabajo]);
 // los edictos (contenido/edictos.js): el pregonero los lee enteros a toda la sala
 const E = fs.existsSync("contenido/edictos.js") ? new Function(fs.readFileSync("contenido/edictos.js", "utf8") + ";return EDICTOS")() : [];
 for (const e of E) { todas.push(e.texto); alto.push(e.texto); }

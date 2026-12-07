@@ -89,6 +89,56 @@ rachas: {
 // al músico y el Señor manda callar.
 musica: ["Mi señor, ¿os gusta? Es un réquiem, pero con ritmo", "Mi malignidad, ¿os agrada? La compuse para un funeral que se suspendió", "Vuestra Oscuridad, ¿así está bien? Tengo otra más triste", "Mi señor, ¿es de vuestro gusto? La he compuesto yo", "Mi tenebroso señor, esta se llama Sentencia en re menor."],
 
+// EL TELETRABAJO (usuario, 07-12-2026): un día a la semana la corte va por videollamada. «pregon» abre la conexión,
+// «excusas» contestan al «¿Quién ha implantado el teletrabajo hoy?» (una por semana) y «ruido» es lo que se oye
+// de vez en cuando en la llamada. Todo con voz (tools/voz_goblin.py).
+teletrabajo: {
+  pregon: ["¿Se me oye? ¿Se me ve? ¡Pues allá voy!"],
+  excusas: [
+    "Mi señor, lo votasteis dormido y con la mano levantada",
+    "Mi señor, lo ha pedido la Reina para no vernos",
+    "Mi señor, fue el verdugo, que dice que cortar a distancia relaja",
+    "Mi señor, el castillo huele a ceniza y hay que airear",
+    "Mi señor, lo firmasteis creyendo que era la carta del desayuno",
+    "Mi señor, un elfo de recursos goblins dijo que éramos más felices lejos",
+    "Mi señor, hay huelga de escaleras y nadie puede subir",
+    "Mi señor, se ahorra en velas, lo dijo el tesorero antes de irse a la playa",
+    "Mi señor, la oposición lo prometió y nos adelantamos por si acaso",
+    "Mi señor, el troll de la puerta está de baja y no abre nadie",
+    "Mi señor, lo ha implantado un goblin que ya ha sido ascendido a otra cosa",
+    "Mi señor, fumigan el trono contra las polillas del mal",
+    "Mi señor, en el edicto ponía trabajo en casa del Tele, y Tele no aparece",
+    "Mi señor, la bola de cristal nueva había que amortizarla",
+    "Mi señor, es por conciliar: tengo tres mil hijos y una olla al fuego",
+    "Mi señor, el abogado dice que presentarse en persona es anticonstitucional",
+    "Mi señor, el limpiador barrió la hoja de asistencia y no consta nadie",
+    "Mi señor, lo recomendó el médico, que también teletrabaja y no lo hemos visto",
+    "Mi señor, se llama jornada oscura flexible y suena a que mandáis más",
+    "Mi señor, nadie lo sabe, pero llegó un cuervo y todos nos fuimos corriendo",
+  ],
+  ruido: [
+    "¿Se me oye? ¿Se me oye ahora?",
+    "¡Alguien se ha dejado el micro abierto!",
+    "Estás en silencio. Estás en silencio. ¡ESTÁS EN SILENCIO!",
+    "Oigo un eco. Eco. Eco.",
+    "¿Quién está comiendo patatas?",
+    "Se te ha quedado la cara congelada. Mejor que antes.",
+    "Compartid pantalla. Esa no. ¡Esa no!",
+    "Perdón, ha pasado mi madre por detrás",
+    "¿Esto se está grabando? Retiro lo de antes",
+    "No te oigo, pero te noto equivocado",
+    "Se corta. Sube a una torre más alta",
+    "¿Alguien puede apagar a ese dragón?",
+    "Llevo pantalón, por si preguntáis. Uno. Casi.",
+    "Voy a salir y volver a entrar, a ver si mejoro",
+    "¿Veis mi gato? No es un gato. No preguntéis.",
+    "La conexión va con la velocidad del cuervo",
+    "Quien tenga la olla puesta, que se silencie",
+    "¿Quién ha puesto de fondo una playa? Descontado del sueldo",
+    "Un momento, que llaman a la puerta de la cueva",
+    "Yo opino que. Bzzz. Y por eso. Bzz. Dimito.",
+  ],
+},
 // Los pies de las polaroid, como de redes sociales (usuario, 07-12-2026): solo se leen, no llevan voz. Uno por semana
 // para la foto del pregón y unos cuantos sueltos para los selfies de noche.
 piesFoto: [

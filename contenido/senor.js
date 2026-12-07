@@ -66,6 +66,7 @@ const SENOR = {
   silencio: ["¡Silencio!"],
   musica: ["¡Música!"],
   reflexion: ["¡Salid todos! Quiero reflexionar."],       // el botón de pausa: la sala se vacía y se echa a dormir
+  teletrabajo: ["¿Quién ha implantado el teletrabajo hoy?"],   // el día de la videollamada, leído el edicto
   trabajo: ["¡Volved al trabajo, gandules!"],              // al volver a pulsarlo (o tocarlo a él): vuelve la corte
   // REACCIONES: lo que suelta al oír una petición, antes de decidir. Por el asunto de la petición (el campo «asunto»
   // de contenido/peticiones.js) o, si no hay del suyo o por variar, una de «todos».

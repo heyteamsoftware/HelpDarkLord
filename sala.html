@@ -105,7 +105,7 @@
   #dia { justify-self: start; font-size: calc(var(--u) * 4.4); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
          color: #f6ecc9; text-shadow: 0 calc(var(--u) * .5) 0 #17131f, 0 0 calc(var(--u) * 1.5) #000; pointer-events: none; z-index: 2; }
   .boton.llena { background: rgba(13, 10, 18, .6); }
-  #zonaEscriba, #zonaSenor, #zonaVerdugo, #zonaPolitico, #zonaTesorero, #zonaReina, #zonaGuardiaIzq, #zonaGuardiaDer, #zonaSuenos, #zonaAbogado { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
+  #zonaEscriba, #zonaSenor, #zonaVerdugo, #zonaPolitico, #zonaTesorero, #zonaReina, #zonaGuardiaIzq, #zonaGuardiaDer, #zonaSuenos, #zonaAbogado, #zonaTele { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
   /* EL ROLLO: los pergaminos que se abren en primer plano (el de la mañana y los papeles de la corte) son un rollo
      con un cilindro arriba y otro abajo (assets/iso/rollo.png, de tools/rollo.py: 36 px de rollo, 27 de lado). Se
      desenrolla: el de arriba se queda en su sitio y la caja crece hacia abajo a saltos, con el de abajo colgando;
@@ -1215,6 +1215,7 @@ function cordon(si) {                      // la fila deja sitio a los guardias 
   if (si) fila.forEach(c => { if (c.plaza === null && !c.anda && c.tx < c.x - 0.5) c.recula = true; });
 }
 function refuerza(entran) {
+  if (teleOn()) return;                    // no hay refuerzos: están en casa
   reforzado = entran;
   const esquina = RUTA.mazmorra[0];        // doblan por donde sale el guardia con los presos
   corte.filter(a => a.refuerzo).forEach((a, i) => {
@@ -1237,7 +1238,7 @@ const BARRIDO = EN_LINEA.map(b => enSuelo(-56, b));        // hasta donde avanza
 let desalojando = false, llenoDesde = 0, alDesalojar = null;   // alDesalojar: lo que sigue cuando el desalojo de la pausa ha despejado la sala (ver reflexiona)
 let finDeDia = false;                      // el desalojo en marcha es el de cierre de jornada: se van todos y luego se abre el acta
 function desaloja(t, fin = false) {
-  const cuatro = ["refuerzoA", "refuerzoC", "refuerzoD", "refuerzoB"].map(actor);
+  const cuatro = (teleOn() ? ["guardiaDer"] : ["refuerzoA", "refuerzoC", "refuerzoD", "refuerzoB"]).map(actor);   // en teletrabajo desaloja el de la mazmorra, él solo
   if (cuatro.some(a => !a)) return false;
   if (fin ? cuatro.some(a => a.ruta.length) : cuatro.some(a => a.refuerzo && (a.ausente || a.ruta.length))) return false;   // aún van de camino
   desalojando = true; finDeDia = fin;
@@ -1288,7 +1289,7 @@ function retira(cuatro) {                  // sala despejada: los cuatro se van 
     a.cola = []; a.hasta = 0; a.prisa = 1.3; a.adelantado = false; a.carga = false;
     a.ruta = [[esquina[0] + 2 + i * 7, esquina[1] + i * 2, () => { if (--faltan || finDeDia) return; desalojando = false; llenoDesde = 0; sinResponder = 0; llegada = performance.now() + 300; }],
               [...a.casa, () => {
-                a.ausente = true; a.prisa = 1;
+                a.ausente = !!(a.refuerzo || a.desalojo); a.prisa = 1;
                 if (!--fuera_ && finDeDia) { finDeDia = false; desalojando = false; llenoDesde = 0; sinResponder = 0; if (alDesalojar) { const f = alDesalojar; alDesalojar = null; f(); } else abreActa(); }   // sala vacía: el acta (y el día 365, antes, las elecciones)
               }]];
   });
@@ -1616,8 +1617,8 @@ function boca(hoja, meta, f, x, y, espejo, sube = 0, asombro = false) {
 // cercanos de cada trono; lo genera tools/sala.py). Cada ficha dice qué rectángulos suyos hay que repintar encima.
 function pintaActor(a) {
   const vacio = VACIO[a.id];
-  if (vacio && dePie(a) && (a.oculto || a.andaNoche)) sprite(vacio, SPR[vacio], 0, a.casa[0], a.casa[1]);   // su mesa, sola (si se ha ido andando sin ella)
-  if (a.oculto) return;                    // se ha ido de la sala (el verdugo, de tarde libre; de noche, todos)
+  if (vacio && dePie(a) && (a.oculto || a.andaNoche || a.remoto)) sprite(vacio, SPR[vacio], 0, a.casa[0], a.casa[1]);   // su mesa, sola (si se ha ido andando sin ella)
+  if (a.oculto || a.remoto) return;        // se ha ido de la sala o sale por la tele ·  (el verdugo, de tarde libre; de noche, todos)
   if (a.andaNoche && dePie(a)) {           // de pie, con su hoja de andar
     const pie = PIE[a.id], E = ENT[pie], f = a.andando ? E.anda[Math.floor(a.dist / PASO) % E.anda.length] : E.base || 0;
     sombra(a.x, a.y); sprite(pie, E, f, a.x, a.y, a.mira < 0); return;
@@ -2040,7 +2041,7 @@ addEventListener("hk-pausa", pausaJuego); addEventListener("hk-sigue", () => { i
 const SEN = typeof SENOR !== "undefined" ? SENOR : {};
 const dosCifras = i => String(i + 1).padStart(2, "0");
 const VOCES = {};
-for (const g of ["conceder", "denegar", "si", "no", "uno", "otro", "mazmorra", "verdugo", "silencio", "musica", "reflexion", "trabajo"]) VOCES[g] = (SEN[g] || []).map((_, i) => `assets/audio/senor_${g}_${dosCifras(i)}.m4a`);
+for (const g of ["conceder", "denegar", "si", "no", "uno", "otro", "mazmorra", "verdugo", "silencio", "musica", "reflexion", "trabajo", "teletrabajo"]) VOCES[g] = (SEN[g] || []).map((_, i) => `assets/audio/senor_${g}_${dosCifras(i)}.m4a`);
 // Frases sueltas del Señor Oscuro: cada cierto número de decisiones, entre un súbdito y el siguiente, suelta una al
 // azar, de viva voz (sin bocadillo: el texto es solo para saber qué dice el audio). Vienen de SENOR.sueltas como
 // [clave, frase]; aquí, [audio, frase, clave]. La clave dice quién le contesta cuando acaba de hablar: a «cuenta»
@@ -2214,7 +2215,7 @@ function decide(d) {
     }
     despuesGrupo(c, d, t, conVerdugo); despuesRara(c, sinCeldas ? "denegar" : d, t); descansos();   // y alguno de la corte se va un rato (o vuelve)
     // con el rayo de siempre, hasta que el limpiador no barre la ceniza no pasa el siguiente (usuario, 02-12-2026)
-    const barren = d === "matar" && !conVerdugo && (golpe === "rayo" || superRayo) && !averia && !!actor("limpiador") && !dormido && !!R_;
+    const barren = d === "matar" && !conVerdugo && (golpe === "rayo" || superRayo) && !averia && !!limpiadorDeTurno() && !dormido && !!R_;
     if (conVerdugo || averia || c.sobrevive || barren || (d === "mazmorra" && !sinCeldas && actor("guardiaDer"))) fila.forEach(o => { o.espera = Infinity; });   // nadie se mueve hasta que se lo llevan (o se va él)
     else avanza(d === "matar" ? 1500 : 300);               // tras una ejecución la cola tarda en atreverse a avanzar
     setTimeout(() => { ocupado = false; }, d === "matar" && !conVerdugo ? 1300 : 0);
@@ -2321,7 +2322,7 @@ function detiene(c, t) {
 // MATAR, algunas veces: en vez del rayo, el verdugo deja su sitio en la pared, va a por él y se lo lleva por donde
 // salen los presos. El reo no vuelve; el verdugo, al rato, sí.
 const A_HACHA = 0.35;                      // de cada cuántas ejecuciones se encarga el verdugo (window.__hacha = true/false lo fuerza al probar)
-function verdugoLibre() { const v = actor("verdugo"); return !!v && !v.ruta.length && !verdugoDeBaja; }
+function verdugoLibre() { const v = actor("verdugo"); return !!v && !v.baja && !v.ruta.length && !verdugoDeBaja; }
 function ajusticia(c, t) {
   const v = actor("verdugo"), [esquina, puerta] = RUTA.mazmorra;
   c.estado = "preso"; c.vel = VEL * 0.8; c.espera = Infinity; c.gesto = "tiembla"; c.hasta = Infinity;
@@ -2468,7 +2469,7 @@ function desmiembra(c, t) {                // ZOMBI: se le cae un brazo (un troz
     efectos.push(e);
     // El limpiador no barre el brazo: espera a que el zombi se haya ido, entonces entra, lo coge y se lo lleva; hasta que
     // no sale con él, la cola no avanza (usuario, 05-12-2026). Sin limpiador, el brazo se desvanece solo.
-    const recoge = !!(R_ && actor("limpiador") && !dormido);
+    const recoge = !!(R_ && limpiadorDeTurno() && !dormido);
     if (recoge) e.fin = ahora + 120000;
     grita_(c, R_ && azar(R_.rayos.zombi), 900);
     setTimeout(() => {
@@ -2909,9 +2910,10 @@ function marcador() {
 // debe: los pies del siguiente de la cola, o la calavera del esqueleto que se estaba recomponiendo (y se la devuelve).
 const A_PIES = 0.3, A_ROBA = 0.5;          // window.__barre("pies" | "cabeza" | false) lo fuerza al probar
 let forzarBarre = null, porBarrer = [];
-function limpiadorLibre() { const L = actor("limpiador"); return !!L && !L.trabaja && !dormido; }
+const limpiadorDeTurno = () => { const L = actor("limpiador"); return L && !L.baja ? L : null; };   // el día de teletrabajo no viene
+function limpiadorLibre() { const L = limpiadorDeTurno(); return !!L && !L.trabaja && !dormido; }
 function aBarrer(e) {                      // un estropicio más para el limpiador (si lo hay; si no, se desvanece solo)
-  const L = actor("limpiador");
+  const L = limpiadorDeTurno();
   if (!L || dormido || !R_) return false;
   e.fin = performance.now() + 120000;      // la ceniza espera a la escoba
   porBarrer.push(e);
@@ -3581,11 +3583,11 @@ function callaHeraldo() {
   });
 }
 function quitaEdicto() {                   // leído: se abre la puerta y empieza la audiencia
-  if (!anuncio || capaEdicto.hidden) return;   // aún no lo ha cantado (el pregonero va de camino, o hay hojas delante)
-  anuncio = null; enrolla(capaEdicto);
+  if (!anuncio || (capaEdicto.hidden && !compartiendo())) return;   // aún no lo ha cantado (el pregonero va de camino, o hay hojas delante)
+  anuncio = null; if (!capaEdicto.hidden) enrolla(capaEdicto);
   callaHeraldo();                          // si aún lo estaba leyendo, lo deja ahí
   saleHeraldo(400);                        // el pregonero, proclamado el edicto, se va
-  const audiencia_ = () => { llegada = performance.now() + 900 + amanecen(); };
+  const audiencia_ = () => { llegada = performance.now() + 900 + (teleOn() ? preguntaTele() + 2500 : amanecen()); };
   llegada = Infinity;
   audiencia_();
 }
@@ -3617,6 +3619,7 @@ function estampa(d) {
 function empiezaDia() {
   alba = false;                                              // ya es de día (si venía del gallo)
   ponAlDia();                                                // si hubo días sin jugar, se cuentan antes (ver arriba)
+  ajustaTele();                                              // ¿hoy toca videollamada?
   const sigue = !!(partida.hoy && partida.hoy.dia === partida.dia);   // el día ya había empezado: se sigue por donde iba
   if (!sigue && CON_REINO && partida.caida) { caeDelTrono(); return; }   // os tumbaron anoche: defecto de forma y se repite el mes
   if (!sigue && CON_REINO) {                                   // el primer día de cada mes se guarda una copia (para el defecto de forma)
@@ -3931,7 +3934,7 @@ function anota(c, d, t) {
 const EFECTOS = {
   verdugoLibra() {                         // tarde libre: se va por la puerta y no vuelve hasta mañana
     const v = actor("verdugo"), [esquina, puerta] = RUTA.mazmorra;
-    if (!v) return;
+    if (!v || v.baja) return;
     verdugoDeBaja = true; v.cola = []; v.hasta = 0;
     v.ruta = [[CABEZA[0] - 16, CABEZA[1] - 9], [esquina[0], esquina[1] - 4], [puerta[0] + 9, puerta[1] - 2], [puerta[0] + 50, puerta[1], () => { v.oculto = true; v.ausente = true; }]];
   },
@@ -4316,7 +4319,7 @@ const sitioDePie = a => dePie(a) ? [a.casa[0] + (SENTADO[a.id] || [0, 0])[0], a.
 let dormido = false;                       // el Señor Oscuro duerme: la sala, de noche
 let oscuro = 0;                            // lo oscura que está la sala (sube y baja despacio)
 const salidaDe = a => [...(CAMINO[a.id] || []), ...(POR_SU_PUERTA.has(a.id) ? [] : ["teclista", "politico", "tesorero"].includes(a.id) ? PUERTA_MESAS : PUERTA_DER)];
-const deLaCorte = a => a.id !== "senor" && a.id !== "heraldo" && !a.refuerzo && !a.desalojo && !a.deFuera;   // el limpiador, por su cuenta
+const deLaCorte = a => a.id !== "senor" && a.id !== "heraldo" && !a.refuerzo && !a.desalojo && !a.deFuera && !a.remoto && !a.baja;   // el limpiador, por su cuenta
 function horaDeDespertar(ahora = Date.now()) {
   if (esContinuo()) return ahora;          // sin esperar a mañana: en cuanto se vacía la sala (ver puedeAmanecer)
   if (PRUEBA !== null) return ahora + NOCHE_PRUEBA;
@@ -4344,6 +4347,7 @@ function seAcuesta() {
   partida.duerme = despiertaA ?? (DESPIERTO ? Date.now() : horaDeDespertar()); despiertaA = null; guarda();
   const t = performance.now(), D = J.noche || {};
   cerrando = 0; cerrado = true; deDescanso = null;
+  if (teleOn()) setTimeout(apagaTele, 3200);                // fin de la jornada: la tele se sube
   const van = corte.filter(a => deLaCorte(a) && !a.oculto);
   van.forEach((a, i) => setTimeout(() => {   // se levantan de uno en uno, sin atropellarse
     a.cola = []; a.hasta = 0; a.ocupado = true; a.prisa = 0.8; a.andaNoche = true; if (ANDA_DE[a.hoja]) a.anda = a.anda || ANDA_DE[a.hoja];
@@ -4384,7 +4388,7 @@ function entraHeraldo(luego, camino = [...CAMINO_HERALDO, PLANTA_HERALDO]) {   /
 }
 function saleHeraldo(espera = 0) {
   const h = actor("heraldo");
-  if (!h || h.oculto) return;
+  if (!h || h.oculto || h.remoto) return;
   setTimeout(() => { h.ruta = [...CAMINO_HERALDO.slice().reverse().map(q => [...q]), [...PUERTA_DER[1], () => { h.oculto = true; h.ausente = true; }]]; }, espera);
 }
 // EL SELFIE (usuario, 07-12-2026): a veces, dicho lo que falta, el pregonero planta una cámara con trípode, corre a
@@ -4596,6 +4600,7 @@ function siestaDeDia() {                    // el día 1: la sala vacía, de dí
 let corteEntrando = false;                  // la corte va entrando (el pregonero espera a que estén todos sentados)
 const PRIMERO_ENTRAN = ["escriba", "tesorero", "politico", "teclista"];   // los goblins del manual del trono, delante
 function entraLaCorte(luego) {
+  ajustaTele();
   const vienen = corte.filter(a => deLaCorte(a) && a.oculto)
     .sort((a, b) => (PRIMERO_ENTRAN.includes(b.id) ? 1 : 0) - (PRIMERO_ENTRAN.includes(a.id) ? 1 : 0));
   let faltan = vienen.length;
@@ -4687,6 +4692,188 @@ function vuelveAlTrabajo() {
     if (conMusica && bsoEmpezada && !document.hidden) bso.play().catch(() => {});
   }), 900);
 }
+// ====================================================================================================
+//  EL TELETRABAJO (usuario, 07-12-2026). Un día a la semana (5, 12, 19…) la corte no viene: al amanecer baja con cadenas
+//  una tele led en la pared de la izquierda y por ella salen el pregonero (hasta que se acepta el edicto), luego los
+//  cuatro secretarios en videollamada y, cuando les toca hablar, la Reina o el abogado. En la sala solo quedan el Señor
+//  Oscuro y el guardia de la mazmorra: ni verdugo (matar es siempre a rayos), ni limpiador (la ceniza se la lleva el
+//  aire), ni refuerzos (el guardia desaloja él solo), ni descansos. Al acabar la jornada la tele se sube.
+// ====================================================================================================
+const REMOTOS = ["escriba", "politico", "teclista", "tesorero", "reina", "abogado", "heraldo"];
+const DE_PERMISO = ["verdugo", "guardiaIzq", "refuerzoA", "refuerzoB", "refuerzoC", "refuerzoD", "limpiador"];
+const EN_LLAMADA = ["escriba", "politico", "teclista", "tesorero"];
+const TELE = { x: 3, y: 119, w: 80, h: 53 };           // la pantalla, en píxeles del lienzo (y: su esquina de arriba a la izquierda)
+const CAIDA = 0.45;                                   // en perspectiva, como la pared de la izquierda: sube 1 por cada 2 hacia el fondo
+const enPared = (x, y) => y - (x - TELE.x) * CAIDA;   // dónde queda en la sala un punto de la pantalla
+const ROTULO_TELE = { escriba: "ESCRIBA", politico: "POLÍTICO", teclista: "MÚSICO", tesorero: "TESORERO", reina: "LA REINA", abogado: "ABOGADO", heraldo: "PREGONERO" };
+const esDiaDeTele = () => window.__tele ?? partida.dia % 7 === 5;      // (window.__tele = true/false lo fuerza al probar)
+let tele = null;                                      // { baja: desde cuándo baja · sube: desde cuándo sube · ruido: cuándo toca el siguiente comentario · congelado }
+const teleOn = () => !!tele && !tele.sube;
+function ajustaTele() { const toca = !!esDiaDeTele() && !dormido; if (toca && !teleOn()) enciendeTele(); else if (!toca && teleOn()) apagaTele(); }
+function enciendeTele() {
+  const t = performance.now();
+  heraldo();
+  deDescanso = null;
+  tele = { baja: t, ruido: t + 20000, congelado: null };
+  for (const a of corte) {
+    if (REMOTOS.includes(a.id)) { Object.assign(a, { remoto: true, oculto: false, ausente: false, andaNoche: false, ocupado: false, ruta: [], cola: [], hasta: 0, mira: 0 }); [a.x, a.y] = a.casa; }
+    else if (DE_PERMISO.includes(a.id)) Object.assign(a, { baja: true, oculto: true, ausente: true, ruta: [], andaNoche: false });
+  }
+  porBarrer = [];
+  efecto(ruidoCadenas);
+  colocaTele();
+}
+function apagaTele() {
+  if (!teleOn()) return;
+  tele.sube = performance.now();
+  for (const a of corte) {
+    if (a.remoto) Object.assign(a, { remoto: false, oculto: true, ausente: true });
+    else if (a.baja) { a.baja = false; if (a.refuerzo || a.desalojo) { a.oculto = false; [a.x, a.y] = a.casa; } }
+  }
+  efecto(ruidoCadenas);
+  colocaTele();
+}
+function colocaTele() {                    // la zona pulsable de la pantalla; las de la izquierda (verdugo, abogado) estorban
+  zonaTele.hidden = !teleOn();
+  for (const z of [zonaVerdugo, zonaAbogado]) z.style.display = teleOn() ? "none" : "";
+  const arriba = enPared(TELE.x + TELE.w, TELE.y);
+  Object.assign(zonaTele.style, { left: TELE.x / K / 134 * 100 + "%", top: arriba / K / 240 * 100 + "%", width: TELE.w / K / 134 * 100 + "%", height: (TELE.y + TELE.h - arriba) / K / 240 * 100 + "%",
+    clipPath: `polygon(0 ${(TELE.w * CAIDA) / (TELE.h + TELE.w * CAIDA) * 100}%, 100% 0, 100% ${TELE.h / (TELE.h + TELE.w * CAIDA) * 100}%, 0 100%)` });
+}
+// ¿Quién sale ahora en pantalla? Si habla alguien que no es de la llamada (pregonero, Reina, abogado), él a pantalla
+// completa; antes de aceptar el edicto, el pregonero; el resto del día, los cuatro secretarios.
+function planoTele() {
+  const intruso = bocadillos.find(b => b.quien && b.quien.remoto && !EN_LLAMADA.includes(b.quien.id));
+  if (intruso) return [intruso.quien];
+  if (anuncio) return [actor("heraldo")].filter(Boolean);
+  return EN_LLAMADA.map(actor).filter(Boolean);
+}
+const compartiendo = () => !!(tele && tele.comparte && anuncio);     // el pregonero, con el edicto en pantalla compartida
+function casillas(plano) {                 // el hueco de cada uno dentro de la pantalla
+  if (compartiendo() && plano.length === 1 && plano[0].id === "heraldo") return [{ a: plano[0], x: TELE.x + TELE.w - 28, y: TELE.y, w: 28, h: TELE.h }];
+  if (plano.length === 1) return [{ a: plano[0], x: TELE.x, y: TELE.y, w: TELE.w, h: TELE.h }];
+  const w = TELE.w / 2, h = TELE.h / 2;
+  return plano.map((a, i) => ({ a, x: TELE.x + (i % 2) * w, y: TELE.y + Math.floor(i / 2) * h, w, h }));
+}
+function anclaTele(q) {                    // dónde sale el bocadillo de quien habla por la tele: encima de la pantalla
+  if (!q.remoto) return null;
+  const c = casillas(planoTele()).find(c => c.a === q);
+  const x = c ? c.x + c.w / 2 : TELE.x + TELE.w / 2;
+  return { x: x / K, y: (enPared(x, c ? c.y : TELE.y) - 4) / K };
+}
+const FONDO_TELE = {                       // el «fondo virtual» de cada uno
+  escriba: ["#4a3020", c => { for (let i = 0; i < c.w; i += 4) { g.fillStyle = ["#8a2a2a", "#2a5a4a", "#8a7a2a", "#3a3a7a"][(i / 4 | 0) % 4]; g.fillRect(c.x + i, c.y + 3, 3, 9); } g.fillStyle = "#2a1a10"; g.fillRect(c.x, c.y + 12, c.w, 2); }],
+  politico: ["#6fb8e8", c => { g.fillStyle = "#e8d490"; g.fillRect(c.x, c.y + c.h * 0.62, c.w, c.h); g.fillStyle = "#2f86b8"; g.fillRect(c.x, c.y + c.h * 0.5, c.w, c.h * 0.12); g.fillStyle = "#fff2a0"; g.fillRect(c.x + c.w - 11, c.y + 3, 7, 7); }],
+  teclista: ["#3a2458", c => { g.fillStyle = "#c9a6ff"; for (const [dx, dy] of [[5, 6], [c.w - 9, 4], [c.w - 14, 15]]) { g.fillRect(c.x + dx, c.y + dy, 3, 2); g.fillRect(c.x + dx + 2, c.y + dy - 4, 1, 5); } }],
+  tesorero: ["#2f3a30", c => { g.fillStyle = "#d8a830"; for (let i = 2; i < c.w; i += 6) { g.fillRect(c.x + i, c.y + c.h - 9, 4, 2); if (i % 12 === 2) g.fillRect(c.x + i, c.y + c.h - 12, 4, 2); } }],
+  reina: ["#7a2a58", c => { g.fillStyle = "#a84880"; for (let i = 0; i < c.w; i += 12) g.fillRect(c.x + i, c.y, 5, c.h); }],
+  abogado: ["#26483e", c => { g.fillStyle = "#c9b07a"; g.fillRect(c.x + 8, c.y + 8, 18, 13); g.fillStyle = "#5a3a20"; g.fillRect(c.x + 11, c.y + 11, 12, 7); }],
+  heraldo: ["#4a1420", c => { g.fillStyle = "#6a2030"; for (let i = 0; i < c.h; i += 7) for (let j = (i / 7 % 2) * 6; j < c.w; j += 12) g.fillRect(c.x + j, c.y + i, 10, 5); }],
+};
+function pintaCasilla(c, t, sola) {
+  const a = c.a, [color, adorno] = FONDO_TELE[a.id] || ["#222", () => {}], habla_ = bocadillos.some(b => b.quien === a && hablando(b));
+  g.save(); g.beginPath(); g.rect(c.x, c.y, c.w, c.h); g.clip();
+  g.fillStyle = color; g.fillRect(c.x, c.y, c.w, c.h); adorno(c);
+  const congelado = tele.congelado && tele.congelado.id === a.id && t < tele.congelado.hasta;
+  // la misma hoja del personaje (con sus gestos y su boca), recortada de medio cuerpo y ampliada si sale solo
+  const meta = a.meta, base = meta.py ?? meta.h - 1, f = congelado ? 0 : Math.min(a.f, meta.n - 1);
+  const estrecha = c.w < 30, s = sola ? 1.7 : 1, alto = a.id === "reina" ? 33 : a.id === "abogado" || a.id === "heraldo" ? 26 : 31;
+  const sx = Math.round(c.x + (c.w - meta.w * s) / 2), sy = Math.round(estrecha ? c.y + 14 : c.y + c.h - alto * s + (sola ? 6 : 5));   // al compartir, la columna es alta
+  g.translate(sx, sy); g.scale(s, s); g.translate(-(px(a.x) - meta.px), -(px(a.y) - base));
+  sprite(a.hoja, meta, f, a.x, a.y, false);
+  if (hablan.has(a) && !congelado) boca(a.hoja, meta, f, a.x, a.y, false, 0, asombran.has(a));
+  g.restore();
+  g.save(); g.beginPath(); g.rect(c.x, c.y, c.w, c.h); g.clip();
+  if (congelado) {
+    g.fillStyle = "rgba(20,16,28,.6)"; g.fillRect(c.x, c.y, c.w, c.h);
+    g.fillStyle = "#fff"; for (let i = 0; i < 3; i++) g.fillRect(c.x + c.w / 2 - 7 + i * 6, c.y + c.h / 2 - 1, 3, Math.floor(t / 250) % 3 === i ? 5 : 3);
+  }
+  g.font = "8px Tiny5, monospace"; g.textBaseline = "bottom"; g.textAlign = "left";
+  const rot = estrecha ? "VIVO" : ROTULO_TELE[a.id] || "", ancho = g.measureText(rot).width + 4;
+  g.fillStyle = "rgba(0,0,0,.65)"; g.fillRect(c.x + 1, c.y + c.h - 9, ancho, 8);
+  g.fillStyle = "#fff"; g.fillText(rot, c.x + 3, c.y + c.h);
+  if (!habla_) { g.fillStyle = "#d83a3a"; g.fillRect(c.x + c.w - 8, c.y + 2, 6, 6); g.fillStyle = "#fff"; for (let i = 0; i < 4; i++) g.fillRect(c.x + c.w - 7 + i, c.y + 3 + i, 1, 1); }   // micro apagado
+  g.restore();
+  g.strokeStyle = habla_ ? "#4cf08a" : "#0d0b12"; g.lineWidth = habla_ ? 2 : 1; g.strokeRect(c.x + 1, c.y + 1, c.w - 2, c.h - 2);
+}
+function pintaEdictoEnTele(t) {            // el pergamino en la pantalla: se ve, aunque no haya quien lo lea
+  const x = TELE.x, y = TELE.y, w = TELE.w - 28, h = TELE.h;
+  g.fillStyle = "#23202e"; g.fillRect(x, y, w, h);
+  g.fillStyle = "#f1e4c2"; g.fillRect(x + 4, y + 4, w - 8, h - 8);
+  g.fillStyle = "#c9b07a"; g.fillRect(x + 3, y + 3, w - 6, 3); g.fillRect(x + 3, y + h - 6, w - 6, 3);
+  g.font = "8px Tiny5, monospace"; g.textAlign = "center"; g.textBaseline = "top"; g.fillStyle = "#8a1a1a"; g.fillText("EDICTO", x + w / 2, y + 7);
+  const van = Math.floor((t - tele.comparte) / 380);          // los renglones van saliendo mientras lo lee
+  for (let i = 0; i < Math.min(van, 8); i++) {
+    g.fillStyle = "#5a4630";
+    for (let dx = 8, n = 0; dx < w - 10 - (i % 3) * 5; n++) { const l = 3 + (i * 7 + n * 5) % 6; g.fillRect(x + dx, y + 18 + i * 3.6, Math.min(l, w - 10 - dx), 1); dx += l + 2; }
+  }
+  g.fillStyle = "#a02828"; g.fillRect(x + w - 15, y + h - 14, 7, 7); g.fillStyle = "#d86060"; g.fillRect(x + w - 13, y + h - 12, 3, 3);
+  if (t - tele.comparte > 2500 && Math.floor(t / 600) % 2) {  // para seguir, un toque
+    g.fillStyle = "#8a1a1a"; g.fillRect(x + 4, y + h - 13, w - 8, 9); g.fillStyle = "#fff"; g.fillText("TOCA", x + w / 2, y + h - 12);
+  }
+}
+function pintaTele(t) {
+  if (!tele) return;
+  const k = Math.min(1, (t - (tele.sube || tele.baja)) / 2600), suave = 1 - (1 - k) * (1 - k);
+  if (tele.sube && k >= 1) { tele = null; return; }
+  const alto = TELE.y + TELE.h + ARRIBA + 12, dy = Math.round(-alto * (tele.sube ? suave : 1 - suave)) + (!tele.sube && k > 0.85 && k < 1 ? 2 : 0);   // al llegar, un tironcito
+  g.save(); g.translate(0, dy);
+  const inclina = (dx = 0, baja = 0) => { g.translate(dx, baja); g.transform(1, -CAIDA, 0, 1, 0, CAIDA * TELE.x); };
+  const caja = (dx, baja, color, m = 3) => { g.save(); inclina(dx, baja); g.fillStyle = color; g.fillRect(TELE.x - m, TELE.y - m, TELE.w + m * 2, TELE.h + m * 2 + 3); g.restore(); };
+  caja(-1, 2, "rgba(6, 4, 14, .45)", 5);                              // su sombra en la pared
+  for (const px_ of [TELE.x + 12, TELE.x + TELE.w - 14])             // las cadenas, desde el techo
+    for (let y = enPared(px_, TELE.y) - 8, n = 0; y > -ARRIBA - dy - 6; y -= 5, n++) {
+      const cx = px_ + 2;
+      g.fillStyle = "#14101c"; g.fillRect(cx - (n % 2 ? 1 : 2), y, n % 2 ? 4 : 6, 7);
+      g.fillStyle = "#8d8a99"; g.fillRect(cx - (n % 2 ? 0 : 1), y + 1, n % 2 ? 2 : 4, 5);
+      if (!(n % 2)) { g.fillStyle = "#14101c"; g.fillRect(cx, y + 2, 2, 3); }
+    }
+  caja(0, 0, "rgba(90, 200, 255, .1)", 7);                           // el resplandor led en la pared
+  for (let i = 0; i < 3; i++) caja(i, i / 2, i ? "#2a2836" : "#4a4860");    // el canto
+  caja(2, 1, "#08070c");                                              // el marco
+  g.translate(2, 1); g.transform(1, -CAIDA, 0, 1, 0, CAIDA * TELE.x);  // y todo lo de la pantalla, en el mismo plano
+  g.fillStyle = Math.floor(t / 700) % 2 ? "#ff4040" : "#40ff80"; g.fillRect(TELE.x + TELE.w / 2 - 1, TELE.y + TELE.h + 2, 3, 2);
+  const plano = planoTele(), huecos = casillas(plano);
+  if (compartiendo() && plano.length === 1 && plano[0].id === "heraldo") pintaEdictoEnTele(t);
+  for (const c of huecos) pintaCasilla(c, t, huecos.length === 1 && c.w === TELE.w);
+  if (huecos.length === 1 && anuncio && !compartiendo()) {
+    g.font = "8px Tiny5, monospace"; g.textBaseline = "top"; g.textAlign = "left";
+    g.fillStyle = "rgba(0,0,0,.65)"; g.fillRect(TELE.x + 3, TELE.y + 3, 47, 9);
+    g.fillStyle = "#ff4040"; g.fillRect(TELE.x + 5, TELE.y + 6, 3, 3); g.fillStyle = "#fff"; g.fillText("EN DIRECTO", TELE.x + 10, TELE.y + 3);
+  }
+  g.fillStyle = "rgba(255,255,255,.05)"; g.fillRect(TELE.x, TELE.y + (Math.floor(t / 40) % TELE.h), TELE.w, 2);   // el barrido de la pantalla
+  g.restore();
+}
+// Lo que pasa en la llamada de vez en cuando: micros abiertos, ecos, caras congeladas y la Reina que se cuela
+function vidaTele(t) {
+  if (!teleOn() || t < tele.ruido) return;
+  tele.ruido = t + entre(14000, 28000);
+  if (dormido || anuncio || ocupado || cerrando || reflexion || pausado || !capaTutorial.hidden || !libro.hidden) return;
+  const T = J.teletrabajo || {}, suerte = Math.random();
+  if (suerte < 0.25) {
+    const r = actor("reina"), f = r && typeof COMENTARIOS !== "undefined" && nuevaDe("reina", (COMENTARIOS.reina || {}).reposo || []);
+    if (f) pide(r, f, { unico: true });
+  } else if (suerte < 0.4) tele.congelado = { id: azar(EN_LLAMADA), hasta: t + 2600 };
+  else pide(actor(azar(EN_LLAMADA)), azar(T.ruido || []), { unico: true });
+}
+function preguntaTele() {                  // aceptado el edicto: ¿quién ha sido? Y alguien se lo explica
+  suena("teletrabajo", 0);
+  const s = actor("senor"), dura = sonando && isFinite(sonando.duration) ? sonando.duration * 1000 : 2600;
+  if (s && !s.ocupado) { s.cola = [[0, dura]]; s.hasta = 0; }
+  const E = (J.teletrabajo || {}).excusas || [], semana = Math.floor(partida.dia / 7);
+  if (E.length) setTimeout(() => { if (!teleOn()) return; quitaCorte(); dice(actor(["escriba", "politico", "tesorero"][semana % 3]), E[semana % E.length], performance.now(), true); }, dura + 400);
+  return dura + 400;
+}
+const zonaTele = document.createElement("button");
+zonaTele.id = "zonaTele"; zonaTele.hidden = true; zonaTele.setAttribute("aria-label", "La videollamada de la corte");
+zonaTele.onclick = e => {                  // tocar a uno en la pantalla es como tocarle en su mesa
+  if (dormido) { avisaQueDuerme(); return; }
+  if (anuncio) { aceptaEnTele(); return; }
+  const r = zonaTele.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, alto = TELE.h + TELE.w * CAIDA;
+  const enPantalla = (e.clientY - r.top) / r.height * alto - TELE.w * CAIDA * (1 - fx);       // deshecha la inclinación
+  const cual = (fx > 0.5 ? 1 : 0) + (enPantalla > TELE.h / 2 ? 2 : 0);
+  [() => zonaEscriba.onclick(), () => zonaPolitico.onclick(), cambiaMusica, () => zonaTesorero.onclick()][cual]();
+};
 // --- SE VAN UN RATO (usuario, 03-12-2026: «que los miembros de la corte, de vez en cuando, salgan de escena diciendo
 // "voy a tomar algo", "salgo a fumar"…»). Cada CADA_DESCANSO peticiones, uno de DESCANSAN dice una frase de
 // JORNADA.descanso.sale y se va por su puerta (la misma que de noche); a las VUELVE_DESCANSO peticiones vuelve a su
@@ -4704,7 +4891,7 @@ function descansos() {                       // tras cada sentencia (ver decide)
   if (deDescanso) { if (hoy.n >= deDescanso.vuelve) vuelveDelDescanso(); return; }
   if (--faltanDescanso > 0 || hoy.n < 3 || hoy.n > hoy.total - 4) return;
   faltanDescanso = entero(...CADA_DESCANSO);
-  const l = DESCANSAN.filter(id => { const a = actor(id); return a && !a.oculto && !a.ausente && !a.ruta.length && !a.andaNoche && (id !== "reina" || Math.random() < A_REINA_DESCANSA); });
+  const l = DESCANSAN.filter(id => { const a = actor(id); return a && !a.remoto && !a.baja && !a.oculto && !a.ausente && !a.ruta.length && !a.andaNoche && (id !== "reina" || Math.random() < A_REINA_DESCANSA); });
   if (l.length) seVaUnRato(actor(azar(l)));
 }
 function seVaUnRato(a) {
@@ -4747,6 +4934,8 @@ function zetas(t) {
   g.restore();
 }
 cv.addEventListener("pointerdown", () => { if (dormido) avisaQueDuerme(); });   // un toque en la sala, de noche
+const aceptaEnTele = () => { if (compartiendo() && performance.now() - tele.comparte > 1200) quitaEdicto(); };   // sin que un toque suelto se lo salte
+cv.addEventListener("click", aceptaEnTele);
 // EL EDICTO DEL DÍA lo canta siempre el goblin pregonero: con la corte ya sentada (si no está, entra antes), sale
 // por la puerta de la derecha, se planta en el centro de la sala sobre la alfombra, toca la trompeta, «¡Oíd, oíd!»
 // y aparece el pergamino; entonces lo lee entero en voz alta (la voz y la boca: el texto ya está en el pergamino).
@@ -4757,7 +4946,9 @@ function cantaEdicto() {
   if (corteEntrando) { setTimeout(cantaEdicto, 300); return; }      // aún entrando (el día 1, durante el manual)
   if (corte.some(a => deLaCorte(a) && a.oculto)) { cantando = true; entraLaCorte(() => { cantando = false; cantaEdicto(); }); return; }
   const muestra = () => {
-    cantando = false; if (!anuncio) return; capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;
+    cantando = false; if (!anuncio) return;
+    if (teleOn() && edicto) tele.comparte = performance.now();   // en teletrabajo, el edicto solo sale en la tele (usuario, 07-12-2026)
+    else { capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false; }
     barreLaCamara();
     const h = actor("heraldo");
     if (h && !h.oculto && edicto) pide(h, edicto.texto, { aguanta: 15000, vale: () => !!anuncio, luego: () => {
@@ -4785,6 +4976,7 @@ function cantaEdicto() {
     const P = D.pregon || [], llamada = P.length ? (P.length > DIAS && partida.dia % 25 === 0 ? P[P.length - 1] : P[(partida.dia - 1) % P.length]) : null;   // la 366 (usuario, 04-12-2026), cada 25 días
     const hoyEs = partida.dia <= DIAS ? (D.hoyEs || "").replace("{hoy}", partida.dia) : (D.hoyMandato || "").replace("{dia}", partida.dia);
     const lineas = partida.dia === 1 ? [...(D.bienvenida || []), hoyEs] : [hoyEs, llamada];
+    if (teleOn()) lineas.unshift(...((J.teletrabajo || {}).pregon || []));
     if (edicto) lineas.push(D.anuncia);
     const di = () => seguidas(lineas.filter(Boolean), () => { quitaCorte(); muestra(); });
     setTimeout(() => { if (dormido) { despiertaSenor(); setTimeout(di, 2600); } else di(); }, 1900);   // cuando acaba la trompeta
@@ -4951,10 +5143,11 @@ function colocaEscriba() {
 const zonaReina = document.getElementById("zonaReina"), zonaGuardiaIzq = document.getElementById("zonaGuardiaIzq"), zonaGuardiaDer = document.getElementById("zonaGuardiaDer"), zonaSuenos = document.getElementById("zonaSuenos");
 zonaReina.onclick = opinaReina;
 zonaGuardiaIzq.onclick = () => cuadraGuardia("guardiaIzq");
-zonaGuardiaDer.onclick = () => cuadraGuardia("guardiaDer");
+zonaGuardiaDer.onclick = () => teleOn() && !dormido ? abreLibro("mazmorra", false, "verdugo") : cuadraGuardia("guardiaDer");   // sin verdugo, la mazmorra la cuenta él
 zonaSuenos.onclick = e => { e.stopPropagation(); if (reflexion === 2) vuelveAlTrabajo(); else cuentaSueno(); };
 const zonaAbogado = document.getElementById("zonaAbogado");
 zonaAbogado.onclick = marcador;
+juego.appendChild(zonaTele);
 
 // --- El manual del trono: el tutorial del día 1. Antes del primer edicto, Tachón le planta delante al Señor Oscuro un
 // pergamino por paso (contenido/jornada.js, tutorial) y en la sala se ilumina de qué habla: las cuatro sentencias y los
@@ -5197,6 +5390,7 @@ function bucle(t) {
   g.drawImage(img.sala, 0, 0);
   pintaRotulos();
   arde(t); pintaAntorchas(); pintaBichos(t, dt);
+  vidaTele(t);
   // quién está hablando ahora mismo (para moverle la boca) y cuánto lleva dicho cada uno
   hablan.clear(); asombran.clear(); lee(t);
   if (t < asombroHasta) { for (const a of corte) if (a.id !== "reina" && !a.oculto && !a.andaNoche) { hablan.add(a); asombran.add(a); } for (const c of fila) { hablan.add(c); asombran.add(c); } }
@@ -5215,6 +5409,7 @@ function bucle(t) {
     preguntaMusica = 0;
     if (m && frases.length) dice(m, azar(frases), t, true);
   }
+  pintaTele(t);                          // colgada en la pared, por detrás de todo lo que pisa el suelo
   // todo lo que pisa el suelo se pinta de atrás adelante
   mueveCucas(t, dt);
   const escena = [...fila, ...fuera].flatMap(c => [c, ...(c.sequito || [])]).map(c => ({ y: c.y, pinta: () => pintaSubdito(c, t) }))
@@ -5236,10 +5431,10 @@ function bucle(t) {
     if (t > b.hasta || q.estado === "ausente" || q.estado === "frito") { b.e.remove(); return false; }
     if (b.n !== b.h.n) destapa(b.tr, b.n = b.h.n);
     const medio = b.e.offsetWidth / 2 + 2;                 // que no se salga por los lados
-    const suyo = (q.x + (q.boca ? q.boca[0] : 0)) * u, x = Math.max(medio, Math.min(juego.clientWidth - medio, suyo));
+    const an = anclaTele(q), suyo = (an ? an.x : q.x + (q.boca ? q.boca[0] : 0)) * u, x = Math.max(medio, Math.min(juego.clientWidth - medio, suyo));
     const tope = Math.max(0, b.e.offsetWidth / 2 - 4.5 * u);       // la muesca señala a quien habla, sin salirse del bocadillo
     b.e.style.setProperty("--muesca", Math.max(-tope, Math.min(tope, suyo - x)) + "px");
-    b.e.style.left = x + "px"; b.e.style.top = (q.y - alto - 3.6) * u + "px"; return true;
+    b.e.style.left = x + "px"; b.e.style.top = (an ? an.y : q.y - alto - 3.6) * u + "px"; return true;
   });
   muescaCorte();
   requestAnimationFrame(bucle);
