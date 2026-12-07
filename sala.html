@@ -63,6 +63,14 @@
   #sello.ya { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); transition: transform .12s, opacity .05s; }
 
   .boton { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  /* El selfie del pregonero, en grande y con marco de polaroid: cae sobre la sala y se va revelando */
+  #selfie { position: absolute; inset: 0; z-index: 7; display: flex; align-items: center; justify-content: center; background: rgba(13, 10, 18, .6); cursor: pointer; }
+  #selfie[hidden] { display: none; }
+  #selfie figure { margin: 0; width: 80%; padding: 4% 4% 0; background: #f4efe2; box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 8) rgba(0, 0, 0, .6); transform: rotate(-3deg); animation: polaroidCae .45s ease-out; }
+  #selfie img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: #2a2233; animation: polaroidRevela 2.2s ease-out both; }
+  #selfie figcaption { padding: calc(var(--u) * 3.4) 0 calc(var(--u) * 4); text-align: center; font-size: calc(var(--u) * 6.4); line-height: 1.1; color: #3a2a4a; }
+  @keyframes polaroidCae { from { transform: translateY(-60%) rotate(12deg) scale(.3); opacity: 0; } }
+  @keyframes polaroidRevela { 0% { filter: brightness(2.6) contrast(.35) sepia(.8); } 55% { filter: brightness(1.4) contrast(.7) sepia(.5); } 100% { filter: none; } }
   .boton:active { background: rgba(255, 255, 255, .22); }
   .boton:disabled { cursor: default; }
   /* Botón de música: pieza aparte (assets/iso/musica.png, dos fotogramas: encendida y apagada), abajo en el centro */
@@ -469,6 +477,7 @@
     <div id="tutorialHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="pie"><div class="opciones"></div><span class="cuenta"></span><button id="tutorialSalta">Saltar tutorial</button></div></div></div>
   </div>
   <div id="pausaPantalla" hidden><div class="caja"><div class="rotulo">Pausa</div><button id="sigue">Seguir</button></div></div>
+  <div id="selfie" hidden><figure><img alt="El selfie del pregonero con el Señor Oscuro dormido"><figcaption></figcaption></figure></div>
   <div id="libro" hidden>
     <div id="libroRollo" class="rollo"><div class="dentro">
       <div id="libroPestanas"></div>
@@ -4378,6 +4387,92 @@ function saleHeraldo(espera = 0) {
   if (!h || h.oculto) return;
   setTimeout(() => { h.ruta = [...CAMINO_HERALDO.slice().reverse().map(q => [...q]), [...PUERTA_DER[1], () => { h.oculto = true; h.ausente = true; }]]; }, espera);
 }
+// EL SELFIE (usuario, 07-12-2026): a veces, dicho lo que falta, el pregonero planta una cámara con trípode, corre a
+// posar delante del trono (con el Señor Oscuro roncando detrás), salta el flash, la foto sale en grande en polaroid
+// (un toque la quita) y vuelve a por el trípode antes de irse.
+const A_SELFIE = 0.35;                     // de cada cuántas salidas (window.__selfie = true/false lo fuerza al probar)
+const SITIO_SELFIE = [90, 131];            // donde posa: al pie del trono, sin taparle la cara al jefe
+const SITIO_TRIPODE = [78, 139], JUNTO_TRIPODE = [87, 139];   // cerquita de donde posa
+const AGACHA = [[9, 220], [10, 520], [9, 220], [0, 100]];       // se agacha a ponerlo o a recogerlo
+const PIES_DE_FOTO = ["Yo y el jefe", "Reunión de trabajo", "No se ha enterado", "Turno de noche", "Mi futuro ascenso", "Que no salga de aquí"];
+const fotoSelfie = new Image();
+let selfieAntes = false, fogonazo = 0, tripode = null;          // tripode: { paso: 1 plegado, 2 abierto, 3 con la cámara · cuenta: desde cuándo corre el temporizador }
+const tocaSelfie = () => { const si = window.__selfie ?? (!selfieAntes && Math.random() < A_SELFIE); selfieAntes = si; if (si && !fotoSelfie.src) fotoSelfie.src = "assets/iso/selfie_goblin.jpg?v=" + VERSION; return si; };
+const tras = (ms, f) => setTimeout(() => { const h = actor("heraldo"); if (dormido && h && !h.oculto) f(h); }, ms);
+function haceSelfie() {
+  const h = actor("heraldo");
+  if (!dormido || !h || h.oculto) return;
+  h.ruta = [[...JUNTO_TRIPODE, () => {
+    h.mira = 0; h.espejo = true; h.cola = AGACHA.map(p => [...p]); h.hasta = 0;
+    tras(250, () => { tripode = { paso: 1 }; golpecito(); });
+    tras(550, () => { tripode = { paso: 2 }; golpecito(); });
+    tras(850, () => { tripode = { paso: 3 }; golpecito(); });
+    tras(1300, () => { tripode.cuenta = performance.now(); h.ruta = [[...SITIO_SELFIE, posa]]; });   // le da al temporizador y corre
+  }]];
+}
+function posa() {                           // quieto, de cara a la cámara, mientras pita el temporizador
+  const h = actor("heraldo");
+  h.mira = 0; h.espejo = true; h.cola = [[2, 700], [0, 300], [2, 1900]]; h.hasta = 0;
+  for (const ms of [200, 700, 1200, 1500, 1700, 1850]) tras(ms, golpecito);
+  tras(2200, () => { fogonazo = performance.now(); clac(); tripode.cuenta = 0; });   // ¡clic!
+  tras(2600, ensenaSelfie);
+}
+function recogeTripode() {                  // vista la foto: vuelve a por sus trastos y se va
+  const h = actor("heraldo");
+  if (!h || h.oculto) { tripode = null; return; }
+  h.ruta = [[...JUNTO_TRIPODE, () => {
+    h.mira = 0; h.espejo = true; h.cola = AGACHA.map(p => [...p]); h.hasta = 0;
+    tras(250, () => { tripode = { paso: 2 }; golpecito(); });
+    tras(550, () => { tripode = { paso: 1 }; golpecito(); });
+    tras(850, () => { tripode = null; saleHeraldo(400); });
+  }]];
+}
+function ensenaSelfie() {
+  const c = document.getElementById("selfie"), foto = c.querySelector("img");
+  foto.src = fotoSelfie.src;
+  c.querySelector("figcaption").textContent = azar(PIES_DE_FOTO);
+  c.hidden = false;
+  let fuera = false;
+  const quita = () => { if (fuera) return; fuera = true; c.hidden = true; setTimeout(recogeTripode, 400); };
+  c.onclick = e => { e.stopPropagation(); quita(); };
+  setTimeout(quita, 8000);
+}
+function clac() {                           // el obturador: dos golpes secos de ruido
+  const c = sonido();
+  if (!c) return;
+  for (const cuando of [0, 0.09]) {
+    const n = c.createBufferSource(), buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.035), c.sampleRate), d = buf.getChannelData(0), g = c.createGain();
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    g.gain.value = 0.25; n.buffer = buf; n.connect(g); g.connect(apagaSon); n.start(c.currentTime + cuando);
+  }
+}
+function golpecito() {                      // madera que encaja, o el pitido del temporizador
+  const c = sonido();
+  if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+  o.type = "square"; o.frequency.value = tripode && tripode.cuenta ? 1250 : 190;
+  g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+  o.connect(g); g.connect(apagaSon); o.start(t); o.stop(t + 0.08);
+}
+function pintaCamara(t) {                   // la cámara de cajón en su trípode y el fogonazo
+  const h = actor("heraldo");
+  if (tripode && (!h || h.oculto)) tripode = null;
+  if (tripode) {
+    const [x, y] = SITIO_TRIPODE, p = (dx, dy, w, a, color) => { g.fillStyle = color; g.fillRect(px(x + dx), px(y + dy), px(w), px(a)); };
+    const abre = tripode.paso === 1 ? 1 : 5;
+    const pata = (fin, bajo) => { for (let i = 0; i <= 8; i++) { const dx = Math.round(fin * i / 8), dy = -8 + i + (i > 6 ? bajo : 0); p(dx - 1, dy, 3, 1, "#120c12"); p(dx, dy, 1, 1, "#8a5a30"); } };
+    pata(-abre, 0); pata(abre, 0); pata(0, 1);
+    p(-2, -10, 5, 3, "#120c12"); p(-1, -9, 3, 1, "#b08a3e");
+    if (tripode.paso === 3) {
+      p(-5, -17, 10, 8, "#120c12"); p(-4, -16, 8, 6, "#6b4226"); p(-4, -16, 8, 2, "#96663a"); p(-4, -12, 8, 1, "#4a2c1a");
+      p(3, -15, 4, 5, "#120c12"); p(4, -14, 2, 3, "#c79a3c"); p(5, -13, 1, 1, "#cfe6ff");      // el objetivo de latón, hacia el trono
+      p(-3, -19, 3, 3, "#120c12"); p(-2, -18, 1, 1, "#c79a3c");
+      if (tripode.cuenta && Math.floor((t - tripode.cuenta) / (t - tripode.cuenta > 1800 ? 90 : 240)) % 2 === 0) { p(0, -19, 3, 3, "#ff3b30"); p(1, -18, 1, 1, "#ffd0c8"); }
+    }
+  }
+  const k = fogonazo ? (t - fogonazo) / 450 : 1;
+  if (k >= 0 && k < 1) { g.fillStyle = `rgba(255, 255, 255, ${(0.9 * (1 - k)).toFixed(3)})`; g.fillRect(-999, -999, 9999, 9999); }
+}
 let avisoHasta = 0;
 function avisaQueDuerme() {                 // «El Señor Oscuro todavía duerme. Despertará en 42 minutos»
   const ahora = performance.now(), h = actor("heraldo");
@@ -4389,7 +4484,8 @@ function avisaQueDuerme() {                 // «El Señor Oscuro todavía duerm
     const t = performance.now();
     dice(actor("heraldo"), frase, t, true);
     const b = bocadillos.find(x => x.quien === actor("heraldo"));      // con voz, el bocadillo dura lo que el clip
-    saleHeraldo((b ? b.hasta - t : duraFrase(frase)) + 300);
+    const dura = (b ? b.hasta - t : duraFrase(frase)) + 300;
+    if (tocaSelfie()) setTimeout(haceSelfie, dura); else saleHeraldo(dura);
   });
 }
 function trompeta() {                       // ta, ta, ta, taaa: metal hecho a mano (WebAudio), como los pitidos
@@ -5079,6 +5175,7 @@ function bucle(t) {
   oscuro += ((dormido && !alba && !siesta ? 1 : 0) - oscuro) * Math.min(1, dt / 1800);    // dormido, algo más oscuro todavía (la noche ya la pone luzDelDia)
   if (oscuro > 0.01) { g.fillStyle = `rgba(6, 4, 24, ${(0.22 * oscuro).toFixed(3)})`; g.fillRect(0, px(SALA[0]), W, px(SALA[1] - SALA[0])); }
   if (dormido) zetas(t);
+  pintaCamara(t);
   if (zonaSuenos.hidden === dormido) zonaSuenos.hidden = !dormido;   // de noche, las zetas se pueden tocar
 
   bocadillos = bocadillos.filter(b => {
