@@ -211,6 +211,8 @@
   #cuadroMarcoImg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
   #cuadro .pie { margin-top: calc(var(--u) * 3); font-weight: 700; font-size: calc(var(--u) * 4.4); letter-spacing: .06em; text-transform: uppercase; color: #c9b98f; }
   @keyframes cuelga { from { transform: translateY(-6%) scale(.92); opacity: 0; } }
+  #cuadro .pie.locucion { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: calc(var(--u) * 3.6); line-height: 1.3; color: #f3e8c8;
+                         width: min(92%, calc(var(--u) * 120)); text-align: center; text-shadow: 0 calc(var(--u) * .4) 0 #000; }
   #cuadroFx { position: absolute; left: 10.9%; top: 13.6%; width: 78.2%; height: 79.8%; overflow: hidden; pointer-events: none; }
   /* LOS FINALES EN CÓMIC (muestraFinal): la capa de la intro con una página de dos viñetas que se tocan para seguir */
   #intro.final .pagIntro { cursor: pointer; }
@@ -4266,10 +4268,30 @@ function caeDelTrono() {
     for (const a of corte) if (a.planta) a.planta = false;
     guarda(); empiezaDia();
   };
-  muestraFinal(id, () => muestraCuadros([FINALES[id] || FINALES.golpe], () => {   // primero, el cómic y el cuadro de cómo os tumbaron
+  muestraFinal(id, () => { locucionFinal(id); muestraCuadros([FINALES[id] || FINALES.golpe], () => {   // primero, el cómic y el cuadro de cómo os tumbaron
+    paraLocucion();
     trasHojas = deCero;
     if (!abreHojas([{ foco: "escriba", ...C }, { foco: "escriba", ...REINO.deCero }], () => {}, "")) { trasHojas = null; deCero(); }
-  }));
+  }); });
+}
+// LA LOCUCIÓN FINAL (usuario, 07-12-2026: «todas las partidas perdidas acaben con una locución final que explique el
+// final»): mientras cuelga el cuadro de la caída, el Señor Oscuro cuenta en primera persona qué salió mal
+// (SENOR.finales, senor_final_<id>.m4a), con el texto debajo del cuadro. La música, por debajo; al seguir, se calla.
+let locucion = null;
+function locucionFinal(id) {
+  const t = (SEN.finales || {})[id], pie = capaCuadro.querySelector(".pie");
+  if (!t) return;
+  callaCorte(true); if (sonando) sonando.pause();
+  pie.textContent = t; pie.classList.add("locucion");
+  const v = new Audio(`assets/audio/senor_final_${id}.m4a?v=${VERSION}`), base = bso.volume;
+  locucion = { v, base };
+  setTimeout(() => { if (locucion && locucion.v === v) { bso.volume = base * .35; v.play().catch(() => {}); } }, 700);   // cuando ya ha colgado
+  v.onended = () => { if (locucion && locucion.v === v) { bso.volume = base; pie.textContent = "Toca para seguir"; pie.classList.remove("locucion"); } };
+}
+function paraLocucion() {
+  const pie = capaCuadro.querySelector(".pie");
+  if (locucion) { locucion.v.pause(); bso.volume = locucion.base; locucion = null; }
+  pie.textContent = "Toca para seguir"; pie.classList.remove("locucion");
 }
 // LOS FINALES EN CÓMIC (usuario, 07-12-2026): antes del cuadro de la caída, una página de viñetas (REINO.finales[id]) en la
 // capa de la intro. Cada viñeta entra con su frase dicha por el escriba; se pasa sola al acabar la voz, o tocando.

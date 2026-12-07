@@ -227,6 +227,11 @@ senor_suelta_hasta_diez.m4a	Estoy contando hasta diez. Por el bien de todos.
 senor_suelta_abuela.m4a	Mi abuela fue la primera Señora Oscura. Ella sí que daba miedo.
 senor_suelta_tutor.m4a	Mi tutor de maldad estaría orgulloso. O avergonzado. No sé.
 senor_suelta_formulario_b12.m4a	Siguiente. Y que traiga el formulario B-12.
+senor_final_motin.m4a	Me quitaron el trono los goblins. Primero dejaron sus mesas, uno a uno, porque yo no hacía caso al consejo de ministros. O por las deudas, que tampoco miraba. Luego me pidieron doce firmas en tres días, y no se las di. Ahora gobiernan ellos. Con sopa.
+senor_final_revuelta.m4a	Se me rebelaron cuatro pueblos a la vez. A unos les decía que no una y otra vez, y los síes se los llevaban siempre los mismos. Había que repartir. Vinieron con laúdes y con flores. Las flores dolieron más.
+senor_final_invasion.m4a	Me invadieron los vecinos. Resulta que el ejército también cobra, y con el arca llena de pagarés, la tropa dejó de creer en mí. Con la tensión por las nubes, entraron por la puerta principal. Ni llamaron. Me dejaron llevarme una maleta.
+senor_final_elegido.m4a	Me derrotó el Elegido. Tobías. Un aprendiz que hacía cola como todos, y al que yo trataba fatal. Cada no y cada rayo lo hacían más fuerte. Con concederle algo, o mandarlo un rato a la mazmorra, seguiría siendo aprendiz. Y yo, Señor Oscuro.
+senor_final_elecciones.m4a	Perdí las elecciones. No llegué a la mitad de los votos. Cada pueblo vota según cómo lo traté durante el año, y por lo visto los traté como un Señor Oscuro. Ganó el rubio. Tenía una sonrisa muy votable.
 senor_reaccion_trabajo_01.m4a	¿Trabajo? Yo despacho veinte audiencias al día y nadie me aplaude.
 senor_reaccion_trabajo_02.m4a	Trabajar está sobrevalorado. Lo sé porque lo hago.
 senor_reaccion_trabajo_03.m4a	¿Buscas empleo? Hay plaza de sacrificio humano. Media jornada.

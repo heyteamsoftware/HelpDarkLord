@@ -110,6 +110,15 @@ const SENOR = {
       "Déjame pensarlo. Ya está. Ya lo he pensado.", "Otra petición. Qué sorpresa tan poco sorprendente.",
       "Si lo pides con esa cara, va a ser peor.", "Sigue hablando. Así el verdugo te toma medidas."],
   },
+  // LA LOCUCIÓN FINAL DE CADA DERROTA (usuario, 07-12-2026): mientras cuelga el cuadro de la caída, el Señor Oscuro
+  // cuenta en primera persona qué salió mal y qué lo habría evitado (senor_final_<clave>.m4a; sala.html, caeDelTrono).
+  finales: {
+    motin: "Me quitaron el trono los goblins. Primero dejaron sus mesas, uno a uno, porque yo no hacía caso al consejo de ministros. O por las deudas, que tampoco miraba. Luego me pidieron doce firmas en tres días, y no se las di. Ahora gobiernan ellos. Con sopa.",
+    revuelta: "Se me rebelaron cuatro pueblos a la vez. A unos les decía que no una y otra vez, y los síes se los llevaban siempre los mismos. Había que repartir. Vinieron con laúdes y con flores. Las flores dolieron más.",
+    invasion: "Me invadieron los vecinos. Resulta que el ejército también cobra, y con el arca llena de pagarés, la tropa dejó de creer en mí. Con la tensión por las nubes, entraron por la puerta principal. Ni llamaron. Me dejaron llevarme una maleta.",
+    elegido: "Me derrotó el Elegido. Tobías. Un aprendiz que hacía cola como todos, y al que yo trataba fatal. Cada no y cada rayo lo hacían más fuerte. Con concederle algo, o mandarlo un rato a la mazmorra, seguiría siendo aprendiz. Y yo, Señor Oscuro.",
+    elecciones: "Perdí las elecciones. No llegué a la mitad de los votos. Cada pueblo vota según cómo lo traté durante el año, y por lo visto los traté como un Señor Oscuro. Ganó el rubio. Tenía una sonrisa muy votable.",
+  },
   sueltas: [
     ["cuenta", "¿Cuántos quedan?"],
     ["sabandijas", "¿Desde cuándo admitimos a sabandijas en el reino?"],
