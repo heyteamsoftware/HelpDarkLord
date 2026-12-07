@@ -4184,6 +4184,9 @@ function cuentaDia() {
     parte = r.parte; partida.parte = parte.map(textoParte).filter(Boolean);
     const b = parte.find(a => a.tipo === "boicot"); if (b) partida.protestaDe = b.clave;   // mañana vienen en masa a protestar
     if (r.caida) partida.caida = r.caida;
+    if (parte.some(a => a.tipo === "superada" && a.clave === "bancarrota") && partida.planton && partida.planton.fuera.length) {   // convenio: vuelven todos
+      partida.planton.fuera = []; partida.planton.novedad = null;
+    }
   }
   apuntaSemana();
   partida.archivo.dias++; partida.dia++;
@@ -4244,11 +4247,12 @@ function caeDelTrono() {
 //  LOS GOBLINS SE PLANTAN (el golpe goblin; usuario, 07-12-2026). Cada sentencia que toca lo que dijo el consejo de
 //  ministros cuenta como caso (sigue el remedio) o como desaire (casoDelConsejo). Al cerrar la semana, si se le ha hecho
 //  caso menos de MAL_CASO de las veces, un goblin de la corte se planta y no viene a trabajar (por este orden: el
-//  músico, el tesorero, el político); si más de BUEN_CASO, vuelve uno. Si se planta el cuarto, el escriba: golpe.
+//  músico, el tesorero, el político); si más de BUEN_CASO, vuelve uno. Con los tres fuera, otra semana sin caso y
+//  empieza el MOTÍN GOBLIN (usuario, 07-12-2026): la huelga goblin de tres días; firmado el convenio, vuelven todos.
 //  Mientras falta, falta lo suyo (la música, el arca, las relaciones). Al día siguiente otro lo explica y amenaza.
 //  Medido con tools/simula_reino.js (los mismos umbrales).
 // ====================================================================================================
-const ORDEN_PLANTON = ["teclista", "tesorero", "politico", "escriba"], MAL_CASO = 0.3, BUEN_CASO = 0.5;
+const ORDEN_PLANTON = ["teclista", "tesorero", "politico"], MAL_CASO = 0.3, BUEN_CASO = 0.5;
 function planton() { return partida.planton || (partida.planton = { fuera: [], si: 0, no: 0, novedad: null }); }
 function plantado(id) { return !!(partida && partida.planton && partida.planton.fuera.includes(id)); }
 function aplicaPlanton() {
@@ -4288,10 +4292,14 @@ function cuentaPlanton() {                   // al cerrar la semana (cuentaDia)
   P.novedad = null;
   if (n >= 5) {
     const caso = P.si / n;
-    if (caso < MAL_CASO) {
+    if (caso < MAL_CASO && huelgaGoblin()) { /* ya están en huelga */ }
+    else if (caso < MAL_CASO && P.fuera.length >= ORDEN_PLANTON.length) {   // ya no queda a quién plantarse: MOTÍN GOBLIN
+      MOTOR.empiezaHuelga(partida.reino);
+      partida.parte = [textoParte({ tipo: "empieza", clave: "bancarrota" }), ...(partida.parte || [])].filter(Boolean).slice(0, 2);
+      alertas([{ tipo: "empieza", clave: "bancarrota" }]);
+    } else if (caso < MAL_CASO) {
       const id = ORDEN_PLANTON[P.fuera.length];
       P.fuera.push(id); P.novedad = { tipo: "seva", id };
-      if (id === "escriba") partida.caida = "golpe";   // se han plantado los cuatro: golpe de estado goblin
     } else if (caso >= BUEN_CASO && P.fuera.length) P.novedad = { tipo: "vuelve", id: P.fuera.pop() };
   }
   P.si = P.no = 0;

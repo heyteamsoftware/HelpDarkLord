@@ -10,14 +10,14 @@
 // Victoria y derrota (usuario, 07-12-2026; medido con 10.000 partidas de tres mandatos en tools/simula_reino.js):
 //   · se gana ganando las elecciones, cada 365 días (el juego no acaba: reeleccion() lo deja todo listo para el siguiente).
 //     Cualquier derrota, también perderlas, empieza el mandato de cero (sala.html, caeDelTrono);
-//   · MOTÍN: deber más de TOPE_PAGARES en pagarés. Primero rumor y luego la HUELGA GOBLIN: tres días en que todos los de
-//     la cola son goblins que piden dinero y mejores condiciones; firmando HUELGA_FIRMAS se acaba (convenio: la deuda se
-//     aplaza a la mitad del tope). Si no, el motín;
+//   · MOTÍN GOBLIN: la HUELGA GOBLIN, tres días en que todos los de la cola son goblins que piden dinero y mejores
+//     condiciones; firmando HUELGA_FIRMAS se acaba (convenio: vuelven a sus mesas y la deuda se aplaza a la mitad del
+//     tope). Si no, el motín. Empieza cuando los goblins de la corte se han plantado (sala.html, empiezaHuelga) o al
+//     deber más de TOPE_PAGARES en pagarés (con su rumor antes);
 //   · INVASIÓN: el ejército (una relación más) flojo y la guerra perdida. La tropa cuesta cada noche según lo chulos que
 //     se pongan los vecinos (pagaTropa) y se enfada mientras se le deba en pagarés;
 //   · REVUELTA: la mitad de los pueblos vivos hartos (por debajo de 25) a la vez;
 //   · EL ELEGIDO: Tobías, que viene a la cola cada dos semanas y crece o se calma con lo que se le sentencia (TOBIAS);
-//   · GOLPE GOBLIN: no lo lleva el motor; los secretarios se van si no se les hace caso (sala.html, LOS GOBLINS SE PLANTAN);
 //   · ELECCIONES: menos del 50 %.
 "use strict";
 const MOTOR = (() => {
@@ -385,8 +385,10 @@ const MOTOR = (() => {
   }
 
   // Tras cada elección se empieza otro mandato: el rival vuelve a empezar de cero y la encuesta de diciembre se repite
+  // La huelga goblin, sin rumor: los goblins de la corte ya se han ido de sus mesas (sala.html, LOS GOBLINS SE PLANTAN)
+  function empiezaHuelga(R) { R.crisis = { id: "bancarrota", dias: 0, firmas: 0, planton: true }; R.guerra = null; }
   function reeleccion(R) { R.amenazas.rival = 0; R.rumor.encuesta = false; }
-  const api = { reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
+  const api = { empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
     PUEBLOS, POBLACION, MUERTOS, ESTAMENTOS, TORRE, AMENAZAS, CAIDA, ESTALLA, DESPIERTA, DURA_CRISIS, GUERRA };
   return api;
 })();

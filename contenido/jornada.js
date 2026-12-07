@@ -93,7 +93,8 @@ musica: ["Mi señor, ¿os gusta? Es un réquiem, pero con ritmo", "Mi malignidad
 // «excusas» contestan al «¿Quién ha implantado el teletrabajo hoy?» (una por semana) y «ruido» es lo que se oye
 // de vez en cuando en la llamada. Todo con voz (tools/voz_goblin.py).
 // LOS GOBLINS SE PLANTAN (el golpe goblin; usuario, 07-12-2026). Cada semana que no se hace caso al consejo de
-// ministros se va un goblin de la corte (primero el músico, luego el tesorero y el político; si se va el escriba, golpe).
+// ministros se va un goblin de la corte (primero el músico, luego el tesorero y el político). Si aún así no se les hace
+// caso, empieza el MOTÍN GOBLIN: tres días de huelga (sala.html, cuentaPlanton).
 // seVa: lo que explica otro al día siguiente · amenaza: el aviso · vuelve: lo que dice el que vuelve · falta: si se le toca
 planton: {
   seVa: {
@@ -101,7 +102,7 @@ planton: {
     tesorero: ["Mi señor, el tesorero no ha venido. Dice que el consejo habla y vos ni caso, y que él no cuenta monedas para nadie que no escucha.", "Mi señor, el tesorero se ha plantado. Se ha llevado la llave del arca. Bueno, la llave buena. La otra abre la despensa."],
     politico: ["Mi señor, el político no ha venido. Dice que lleva semanas recordando cosas a la pared y que la pared le hace más caso.", "Mi señor, el político se ha plantado. Ha convocado una rueda de prensa en la taberna. Ha ido el tabernero."],
   },
-  amenaza: ["Y si seguís sin hacer caso al consejo, el siguiente me planto yo. Si nos vamos todos, os quedáis sin corte. Y sin trono.", "Avisamos, mi señor: si nos vamos los cuatro, la Torre la gobernamos desde la taberna. Haced caso al consejo y vuelven.", "Hacedle caso al consejo una semana, mi señor, y vuelve. Si no, mañana falta otro."],
+  amenaza: ["Y si seguís sin hacer caso al consejo, el siguiente me planto yo. Si nos plantamos todos, motín. Y en el motín os jugáis el trono.", "Avisamos, mi señor: si seguís así, motín goblin. Haced caso al consejo y vuelven.", "Hacedle caso al consejo una semana, mi señor, y vuelve. Si no, mañana falta otro, y luego, motín."],
   vuelve: {
     teclista: ["He vuelto, mi señor. Habéis hecho caso al consejo y eso suena mejor que cualquier canción.", "Vuelvo, mi señor. Me han dicho que ahora escucháis. Pues a tocar."],
     tesorero: ["He vuelto, mi señor. Habéis hecho caso al consejo. He contado las monedas desde la taberna y salían.", "Vuelvo, mi señor. Traigo la llave del arca. La buena."],

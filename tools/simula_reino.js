@@ -6,8 +6,8 @@
 // cualquier derrota (también perderlas) empieza el reino de cero. Cuenta mandatos ganados y caídas por causa.
 //   · Tobías el Elegido viene cada dos semanas (MOTOR.TOBIAS);
 //   · la huelga goblin (crisis de bancarrota): toda la cola son goblins que piden; firmando MOTOR.HUELGA_FIRMAS se acaba;
-//   · el golpe goblin: cada semana con el consejo desoído se va un secretario; con el consejo seguido vuelve uno; si se
-//     van los cuatro, golpe (como sala.html, LOS GOBLINS SE PLANTAN).
+//   · los goblins se plantan: cada semana con el consejo desoído se va un secretario; con el consejo seguido vuelve uno;
+//     con los tres fuera, otra semana mala y empieza el motín goblin (la huelga), como sala.html, LOS GOBLINS SE PLANTAN.
 // Lo que se busca: el normal y el prudente ganan casi siempre; nadie cae por sorpresa; aporrear un botón no gana.
 // Uso:  node tools/simula_reino.js [partidas por jugador] [jugador]
 "use strict";
@@ -71,9 +71,12 @@ function partida(jugador) {
     if (dm % DIAS === 1) { porDia = calendario(semilla + dia); mandato++; }
     const d = ((dm - 1) % DIAS) + 1, dr = dm;                       // d: el día del calendario del año; dr: el del reino
     if (dr % 7 === 1) {                                             // el consejo de la semana; y los goblins hacen cuentas
-      if (dr > 7 && semana.si + semana.no >= 5) { const caso = semana.si / (semana.si + semana.no); if (caso < MAL_CASO) fuera++; else if (caso >= BUEN_CASO && fuera > 0) fuera--; }
+      if (dr > 7 && semana.si + semana.no >= 5) {
+        const caso = semana.si / (semana.si + semana.no);
+        if (caso < MAL_CASO && !(R.crisis && R.crisis.id === "bancarrota")) { if (fuera >= 3) MOTOR.empiezaHuelga(R); else fuera++; }
+        else if (caso >= BUEN_CASO && fuera > 0) fuera--;
+      }
       semana = { si: 0, no: 0 };
-      if (fuera >= 4) { cae("golpe", dia); continue; }
       remedios = MOTOR.problemas(R, dr).slice(0, 2).map(p => p.remedio);
     }
     if (R.crisis) { const c = MOTOR.problemas(R, dr).find(p => p.id === R.crisis.id || (R.crisis.id === "bancarrota" && p.id === "huelga_goblin")); if (c && !remedios.includes(c.remedio)) remedios = [c.remedio, ...remedios]; }
@@ -101,6 +104,7 @@ function partida(jugador) {
     semana.si += si; semana.no += no;
     const r = MOTOR.noche(R, { dia: dr, gastado, tasas: 40, presos: presos.length, azar });
     presos.splice(0, SUELTAN);
+    if (r.parte.some(a => a.tipo === "superada" && a.clave === "bancarrota")) fuera = 0;   // convenio: vuelven todos
     if (r.caida) { cae(r.caida, dia); continue; }
     if (dm % DIAS === 0) {                                          // las elecciones
       const e = MOTOR.elecciones(R, azar);

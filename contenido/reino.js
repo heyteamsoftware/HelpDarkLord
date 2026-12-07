@@ -92,7 +92,7 @@ const REINO = {
     resistencia: "REVUELTA: la Resistencia del Bien ha tomado la plaza. Traen antorchas y bocadillos.",
     elegido: "TOBÍAS EL ELEGIDO SE DESPEREZA. Ha pedido el desayuno y una espada.",
     tension: "GUERRA EN LA FRONTERA: el reino vecino ha cruzado el río. Con flotadores.",
-    bancarrota: "HUELGA GOBLIN: los goblins de la Torre no cobran y se han plantado. Hoy solo vienen ellos, a pedir. Firmad doce peticiones en tres días o habrá motín.",
+    bancarrota: "MOTÍN GOBLIN: los goblins de la Torre se han plantado. Tres días en que solo vienen ellos, a pedir. Firmad doce peticiones o perderéis el trono.",
   },
   crisis: {
     conspiracion: ["Los conspiradores ya han medido el trono.", "Los conspiradores se reúnen en la cocina. Ya han elegido cortinas.", "Alguien ha probado vuestra corona. Le queda grande, dicen."],
@@ -106,7 +106,7 @@ const REINO = {
     resistencia: "Se disuelve la revuelta: se acabaron los bocadillos.",
     elegido: "Tobías el Elegido se ha vuelto a dormir. Que nadie haga ruido.",
     tension: "El reino vecino se vuelve a su orilla. Se dejan los flotadores.",
-    bancarrota: "Se acabó la huelga goblin: convenio firmado. La deuda se aplaza y los goblins vuelven a trabajar. A su ritmo, que es lento.",
+    bancarrota: "Se acabó el motín goblin: convenio firmado. Los goblins vuelven a sus mesas y a trabajar. A su ritmo, que es lento.",
   },
   // La guerra con el reino vecino: es un estado, no un botón (sistema.md, punto 6). Dura de 10 a 20 días; cada mañana,
   // el parte según cómo vaya el frente; y cómo acaba: victoria, la paz del tributo o la invasión (caidas.invasion).
@@ -145,7 +145,7 @@ const REINO = {
   consejo: {
     bancarrota: { titulo: "El arca: va muy mal", texto: "Mi señor, debemos tanto en pagarés que los goblins de la Torre hablan de huelga. Denegad lo que cueste dinero unos días. Yo ya he empezado a contar también los botones.",
       recuerda: ["Mi señor, lo que cueste dinero, mejor que no. Se huele huelga", "Mi señor, los goblins de abajo ensayan consignas. Riman con pagaré"] },
-    huelga_goblin: { titulo: "La huelga goblin", texto: "Mi señor, los goblins se han plantado. Durante tres días solo vendrán ellos, a pedir dinero y mejores condiciones. Hay que firmarles doce peticiones. Si no, motín, y el motín goblin no se arregla con sopa.",
+    huelga_goblin: { titulo: "El motín goblin", texto: "Mi señor, los goblins se han plantado del todo. Durante tres días solo vendrán ellos, a pedir dinero y mejores condiciones. Hay que firmarles doce peticiones y volverán a sus mesas. Si no, os quitan el trono, y el motín goblin no se arregla con sopa.",
       recuerda: ["Mi señor, firmad a los goblins. Hacen falta doce", "Mi señor, cada «concedido» a un huelguista es una firma. Doce, mi señor"] },
     arca: { titulo: "El arca: va mal", texto: "Mi señor, el arca se vacía deprisa. Si concedéis menos cosas que cuesten dinero, aguanta. Si no, pronto pagaremos a la tropa con abrazos.",
       recuerda: ["Mi señor, el arca se vacía. Menos cosas que cuesten dinero", "Mi señor, el tesorero ha empezado a llorar en verso"] },
@@ -188,7 +188,7 @@ const REINO = {
   caidas: {
     golpe: { titulo: "Golpe de estado goblin", texto: "Mi señor, os avisamos: no nos hacíais caso. Esta noche los goblins de la corte hemos votado y habéis perdido. Por unanimidad. El trono es ahora de una comisión de goblins. Vuestra silla tiene ya tres subcomisiones." },
     revuelta: { titulo: "La revuelta", texto: "Mi señor, la Resistencia del Bien ha tomado la Torre. Han cantado canciones con moraleja, han abierto la mazmorra y os han dejado el trono lleno de flores. Es horrible." },
-    motin: { titulo: "El motín goblin", texto: "Mi señor, la huelga no se arregló y los goblins se han amotinado. Han cambiado la cerradura de la Torre y os han dejado fuera, con un pagaré por las molestias." },
+    motin: { titulo: "El motín goblin", texto: "Mi señor, no les firmasteis y los goblins se han amotinado. Han cambiado la cerradura de la Torre y os han dejado fuera, con un pagaré por las molestias. El trono lo gobierna ahora una comisión de goblins." },
     invasion: { titulo: "La invasión", texto: "Mi señor, el reino vecino ha ganado la guerra. Han colgado su bandera en la Torre. Es blanca y pone «Bien»." },
     elegido: { titulo: "La batalla final, esta vez sí", texto: "Mi señor, Tobías el Elegido se ha despertado del todo, ha desenvainado y os ha vencido en el patio. Luego se ha vuelto a dormir. La profecía estaba bien archivada." },
     elecciones: { titulo: "El rival en el trono", texto: "Mi señor, ayer perdisteis las elecciones y el rival ha dormido en vuestro trono. Ha dejado migas." },
