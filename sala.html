@@ -1904,7 +1904,7 @@ function parte(frase) {
 function dice(quien, frase, t, deCorte = false) {
   if (introEnMarcha) return;               // durante la intro, la sala no se oye (usuario, 03-12-2026)
   if (!quien || quien.id === "senor" || (CALLADOS.has(quien.id) && capaTutorial.hidden)) return;   // el Señor Oscuro no lleva bocadillos: lo suyo es todo hablado (clips de voz). El músico, en el manual del trono, sí dice su hoja (usuario, 03-12-2026)
-  if (!frase || bocadillos.some(b => b.deCorte === deCorte)) return;
+  if (!frase || quien.baja || bocadillos.some(b => b.deCorte === deCorte)) return;   // los de permiso (teletrabajo) no dicen nada
   if (quien.id === "reina") yaDichas().add(frase);       // ya no la repite hoy
   const e = document.createElement("div"), txt = parte(frase); e.className = "bocadillo" + (deCorte ? " corte" : ""); e.style.setProperty("--tam", tamDe(frase)); juego.appendChild(e);
   const b = { e, quien, deCorte, tr: porDecir(e, txt), h: habla(txt, t), n: 0, hasta: t + duraFrase(txt) };
@@ -4700,13 +4700,13 @@ function vuelveAlTrabajo() {
 //  Oscuro y el guardia de la mazmorra: ni verdugo (matar es siempre a rayos), ni limpiador (la ceniza se la lleva el
 //  aire), ni refuerzos (el guardia desaloja él solo), ni descansos. Al acabar la jornada la tele se sube.
 // ====================================================================================================
-const REMOTOS = ["escriba", "politico", "teclista", "tesorero", "reina", "abogado", "heraldo"];
-const DE_PERMISO = ["verdugo", "guardiaIzq", "refuerzoA", "refuerzoB", "refuerzoC", "refuerzoD", "limpiador"];
+const REMOTOS = ["escriba", "politico", "teclista", "tesorero", "abogado", "heraldo"];
+const DE_PERMISO = ["reina", "verdugo", "guardiaIzq", "refuerzoA", "refuerzoB", "refuerzoC", "refuerzoD", "limpiador"];
 const EN_LLAMADA = ["escriba", "politico", "teclista", "tesorero"];
 const TELE = { x: 3, y: 119, w: 80, h: 53 };           // la pantalla, en píxeles del lienzo (y: su esquina de arriba a la izquierda)
 const CAIDA = 0.45;                                   // en perspectiva, como la pared de la izquierda: sube 1 por cada 2 hacia el fondo
 const enPared = (x, y) => y - (x - TELE.x) * CAIDA;   // dónde queda en la sala un punto de la pantalla
-const ROTULO_TELE = { escriba: "ESCRIBA", politico: "POLÍTICO", teclista: "MÚSICO", tesorero: "TESORERO", reina: "LA REINA", abogado: "ABOGADO", heraldo: "PREGONERO" };
+const ROTULO_TELE = { escriba: "ESCRIBA", politico: "POLÍTICO", teclista: "MÚSICO", tesorero: "TESORERO", abogado: "ABOGADO", heraldo: "PREGONERO" };
 const esDiaDeTele = () => window.__tele ?? partida.dia % 7 === 5;      // (window.__tele = true/false lo fuerza al probar)
 let tele = null;                                      // { baja: desde cuándo baja · sube: desde cuándo sube · ruido: cuándo toca el siguiente comentario · congelado }
 const teleOn = () => !!tele && !tele.sube;
@@ -4741,7 +4741,7 @@ function colocaTele() {                    // la zona pulsable de la pantalla; l
   Object.assign(zonaTele.style, { left: TELE.x / K / 134 * 100 + "%", top: arriba / K / 240 * 100 + "%", width: TELE.w / K / 134 * 100 + "%", height: (TELE.y + TELE.h - arriba) / K / 240 * 100 + "%",
     clipPath: `polygon(0 ${(TELE.w * CAIDA) / (TELE.h + TELE.w * CAIDA) * 100}%, 100% 0, 100% ${TELE.h / (TELE.h + TELE.w * CAIDA) * 100}%, 0 100%)` });
 }
-// ¿Quién sale ahora en pantalla? Si habla alguien que no es de la llamada (pregonero, Reina, abogado), él a pantalla
+// ¿Quién sale ahora en pantalla? Si habla alguien que no es de la llamada (pregonero o abogado), él a pantalla
 // completa; antes de aceptar el edicto, el pregonero; el resto del día, los cuatro secretarios.
 function planoTele() {
   const intruso = bocadillos.find(b => b.quien && b.quien.remoto && !EN_LLAMADA.includes(b.quien.id));
@@ -4845,16 +4845,13 @@ function pintaTele(t) {
   g.fillStyle = "rgba(255,255,255,.05)"; g.fillRect(TELE.x, TELE.y + (Math.floor(t / 40) % TELE.h), TELE.w, 2);   // el barrido de la pantalla
   g.restore();
 }
-// Lo que pasa en la llamada de vez en cuando: micros abiertos, ecos, caras congeladas y la Reina que se cuela
+// Lo que pasa en la llamada de vez en cuando: micros abiertos, ecos y caras congeladas
 function vidaTele(t) {
   if (!teleOn() || t < tele.ruido) return;
   tele.ruido = t + entre(14000, 28000);
   if (dormido || anuncio || ocupado || cerrando || reflexion || pausado || !capaTutorial.hidden || !libro.hidden) return;
   const T = J.teletrabajo || {}, suerte = Math.random();
-  if (suerte < 0.25) {
-    const r = actor("reina"), f = r && typeof COMENTARIOS !== "undefined" && nuevaDe("reina", (COMENTARIOS.reina || {}).reposo || []);
-    if (f) pide(r, f, { unico: true });
-  } else if (suerte < 0.4) tele.congelado = { id: azar(EN_LLAMADA), hasta: t + 2600 };
+  if (suerte < 0.18) tele.congelado = { id: azar(EN_LLAMADA), hasta: t + 2600 };
   else pide(actor(azar(EN_LLAMADA)), azar(T.ruido || []), { unico: true });
 }
 function preguntaTele() {                  // aceptado el edicto: ¿quién ha sido? Y alguien se lo explica
