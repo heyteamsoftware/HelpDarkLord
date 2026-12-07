@@ -182,7 +182,7 @@ const REINO = {
   // --- La huelga goblin: el tesorero lleva la cuenta de las firmas ({n} de {total})
   huelgaGoblin: { firmas: ["Convenio: {n} firmas de {total}.", "Van {n} firmas de {total}, mi señor.", "Apunto la firma: {n} de {total}."], firmado: "¡Convenio firmado, mi señor! Mañana vuelven al trabajo." },
   // Las relaciones (el libro del político): el ejército y cuántos pueblos están hartos
-  relaciones: { ejercito: "Ejército", paga: "La tropa cobra cada noche según lo chulos que estén los vecinos.", hartos: "{n} pueblos hartos. Con {revuelta}, revuelta." },
+  relaciones: { ejercito: "Ejército", hartos: "{n} pueblos están hartos de vos." },
 
   // --- Las caídas (al amanecer del día siguiente) y el defecto de forma que lo arregla: se elige entre repetir el mes o empezar de cero
   caidas: {

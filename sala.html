@@ -136,6 +136,11 @@
   #libroHoja .sub { font-weight: 700; text-transform: uppercase; margin-top: calc(var(--u) * 3.4); border-bottom: calc(var(--u) * .4) solid #b79c63; }
   #libroHoja .cita { color: #5a2a12; }
   #libroHoja .gris { color: #7a6846; }
+  #libroHoja { overflow-x: hidden; }
+  #libroHoja details.album > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; }
+  #libroHoja details.album > summary::-webkit-details-marker { display: none; }
+  #libroHoja details.album > summary::after { content: "▸"; transition: transform .2s; }
+  #libroHoja details.album[open] > summary::after { transform: rotate(90deg); }
   #libroHoja .asiento b { font-size: .8em; padding: 0 calc(var(--u) * .8); border: calc(var(--u) * .4) solid; margin-right: calc(var(--u) * 1); }
   #libroHoja .asiento i { color: #b3242f; font-style: normal; }
   .s-conceder { color: #1f7a33; } .s-denegar { color: #b3242f; } .s-matar { color: #6b1220; } .s-mazmorra { color: #3d566b; }
@@ -5315,9 +5320,12 @@ function pintaLibro() {
     linea("Edicto del día", "sub");
     linea(edicto ? edicto.texto : "Hoy no hay edicto. Tachón lo ha buscado debajo de la mesa.", edicto ? "cita" : "gris");
     const F = Array.isArray(partida.formularios) ? partida.formularios : [], todos = R_ ? R_.formularios : [];
-    linea(`Álbum de formularios · ${F.length} de ${todos.length}`, "sub");
-    for (const cod of [...F].reverse()) { const x = todos.find(y => y.codigo === cod); if (!x) continue; const q = el("p", "colea"); q.append(el("b", "", x.codigo), ", para " + x.para + "."); h.push(q); }
-    if (!F.length) linea("Aún ninguno. Tachón los colecciona: cada día descubre uno nuevo.", "gris");
+    // el álbum, plegado (usuario, 07-12-2026: «será un desplegable, si no el edicto no se lee»): se abre tocando el título
+    const album = el("details", "album"), titAlbum = el("summary", "sub", `Álbum de formularios · ${F.length} de ${todos.length}`);
+    album.append(titAlbum);
+    for (const cod of [...F].reverse()) { const x = todos.find(y => y.codigo === cod); if (!x) continue; const q = el("p", "colea"); q.append(el("b", "", x.codigo), ", para " + x.para + "."); album.append(q); }
+    if (!F.length) album.append(el("p", "gris", "Aún ninguno. Tachón los colecciona: cada día descubre uno nuevo."));
+    h.push(album);
   } else if (pestana === "mazmorra") {
     linea("Mazmorra", "titulo");
     linea(`${partida.presos.length} de ${CELDAS} celdas ocupadas`, "centro");
@@ -5353,7 +5361,6 @@ function pintaLibro() {
         const flecha = el("b", "q" + q, CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)]); flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
         const dinero = el("em", "paga parada", `-${cifra(MOTOR.pagaTropa(R))} `); dinero.insertAdjacentHTML("beforeend", MONEDA);
         f.append(el("span", "", RL.ejercito || "Ejército"), dinero, flecha); h.push(f);
-        if (RL.paga) linea(RL.paga, "gris");
         const n = MOTOR.hartos(R).length;
         if (n >= 2 && RL.hartos) linea(RL.hartos.replace("{n}", n).replace("{revuelta}", 4), "aviso");
       }
