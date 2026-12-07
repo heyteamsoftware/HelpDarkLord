@@ -2959,13 +2959,13 @@ function barreAqui(L, e) {
   setTimeout(() => { e.barrida = performance.now(); e.fin = e.barrida + 700; }, 950);
   const termina = () => {                  // barrida la ceniza, ya puede pasar el siguiente
     porBarrer.shift();
-    if (e.tipo === "ceniza" && !porBarrer.some(x => x.tipo === "ceniza")) avanza(200);
+    if (e.tipo === "ceniza" && !e.sinAvanzar && !porBarrer.some(x => x.tipo === "ceniza")) avanza(200);
     barreSiguiente();
   };
   // el siguiente de la cola, que espera a que acabe: a veces, ya puesto, le barre también los pies
-  const vivo = e.tipo === "ceniza" && fila[0] && !fila[0].anda && (forzarBarre === "pies" || (forzarBarre == null && Math.random() < A_PIES)) ? fila[0] : null;
+  const vivo = e.tipo === "ceniza" && !e.sinAvanzar && fila[0] && !fila[0].anda && (forzarBarre === "pies" || (forzarBarre == null && Math.random() < A_PIES)) ? fila[0] : null;
   if (e.tipo === "brazo") dicho(L, azar(L_.brazo), 600, { antes: true, aguanta: 4000 });
-  else if (!vivo && Math.random() < 0.25) dicho(L, azar(L_.barre), 500, { aguanta: 3000 });
+  else if (!vivo && !e.sinAvanzar && Math.random() < 0.25) dicho(L, azar(L_.barre), 500, { aguanta: 3000 });
   if (!vivo) { setTimeout(termina, 2400); return; }
   setTimeout(() => {
     L.ruta = [[vivo.x - 9, vivo.y + 1, () => {
@@ -4375,11 +4375,11 @@ function heraldo() {
 // Donde se planta el pregonero cada vez que sale a hablar (el edicto, «todavía duerme»): en el centro de la sala,
 // sobre la alfombra roja (usuario, 02-12-2026). Llega desde la puerta de la derecha cruzando por delante del estrado.
 const PLANTA_HERALDO = enSuelo(-30, 0), CAMINO_HERALDO = [[...PUERTA_DER[0]], [112, 166], enSuelo(-30, 14)];
-function entraHeraldo(luego) {
+function entraHeraldo(luego, camino = [...CAMINO_HERALDO, PLANTA_HERALDO]) {   // camino: por dónde va y dónde se para
   const h = heraldo();
   if (!h) return null;                     // sin hoja de pregonero: quien llama hace lo suyo sin él
   Object.assign(h, { oculto: false, ausente: false, x: PUERTA_DER[1][0], y: PUERTA_DER[1][1], cola: [], hasta: 0, dist: 0,
-    ruta: [...CAMINO_HERALDO.map(q => [...q]), [...PLANTA_HERALDO, () => { h.mira = 0; h.espejo = true; if (luego) luego(); }]] });
+    ruta: [...camino.slice(0, -1).map(q => [...q]), [...camino[camino.length - 1], () => { h.mira = 0; h.espejo = true; if (luego) luego(); }]] });
   return h;
 }
 function saleHeraldo(espera = 0) {
@@ -4391,17 +4391,18 @@ function saleHeraldo(espera = 0) {
 // posar delante del trono (con el Señor Oscuro roncando detrás), salta el flash, la foto sale en grande en polaroid
 // (un toque la quita) y vuelve a por el trípode antes de irse.
 const A_SELFIE = 0.35;                     // de cada cuántas salidas (window.__selfie = true/false lo fuerza al probar)
-const SITIO_SELFIE = [90, 131];            // donde posa: al pie del trono, sin taparle la cara al jefe
-const SITIO_TRIPODE = [78, 139], JUNTO_TRIPODE = [87, 139];   // cerquita de donde posa
+const SITIO_SELFIE = [81, 117];            // donde posa: al pie del trono, sin taparle la cara al jefe
+const SITIO_TRIPODE = [65, 122], JUNTO_TRIPODE = [74, 123];   // al otro lado de la alfombra, arriba, mirando al trono como en la foto
 const AGACHA = [[9, 220], [10, 520], [9, 220], [0, 100]];       // se agacha a ponerlo o a recogerlo
-const PIES_DE_FOTO = ["Yo y el jefe", "Reunión de trabajo", "No se ha enterado", "Turno de noche", "Mi futuro ascenso", "Que no salga de aquí"];
 const fotoSelfie = new Image();
 let selfieAntes = false, fogonazo = 0, tripode = null;          // tripode: { paso: 1 plegado, 2 abierto, 3 con la cámara · cuenta: desde cuándo corre el temporizador }
 const tocaSelfie = () => { const si = window.__selfie ?? (!selfieAntes && Math.random() < A_SELFIE); selfieAntes = si; if (si && !fotoSelfie.src) fotoSelfie.src = "assets/iso/selfie_goblin.jpg?v=" + VERSION; return si; };
-const tras = (ms, f) => setTimeout(() => { const h = actor("heraldo"); if (dormido && h && !h.oculto) f(h); }, ms);
-function haceSelfie() {
+let foto = null, cenizaCamara = null;       // foto: lo de esta sesión { sigue, imagen, pie, frase, rayo, fin }
+const tras = (ms, f) => setTimeout(() => { const h = actor("heraldo"); if (foto && foto.sigue() && h && !h.oculto) f(h); }, ms);
+function haceSelfie(F) {                    // sin F: el de noche, con el Señor dormido
   const h = actor("heraldo");
-  if (!dormido || !h || h.oculto) return;
+  foto = F || { sigue: () => dormido, imagen: fotoSelfie.src, pie: azar(J.piesNoche || ["POV: yo en el trabajo"]), fin: () => saleHeraldo(400) };
+  if (!foto.sigue() || !h || h.oculto) return;
   h.ruta = [[...JUNTO_TRIPODE, () => {
     h.mira = 0; h.espejo = true; h.cola = AGACHA.map(p => [...p]); h.hasta = 0;
     tras(250, () => { tripode = { paso: 1 }; golpecito(); });
@@ -4410,27 +4411,76 @@ function haceSelfie() {
     tras(1300, () => { tripode.cuenta = performance.now(); h.ruta = [[...SITIO_SELFIE, posa]]; });   // le da al temporizador y corre
   }]];
 }
+// LA FOTO DE LA SEMANA (usuario, 07-12-2026): los días 3, 10, 17…, antes del edicto, con el Señor despierto y una frase
+// distinta cada semana. Algunas veces (nunca la primera) el Señor dice «¡NO!» y revienta la cámara de un rayo: el
+// pregonero sale corriendo a lo suyo, y durante el edicto el limpiador barre las cenizas.
+const FOTOS_DIA = 6, A_RAYO = 0.3;         // window.__foto / window.__rayo = true/false lo fuerzan al probar
+const semanaDeFoto = () => (window.__foto ?? partida.dia % 7 === 3) ? Math.floor(partida.dia / 7) : null;
+function fotoSemanal(semana, luego) {
+  const F = (J.noche || {}).foto || [], frase = F.length ? F[semana % F.length] : null;
+  const imagen = "assets/iso/selfie_dia_0" + (semana % FOTOS_DIA + 1) + ".jpg?v=" + VERSION;
+  new Image().src = imagen;
+  const alSitio = () => {                   // a la alfombra, a dar el pregón
+    const h = actor("heraldo");
+    if (!h || h.oculto) { luego(); return; }
+    h.ruta = [[...PLANTA_HERALDO, () => { h.prisa = 1; h.mira = 0; h.espejo = true; foto = null; luego(); }]];
+  };
+  haceSelfie({ sigue: () => !!anuncio, imagen, frase, pie: (J.piesFoto || ["POV: yo en el trabajo"])[semana % (J.piesFoto || [1]).length], rayo: window.__rayo ?? (semana > 0 && Math.random() < A_RAYO), fin: alSitio });
+}
 function posa() {                           // quieto, de cara a la cámara, mientras pita el temporizador
   const h = actor("heraldo");
-  h.mira = 0; h.espejo = true; h.cola = [[2, 700], [0, 300], [2, 1900]]; h.hasta = 0;
-  for (const ms of [200, 700, 1200, 1500, 1700, 1850]) tras(ms, golpecito);
-  tras(2200, () => { fogonazo = performance.now(); clac(); tripode.cuenta = 0; });   // ¡clic!
-  tras(2600, ensenaSelfie);
+  h.mira = 0; h.espejo = true;
+  let espera = 2200;
+  if (foto.frase) {
+    quitaCorte(); dice(h, foto.frase, performance.now(), true);
+    const x = bocadillos.find(x => x.quien === h && x.deCorte);
+    if (x) espera = Math.max(espera, x.hasta - performance.now() - 600);
+  }
+  h.cola = [[2, 700], [0, 300], [2, espera]]; h.hasta = 0;
+  for (const ms of [200, 700, 1200, espera - 700, espera - 500, espera - 350]) tras(ms, golpecito);
+  if (foto.rayo) { tras(espera, fulminaCamara); return; }
+  tras(espera, () => { fogonazo = performance.now(); clac(); tripode.cuenta = 0; });   // ¡clic!
+  tras(espera + 400, ensenaSelfie);
 }
-function recogeTripode() {                  // vista la foto: vuelve a por sus trastos y se va
+function fulminaCamara() {
+  suena("no", 0);                           // «¡NO!»
+  const s = actor("senor");
+  if (s && !s.ocupado) { s.cola = [[0, 1100]]; s.hasta = 0; }
+  tras(450, () => {
+    const t = performance.now(), [x, y] = SITIO_TRIPODE;
+    laser.currentTime = 0; laser.play().catch(() => {});
+    efectos.push({ tipo: "rayos", c: { x, y, nombre: HERALDO, rodilla: true }, ini: t + 60, fin: t + 620 });
+    tras(640, h => {
+      juego.classList.remove("tiembla"); void juego.offsetWidth; juego.classList.add("tiembla");
+      if (window.SFX) SFX.matar();
+      const ahora = performance.now();
+      tripode = null;
+      cenizaCamara = { tipo: "ceniza", sinAvanzar: true, x, y, ini: ahora, fin: ahora + 120000, humo: Array.from({ length: 7 }, () => ({ x: entre(-3, 3), y: -entre(2, 10), v: entre(4, 9), d: entre(0, 500) })) };
+      efectos.push(cenizaCamara);
+      h.cola = [[10, 550]]; h.hasta = 0;      // se encoge del susto
+      tras(650, h => { h.cola = []; h.prisa = 1.9; foto.fin(); });     // y sale pitando
+    });
+  });
+}
+function barreLaCamara() {                  // con el edicto en la mano: a por las cenizas
+  const e = cenizaCamara;
+  cenizaCamara = null;
+  if (e && !aBarrer(e)) e.fin = performance.now() + 4000;
+}
+function recogeTripode() {                  // vista la foto: vuelve a por sus trastos
   const h = actor("heraldo");
-  if (!h || h.oculto) { tripode = null; return; }
+  if (!foto || !h || h.oculto) { tripode = null; return; }
   h.ruta = [[...JUNTO_TRIPODE, () => {
     h.mira = 0; h.espejo = true; h.cola = AGACHA.map(p => [...p]); h.hasta = 0;
     tras(250, () => { tripode = { paso: 2 }; golpecito(); });
     tras(550, () => { tripode = { paso: 1 }; golpecito(); });
-    tras(850, () => { tripode = null; saleHeraldo(400); });
+    tras(850, () => { tripode = null; foto.fin(); });
   }]];
 }
 function ensenaSelfie() {
-  const c = document.getElementById("selfie"), foto = c.querySelector("img");
-  foto.src = fotoSelfie.src;
-  c.querySelector("figcaption").textContent = azar(PIES_DE_FOTO);
+  const c = document.getElementById("selfie");
+  c.querySelector("img").src = foto.imagen;
+  c.querySelector("figcaption").textContent = foto.pie;
   c.hidden = false;
   let fuera = false;
   const quita = () => { if (fuera) return; fuera = true; c.hidden = true; setTimeout(recogeTripode, 400); };
@@ -4485,7 +4535,7 @@ function avisaQueDuerme() {                 // «El Señor Oscuro todavía duerm
     dice(actor("heraldo"), frase, t, true);
     const b = bocadillos.find(x => x.quien === actor("heraldo"));      // con voz, el bocadillo dura lo que el clip
     const dura = (b ? b.hasta - t : duraFrase(frase)) + 300;
-    if (tocaSelfie()) setTimeout(haceSelfie, dura); else saleHeraldo(dura);
+    if (tocaSelfie()) setTimeout(() => haceSelfie(), dura); else saleHeraldo(dura);
   });
 }
 function trompeta() {                       // ta, ta, ta, taaa: metal hecho a mano (WebAudio), como los pitidos
@@ -4708,6 +4758,7 @@ function cantaEdicto() {
   if (corte.some(a => deLaCorte(a) && a.oculto)) { cantando = true; entraLaCorte(() => { cantando = false; cantaEdicto(); }); return; }
   const muestra = () => {
     cantando = false; if (!anuncio) return; capaEdicto.classList.remove("fuera"); capaEdicto.hidden = false;
+    barreLaCamara();
     const h = actor("heraldo");
     if (h && !h.oculto && edicto) pide(h, edicto.texto, { aguanta: 15000, vale: () => !!anuncio, luego: () => {
       const b = bocadillos.find(b => b.deCorte && b.quien === h); if (b) b.e.classList.add("mudo"); } });
@@ -4738,8 +4789,10 @@ function cantaEdicto() {
     const di = () => seguidas(lineas.filter(Boolean), () => { quitaCorte(); muestra(); });
     setTimeout(() => { if (dormido) { despiertaSenor(); setTimeout(di, 2600); } else di(); }, 1900);   // cuando acaba la trompeta
   };
-  if (h && !h.oculto) pregona();           // ya está plantado en la alfombra
-  else if (!entraHeraldo(pregona)) setTimeout(() => { trompeta(); muestra(); }, 600);   // sin hoja de pregonero: solo la trompeta
+  const semana = dormido ? null : semanaDeFoto();                 // ¿toca la foto de la semana antes del pregón?
+  const empieza = semana === null ? pregona : () => fotoSemanal(semana, pregona);
+  if (h && !h.oculto) empieza();           // ya está plantado en la alfombra
+  else if (!entraHeraldo(empieza, semana === null ? undefined : [PUERTA_DER[0], [100, 142], JUNTO_TRIPODE])) setTimeout(() => { trompeta(); muestra(); }, 600);   // sin hoja de pregonero: solo la trompeta
 }
 
 // --- Los papeles de la corte: cada uno enseña los suyos cuando se le toca. El escriba, su libro (lo de hoy y el

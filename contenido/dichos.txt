@@ -2600,3 +2600,55 @@ guardia_mazmorra_llena_01.m4a	guardia	¡Mazmorra llena, no cabe ni un goblin ah�
 guardia_mazmorra_llena_02.m4a	guardia	¡Está llena, mi señor! Ya duermen unos encima de otros.
 guardia_mazmorra_llena_03.m4a	guardia	¡Ni un hueco, milord! Pruebe con la ventana.
 guardia_mazmorra_llena_04.m4a	guardia	¡Completo! Que vuelva mañana, que algunos salen al amanecer.
+goblin_para_la_campana_mi_senor_afd7.m4a	goblin	¡Para la campaña, mi señor!
+goblin_una_para_redes_0168.m4a	goblin	¡Una para redes!
+goblin_mi_senor_sonreid_por_dentro_c070.m4a	goblin	¡Mi señor, sonreíd por dentro, que se nota fuera!
+goblin_esta_va_para_el_calendario_c131.m4a	goblin	¡Esta va para el calendario del reino!
+goblin_una_para_mi_madre_que_b102.m4a	goblin	¡Una para mi madre, que no se cree que trabajo aquí!
+goblin_mi_senor_no_mireis_a_8bd3.m4a	goblin	¡Mi señor, no miréis a la cámara, que ya sabemos cómo acaba!
+goblin_para_el_cartel_de_se_5be7.m4a	goblin	¡Para el cartel de «Se busca votante»!
+goblin_una_de_cercania_con_el_5f90.m4a	goblin	¡Una de cercanía con el pueblo, pero sin el pueblo!
+goblin_mi_senor_poned_cara_de_9cca.m4a	goblin	¡Mi señor, poned cara de bajar impuestos!
+goblin_esta_para_el_album_de_d496.m4a	goblin	¡Esta para el álbum de ministros!
+goblin_una_informal_de_las_que_c21b.m4a	goblin	¡Una informal, de las que se preparan tres días!
+goblin_para_demostrar_que_seguis_vivo_c71a.m4a	goblin	¡Para demostrar que seguís vivo, mi señor!
+goblin_mi_senor_el_lado_bueno_1a45.m4a	goblin	¡Mi señor, el lado bueno! El otro. Bueno, el casco entero.
+goblin_una_para_ligar_la_mia_cae9.m4a	goblin	¡Una para ligar, la mía!
+goblin_para_el_sello_de_correos_ad32.m4a	goblin	¡Para el sello de correos, mi señor!
+goblin_que_se_vea_que_aqui_b80c.m4a	goblin	¡Que se vea que aquí hay buen ambiente!
+goblin_mi_senor_decid_patata_o_8c0e.m4a	goblin	¡Mi señor, decid «patata»! O «mazmorra», lo que os salga.
+goblin_esta_para_las_monedas_nuevas_e61b.m4a	goblin	¡Esta para las monedas nuevas!
+goblin_una_antes_de_que_me_2a52.m4a	goblin	¡Una antes de que me despidan!
+goblin_para_la_memoria_anual_del_d65a.m4a	goblin	¡Para la memoria anual del terror!
+goblin_mi_senor_haced_como_que_f8c6.m4a	goblin	¡Mi señor, haced como que me apreciáis!
+goblin_una_espontanea_no_os_movais_a0bf.m4a	goblin	¡Una espontánea, no os mováis en media hora!
+goblin_para_el_periodico_de_la_9570.m4a	goblin	¡Para el periódico de la mañana, que es el único que hay!
+goblin_esta_la_cuelgo_en_la_767e.m4a	goblin	¡Esta la cuelgo en la taberna!
+goblin_mi_senor_asi_como_si_9f34.m4a	goblin	¡Mi señor, así, como si supierais gobernar!
+goblin_una_de_equipo_yo_soy_f406.m4a	goblin	¡Una de equipo! Yo soy el equipo.
+goblin_para_el_expediente_de_ascenso_fb3a.m4a	goblin	¡Para el expediente de ascenso!
+goblin_que_conste_que_hoy_habeis_ee28.m4a	goblin	¡Que conste que hoy habéis venido a trabajar!
+goblin_mi_senor_menos_ojos_rojos_5773.m4a	goblin	¡Mi señor, menos ojos rojos, que sale movida!
+goblin_una_para_el_museo_seccion_74a7.m4a	goblin	¡Una para el museo, sección de cosas que dan miedo!
+goblin_para_los_elfos_para_que_5bab.m4a	goblin	¡Para los elfos, para que rabien!
+goblin_esta_es_para_la_felicitacion_e2a0.m4a	goblin	¡Esta es para la felicitación de las fiestas oscuras!
+goblin_mi_senor_un_gesto_amable_6bca.m4a	goblin	¡Mi señor, un gesto amable! Vale, era mucho pedir.
+goblin_una_para_el_concurso_de_f5d2.m4a	goblin	¡Una para el concurso de goblin del mes!
+goblin_para_la_portada_de_tiranos_bb3d.m4a	goblin	¡Para la portada de «Tiranos de hoy»!
+goblin_que_salga_el_trono_que_5e13.m4a	goblin	¡Que salga el trono, que costó un dineral!
+goblin_mi_senor_barbilla_arriba_si_5f66.m4a	goblin	¡Mi señor, barbilla arriba! Si es que la tenéis ahí dentro.
+goblin_una_de_lunes_aunque_sea_2591.m4a	goblin	¡Una de lunes, aunque sea jueves!
+goblin_para_ensenarsela_a_la_oposicion_b7ab.m4a	goblin	¡Para enseñársela a la oposición!
+goblin_esta_va_al_formulario_de_54ce.m4a	goblin	¡Esta va al formulario de fotos obligatorias!
+goblin_mi_senor_quietos_todos_hasta_681e.m4a	goblin	¡Mi señor, quietos todos, hasta el verdugo!
+goblin_una_para_el_fondo_de_12d8.m4a	goblin	¡Una para el fondo de pantalla de la bola de cristal!
+goblin_para_que_los_ninos_se_dbe4.m4a	goblin	¡Para que los niños se coman la sopa!
+goblin_mi_senor_naturalidad_como_la_4eb1.m4a	goblin	¡Mi señor, naturalidad! Como la tenéis ensayada.
+goblin_esta_para_el_aniversario_de_28e2.m4a	goblin	¡Esta para el aniversario de la conquista!
+goblin_una_por_si_manana_no_8058.m4a	goblin	¡Una por si mañana no estamos ninguno!
+goblin_para_el_libro_de_familia_df6a.m4a	goblin	¡Para el libro de familia, que ya os considero un padre!
+goblin_que_se_note_que_la_e314.m4a	goblin	¡Que se note que la campaña va en serio!
+goblin_mi_senor_otra_que_he_5241.m4a	goblin	¡Mi señor, otra, que he salido con los ojos cerrados!
+goblin_una_para_el_tablon_de_7ddc.m4a	goblin	¡Una para el tablón de empleado del siglo!
+goblin_para_los_enanos_en_tamano_d4cd.m4a	goblin	¡Para los enanos, en tamaño pequeño!
+goblin_la_ultima_mi_senor_como_cb66.m4a	goblin	¡La última, mi señor! Como las cincuenta y una anteriores.

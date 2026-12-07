@@ -11630,6 +11630,266 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_senor_el_rey_vecino_a70e.m4a",
    "ms": 3785,
    "boca": "1111011110100000111101111011110111011110111101111011101101000000111101000000"
+  },
+  "¡Para la campaña, mi señor!": {
+   "a": "assets/audio/goblin_para_la_campana_mi_senor_afd7.m4a",
+   "ms": 1416,
+   "boca": "11110110111100000011110111100"
+  },
+  "¡Una para redes!": {
+   "a": "assets/audio/goblin_una_para_redes_0168.m4a",
+   "ms": 790,
+   "boca": "1111011110111000"
+  },
+  "¡Mi señor, sonreíd por dentro, que se nota fuera!": {
+   "a": "assets/audio/goblin_mi_senor_sonreid_por_dentro_c070.m4a",
+   "ms": 2786,
+   "boca": "11110111100000001111011011110111100000001111011110011110"
+  },
+  "¡Esta va para el calendario del reino!": {
+   "a": "assets/audio/goblin_esta_va_para_el_calendario_c131.m4a",
+   "ms": 1625,
+   "boca": "110111101111001111011110111100000"
+  },
+  "¡Una para mi madre, que no se cree que trabajo aquí!": {
+   "a": "assets/audio/goblin_una_para_mi_madre_que_b102.m4a",
+   "ms": 2322,
+   "boca": "11101111011110100000011110101111011110110110000"
+  },
+  "¡Mi señor, no miréis a la cámara, que ya sabemos cómo acaba!": {
+   "a": "assets/audio/goblin_mi_senor_no_mireis_a_8bd3.m4a",
+   "ms": 3297,
+   "boca": "111101111000000011110111101101111011000000111101111011101111011110"
+  },
+  "¡Para el cartel de «Se busca votante»!": {
+   "a": "assets/audio/goblin_para_el_cartel_de_se_5be7.m4a",
+   "ms": 1904,
+   "boca": "111101111011110000000111100111101100000"
+  },
+  "¡Una de cercanía con el pueblo, pero sin el pueblo!": {
+   "a": "assets/audio/goblin_una_de_cercania_con_el_5f90.m4a",
+   "ms": 2485,
+   "boca": "11110101101111010111101111000000001111011100111100"
+  },
+  "¡Mi señor, poned cara de bajar impuestos!": {
+   "a": "assets/audio/goblin_mi_senor_poned_cara_de_9cca.m4a",
+   "ms": 2136,
+   "boca": "1111011100000001111001111011011110111011000"
+  },
+  "¡Esta para el álbum de ministros!": {
+   "a": "assets/audio/goblin_esta_para_el_album_de_d496.m4a",
+   "ms": 1370,
+   "boca": "1101111011110111101111011000"
+  },
+  "¡Una informal, de las que se preparan tres días!": {
+   "a": "assets/audio/goblin_una_informal_de_las_que_c21b.m4a",
+   "ms": 2345,
+   "boca": "11110011110100000011110111101011110111001110000"
+  },
+  "¡Para demostrar que seguís vivo, mi señor!": {
+   "a": "assets/audio/goblin_para_demostrar_que_seguis_vivo_c71a.m4a",
+   "ms": 2020,
+   "boca": "11110110111101111011011110000011110111100"
+  },
+  "¡Mi señor, el lado bueno! El otro. Bueno, el casco entero.": {
+   "a": "assets/audio/goblin_mi_senor_el_lado_bueno_1a45.m4a",
+   "ms": 5248,
+   "boca": "111101111000001111011110110000000000000000000001111011100000000000000000000001111000000111011110111101100"
+  },
+  "¡Una para ligar, la mía!": {
+   "a": "assets/audio/goblin_una_para_ligar_la_mia_cae9.m4a",
+   "ms": 1324,
+   "boca": "111101111011110000111101100"
+  },
+  "¡Para el sello de correos, mi señor!": {
+   "a": "assets/audio/goblin_para_el_sello_de_correos_ad32.m4a",
+   "ms": 1788,
+   "boca": "111101111011011110110000001111011110"
+  },
+  "¡Que se vea que aquí hay buen ambiente!": {
+   "a": "assets/audio/goblin_que_se_vea_que_aqui_b80c.m4a",
+   "ms": 1486,
+   "boca": "111101111010011110111101100110"
+  },
+  "¡Mi señor, decid «patata»! O «mazmorra», lo que os salga.": {
+   "a": "assets/audio/goblin_mi_senor_decid_patata_o_8c0e.m4a",
+   "ms": 4621,
+   "boca": "111101111000000110110000011011011000000000000000000001111000001111011110100011110111101111000"
+  },
+  "¡Esta para las monedas nuevas!": {
+   "a": "assets/audio/goblin_esta_para_las_monedas_nuevas_e61b.m4a",
+   "ms": 1324,
+   "boca": "100111101101111011110111000"
+  },
+  "¡Una antes de que me despidan!": {
+   "a": "assets/audio/goblin_una_antes_de_que_me_2a52.m4a",
+   "ms": 1300,
+   "boca": "111101111011011101001111000"
+  },
+  "¡Para la memoria anual del terror!": {
+   "a": "assets/audio/goblin_para_la_memoria_anual_del_d65a.m4a",
+   "ms": 1393,
+   "boca": "1111011110111101111010101100"
+  },
+  "¡Mi señor, haced como que me apreciáis!": {
+   "a": "assets/audio/goblin_mi_senor_haced_como_que_f8c6.m4a",
+   "ms": 1858,
+   "boca": "11110111100001111001111011110101110000"
+  },
+  "¡Una espontánea, no os mováis en media hora!": {
+   "a": "assets/audio/goblin_una_espontanea_no_os_movais_a0bf.m4a",
+   "ms": 2299,
+   "boca": "1111001101111010000011110111101111011110111100"
+  },
+  "¡Para el periódico de la mañana, que es el único que hay!": {
+   "a": "assets/audio/goblin_para_el_periodico_de_la_9570.m4a",
+   "ms": 2531,
+   "boca": "111101111010111101101111000000011110111100111101000"
+  },
+  "¡Esta la cuelgo en la taberna!": {
+   "a": "assets/audio/goblin_esta_la_cuelgo_en_la_767e.m4a",
+   "ms": 1184,
+   "boca": "101111011110111101110110"
+  },
+  "¡Mi señor, así, como si supierais gobernar!": {
+   "a": "assets/audio/goblin_mi_senor_asi_como_si_9f34.m4a",
+   "ms": 2485,
+   "boca": "11110111100011011100000001111011110111100111101100"
+  },
+  "¡Una de equipo! Yo soy el equipo.": {
+   "a": "assets/audio/goblin_una_de_equipo_yo_soy_f406.m4a",
+   "ms": 2508,
+   "boca": "111101001011000000000000000000000011110111101001000"
+  },
+  "¡Para el expediente de ascenso!": {
+   "a": "assets/audio/goblin_para_el_expediente_de_ascenso_fb3a.m4a",
+   "ms": 1324,
+   "boca": "111100001111001111001100110"
+  },
+  "¡Que conste que hoy habéis venido a trabajar!": {
+   "a": "assets/audio/goblin_que_conste_que_hoy_habeis_ee28.m4a",
+   "ms": 1788,
+   "boca": "110111011011110111101111010011101110"
+  },
+  "¡Mi señor, menos ojos rojos, que sale movida!": {
+   "a": "assets/audio/goblin_mi_senor_menos_ojos_rojos_5773.m4a",
+   "ms": 2786,
+   "boca": "11110111100000001111011011110101100000000111101111011110"
+  },
+  "¡Una para el museo, sección de cosas que dan miedo!": {
+   "a": "assets/audio/goblin_una_para_el_museo_seccion_74a7.m4a",
+   "ms": 2647,
+   "boca": "11110111101001111000000001001111001101100111101111000"
+  },
+  "¡Para los elfos, para que rabien!": {
+   "a": "assets/audio/goblin_para_los_elfos_para_que_5bab.m4a",
+   "ms": 1649,
+   "boca": "111101110010000000011110111101000"
+  },
+  "¡Esta es para la felicitación de las fiestas oscuras!": {
+   "a": "assets/audio/goblin_esta_es_para_la_felicitacion_e2a0.m4a",
+   "ms": 2345,
+   "boca": "10011100111100111010100111101001111001000111100"
+  },
+  "¡Mi señor, un gesto amable! Vale, era mucho pedir.": {
+   "a": "assets/audio/goblin_mi_senor_un_gesto_amable_6bca.m4a",
+   "ms": 3762,
+   "boca": "1111011110000111101011110111000000000000000000000011110000001111010111101000"
+  },
+  "¡Una para el concurso de goblin del mes!": {
+   "a": "assets/audio/goblin_una_para_el_concurso_de_f5d2.m4a",
+   "ms": 1695,
+   "boca": "1111011101110111101111011110010000"
+  },
+  "¡Para la portada de «Tiranos de hoy»!": {
+   "a": "assets/audio/goblin_para_la_portada_de_tiranos_bb3d.m4a",
+   "ms": 1742,
+   "boca": "11110110111101100000001111010111100"
+  },
+  "¡Que salga el trono, que costó un dineral!": {
+   "a": "assets/audio/goblin_que_salga_el_trono_que_5e13.m4a",
+   "ms": 2020,
+   "boca": "11110111101111000000001011101111011110000"
+  },
+  "¡Mi señor, barbilla arriba! Si es que la tenéis ahí dentro.": {
+   "a": "assets/audio/goblin_mi_senor_barbilla_arriba_si_5f66.m4a",
+   "ms": 3785,
+   "boca": "1111011110000001111011110111100000000000000000000011110111101111011110100100"
+  },
+  "¡Una de lunes, aunque sea jueves!": {
+   "a": "assets/audio/goblin_una_de_lunes_aunque_sea_2591.m4a",
+   "ms": 1765,
+   "boca": "111101111000000000110110111011110000"
+  },
+  "¡Para enseñársela a la oposición!": {
+   "a": "assets/audio/goblin_para_ensenarsela_a_la_oposicion_b7ab.m4a",
+   "ms": 1509,
+   "boca": "1111001111001111011010110111000"
+  },
+  "¡Esta va al formulario de fotos obligatorias!": {
+   "a": "assets/audio/goblin_esta_va_al_formulario_de_54ce.m4a",
+   "ms": 2067,
+   "boca": "110111100111101111011011011110111011110000"
+  },
+  "¡Mi señor, quietos todos, hasta el verdugo!": {
+   "a": "assets/audio/goblin_mi_senor_quietos_todos_hasta_681e.m4a",
+   "ms": 2508,
+   "boca": "111101111000000001111000111100000001100111100111100"
+  },
+  "¡Una para el fondo de pantalla de la bola de cristal!": {
+   "a": "assets/audio/goblin_una_para_el_fondo_de_12d8.m4a",
+   "ms": 2159,
+   "boca": "11110111101111010110111100111101010000011000"
+  },
+  "¡Para que los niños se coman la sopa!": {
+   "a": "assets/audio/goblin_para_que_los_ninos_se_dbe4.m4a",
+   "ms": 1509,
+   "boca": "1110111011110011011110101101100"
+  },
+  "¡Mi señor, naturalidad! Como la tenéis ensayada.": {
+   "a": "assets/audio/goblin_mi_senor_naturalidad_como_la_4eb1.m4a",
+   "ms": 3297,
+   "boca": "111101111000011110111101000000000000000000001111011110111101011100"
+  },
+  "¡Esta para el aniversario de la conquista!": {
+   "a": "assets/audio/goblin_esta_para_el_aniversario_de_28e2.m4a",
+   "ms": 1718,
+   "boca": "11011110111101111011110111011001100"
+  },
+  "¡Una por si mañana no estamos ninguno!": {
+   "a": "assets/audio/goblin_una_por_si_manana_no_8058.m4a",
+   "ms": 1718,
+   "boca": "11110111101111011110011110111101110"
+  },
+  "¡Para el libro de familia, que ya os considero un padre!": {
+   "a": "assets/audio/goblin_para_el_libro_de_familia_df6a.m4a",
+   "ms": 2554,
+   "boca": "1111011110111101111000000011110110111101111001100000"
+  },
+  "¡Que se note que la campaña va en serio!": {
+   "a": "assets/audio/goblin_que_se_note_que_la_e314.m4a",
+   "ms": 1695,
+   "boca": "1111011110111101011110111100110110"
+  },
+  "¡Mi señor, otra, que he salido con los ojos cerrados!": {
+   "a": "assets/audio/goblin_mi_senor_otra_que_he_5241.m4a",
+   "ms": 2879,
+   "boca": "1111011110000011110100000011110111100111101111001111011000"
+  },
+  "¡Una para el tablón de empleado del siglo!": {
+   "a": "assets/audio/goblin_una_para_el_tablon_de_7ddc.m4a",
+   "ms": 1788,
+   "boca": "111101111011110111101111011100110110"
+  },
+  "¡Para los enanos, en tamaño pequeño!": {
+   "a": "assets/audio/goblin_para_los_enanos_en_tamano_d4cd.m4a",
+   "ms": 1904,
+   "boca": "111100111101100000011101111010101100000"
+  },
+  "¡La última, mi señor! Como las cincuenta y una anteriores.": {
+   "a": "assets/audio/goblin_la_ultima_mi_senor_como_cb66.m4a",
+   "ms": 3808,
+   "boca": "11110011110000011110111100000000000000000000011110101111011110111101111000000"
   }
  },
  "reina": {
