@@ -2492,3 +2492,111 @@ reina_respuesta_reina_mia_01.m4a	reina	Te miro como me da la gana, cari.
 reina_respuesta_reina_mia_02.m4a	reina	No te miro a ti. Miro la cola que queda.
 reina_respuesta_reina_mia_03.m4a	reina	Así miraba mi madre. Y conquistó tres reinos.
 reina_respuesta_derrocarme_01.m4a	reina	No me des ideas, amor.
+guardia_comentarios_reposo_01.m4a	guardia	FIRMES
+guardia_comentarios_reposo_02.m4a	guardia	ME PICA EL CASCO
+guardia_comentarios_reposo_03.m4a	guardia	¿CUÁNTO QUEDA?
+guardia_comentarios_reposo_04.m4a	guardia	TÚ ERES EL IZQUIERDO
+guardia_comentarios_reposo_05.m4a	guardia	NO, ESE ERES TÚ
+guardia_comentarios_reposo_06.m4a	guardia	ALTO AHÍ. BUENO, SIGA
+guardia_comentarios_reposo_07.m4a	guardia	NO PISEN FUERA
+guardia_comentarios_reposo_08.m4a	guardia	CIRCULEN
+guardia_comentarios_reposo_09.m4a	guardia	SIN ARMAS EN LA COLA
+guardia_comentarios_reposo_10.m4a	guardia	ACHÍS. PERDÓN, SEÑOR
+guardia_comentarios_reposo_11.m4a	guardia	ME SUDA LA ALABARDA
+guardia_comentarios_conceder_01.m4a	guardia	CIRCULE, AFORTUNADO
+guardia_comentarios_conceder_02.m4a	guardia	SALGA POR LA DERECHA
+guardia_comentarios_conceder_03.m4a	guardia	ENHORABUENA. FUERA
+guardia_comentarios_conceder_04.m4a	guardia	QUÉ SUERTE TIENEN
+guardia_comentarios_conceder_05.m4a	guardia	NO CORRA
+guardia_comentarios_conceder_06.m4a	guardia	A MÍ NUNCA ME TOCA
+guardia_comentarios_denegar_01.m4a	guardia	CIRCULE
+guardia_comentarios_denegar_02.m4a	guardia	YA HA OÍDO. FUERA
+guardia_comentarios_denegar_03.m4a	guardia	NO INSISTA
+guardia_comentarios_denegar_04.m4a	guardia	LA SALIDA, POR ALLÍ
+guardia_comentarios_denegar_05.m4a	guardia	OTRO DÍA SERÁ
+guardia_comentarios_denegar_06.m4a	guardia	SIN LLORAR EN LA SALA
+guardia_comentarios_matar_01.m4a	guardia	A CUBIERTO
+guardia_comentarios_matar_02.m4a	guardia	NO HE VISTO NADA
+guardia_comentarios_matar_03.m4a	guardia	¿BARRO YO?
+guardia_comentarios_matar_04.m4a	guardia	CASI ME DA
+guardia_comentarios_matar_05.m4a	guardia	OTRA VEZ LA ESCOBA
+guardia_comentarios_matar_06.m4a	guardia	MENOS MAL QUE NO A MÍ
+guardia_comentarios_matar_07.m4a	guardia	FIRMES Y SIN PARPADEAR
+guardia_comentarios_matar_08.m4a	guardia	HUELE A QUEMADO
+guardia_comentarios_matar_09.m4a	guardia	BUEN TIRO, SEÑOR
+guardia_comentarios_matar_10.m4a	guardia	UNO MENOS QUE VIGILAR
+guardia_comentarios_mazmorraDerecho_01.m4a	guardia	ACOMPÁÑEME
+guardia_comentarios_mazmorraDerecho_02.m4a	guardia	POR AQUÍ, MAJO
+guardia_comentarios_mazmorraDerecho_03.m4a	guardia	SIN EMPUJAR, QUE LLEVO
+guardia_comentarios_mazmorraDerecho_04.m4a	guardia	OTRA VEZ YO
+guardia_comentarios_mazmorraDerecho_05.m4a	guardia	SIEMPRE ME TOCA A MÍ
+guardia_comentarios_mazmorraDerecho_06.m4a	guardia	TRANQUILO, HAY SOPA
+guardia_comentarios_mazmorraDerecho_07.m4a	guardia	ANDANDO
+guardia_comentarios_mazmorraDerecho_08.m4a	guardia	NO ME LLORE EL GUANTE
+guardia_comentarios_mazmorraDerecho_09.m4a	guardia	LA CELDA TIENE VISTAS
+guardia_comentarios_mazmorraDerecho_10.m4a	guardia	VUELVO ENSEGUIDA
+guardia_comentarios_mazmorraDerecho_11.m4a	guardia	ESCALONES, CUIDADO
+guardia_comentarios_mazmorraIzquierdo_01.m4a	guardia	LLÉVALO TÚ, DERECHO
+guardia_comentarios_mazmorraIzquierdo_02.m4a	guardia	YO VIGILO EL TRONO
+guardia_comentarios_mazmorraIzquierdo_03.m4a	guardia	ÁNIMO, COMPAÑERO
+guardia_comentarios_mazmorraIzquierdo_04.m4a	guardia	A MÍ ME DUELE EL BRAZO
+guardia_comentarios_mazmorraIzquierdo_05.m4a	guardia	TE GUARDO EL SITIO
+guardia_descanso_sale_01.m4a	guardia	¡VOY AL BAÑO! ¡VIGILAD VOSOTROS!
+guardia_descanso_sale_02.m4a	guardia	¡CAMBIO DE GUARDIA! ¡ME CAMBIO POR NADIE!
+guardia_descanso_sale_03.m4a	guardia	¡SALGO A FUMAR! ¡CON EL CASCO PUESTO!
+guardia_descanso_sale_04.m4a	guardia	¡VOY A ENGRASAR LA ARMADURA! ¡CHIRRÍA!
+guardia_descanso_sale_05.m4a	guardia	¡VOY A POR UN BOCADILLO! ¡QUE NADIE ASALTE EL TRONO HASTA QUE VUELVA!
+guardia_descanso_sale_06.m4a	guardia	¡ME VOY A HACER LA RONDA! ¡LA RONDA DE CERVEZAS!
+guardia_descanso_vuelve_01.m4a	guardia	¡YA ESTOY! ¡SIN NOVEDAD! ¡CREO!
+guardia_descanso_vuelve_02.m4a	guardia	¡DE VUELTA EN MI PUESTO! ¡QUÉ PUESTO TAN BONITO!
+guardia_respuesta_limpiado_trono_01.m4a	guardia	¡MI SEÑOR, LE TOCABA AL OTRO GUARDIA!
+guardia_respuesta_tanta_gente_01.m4a	guardia	¡MI SEÑOR, TRAÍAN TODOS CITA!
+guardia_respuesta_huele_a_aldeano_01.m4a	guardia	¡MI SEÑOR, LA TORRE NO TIENE VENTANAS!
+guardia_respuesta_vino_01.m4a	guardia	¡MI SEÑOR, AL COPERO YA LO FULMINASTEIS AYER!
+guardia_respuesta_majestad_01.m4a	guardia	¡MI SEÑOR, YA HAY CELDA PREPARADA!
+guardia_respuesta_la_sopa_01.m4a	guardia	¡MI SEÑOR, YA PASA EL SIGUIENTE!
+guardia_respuesta_ejercito_de_sombras_01.m4a	guardia	¡MI SEÑOR, LAS SOMBRAS ESTÁN DE PERMISO!
+guardia_respuesta_mi_maza_01.m4a	guardia	¡MI SEÑOR, YO NO! ¡HA SIDO EL OTRO!
+guardia_respuesta_las_guerras_01.m4a	guardia	¡MI SEÑOR, CUANDO QUERÁIS, INVADIMOS ALGO!
+guardia_respuesta_guardias_firmes_01.m4a	guardia	¡MÁS FIRMES, MI SEÑOR!
+guardia_respuesta_guardias_firmes_02.m4a	guardia	¡FIRMÍSIMOS, MI SEÑOR!
+guardia_respuesta_guardias_firmes_03.m4a	guardia	¡MANDÁIS, MI SEÑOR! ¡SE NOTA!
+guardia_respuesta_derrocarme_01.m4a	guardia	¡MI SEÑOR, SI QUERÉIS, LO INTENTAMOS NOSOTROS!
+guardia_respuesta_sin_prisa_01.m4a	guardia	¡MI SEÑOR, YA PASA! ¡DESPACITO!
+guardia_rareza_firmes_01.m4a	guardia	¡SIN NOVEDAD!
+guardia_rareza_firmes_02.m4a	guardia	¡YO SOLO VIGILO! ¡OPINAR ES OTRO SUELDO!
+guardia_rareza_firmes_03.m4a	guardia	¡SIN NOVEDAD, MI SEÑOR!
+guardia_rareza_firmes_04.m4a	guardia	¡TODO EN ORDEN!
+guardia_rareza_firmes_05.m4a	guardia	¡FIRMES Y ATENTOS!
+guardia_rareza_bostezo_01.m4a	guardia	AAAAH… SIN NOVEDAD
+guardia_rareza_bostezo_02.m4a	guardia	¿EH? ¡SIN NOVEDAD! CREO
+guardia_rareza_bostezo_03.m4a	guardia	NO DORMÍA. VIGILABA CON LOS OJOS CERRADOS
+guardia_colado_guardia_01.m4a	guardia	¡AL FINAL, LISTILLO!
+guardia_colado_guardia_02.m4a	guardia	¡A LA COLA, COMO TODOS!
+guardia_colado_guardia_03.m4a	guardia	¡CIRCULE HACIA ATRÁS!
+guardia_refuerzo_01.m4a	guardia	¡Atrás, chusma!
+guardia_refuerzo_02.m4a	guardia	¡Nadie pasa de aquí!
+guardia_refuerzo_03.m4a	guardia	¡Orden en la sala!
+guardia_refuerzo_04.m4a	guardia	¡Guardad la fila!
+guardia_mazmorra_pareja_01.m4a	guardia	¡NO CABEN LOS DOS!
+guardia_mazmorra_pareja_02.m4a	guardia	¡NO CABE NI UNO MÁS!
+guardia_mazmorra_1_01.m4a	guardia	¡El primero en la mazmorra, mi señor!
+guardia_mazmorra_1_02.m4a	guardia	¡Ya estrenamos celda, mi señor! Aún huele a nuevo.
+guardia_mazmorra_1_03.m4a	guardia	¡Uno en la mazmorra! Que no se acostumbre.
+guardia_mazmorra_1_04.m4a	guardia	¡Primer cliente en el calabozo, milord!
+guardia_mazmorra_2_01.m4a	guardia	¡Dos en la mazmorra, milord, así se harán compañía! ¿Les llevo unas cartas?
+guardia_mazmorra_2_02.m4a	guardia	¡Dos dentro, mi señor! Ya pueden echar una partida.
+guardia_mazmorra_2_03.m4a	guardia	¡Segundo huésped, milord! Ya hay tertulia.
+guardia_mazmorra_2_04.m4a	guardia	¡Van dos, mi señor! Que se cuenten sus penas.
+guardia_mazmorra_3_01.m4a	guardia	¡Tres en la mazmorra, ya va oliendo!
+guardia_mazmorra_3_02.m4a	guardia	¡Tres, mi señor! Ya empiezan a cantar a coro.
+guardia_mazmorra_3_03.m4a	guardia	¡Tres en el calabozo, milord! Se pelean por la esquina buena.
+guardia_mazmorra_3_04.m4a	guardia	¡Van tres! Como sigan así montan un sindicato, mi señor.
+guardia_mazmorra_4_01.m4a	guardia	¡Es la última celda, mi señor tenebroso!
+guardia_mazmorra_4_02.m4a	guardia	¡Última celda ocupada, milord! Ahora sí, completo.
+guardia_mazmorra_4_03.m4a	guardia	¡Cuatro dentro, mi señor! No me queda ni un cerrojo libre.
+guardia_mazmorra_4_04.m4a	guardia	¡Hasta la última celda, milord! Al siguiente, que espere fuera.
+guardia_mazmorra_llena_01.m4a	guardia	¡Mazmorra llena, no cabe ni un goblin ahí dentro!
+guardia_mazmorra_llena_02.m4a	guardia	¡Está llena, mi señor! Ya duermen unos encima de otros.
+guardia_mazmorra_llena_03.m4a	guardia	¡Ni un hueco, milord! Pruebe con la ventana.
+guardia_mazmorra_llena_04.m4a	guardia	¡Completo! Que vuelva mañana, que algunos salen al amanecer.

@@ -12458,5 +12458,547 @@ const DICHOS = {
    "ms": 1771,
    "boca": "000111101111011011100001111000000000"
   }
+ },
+ "guardia": {
+  "FIRMES": {
+   "a": "assets/audio/guardia_comentarios_reposo_01.m4a",
+   "ms": 836,
+   "boca": "01111011000000000"
+  },
+  "ME PICA EL CASCO": {
+   "a": "assets/audio/guardia_comentarios_reposo_02.m4a",
+   "ms": 1579,
+   "boca": "11110011101111001100011000000000"
+  },
+  "¿CUÁNTO QUEDA?": {
+   "a": "assets/audio/guardia_comentarios_reposo_03.m4a",
+   "ms": 1138,
+   "boca": "00111101101110000000000"
+  },
+  "TÚ ERES EL IZQUIERDO": {
+   "a": "assets/audio/guardia_comentarios_reposo_04.m4a",
+   "ms": 1718,
+   "boca": "00000111101110111100011110000000000"
+  },
+  "NO, ESE ERES TÚ": {
+   "a": "assets/audio/guardia_comentarios_reposo_05.m4a",
+   "ms": 2206,
+   "boca": "111101111000011110111101110011110000000000000"
+  },
+  "ALTO AHÍ. BUENO, SIGA": {
+   "a": "assets/audio/guardia_comentarios_reposo_06.m4a",
+   "ms": 2763,
+   "boca": "11100111101100000000000001111000000000110110000000000000"
+  },
+  "NO PISEN FUERA": {
+   "a": "assets/audio/guardia_comentarios_reposo_07.m4a",
+   "ms": 1393,
+   "boca": "1111001111011100111100000000"
+  },
+  "CIRCULEN": {
+   "a": "assets/audio/guardia_comentarios_reposo_08.m4a",
+   "ms": 1463,
+   "boca": "000000011100111101000000000000"
+  },
+  "SIN ARMAS EN LA COLA": {
+   "a": "assets/audio/guardia_comentarios_reposo_09.m4a",
+   "ms": 1834,
+   "boca": "0011110111101011110101111000000000000"
+  },
+  "ACHÍS. PERDÓN, SEÑOR": {
+   "a": "assets/audio/guardia_comentarios_reposo_10.m4a",
+   "ms": 2368,
+   "boca": "100011110111000000000111101111011110111000000001"
+  },
+  "ME SUDA LA ALABARDA": {
+   "a": "assets/audio/guardia_comentarios_reposo_11.m4a",
+   "ms": 1950,
+   "boca": "1010000111011110111101111010000000000000"
+  },
+  "CIRCULE, AFORTUNADO": {
+   "a": "assets/audio/guardia_comentarios_conceder_01.m4a",
+   "ms": 1718,
+   "boca": "01100011110111011001111010000000000"
+  },
+  "SALGA POR LA DERECHA": {
+   "a": "assets/audio/guardia_comentarios_conceder_02.m4a",
+   "ms": 1881,
+   "boca": "00011110011011110101111001100000000000"
+  },
+  "ENHORABUENA. FUERA": {
+   "a": "assets/audio/guardia_comentarios_conceder_03.m4a",
+   "ms": 2252,
+   "boca": "1111011110110111000000000000111101100000000000"
+  },
+  "QUÉ SUERTE TIENEN": {
+   "a": "assets/audio/guardia_comentarios_conceder_04.m4a",
+   "ms": 1649,
+   "boca": "011100011110011001111010000000000"
+  },
+  "NO CORRA": {
+   "a": "assets/audio/guardia_comentarios_conceder_05.m4a",
+   "ms": 1231,
+   "boca": "1111000111101110000000000"
+  },
+  "A MÍ NUNCA ME TOCA": {
+   "a": "assets/audio/guardia_comentarios_conceder_06.m4a",
+   "ms": 1532,
+   "boca": "1111011110101111000110010000000"
+  },
+  "CIRCULE": {
+   "a": "assets/audio/guardia_comentarios_denegar_01.m4a",
+   "ms": 1138,
+   "boca": "00000011100111101000000"
+  },
+  "YA HA OÍDO. FUERA": {
+   "a": "assets/audio/guardia_comentarios_denegar_02.m4a",
+   "ms": 2276,
+   "boca": "0000011110111101010000000000011110100000000000"
+  },
+  "NO INSISTA": {
+   "a": "assets/audio/guardia_comentarios_denegar_03.m4a",
+   "ms": 1184,
+   "boca": "111101111011001110000000"
+  },
+  "LA SALIDA, POR ALLÍ": {
+   "a": "assets/audio/guardia_comentarios_denegar_04.m4a",
+   "ms": 1927,
+   "boca": "001111011110011100011110111100000000000"
+  },
+  "OTRO DÍA SERÁ": {
+   "a": "assets/audio/guardia_comentarios_denegar_05.m4a",
+   "ms": 1370,
+   "boca": "1110111101111000111100000000"
+  },
+  "SIN LLORAR EN LA SALA": {
+   "a": "assets/audio/guardia_comentarios_denegar_06.m4a",
+   "ms": 1997,
+   "boca": "0000111100111101111011101111010000000000"
+  },
+  "A CUBIERTO": {
+   "a": "assets/audio/guardia_comentarios_matar_01.m4a",
+   "ms": 1161,
+   "boca": "110011110100110000000001"
+  },
+  "NO HE VISTO NADA": {
+   "a": "assets/audio/guardia_comentarios_matar_02.m4a",
+   "ms": 1486,
+   "boca": "111101011100111101100000000000"
+  },
+  "¿BARRO YO?": {
+   "a": "assets/audio/guardia_comentarios_matar_03.m4a",
+   "ms": 1161,
+   "boca": "001111011110110000000001"
+  },
+  "CASI ME DA": {
+   "a": "assets/audio/guardia_comentarios_matar_04.m4a",
+   "ms": 1300,
+   "boca": "111101111011011110000000000"
+  },
+  "OTRA VEZ LA ESCOBA": {
+   "a": "assets/audio/guardia_comentarios_matar_05.m4a",
+   "ms": 1742,
+   "boca": "11100111101100111100111101100000000"
+  },
+  "MENOS MAL QUE NO A MÍ": {
+   "a": "assets/audio/guardia_comentarios_matar_06.m4a",
+   "ms": 1858,
+   "boca": "11110111101111000111101111010000000000"
+  },
+  "FIRMES Y SIN PARPADEAR": {
+   "a": "assets/audio/guardia_comentarios_matar_07.m4a",
+   "ms": 2136,
+   "boca": "0011110011101101111011101111011100000000000"
+  },
+  "HUELE A QUEMADO": {
+   "a": "assets/audio/guardia_comentarios_matar_08.m4a",
+   "ms": 1416,
+   "boca": "01111011101111011110000000000"
+  },
+  "BUEN TIRO, SEÑOR": {
+   "a": "assets/audio/guardia_comentarios_matar_09.m4a",
+   "ms": 1602,
+   "boca": "011110011110110011110110000000000"
+  },
+  "UNO MENOS QUE VIGILAR": {
+   "a": "assets/audio/guardia_comentarios_matar_10.m4a",
+   "ms": 1834,
+   "boca": "1111011110111101111001111000000000001"
+  },
+  "ACOMPÁÑEME": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_01.m4a",
+   "ms": 1207,
+   "boca": "1101101111011000000000000"
+  },
+  "POR AQUÍ, MAJO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_02.m4a",
+   "ms": 859,
+   "boca": "111100111101111010"
+  },
+  "SIN EMPUJAR, QUE LLEVO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_03.m4a",
+   "ms": 2461,
+   "boca": "11100000000011110101100111101011110111100000000000"
+  },
+  "OTRA VEZ YO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_04.m4a",
+   "ms": 1463,
+   "boca": "011000111101100001111000000000"
+  },
+  "SIEMPRE ME TOCA A MÍ": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_05.m4a",
+   "ms": 1858,
+   "boca": "00111100011110101110111101110000000000"
+  },
+  "TRANQUILO, HAY SOPA": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_06.m4a",
+   "ms": 2020,
+   "boca": "11100111101111000011110011101110000000001"
+  },
+  "ANDANDO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_07.m4a",
+   "ms": 1091,
+   "boca": "1111011110110000000000"
+  },
+  "NO ME LLORE EL GUANTE": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_08.m4a",
+   "ms": 1718,
+   "boca": "11110111011110110111100100000000000"
+  },
+  "LA CELDA TIENE VISTAS": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_09.m4a",
+   "ms": 2020,
+   "boca": "11100111101110011110111100111000000000000"
+  },
+  "VUELVO ENSEGUIDA": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_10.m4a",
+   "ms": 1440,
+   "boca": "00111011110111100000000000001"
+  },
+  "ESCALONES, CUIDADO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraDerecho_11.m4a",
+   "ms": 1742,
+   "boca": "10011110111100001111010111000000000"
+  },
+  "LLÉVALO TÚ, DERECHO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraIzquierdo_01.m4a",
+   "ms": 1742,
+   "boca": "00111101101110000011110001000000000"
+  },
+  "YO VIGILO EL TRONO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraIzquierdo_02.m4a",
+   "ms": 1742,
+   "boca": "00011110110011110110111100000000000"
+  },
+  "ÁNIMO, COMPAÑERO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraIzquierdo_03.m4a",
+   "ms": 1672,
+   "boca": "1110111101101110111101110000000000"
+  },
+  "A MÍ ME DUELE EL BRAZO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraIzquierdo_04.m4a",
+   "ms": 1811,
+   "boca": "1101111010111101111011000100000000010"
+  },
+  "TE GUARDO EL SITIO": {
+   "a": "assets/audio/guardia_comentarios_mazmorraIzquierdo_05.m4a",
+   "ms": 1393,
+   "boca": "1111011110001100000000000000"
+  },
+  "¡VOY AL BAÑO! ¡VIGILAD VOSOTROS!": {
+   "a": "assets/audio/guardia_descanso_sale_01.m4a",
+   "ms": 2786,
+   "boca": "01110111101000000000000011001111000110110011100000000000"
+  },
+  "¡CAMBIO DE GUARDIA! ¡ME CAMBIO POR NADIE!": {
+   "a": "assets/audio/guardia_descanso_sale_02.m4a",
+   "ms": 2810,
+   "boca": "111101111011110111100000000001110011100111001111011101000"
+  },
+  "¡SALGO A FUMAR! ¡CON EL CASCO PUESTO!": {
+   "a": "assets/audio/guardia_descanso_sale_03.m4a",
+   "ms": 3646,
+   "boca": "0000000000011101110011110000000000011110110011100011001111000111000000000"
+  },
+  "¡VOY A ENGRASAR LA ARMADURA! ¡CHIRRÍA!": {
+   "a": "assets/audio/guardia_descanso_sale_04.m4a",
+   "ms": 3135,
+   "boca": "011110111101011110111101111000000000000111100111101110000000000"
+  },
+  "¡VOY A POR UN BOCADILLO! ¡QUE NADIE ASALTE EL TRONO HASTA QUE VUELVA!": {
+   "a": "assets/audio/guardia_descanso_sale_05.m4a",
+   "ms": 4481,
+   "boca": "011101101111011101101100000000000011110100111100110001110011110111001101111011110000000000"
+  },
+  "¡ME VOY A HACER LA RONDA! ¡LA RONDA DE CERVEZAS!": {
+   "a": "assets/audio/guardia_descanso_sale_06.m4a",
+   "ms": 3622,
+   "boca": "0110110011101111011110100000000000111101111001101101111011011100000000000"
+  },
+  "¡YA ESTOY! ¡SIN NOVEDAD! ¡CREO!": {
+   "a": "assets/audio/guardia_descanso_vuelve_01.m4a",
+   "ms": 3135,
+   "boca": "001110011110000000000011110111101110000000000011110100000000000"
+  },
+  "¡DE VUELTA EN MI PUESTO! ¡QUÉ PUESTO TAN BONITO!": {
+   "a": "assets/audio/guardia_descanso_vuelve_02.m4a",
+   "ms": 3483,
+   "boca": "0110111001111010111000100000000011100011110011011110111100011000000000"
+  },
+  "¡MI SEÑOR, LE TOCABA AL OTRO GUARDIA!": {
+   "a": "assets/audio/guardia_respuesta_limpiado_trono_01.m4a",
+   "ms": 2763,
+   "boca": "11110111101100111100110011011110110111101110110000000000"
+  },
+  "¡MI SEÑOR, TRAÍAN TODOS CITA!": {
+   "a": "assets/audio/guardia_respuesta_tanta_gente_01.m4a",
+   "ms": 2508,
+   "boca": "111101111011000111101111000110110001100110000000010"
+  },
+  "¡MI SEÑOR, LA TORRE NO TIENE VENTANAS!": {
+   "a": "assets/audio/guardia_respuesta_huele_a_aldeano_01.m4a",
+   "ms": 2485,
+   "boca": "11110111101000111100011110111100111101111001111000"
+  },
+  "¡MI SEÑOR, AL COPERO YA LO FULMINASTEIS AYER!": {
+   "a": "assets/audio/guardia_respuesta_vino_01.m4a",
+   "ms": 3692,
+   "boca": "00000000011110111101100011110111011110011110001111011110111011101110000000"
+  },
+  "¡MI SEÑOR, YA HAY CELDA PREPARADA!": {
+   "a": "assets/audio/guardia_respuesta_majestad_01.m4a",
+   "ms": 2717,
+   "boca": "0001111011110100000111101001110011011110111000000000000"
+  },
+  "¡MI SEÑOR, YA PASA EL SIGUIENTE!": {
+   "a": "assets/audio/guardia_respuesta_la_sopa_01.m4a",
+   "ms": 2438,
+   "boca": "1111011110100000111011110111011101111011000000000"
+  },
+  "¡MI SEÑOR, LAS SOMBRAS ESTÁN DE PERMISO!": {
+   "a": "assets/audio/guardia_respuesta_ejercito_de_sombras_01.m4a",
+   "ms": 3042,
+   "boca": "1111011110110011110101111011110111001111011110111101000000000"
+  },
+  "¡MI SEÑOR, YO NO! ¡HA SIDO EL OTRO!": {
+   "a": "assets/audio/guardia_respuesta_mi_maza_01.m4a",
+   "ms": 2879,
+   "boca": "1111011110111000111101111000000111011110111100111000000000"
+  },
+  "¡MI SEÑOR, CUANDO QUERÁIS, INVADIMOS ALGO!": {
+   "a": "assets/audio/guardia_respuesta_las_guerras_01.m4a",
+   "ms": 3112,
+   "boca": "111101111011000011110111101111000011110111101101110000000000001"
+  },
+  "¡MÁS FIRMES, MI SEÑOR!": {
+   "a": "assets/audio/guardia_respuesta_guardias_firmes_01.m4a",
+   "ms": 1811,
+   "boca": "1111000111101111011110111101100000000"
+  },
+  "¡FIRMÍSIMOS, MI SEÑOR!": {
+   "a": "assets/audio/guardia_respuesta_guardias_firmes_02.m4a",
+   "ms": 1997,
+   "boca": "0011110111101111011011110111101000000001"
+  },
+  "¡MANDÁIS, MI SEÑOR! ¡SE NOTA!": {
+   "a": "assets/audio/guardia_respuesta_guardias_firmes_03.m4a",
+   "ms": 2647,
+   "boca": "11110111101101111011110110000000000111101110111000000"
+  },
+  "¡MI SEÑOR, SI QUERÉIS, LO INTENTAMOS NOSOTROS!": {
+   "a": "assets/audio/guardia_respuesta_derrocarme_01.m4a",
+   "ms": 3344,
+   "boca": "0011110111101100001110111101100011110101110111100111011101110000000"
+  },
+  "¡MI SEÑOR, YA PASA! ¡DESPACITO!": {
+   "a": "assets/audio/guardia_respuesta_sin_prisa_01.m4a",
+   "ms": 3390,
+   "boca": "00111101111011100001110111100100000000001110001110111101111000000000"
+  },
+  "¡SIN NOVEDAD!": {
+   "a": "assets/audio/guardia_rareza_firmes_01.m4a",
+   "ms": 1207,
+   "boca": "0011110111101111000000000"
+  },
+  "¡YO SOLO VIGILO! ¡OPINAR ES OTRO SUELDO!": {
+   "a": "assets/audio/guardia_rareza_firmes_02.m4a",
+   "ms": 3553,
+   "boca": "001111001111011110011000000000001100111101111010111011101111011000000000"
+  },
+  "¡SIN NOVEDAD, MI SEÑOR!": {
+   "a": "assets/audio/guardia_rareza_firmes_03.m4a",
+   "ms": 1811,
+   "boca": "0011110111101110111101111011000000000"
+  },
+  "¡TODO EN ORDEN!": {
+   "a": "assets/audio/guardia_rareza_firmes_04.m4a",
+   "ms": 1207,
+   "boca": "1111011110110111000000000"
+  },
+  "¡FIRMES Y ATENTOS!": {
+   "a": "assets/audio/guardia_rareza_firmes_05.m4a",
+   "ms": 1834,
+   "boca": "0001111011100111011100110000000000000"
+  },
+  "AAAAH… SIN NOVEDAD": {
+   "a": "assets/audio/guardia_rareza_bostezo_01.m4a",
+   "ms": 2276,
+   "boca": "1111011100000000000000000111101111011110000000"
+  },
+  "¿EH? ¡SIN NOVEDAD! CREO": {
+   "a": "assets/audio/guardia_rareza_bostezo_02.m4a",
+   "ms": 2810,
+   "boca": "000111100000000001111011110011110000000001111011000000000"
+  },
+  "NO DORMÍA. VIGILABA CON LOS OJOS CERRADOS": {
+   "a": "assets/audio/guardia_rareza_bostezo_03.m4a",
+   "ms": 3553,
+   "boca": "111101111011110100000000110011110111011110011101110011110100000000000010"
+  },
+  "¡AL FINAL, LISTILLO!": {
+   "a": "assets/audio/guardia_colado_guardia_01.m4a",
+   "ms": 1950,
+   "boca": "1110111101110000111101001110111000000000"
+  },
+  "¡A LA COLA, COMO TODOS!": {
+   "a": "assets/audio/guardia_colado_guardia_02.m4a",
+   "ms": 1742,
+   "boca": "11110001111011011011011110000000000"
+  },
+  "¡CIRCULE HACIA ATRÁS!": {
+   "a": "assets/audio/guardia_colado_guardia_03.m4a",
+   "ms": 1881,
+   "boca": "00001100011110111011101111000000000000"
+  },
+  "¡Atrás, chusma!": {
+   "a": "assets/audio/guardia_refuerzo_01.m4a",
+   "ms": 1532,
+   "boca": "1110111101000111101111000000000"
+  },
+  "¡Nadie pasa de aquí!": {
+   "a": "assets/audio/guardia_refuerzo_02.m4a",
+   "ms": 1486,
+   "boca": "001111000110011101101110011000"
+  },
+  "¡Orden en la sala!": {
+   "a": "assets/audio/guardia_refuerzo_03.m4a",
+   "ms": 1834,
+   "boca": "0000001111011110111100111101000000000"
+  },
+  "¡Guardad la fila!": {
+   "a": "assets/audio/guardia_refuerzo_04.m4a",
+   "ms": 1416,
+   "boca": "01111011000110111100000000000"
+  },
+  "¡NO CABEN LOS DOS!": {
+   "a": "assets/audio/guardia_mazmorra_pareja_01.m4a",
+   "ms": 1602,
+   "boca": "111100111101111010111100000000000"
+  },
+  "¡NO CABE NI UNO MÁS!": {
+   "a": "assets/audio/guardia_mazmorra_pareja_02.m4a",
+   "ms": 1881,
+   "boca": "11110001111011110111101111000000000000"
+  },
+  "¡El primero en la mazmorra, mi señor!": {
+   "a": "assets/audio/guardia_mazmorra_1_01.m4a",
+   "ms": 2508,
+   "boca": "111001111011110111101011110111101101111011000000000"
+  },
+  "¡Ya estrenamos celda, mi señor! Aún huele a nuevo.": {
+   "a": "assets/audio/guardia_mazmorra_1_02.m4a",
+   "ms": 3831,
+   "boca": "01111001111011110011110111101101111011000000001111010111101111011011000000001"
+  },
+  "¡Uno en la mazmorra! Que no se acostumbre.": {
+   "a": "assets/audio/guardia_mazmorra_1_03.m4a",
+   "ms": 3204,
+   "boca": "11110111101110111101111000000001111011011101100111101110000000010"
+  },
+  "¡Primer cliente en el calabozo, milord!": {
+   "a": "assets/audio/guardia_mazmorra_1_04.m4a",
+   "ms": 2786,
+   "boca": "11110100111101101111011001111011001111011110110000000000"
+  },
+  "¡Dos en la mazmorra, milord, así se harán compañía! ¿Les llevo unas cartas?": {
+   "a": "assets/audio/guardia_mazmorra_2_01.m4a",
+   "ms": 5341,
+   "boca": "01111011110111101111011110111101100000111011101111011011101111010000000000111101111011110001100110000000000"
+  },
+  "¡Dos dentro, mi señor! Ya pueden echar una partida.": {
+   "a": "assets/audio/guardia_mazmorra_2_02.m4a",
+   "ms": 3576,
+   "boca": "001111011110011110111011110110000000001100111101110011110111100011100000"
+  },
+  "¡Segundo huésped, milord! Ya hay tertulia.": {
+   "a": "assets/audio/guardia_mazmorra_2_03.m4a",
+   "ms": 3715,
+   "boca": "000000011110111101111001111011110111000000001111011100111001111010000000011"
+  },
+  "¡Van dos, mi señor! Que se cuenten sus penas.": {
+   "a": "assets/audio/guardia_mazmorra_2_04.m4a",
+   "ms": 3437,
+   "boca": "011110111101001111011110100000000111100111100111011100110000000000000"
+  },
+  "¡Tres en la mazmorra, ya va oliendo!": {
+   "a": "assets/audio/guardia_mazmorra_3_01.m4a",
+   "ms": 2694,
+   "boca": "111101111011110111100000000101111011110111100000000011"
+  },
+  "¡Tres, mi señor! Ya empiezan a cantar a coro.": {
+   "a": "assets/audio/guardia_mazmorra_3_02.m4a",
+   "ms": 3413,
+   "boca": "111101011110111101100000001111010011101111001111011110011100000000000"
+  },
+  "¡Tres en el calabozo, milord! Se pelean por la esquina buena.": {
+   "a": "assets/audio/guardia_mazmorra_3_03.m4a",
+   "ms": 4156,
+   "boca": "111100111100011110110011110111101000000000110111101110111101110111101111011000000000"
+  },
+  "¡Van tres! Como sigan así montan un sindicato, mi señor.": {
+   "a": "assets/audio/guardia_mazmorra_3_04.m4a",
+   "ms": 4389,
+   "boca": "1111010011110000000000111101110111101111011110111101101111010111001111011110111100000011"
+  },
+  "¡Es la última celda, mi señor tenebroso!": {
+   "a": "assets/audio/guardia_mazmorra_4_01.m4a",
+   "ms": 2926,
+   "boca": "11001111010011110011110111101011110110111101111000000000001"
+  },
+  "¡Última celda ocupada, milord! Ahora sí, completo.": {
+   "a": "assets/audio/guardia_mazmorra_4_02.m4a",
+   "ms": 3878,
+   "boca": "111001111001110011110101110111101111000000000011110111100111100000011110111100"
+  },
+  "¡Cuatro dentro, mi señor! No me queda ni un cerrojo libre.": {
+   "a": "assets/audio/guardia_mazmorra_4_03.m4a",
+   "ms": 4667,
+   "boca": "0000000000111100111101110111101110111101000000011110100111101111010011110110011110000000000011"
+  },
+  "¡Hasta la última celda, milord! Al siguiente, que espere fuera.": {
+   "a": "assets/audio/guardia_mazmorra_4_04.m4a",
+   "ms": 4458,
+   "boca": "110001111011100111100111101111011110100000000111011110110111000001110011110011100000000010"
+  },
+  "¡Mazmorra llena, no cabe ni un goblin ahí dentro!": {
+   "a": "assets/audio/guardia_mazmorra_llena_01.m4a",
+   "ms": 3646,
+   "boca": "1111011110111101111000011110011110111101111011110111101111010000000000011"
+  },
+  "¡Está llena, mi señor! Ya duermen unos encima de otros.": {
+   "a": "assets/audio/guardia_mazmorra_llena_02.m4a",
+   "ms": 3994,
+   "boca": "11001111011110111101111011110000101111011110111101111011011110111100000000000000"
+  },
+  "¡Ni un hueco, milord! Pruebe con la ventana.": {
+   "a": "assets/audio/guardia_mazmorra_llena_03.m4a",
+   "ms": 3204,
+   "boca": "11110111101111001111011110100000001111010111101111011000000000010"
+  },
+  "¡Completo! Que vuelva mañana, que algunos salen al amanecer.": {
+   "a": "assets/audio/guardia_mazmorra_llena_04.m4a",
+   "ms": 3878,
+   "boca": "111101111011000000001111011110111101111000011110111100011110111101111001110000"
+  }
  }
 };

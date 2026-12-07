@@ -1520,7 +1520,7 @@ function tintinea() {                      // chapas de armadura: tres parciales
 // un 1 o un 0 por cada PASO_BOCA milisegundos del clip). De la corte solo suena uno a la vez, y si habla el Señor
 // Oscuro se callan.
 const DICHO = typeof DICHOS !== "undefined" ? DICHOS : {}, PASO_VOZ = typeof PASO_BOCA !== "undefined" ? PASO_BOCA : 50;
-const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin", reina: "reina", guardiaDer: "guardia" };   // por id de la ficha (la Reina, con la voz «Engracia - Sassy and Theatrical» de ElevenLabs; lo nuevo que diga sin clip va solo en texto)
+const VOZ_DE = { escriba: "goblin", politico: "goblin", teclista: "goblin", tesorero: "goblin", heraldo: "goblin", abogado: "goblin", reina: "reina", guardiaDer: "guardia", guardiaIzq: "guardia" };   // por id de la ficha (la Reina, con la voz «Engracia - Sassy and Theatrical» de ElevenLabs; lo nuevo que diga sin clip va solo en texto)
 // El clip de una frase: tal cual, o sin mayúsculas ni signos (la Reina grita en mayúsculas en el juego y los clips se apuntaron en minúsculas).
 const claveDicho = f => f.toLowerCase().normalize("NFD").replace(/[^a-z0-9ñ]/g, ""), DICHO_N = {};
 const dichoDe = (voz, frase) => { const D = DICHO[voz]; if (!D) return null; if (D[frase]) return D[frase]; const N = DICHO_N[voz] || (DICHO_N[voz] = Object.fromEntries(Object.entries(D).map(([k, v]) => [claveDicho(k), v]))); return N[claveDicho(frase)] || null; };
