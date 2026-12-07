@@ -662,7 +662,11 @@ const FRASES_RESERVA = {
   senor:    { conceder: ["SEA"], denegar: ["NO"], matar: ["ZAS"], mazmorra: ["GUARDIA"] },
 };
 const SELLOS = { conceder: ["CONCEDIDO", "#1f7a33"], denegar: ["DENEGADO", "#b3242f"], matar: ["EJECUTADO", "#6b1220"], mazmorra: ["A LA MAZMORRA", "#3d566b"],
-  si: ["SÍ", "#1f7a33"], no: ["NO", "#b3242f"], uno: ["LO UNO", "#1f7a33"], otro: ["LO OTRO", "#b3242f"] };   // los rótulos de las preguntas (ver pareja)
+  si: ["SÍ", "#1f7a33"], no: ["NO", "#b3242f"], uno: ["LO UNO", "#1f7a33"], otro: ["LO OTRO", "#b3242f"],
+  ahora: ["AHORA", "#1f7a33"], manana: ["MAÑANA", "#b3242f"], claro: ["CLARO", "#1f7a33"], queva: ["QUÉ VA", "#b3242f"],
+  compralo: ["CÓMPRALO", "#1f7a33"], niloco: ["NI LOCO", "#b3242f"], verdad: ["LA VERDAD", "#1f7a33"], mentira: ["MENTIRA", "#b3242f"],
+  bien: ["BIEN HECHO", "#1f7a33"], repite: ["REPITE", "#b3242f"], firmado: ["FIRMADO", "#1f7a33"], archivado: ["ARCHIVADO", "#b3242f"],
+  daselo: ["DÁSELO", "#1f7a33"], sequeda: ["SE LO QUEDA", "#b3242f"] };   // los rótulos de las preguntas (ver pareja)
 
 const azar = l => l[Math.floor(Math.random() * l.length)];
 const entre = (a, b) => a + Math.random() * (b - a);
@@ -2059,6 +2063,7 @@ function reaccionaSenor(p) {             // (antes también se llamaba «reaccio
 }
 let sonando = null, turnoVoz = 0;          // turnoVoz: cuántas voces han sonado (para saber si a una la cortó otra)
 function suena(d, i) {                     // i: cuál de la lista (si no se dice, la que estaba preparada)
+  d = VOZ_ALIAS[d] || d;
   const lista = VOCES[d];
   if (!lista || !lista.length || introEnMarcha) return;
   if (i === undefined) i = proximaVoz[d] ?? eligeVoz(d);
@@ -3013,6 +3018,19 @@ const PREGUNTA_ABIERTA = /^¿\s*(?:a |de |con |para |en |por |hasta |desde )?(?:
 const ALTERNATIVA = / o (?!sea\b|no\b|qu[eé]\b)\S/;
 function pareja(p) {
   if (p.responde) return p.responde;
+  const q = parejaBase(p);
+  if (q !== "conceder" && q !== "si") return q;
+  const t = (p.texto || "").trim(), f = t.match(/(?:¿[^?]*\?|[^.!?…¿¡]*[.!?…]+)\s*$/), u = (f ? f[0] : t).trim();
+  if (q === "si") return /^¿\s*(?:puedo|podemos|puedes|pod[eé]is|me dej[aá]is|nos dej[aá]is|me permit[ií]s|se puede|est[aá] permitido)\b/i.test(u) ? "claro" : q;
+  if (/^¿\s*(?:me|nos)\s+(?:vend[eé]is|compr[aá]is)\b|\b(?:vender|venderl[oa]s?|comprar|comprarl[oa]s?)\b/i.test(u)) return "compralo";
+  if (/\bsaber\s+(?:qui[eé]n(?:es)?|qu[eé]|cu[aá]l(?:es)?|cu[aá]nd[oa]|d[oó]nde|c[oó]mo|cu[aá]nt[oa]s?)\b|^¿\s*(?:qui[eé]n|qu[eé]|cu[aá]l|cu[aá]ndo|d[oó]nde|c[oó]mo|cu[aá]nto)/i.test(u)) return "verdad";
+  if (/\b(?:rellenar|formulario|instrucciones|expliq|tr[aá]mite|ayud[ae])/i.test(u)) return "bien";
+  if (/^(?:solicito|pido|exijo)\s+(?:un |una |el |la )?(?:permiso|licencia|patente)\b/i.test(u)) return "firmado";
+  if (/\b(?:salir|ir|volver|entrar|empezar|abrir|cerrar|descansar|cobrar)\b.*\b(?:hoy|ma[ñn]ana|ahora)\b|\b(?:hoy|ma[ñn]ana|ahora)\b.*\b(?:salir|ir|volver|entrar|empezar|abrir|cerrar|descansar|cobrar)\b/i.test(u)) return "ahora";
+  if (/^(?:solicito|pido|exijo)\s+(?:cobrar|cobrarl[eao]s?|pagar|pagarl[eao]s?)\b/i.test(u)) return "daselo";
+  return q;
+}
+function parejaBase(p) {
   const t = (p.texto || "").trim(), f = t.match(/(?:¿[^?]*\?|[^.!?…¿¡]*[.!?…]+)\s*$/), u = (f ? f[0] : t).trim();
   if (u.startsWith("¿")) return PREGUNTA_ABIERTA.test(u) ? "conceder" : / o no\?$/.test(u) ? "si" : ALTERNATIVA.test(u) ? "uno" : "si";
   const m = u.match(/\b(?:saber|preguntar|que me dig[aá]is|aclarar|consultar|averiguar)\s+si\s+(.*)$/i);
@@ -3030,7 +3048,11 @@ function parejaDe(c) {
   }
   return c.pareja;
 }
-const ROTULOS = { si: ["si", "no"], uno: ["uno", "otro"] };        // [verde, rojo]
+const ROTULOS = { si: ["si", "no"], uno: ["uno", "otro"], ahora: ["ahora", "manana"], claro: ["claro", "queva"], compralo: ["compralo", "niloco"],
+  verdad: ["verdad", "mentira"], bien: ["bien", "repite"], firmado: ["firmado", "archivado"], daselo: ["daselo", "sequeda"] };        // [verde, rojo]
+// Las voces del Señor Oscuro de las parejas nuevas son las de conceder (verde) y denegar (rojo)
+const VOZ_ALIAS = { ahora: "conceder", claro: "conceder", compralo: "conceder", verdad: "conceder", bien: "conceder", firmado: "conceder", daselo: "conceder",
+  manana: "denegar", queva: "denegar", niloco: "denegar", mentira: "denegar", repite: "denegar", archivado: "denegar", sequeda: "denegar" };
 const rotuloDe = (c, d) => d !== "conceder" && d !== "denegar" ? d : (ROTULOS[parejaDe(c)] || ["conceder", "denegar"])[d === "conceder" ? 0 : 1];
 // Los rótulos van pintados en la sala (DENEGAR y CONCEDER). Para los otros se tapa el letrero con la placa limpia (cada
 // fila, del color que más tiene la placa) y se escribe encima con las letras de los botones: 6x8, crema y perfiladas.
@@ -3045,7 +3067,7 @@ const LETRAS = {
   R: ["#####.", "##..##", "##..##", "#####.", "##.##.", "##..##", "##..##", "##..##"],
   " ": ["...", "...", "...", "...", "...", "...", "...", "..."],
 };
-const PLACAS = { denegar: { x0: 9, x1: 99, limpia: [15, 27], perfil: "#26000d" }, conceder: { x0: 106, x1: 194, limpia: [109, 119], perfil: "#030713" } };
+const PLACAS = { denegar: { x0: 9, x1: 99, limpia: [15, 27], perfil: "#26000d" }, conceder: { x0: 105, x1: 195, limpia: [109, 119], perfil: "#030713" } };
 const PLACA_Y = [301, 322], LETRA_Y = 307, CREMA = "#fdddaa", SOMBRA_LETRA = "#daa576";
 const placas = {};
 function placa(lado, texto) {                    // un canvas con la placa de ese botón y el rótulo escrito
@@ -3074,7 +3096,8 @@ function placa(lado, texto) {                    // un canvas con la placa de es
   for (const s of on) { const [a, b] = s.split(",").map(Number); k.fillStyle = b >= LETRA_Y - y0 + 7 && !on.has(clave(a, b + 1)) ? SOMBRA_LETRA : CREMA; k.fillRect(a, b, 1, 1); }
   return cv;
 }
-const ETIQUETA = { si: "Sí", no: "No", uno: "Lo uno", otro: "Lo otro", conceder: "Conceder", denegar: "Denegar" };
+const ETIQUETA = { si: "Sí", no: "No", uno: "Lo uno", otro: "Lo otro", conceder: "Conceder", denegar: "Denegar", ahora: "Ahora", manana: "Mañana", claro: "Claro", queva: "Qué va",
+  compralo: "Cómpralo", niloco: "Ni loco", verdad: "La verdad", mentira: "Mentira", bien: "Bien hecho", repite: "Repite", firmado: "Firmado", archivado: "Archivado", daselo: "Dáselo", sequeda: "Se lo queda" };
 let rotulosPuestos = "conceder";
 function pintaRotulos() {                        // tras pintar la sala: si el que pide pregunta, otros rótulos
   const c = fila[0], q = c && c.presentado && c.pide && !anuncio && !audiencia && !dormido ? parejaDe(c) : "conceder";
@@ -5058,7 +5081,7 @@ const MANIQUIES = new URLSearchParams(location.search).has("maniquies") ? { seno
 const DE_PIE = new Set(Object.values(PIE));                 // hojas de andar de la corte: están en ENT, pero no son súbditos
 const nombres = Object.keys(ENT).filter(n => !DE_PIE.has(n));
 const hojas = [...new Set(CORTE.filter(d => !DE_BAJA.includes(d.id)).flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
-Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "placa_si", "placa_no", "placa_uno", "placa_otro", "techo", "llamas", "delante", "cucaracha", ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
+Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "placa_si", "placa_no", "placa_uno", "placa_otro", ...Object.values(ROTULOS).flat().filter(r => !["si", "no", "uno", "otro"].includes(r)).map(r => "placa_" + r), "techo", "llamas", "delante", "cucaracha", ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
   nombres.forEach(midaCabezas);
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
   despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
