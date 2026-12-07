@@ -3446,8 +3446,15 @@ function muestraCuadros(ids, luego) {
 // LOS CUADROS QUE SE MUEVEN (usuario, 07-12-2026): encima de algunos, unos efectos pintados por código en #cuadroFx
 // (posiciones en % de la pintura). Las antorchas, de todos los finales; lo demás, de cada uno.
 const fxCuadro = document.getElementById("cuadroFx");
-const LLAMAS_CUADRO = { "15": [[7.5, 34], [30.3, 32.5], [70, 32.5], [93, 34]], "17": [[27.3, 40.5], [72.5, 40.5]] };
+const LLAMAS_CUADRO = { "19": [[7.2, 54], [64, 53.5], [93, 54]], "15": [[7.5, 34], [30.3, 32.5], [70, 32.5], [93, 34]], "17": [[27.3, 40.5], [72.5, 40.5]] };
 const ANIMA_CUADRO = {
+  "19": f => {                                 // la victoria: confeti de colores y papeles que caen
+    for (let i = 0; i < 22; i++) { const p = el("span", "papelFinal"); const confeti = i % 3 > 0;
+      if (confeti) { p.style.background = ["#ff5a5a", "#ffd24a", "#5ad1ff", "#8aff6a", "#e07aff"][i % 5]; p.style.borderColor = "transparent"; p.style.width = p.style.height = "calc(var(--u) * 1.4)"; }
+      p.style.left = (3 + i * 4.4) + "%"; p.style.top = "-4%"; f.appendChild(p);
+      p.animate([{ transform: "translateY(0) rotate(0)" }, { transform: `translate(${i % 2 ? 40 : -40}%, ${confeti ? 4000 : 2600}%) rotate(${i % 2 ? 300 : -320}deg)` }],
+        { duration: 4200 + (i % 5) * 500, delay: i * 260, iterations: Infinity, easing: "linear" }); }
+  },
   "17": f => {                                 // el Elegido: la espada de Tobías echa chispas doradas
     for (let i = 0; i < 14; i++) { const c = el("span", "vahoFinal"); c.style.background = "#ffe27a"; c.style.width = c.style.height = "calc(var(--u) * .9)"; c.style.filter = "none";
       c.style.boxShadow = "0 0 calc(var(--u) * 1.4) #ffcf40"; c.style.left = (40 + i * 1.6) + "%"; c.style.top = "50%"; f.appendChild(c);
@@ -4340,6 +4347,8 @@ function muestraFinal(id, luego) {
     concedido: f => sello(f, SELLOS.conceder[0], SELLOS.conceder[1], 70, 28, -10, 1600),
     papeletas: f => suelta(f, 22, () => el("span", "papelFinal"), 58, 92, 12, 55, 2600),
     desalojo: f => sello(f, "Desalojado", "#2a1d52", 30, 26, -9, 1500),
+    confeti: f => suelta(f, 34, k => { const e = el("span", "papelFinal"); e.style.background = ["#ff5a5a", "#ffd24a", "#5ad1ff", "#8aff6a", "#e07aff"][k % 5]; e.style.borderColor = "transparent"; return e; }, 3, 97, -5, 110, 3200),
+    reelegido: f => sello(f, "Reelegido", "#1f7a33", 22, 20, -8, 1500),
     llave: f => { const s = el("div", "selloIntro", "Cerrado por motín"); s.style.color = "#8a1a1a"; s.style.setProperty("--giro", "-9deg"); s.style.left = "70%"; s.style.top = "24%";
       setTimeout(() => f.appendChild(s), 1300); },
     pagare: f => { const p = el("div", "selloIntro", "Pagaré"); p.style.color = "#2a1d52"; p.style.setProperty("--giro", "6deg"); p.style.left = "40%"; p.style.top = "82%";
@@ -4552,7 +4561,8 @@ function votaciones() {
     trasHojas = sigue;
     if (!abreHojas([{ foco: "escriba", ...E2.premio, opciones: [{ texto: E2.real, hace: real }, { texto: E2.seguido, hace: sigue }] }], () => {}, "")) { trasHojas = null; sigue(); }
   };
-  const despues = r.gana ? () => muestraCuadros(["19"], premio ? ofrece : abreResumen) : abreResumen;   // ganadas: su cuadro antes del resumen
+  // ganadas: el cómic de la victoria, su cuadro con la locución del Señor Oscuro, y luego el resumen
+  const despues = r.gana ? () => muestraFinal("victoria", () => { locucionFinal("victoria"); muestraCuadros(["19"], () => { paraLocucion(); (premio ? ofrece : abreResumen)(); }); }) : abreResumen;
   trasHojas = despues;
   if (!abreHojas(pasos, () => {}, "Ver el resultado")) { trasHojas = null; despues(); }
 }

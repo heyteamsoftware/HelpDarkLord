@@ -2764,3 +2764,5 @@ goblin_mi_senor_tobias_el_aprendiz_2d0e.m4a	goblin	Mi señor, Tobías, el aprend
 goblin_mi_senor_os_pidio_el_22d5.m4a	goblin	Mi señor, os pidió el trono por favor. Y no había formulario para decirle que no.
 goblin_mi_senor_el_recuento_duro_b4e3.m4a	goblin	Mi señor, el recuento duró toda la noche. Las papeletas del rubio no cabían en la caja.
 goblin_mi_senor_el_rubio_repartio_9a1d.m4a	goblin	Mi señor, el rubio repartió caramelos a todos. A vos os dio la llave de la salida.
+goblin_mi_senor_acabado_el_recuento_ee31.m4a	goblin	Mi señor, acabado el recuento, la Torre entera salió a celebrarlo. Hasta los esqueletos.
+goblin_mi_senor_y_a_la_e022.m4a	goblin	Mi señor, y a la mañana siguiente, la cola ya daba la vuelta a la Torre. Otro año.

@@ -213,6 +213,11 @@ const REINO = {
       { img: "elegido_1", texto: "Mi señor, Tobías, el aprendiz de la cola, volvió hecho un príncipe. Con espada.", efecto: "brillo" },
       { img: "elegido_2", texto: "Mi señor, os pidió el trono por favor. Y no había formulario para decirle que no.", efecto: "concedido" },
     ],
+    // EL FINAL DE VICTORIA: al ganar las elecciones, antes del cuadro de la victoria (sala.html, votaciones)
+    victoria: [
+      { img: "victoria_1", texto: "Mi señor, acabado el recuento, la Torre entera salió a celebrarlo. Hasta los esqueletos.", efecto: "confeti" },
+      { img: "victoria_2", texto: "Mi señor, y a la mañana siguiente, la cola ya daba la vuelta a la Torre. Otro año.", efecto: "reelegido" },
+    ],
     elecciones: [
       { img: "elecciones_1", texto: "Mi señor, el recuento duró toda la noche. Las papeletas del rubio no cabían en la caja.", efecto: "papeletas" },
       { img: "elecciones_2", texto: "Mi señor, el rubio repartió caramelos a todos. A vos os dio la llave de la salida.", efecto: "desalojo" },

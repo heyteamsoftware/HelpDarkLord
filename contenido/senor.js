@@ -117,6 +117,7 @@ const SENOR = {
     revuelta: "Se me rebelaron cuatro pueblos a la vez. A unos les decía que no una y otra vez, y los síes se los llevaban siempre los mismos. Había que repartir. Vinieron con laúdes y con flores. Las flores dolieron más.",
     invasion: "Me invadieron los vecinos. Resulta que el ejército también cobra, y con el arca llena de pagarés, la tropa dejó de creer en mí. Con la tensión por las nubes, entraron por la puerta principal. Ni llamaron. Me dejaron llevarme una maleta.",
     elegido: "Me derrotó el Elegido. Tobías. Un aprendiz que hacía cola como todos, y al que yo trataba fatal. Cada no y cada rayo lo hacían más fuerte. Con concederle algo, o mandarlo un rato a la mazmorra, seguiría siendo aprendiz. Y yo, Señor Oscuro.",
+    victoria: "Gané las elecciones. Más de la mitad del reino me ha votado, y casi nadie temblando. Resulta que escuchar, repartir los síes y pagar a la tropa funciona. Quién lo iba a decir. Un año más. Que pase el siguiente.",
     elecciones: "Perdí las elecciones. No llegué a la mitad de los votos. Cada pueblo vota según cómo lo traté durante el año, y por lo visto los traté como un Señor Oscuro. Ganó el rubio. Tenía una sonrisa muy votable.",
   },
   sueltas: [

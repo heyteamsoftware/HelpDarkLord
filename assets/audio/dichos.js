@@ -12450,6 +12450,16 @@ const DICHOS = {
    "a": "assets/audio/goblin_mi_senor_el_rubio_repartio_9a1d.m4a",
    "ms": 5155,
    "boca": "11110111101000001111011110111100111101111010110000000000000000000000000111101111011110111101111011101000"
+  },
+  "Mi señor, acabado el recuento, la Torre entera salió a celebrarlo. Hasta los esqueletos.": {
+   "a": "assets/audio/goblin_mi_senor_acabado_el_recuento_ee31.m4a",
+   "ms": 5712,
+   "boca": "1111011110100000110111101111011110100000111101111011110111101101111010010000000000000000000001111011110101110110000"
+  },
+  "Mi señor, y a la mañana siguiente, la cola ya daba la vuelta a la Torre. Otro año.": {
+   "a": "assets/audio/goblin_mi_senor_y_a_la_e022.m4a",
+   "ms": 5132,
+   "boca": "1111011110100000011110111101111011110000011101111011110111101111010110000000000000000000000011110111000"
   }
  },
  "reina": {
