@@ -3489,6 +3489,8 @@ function muestraIntro(luego) {
     }
     while (iE + 1 < E.length && E[iE + 1][0] <= t) { const f = EFECTOS[E[++iE][1]]; if (f) try { f(); } catch (e) { /* un efecto que falla no para la intro */ } }
     bso.volume = base() * .3; calladoHasta = performance.now() + 1000;      // la música, por debajo; la gente, callada
+    if (vozCorte && !vozCorte.paused) vozCorte.pause();                         // ni la corte ni el Señor Oscuro de la sala se cuelan en la intro
+    if (sonando && !sonando.paused) sonando.pause();
     if (t > INTRO.dura + 4) { acaba(); return; }                                // por si el «fin» no llegara
     requestAnimationFrame(paso);
   }
@@ -4785,6 +4787,7 @@ function callaTutorial() {                 // nadie hablando ni esperando turno
 // su boca y su soniquete), sin bocadillo a la vista porque el texto ya está en el pergamino. Al pasar de hoja, se calla.
 function hablaTutorial(p, texto) {
   callaTutorial();
+  if (introEnMarcha) return;               // la intro no comparte sala con voces del juego
   const a = actor(GOBLIN_DE[p.foco]);
   if (a && a.oculto) {                     // aún no ha entrado en la sala (el día 1): se le oye desde fuera
     const v = clipDe(a, texto);
