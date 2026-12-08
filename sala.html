@@ -92,6 +92,16 @@
   #muescaPergamino { position: absolute; display: none; pointer-events: none; z-index: 2; transform: translateX(-50%);
                      width: calc(var(--u) * 6); height: calc(var(--u) * 8.667);
                      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000011' d='M0 0h9v9h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23fbd998' d='M1 0h7v9h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  /* Si no habla un súbdito, el pergamino cambia de color (usuario, 08-12-2026; los dibujos, tools/pergaminos_color.py) */
+  #pergamino[data-de="reina"] { border-image-source: url(assets/iso/pergamino_reina.png?v=__VERSION__); }
+  #muescaPergamino[data-de="reina"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000011' d='M0 0h9v9h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23fdc4d6' d='M1 0h7v9h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
+  #pergamino[data-de="vecino"] { border-image-source: url(assets/iso/pergamino_vecino.png?v=__VERSION__); }
+  #muescaPergamino[data-de="vecino"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000011' d='M0 0h9v9h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23f09884' d='M1 0h7v9h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
+  #pergamino[data-de="huelga"] { border-image-source: url(assets/iso/pergamino_huelga.png?v=__VERSION__); }
+  #muescaPergamino[data-de="huelga"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000011' d='M0 0h9v9h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23aaccf6' d='M1 0h7v9h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
+  #pergamino[data-de="corte"] { border-image-source: url(assets/iso/pergamino_corte.png?v=__VERSION__); }
+  #muescaPergamino[data-de="corte"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 13' shape-rendering='crispEdges'%3E%3Cpath fill='%23000011' d='M0 0h9v9h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3Cpath fill='%23c6e4a6' d='M1 0h7v9h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
+  #pergamino[data-de="vecino"] #texto .saludo { color: #52080a; }
   .bocadillo.corte { background: #e9d7ff; }
   /* el sueño del Señor Oscuro (de noche, tocando las zetas): flota encima del yelmo, sin muesca, y se desvanece */
   #zonaReina, #zonaSuenos { z-index: 3; }   /* por encima de la del Señor Oscuro, que es muy ancha (trono incluido) */
@@ -422,6 +432,14 @@
   /* RELACIONES ES UN MAPA (usuario, 08-12-2026): cada pueblo en su aldea y el ejército en el castillo, con su nombre y de
      0 a 5 corazones (de medio en medio), sin cifras de dinero. El mapa (assets/iso/mapa_reino.webp, de Gemini, 640x1138)
      cambia al manuscrito en la hoja del político. */
+  /* La mazmorra: el muro a pantalla completa, sin una letra; cada preso detrás de su reja */
+  #libro.manuscrito.calabozo > .rollo { --mw: min(56.24cqh, 112cqw); height: calc(var(--mw) * 1138 / 640); background-image: url(assets/iso/mazmorra.webp?v=__VERSION__); }
+  #libro.manuscrito.calabozo .rollo > .dentro { left: 0; top: 0; width: 100%; height: 100%; }
+  #libro.manuscrito.calabozo #libroHoja { position: relative; overflow: hidden; }
+  #libro.manuscrito.calabozo #libroCierra { opacity: 0; pointer-events: none; }
+  #libro.calabozo .celda { position: absolute; width: 27.6%; }
+  #libro.calabozo .celda canvas { position: absolute; inset: auto; height: auto; bottom: 4%; left: 50%; transform: translateX(-50%); image-rendering: pixelated; filter: brightness(.95) drop-shadow(0 3px 2px rgba(0,0,0,.6)); }
+  #libro.calabozo .celda .reja { position: absolute; inset: 0; width: 100%; height: 100%; }
   #libro.manuscrito.mapa > .rollo { --mw: min(56.24cqh, 112cqw); height: calc(var(--mw) * 1138 / 640); background-image: url(assets/iso/mapa_reino.webp?v=__VERSION__); }
   #libro.manuscrito.mapa .rollo > .dentro { left: 0; top: 0; width: 100%; height: 100%; }
   #libro.manuscrito.mapa #libroHoja { position: relative; overflow: hidden; font-size: calc(var(--um) * 5); }
@@ -1726,10 +1744,16 @@ function cabecera(p, quien) {              // el <span> de la cabecera, o null s
   if (asunto) s.append(`${nombre ? " · " : ""}Asunto: ${asunto}`);
   return s;
 }
+// De qué color va el pergamino: el de siempre para los súbditos; otro para la Reina, el reino vecino, los huelguistas y el resto de la corte
+function deQuien(p) {
+  if (audiencia && p === audiencia.pide) return audiencia.carta ? "vecino" : audiencia.a.id === "reina" ? "reina" : "corte";
+  return p.rara === "boicot" || p.crisis === "bancarrota" || p.crisis === "huelga" ? "huelga" : "";
+}
 function escribe(p, quien = null) {        // p = { saludo, texto }: el saludo va arriba, en tinta roja, y debajo la petición
   if (p === escrito) return;
   escrito = p; texto.textContent = ""; lectura = null; pergamino.classList.toggle("vacio", !p);
   if (p) {
+    pergamino.dataset.de = deQuien(p);     // al vaciarse no se toca: se desvanece del color que tenía
     const cab = cabecera(p, quien);        // la cabecera no se dice: está escrita desde el principio
     if (cab) texto.append(cab);
     let t = p.texto;
@@ -1752,6 +1776,7 @@ function muescaCorte() {
   const q = audiencia && escrito === audiencia.pide ? audiencia.a : null;
   muescaPergamino.style.display = q ? "block" : "none";
   if (!q) return;
+  muescaPergamino.dataset.de = pergamino.dataset.de;
   const x = Math.max(14.67 + 4, Math.min(134 - 14.67 - 4, q.x + (q.boca ? q.boca[0] : 0)));
   muescaPergamino.style.left = x * u + "px";
   muescaPergamino.style.top = pergamino.offsetTop + pergamino.offsetHeight - 6 * u + "px";
@@ -5360,7 +5385,7 @@ for (const id of ["edicto", "resumen"]) {   // se rellenan y se abren desde vari
 function ajustaHoja() {
   const mide = () => {
     const dentro = libroRollo.querySelector(".dentro");
-    if (libro.classList.contains("mapa") || libro.classList.contains("camara")) { libroHoja.style.fontSize = ""; dentro.style.removeProperty("--k"); return; }   // el mapa y la cámara no encogen
+    if (["mapa", "camara", "calabozo"].some(c => libro.classList.contains(c))) { libroHoja.style.fontSize = ""; dentro.style.removeProperty("--k"); return; }   // el mapa, la cámara y la mazmorra no encogen
     if (libro.classList.contains("manuscrito")) { libroHoja.style.fontSize = ""; encaja(dentro, libroHoja); return; }
     dentro.style.removeProperty("--k");
     libroHoja.style.fontSize = "";
@@ -5370,6 +5395,40 @@ function ajustaHoja() {
   if (anims.length) Promise.all(anims.map(a => a.finished)).then(mide).catch(() => {}); else mide();
 }
 addEventListener("resize", () => { if (!libro.hidden) ajustaHoja(); });
+// La mazmorra dibujada: cuatro celdas, cada preso con su muñeco detrás de la reja, parpadeando y respirando
+const CELDA_EN = [[12.17, 21.95, 27.75], [60.6, 21.95, 27.75], [12.17, 60.1, 25.6], [60.6, 60.1, 25.6]];   // [izquierda, arriba, alto] en % del muro
+let latido = 0;
+function celdasDibujadas() {
+  const vivos = [];
+  const celdas = CELDA_EN.slice(0, CELDAS).map(([x, y, alto], i) => {
+    const preso = partida.presos[i], d = el("div", "celda");
+    d.style.left = x + "%"; d.style.top = y + "%"; d.style.height = alto + "%";
+    d.setAttribute("role", "img"); d.setAttribute("aria-label", preso ? preso.quien : "Celda vacía");
+    if (preso) {
+      const hoja = img[preso.raza] && ENT[preso.raza] ? preso.raza : "campesino", E = ENT[hoja], c = el("canvas");
+      c.width = E.w; c.height = E.h;
+      const k = Math.min(5.4, 200 / E.w, 330 / E.h);         // todos a la misma escala (los bajitos, bajitos); los muy grandes, apretados
+      c.style.width = E.w * k / 208 * 100 + "%";
+      const pinta = f => { const x = c.getContext("2d"); x.clearRect(0, 0, E.w, E.h); x.drawImage(img[hoja], f * E.w, 0, E.w, E.h, 0, 0, E.w, E.h); };
+      pinta(E.base || 0);
+      vivos.push({ c, pinta, E, hasta: 0 });
+      d.append(c);
+    }
+    const reja = el("img", "reja"); reja.alt = ""; reja.src = `assets/iso/reja.webp?v=${VERSION}`;
+    d.append(reja);
+    return d;
+  });
+  clearInterval(latido);
+  latido = setInterval(() => {
+    if (libro.hidden || vivos.some(v => !v.c.isConnected)) return clearInterval(latido);
+    const t = performance.now();
+    for (const v of vivos) if (t > v.hasta) {
+      const r = Math.random(), f = r < 0.05 ? v.E.parpadea : r < 0.09 ? v.E.respira : r < 0.1 ? v.E.mira : v.E.base || 0;
+      v.pinta(f ?? v.E.base ?? 0); v.hasta = t + (f === v.E.parpadea ? 140 : f === v.E.base ? 0 : 700);
+    }
+  }, 140);
+  return celdas;
+}
 function pintaLibro() {
   const hojas = PESTANAS.filter(([id]) => LIBROS[cuaderno].includes(id));
   libroPestanas.hidden = hojas.length < 2;                 // con una sola hoja no hacen falta pestañas
@@ -5380,7 +5439,8 @@ function pintaLibro() {
   }));
   libroCierra.textContent = acta ? "A dormir" : cuaderno === "escriba" ? "Cerrar el libro" : "Cerrar";
   const h = [], linea = (txt, clase) => h.push(el("p", clase, txt));
-  libro.classList.toggle("manuscrito", cuaderno !== "verdugo");   // los goblins, en su manuscrito a pantalla completa
+  libro.classList.add("manuscrito");       // a pantalla completa: los goblins, su manuscrito; el verdugo, el muro de la mazmorra
+  libro.classList.toggle("calabozo", pestana === "mazmorra");
   const mapa = pestana === "corte" && CON_REINO && !!partida.reino;
   const camara = pestana === "arca" && CON_REINO && !!partida.reino;
   libro.classList.toggle("mapa", mapa); libro.classList.toggle("camara", camara);
@@ -5396,15 +5456,8 @@ function pintaLibro() {
     for (const cod of [...F].reverse()) { const x = todos.find(y => y.codigo === cod); if (!x) continue; const q = el("p", "colea"); q.append(el("b", "", x.codigo), ", para " + x.para + "."); album.append(q); }
     if (!F.length) album.append(el("p", "gris", "Aún ninguno. Tachón los colecciona: cada día descubre uno nuevo."));
     h.push(album);
-  } else if (pestana === "mazmorra") {
-    linea("Mazmorra", "titulo");
-    linea(`${partida.presos.length} de ${CELDAS} celdas ocupadas`, "centro");
-    for (let i = 0; i < CELDAS; i++) {
-      const x = partida.presos[i];
-      linea(`Celda ${i + 1}: ` + (x ? `${x.quien} (${x.raza}), desde el día ${x.dia}` : "vacía"), x ? "" : "gris");
-    }
-    linea(`Cada amanecer quedan libres los ${SUELTAN} que más tiempo llevan. Con la mazmorra llena no se puede encerrar a nadie.`, "gris");
-    if (CON_REINO && partida.reino) { linea("El miedo", "sub"); linea(segun(partida.reino.miedo, REINO.miedo)); }
+  } else if (pestana === "mazmorra") {      // sin letras: se ve quién está dentro (usuario, 08-12-2026); se sale tocando
+    h.push(...celdasDibujadas());
   } else if (pestana === "corte") {        // el político: el mapa del reino, cada pueblo en su aldea con sus corazones
     if (CON_REINO && partida.reino) {
       const R = partida.reino, paga = MOTOR.aportes(R), RL = REINO.relaciones || {};
@@ -5474,6 +5527,7 @@ function pintaLibro() {
   ajustaHoja();
 }
 libroCierra.onclick = cierraLibro;
+libro.addEventListener("click", () => { if (libro.classList.contains("calabozo")) cierraLibro(); });   // en la mazmorra no hay botón: tocar y salir
 zonaEscriba.onclick = () => abreLibro("hoy");
 const zonaVerdugo = document.getElementById("zonaVerdugo"), zonaPolitico = document.getElementById("zonaPolitico"), zonaTesorero = document.getElementById("zonaTesorero");
 zonaVerdugo.onclick = () => { const v = actor("verdugo"); if (v && !v.oculto && !v.ruta.length) abreLibro("mazmorra", false, "verdugo"); };   // si ha salido, no hay a quién tocar
