@@ -149,20 +149,6 @@
   #libroHoja.grande .sub { font-size: .82em; letter-spacing: .05em; color: #8a1a1a; }
   #libroHoja.grande .cita { font-size: 1.06em; }
   #libroHoja .colea b { color: #5a2a12; }
-  /* Cada pueblo, una fila de tres columnas fijas (nombre · monedas · cara) que nunca salta de línea: así las monedas y las
-     caras quedan alineadas en columna aunque el nombre sea largo. */
-  #libroHoja .pueblo { display: grid; grid-template-columns: minmax(0, 1fr) 3.6em 2.2em; font-size: .86em; align-items: center; column-gap: calc(var(--u) * 1); margin: 0; padding: calc(var(--u) * .9) 0;
-    border-bottom: calc(var(--u) * .3) dashed #c9b07a; }
-  #libroHoja .pueblo span { font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: .9em; white-space: nowrap; }
-  #libroHoja .pueblo b { margin: 0; line-height: 0; font-size: 1.15em; justify-self: center; }
-  #libroHoja .pueblo.cab { display: flex; justify-content: flex-end; column-gap: .7em; padding: 0 0 calc(var(--u) * .6); }   /* los dos rótulos, a su aire: son más anchos que sus columnas */
-  #libroHoja .pueblo.cab em, #libroHoja .pueblo.cab b { font-size: .66em; line-height: 1.1; text-transform: uppercase; letter-spacing: 0; color: #8a7242; font-weight: 700; font-style: normal; }
-  #libroHoja .cara { display: block; width: 1.9em; height: 1.9em; background-size: 500% 1000%; image-rendering: pixelated; }
-  #libroHoja .moneda { width: 1.1em; height: 1.1em; vertical-align: -.2em; image-rendering: pixelated; }
-  #libroHoja .pueblo .paga.parada { font-size: .68em; }
-  #libroHoja .pueblo .paga.tachada { position: relative; opacity: .75; }
-  #libroHoja .pueblo .paga.tachada::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; border-top: 2px solid #8a1c2a; transform: rotate(-4deg); }
-  #libroHoja .pueblo .paga { justify-self: end; white-space: nowrap; font-size: .9em; font-style: normal; font-weight: 700; color: #6e5a32; }
   #libroHoja .mov { display: flex; justify-content: space-between; column-gap: calc(var(--u) * 2); margin: 0; padding: calc(var(--u) * .7) 0; border-bottom: calc(var(--u) * .3) dotted #b79c63; }
   #libroHoja .mov b { white-space: nowrap; }
   #libroHoja .saldo { font-size: 1.5em; font-weight: 700; text-align: center; color: #2f7a28; margin-bottom: calc(var(--u) * 2); }
@@ -412,6 +398,24 @@
   #libro.manuscrito #libroCierra { top: 141.8%; }
   #resumen.manuscrito .pie { top: 88.5%; }
   #libro.manuscrito #libroCierra:active { transform: translate(-50%, calc(var(--um) * .6)); }
+  /* RELACIONES ES UN MAPA (usuario, 08-12-2026): cada pueblo en su aldea y el ejército en el castillo, con su nombre y de
+     0 a 5 corazones (de medio en medio), sin cifras de dinero. El mapa (assets/iso/mapa_reino.webp, de Gemini, 640x1138)
+     cambia al manuscrito en la hoja del político. */
+  #libro.manuscrito.mapa > .rollo { --mw: min(56.24cqh, 112cqw); height: calc(var(--mw) * 1138 / 640); background-image: url(assets/iso/mapa_reino.webp?v=__VERSION__); }
+  #libro.manuscrito.mapa .rollo > .dentro { left: 0; top: 0; width: 100%; height: 100%; }
+  #libro.manuscrito.mapa #libroHoja { position: relative; overflow: hidden; font-size: calc(var(--um) * 5); }
+  #libro.manuscrito.mapa #libroCierra { top: 94%; }
+  #libroHoja .mapaTitulo { position: absolute; left: 0; right: 0; top: 9.4%; transform: translateY(-50%); margin: 0; text-align: center;
+    font-size: calc(var(--um) * 8.6); font-weight: 700; letter-spacing: .05em; color: #8a1a1a; }
+  #libroHoja .aldea { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; row-gap: calc(var(--um) * .8);
+    padding: calc(var(--um) * 1) calc(var(--um) * 1.8) calc(var(--um) * 1.4); background: #f3e4bd; border: calc(var(--um) * .8) solid #4a2f17;
+    box-shadow: 0 calc(var(--um) * 1) 0 rgba(20, 10, 4, .55); white-space: nowrap; line-height: 1; color: #2a1b12; font-weight: 700; }
+  #libroHoja .aldea.castillo { background: #4c2a63; border-color: #c9962f; color: #f6ecc9; }
+  #libroHoja .aldea em { font-style: normal; font-size: .72em; color: #f6ecc9; background: #a31f24; padding: 0 calc(var(--um) * 1); }
+  #libroHoja .corazones { display: block; width: calc(var(--um) * 24); height: calc(var(--um) * 4.2); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-.5 -.5 8 7' shape-rendering='crispEdges' fill='%23bda57c'%3E%3Crect x='1' y='0' width='1' height='1'/%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='4' y='0' width='1' height='1'/%3E%3Crect x='5' y='0' width='1' height='1'/%3E%3Crect x='0' y='1' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3C/svg%3E") 0 0 / 20% 100% repeat-x; }
+  #libroHoja .corazones i { display: block; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-.5 -.5 8 7' shape-rendering='crispEdges' fill='%23c8202c'%3E%3Crect x='1' y='0' width='1' height='1'/%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='4' y='0' width='1' height='1'/%3E%3Crect x='5' y='0' width='1' height='1'/%3E%3Crect x='0' y='1' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3C/svg%3E") 0 0 / calc(var(--um) * 4.8) 100% repeat-x; }
+  #libroHoja .mapaAvisos { position: absolute; left: 10%; right: 10%; top: 21.8%; display: flex; flex-direction: column; align-items: center; row-gap: calc(var(--um) * 1); text-align: center; }
+  #libroHoja .mapaAvisos p { margin: 0; padding: calc(var(--um) * .6) calc(var(--um) * 2); background: rgba(40, 22, 10, .86); color: #f6ecc9; font-size: .78em; line-height: 1.2; }
   /* LA BARRA DE ARRIBA: el día a la izquierda, la hora (de verdad) en el centro y la ✕ para cerrar el juego a la
      derecha. Va en lo más alto de la pantalla, por debajo de la cámara del móvil (--hueco, lo dice la app). */
   #barra { position: absolute; left: 0; right: 0; top: calc(-1 * var(--sobra, 0px)); z-index: 4; box-sizing: content-box;
@@ -1453,13 +1457,7 @@ function porDecir(donde, txt) {            // deja en `donde` el texto entero si
   return { vis, resto, txt };
 }
 const destapa = (tr, n) => { tr.vis.data = tr.txt.slice(0, n); tr.resto.textContent = tr.txt.slice(n); };
-const CARAS_PUEBLO = ["😡", "😠", "😒", "😐", "🙂", "😊", "😍"];   // de «os odian» a «os adoran»
-// Las caras de cada pueblo, expresivas (hoja de Gemini: 10 pueblos en filas, en este orden, × 5 caras: os odian,
-// manía/recelo, ni fu ni fa, aprecian/quieren, adoran). Mientras no esté la hoja (assets/iso/caras_pueblos.png), emojis.
-const FILA_CARA = ["humano", "orco", "goblin", "enano", "elfo", "mediano", "troll", "esqueleto", "zombi", "fantasma"], COL_CARA = [0, 1, 1, 2, 3, 3, 4];
-const hojaCaras = new Image(); let carasOk = false; hojaCaras.onload = () => { carasOk = hojaCaras.naturalWidth > 0; }; hojaCaras.src = "assets/iso/caras_pueblos.png?v=" + VERSION;
 const cifra = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");   // 12345 → «12.345»: el reino cuenta en grande
-const MONEDA = '<img class="moneda" src="assets/iso/moneda.png?v=' + VERSION + '" alt="monedas">';   // la moneda hecha en Gemini
 const asombran = new Set(); let asombroHasta = 0;   // al matar, todos con la boca en «:O» un momento (la Reina no)
 const hablan = new Set();                  // a quién hay que pintarle la boca abierta en este fotograma
 // SONIDOS HECHOS A MANO (WebAudio, sin archivos). Dos cosas:
@@ -5300,6 +5298,9 @@ function cantaEdicto() {
 // abierto y LIBROS qué hojas tiene. El acta del final del día es el libro del escriba.
 const libro = document.getElementById("libro"), libroPestanas = document.getElementById("libroPestanas"), libroHoja = document.getElementById("libroHoja");
 const libroCierra = document.getElementById("libroCierra"), zonaEscriba = document.getElementById("zonaEscriba");
+// Dónde va el cartel de cada pueblo en el mapa del reino (% de assets/iso/mapa_reino.webp)
+const ALDEAS = { humano: ["27%", "37.6%"], orco: ["74%", "42%"], goblin: ["50%", "52.5%"], enano: ["26%", "62.4%"], elfo: ["74%", "62.4%"],
+                 mediano: ["25%", "78.6%"], troll: ["76%", "79.8%"], ejercito: ["50%", "89%"] };
 const PESTANAS = [["hoy", "Hoy"], ["mazmorra", "Mazmorra"], ["corte", "Corte"], ["arca", "Arca"]];
 const LIBROS = { escriba: ["hoy"], verdugo: ["mazmorra"], politico: ["corte"], tesorero: ["arca"] };
 const gastadoHoy = () => hoy.gastos.reduce((s, g) => s + g.monedas, 0);
@@ -5336,6 +5337,7 @@ for (const id of ["edicto", "resumen"]) {   // se rellenan y se abren desde vari
 function ajustaHoja() {
   const mide = () => {
     const dentro = libroRollo.querySelector(".dentro");
+    if (libro.classList.contains("mapa")) { libroHoja.style.fontSize = ""; dentro.style.removeProperty("--k"); return; }   // el mapa no encoge
     if (libro.classList.contains("manuscrito")) { libroHoja.style.fontSize = ""; encaja(dentro, libroHoja); return; }
     dentro.style.removeProperty("--k");
     libroHoja.style.fontSize = "";
@@ -5356,7 +5358,9 @@ function pintaLibro() {
   libroCierra.textContent = acta ? "A dormir" : cuaderno === "escriba" ? "Cerrar el libro" : "Cerrar";
   const h = [], linea = (txt, clase) => h.push(el("p", clase, txt));
   libro.classList.toggle("manuscrito", cuaderno !== "verdugo");   // los goblins, en su manuscrito a pantalla completa
-  libroHoja.className = pestana === "mazmorra" ? "" : "grande";   // los papeles de los goblins, con letra grande (se leen de un vistazo)
+  const mapa = pestana === "corte" && CON_REINO && !!partida.reino;
+  libro.classList.toggle("mapa", mapa);
+  libroHoja.className = pestana === "mazmorra" || mapa ? "" : "grande";   // los papeles de los goblins, con letra grande (se leen de un vistazo)
   if (pestana === "hoy") {                 // el escriba: el edicto del día y su álbum de formularios absurdos (ver RAREZAS)
     linea(`Día ${diaMandato()} de ${DIAS}`, "titulo");
     linea("Edicto del día", "sub");
@@ -5377,37 +5381,28 @@ function pintaLibro() {
     }
     linea(`Cada amanecer quedan libres los ${SUELTAN} que más tiempo llevan. Con la mazmorra llena no se puede encerrar a nadie.`, "gris");
     if (CON_REINO && partida.reino) { linea("El miedo", "sub"); linea(segun(partida.reino.miedo, REINO.miedo)); }
-  } else if (pestana === "corte") {        // el político: cómo os quiere cada pueblo, del que más al que menos
-    linea("Relaciones", "titulo");
+  } else if (pestana === "corte") {        // el político: el mapa del reino, cada pueblo en su aldea con sus corazones
     if (CON_REINO && partida.reino) {
-      const R = partida.reino, Q = REINO.quieren, paga = MOTOR.aportes(R);
-      const cab = el("p", "pueblo cab"); cab.append(el("span", "", ""), el("em", "paga", "Recaudación"), el("b", "", "Relación")); h.push(cab);   // qué es cada columna: el dinero y la carita (usuario, 05-12-2026)
-      for (const p of Object.keys(REINO.pueblos).filter(p => p in paga).sort((a, b) => R.pueblos[b] - R.pueblos[a])) {
-        // el nombre y una flechita (usuario, 02-12-2026): hacia arriba, os quieren; de lado, ni fu ni fa; hacia
-        // abajo, os odian. Gira según el nivel (de 180° el peor a 0° el mejor) y lleva su color; la frase, de rótulo.
-        const nivel = Q.findIndex(([u]) => R.pueblos[p] < u), q = nivel < 0 ? Q.length - 1 : nivel, f = el("p", "pueblo");
-        const flecha = el("b", "q" + q), dice = segun(R.pueblos[p], Q);
-        const fila = FILA_CARA.indexOf(p);
-        if (carasOk && fila >= 0) { const cara = el("i", "cara"); cara.style.backgroundImage = `url(${hojaCaras.src})`; cara.style.backgroundPosition = `${COL_CARA[q] * 25}% ${fila * 100 / 9}%`; flecha.append(cara); }   // la cara de su raza, expresiva
-        else flecha.textContent = CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)];   // mientras, un emoji
-        flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
-        const perm = R.permanente && R.permanente[p], huelga = perm || (R.boicot && R.boicot[p] > 0);
-        const dinero = el("em", "paga" + (huelga && !perm ? " parada" : ""), perm ? "+0 " : huelga ? "en huelga" : p in paga ? `+${cifra(paga[p])} ` : "—");
-        if ((p in paga && !huelga) || perm) dinero.insertAdjacentHTML("beforeend", MONEDA);
-        if (perm) dinero.classList.add("tachada");      // huelga permanente: las monedas, tachadas
-        f.append(el("span", "", conMayuscula(REINO.pueblos[p].replace(/^los /, ""))), dinero, flecha);
+      const R = partida.reino, paga = MOTOR.aportes(R), RL = REINO.relaciones || {};
+      linea("Relaciones", "mapaTitulo");
+      const aldea = (clave, nombre, v, aparte) => {
+        const f = el("div", "aldea" + (clave === "ejercito" ? " castillo" : "")), c = el("span", "corazones"), lleno = el("i");
+        const medios = Math.max(0, Math.min(10, Math.round(v / 10))), dice = segun(v, REINO.quieren);
+        lleno.style.width = medios * 10 + "%"; c.append(lleno);
+        c.title = dice; c.setAttribute("role", "img"); c.setAttribute("aria-label", `${medios / 2} de 5 corazones: ${dice}`);
+        [f.style.left, f.style.top] = ALDEAS[clave];
+        f.append(el("span", "", nombre), c);
+        if (aparte) f.append(el("em", "", aparte));
         h.push(f);
-      }
-      {                                       // EL EJÉRCITO, una relación más (usuario, 07-12-2026): siempre es gasto; cuánto, según los vecinos
-        const RL = REINO.relaciones || {}, nivel = Q.findIndex(([u]) => R.ejercito < u), q = nivel < 0 ? Q.length - 1 : nivel, f = el("p", "pueblo"), dice = segun(R.ejercito, Q);
-        const flecha = el("b", "q" + q, CARAS_PUEBLO[Math.min(q, CARAS_PUEBLO.length - 1)]); flecha.title = dice; flecha.setAttribute("aria-label", dice); flecha.setAttribute("role", "img");
-        const dinero = el("em", "paga parada", `-${cifra(MOTOR.pagaTropa(R))} `); dinero.insertAdjacentHTML("beforeend", MONEDA);
-        f.append(el("span", "", RL.ejercito || "Ejército"), dinero, flecha); h.push(f);
-        const n = MOTOR.hartos(R).length;
-        if (n >= 2 && RL.hartos) linea(RL.hartos.replace("{n}", n).replace("{revuelta}", 4), "aviso");
-      }
-      if (MOTOR.despierto("rival", partida.dia)) linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais.", "aviso");
-    } else linea("Aún no he hecho la ronda por los pueblos.", "gris");
+      };
+      for (const p of Object.keys(REINO.pueblos).filter(p => p in paga && p in ALDEAS))
+        aldea(p, conMayuscula(REINO.pueblos[p].replace(/^los /, "")), R.pueblos[p], (R.permanente && R.permanente[p]) || (R.boicot && R.boicot[p] > 0) ? "en huelga" : "");
+      aldea("ejercito", RL.ejercito || "Ejército", R.ejercito);
+      const avisos = el("div", "mapaAvisos"), n = MOTOR.hartos(R).length;
+      if (n >= 2 && RL.hartos) avisos.append(el("p", "", RL.hartos.replace("{n}", n)));
+      if (MOTOR.despierto("rival", partida.dia)) avisos.append(el("p", "", MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais."));
+      h.push(avisos);
+    } else { linea("Relaciones", "titulo"); linea("Aún no he hecho la ronda por los pueblos.", "gris"); }
   } else if (pestana === "arca") {         // el tesorero: el saldo y sus cuentas, sin frase al pie (usuario, 08-12-2026)
     linea("El arca", "titulo");
     const R = CON_REINO && partida.reino;
