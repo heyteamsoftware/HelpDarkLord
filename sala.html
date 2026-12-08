@@ -5502,7 +5502,7 @@ function pintaLibro() {
                      [`Tasas de hoy (${hoy.n} formularios)`, hoy.tasas || 0]];
       if (hoy.premio) entra.push(["Premio por cumplir el edicto", hoy.premio]);
       const sale = caja.map(g => [`${g.concepto} · ${g.quien}`, g.monedas]);
-      sale.push(C && C.tropa ? ["Paga semanal de la tropa, anoche", C.tropa] : [`Paga de la tropa: ${cuando}`, null]);
+      sale.push(C && C.tropa ? ["Paga semanal de la tropa, anoche", C.tropa] : [C && C.impago ? "La tropa está sin cobrar (ya no fía)" : `Paga de la tropa: ${cuando}`, null]);
       if (R.compromisos >= 1) sale.push(["Pensiones y subvenciones, cada noche", Math.round(R.compromisos)]);
       if (C && C.agujero) sale.push(["Perdido por el camino anoche", C.agujero]);
       const detalle = el("div", "arcaDetalle"); detalle.hidden = true;

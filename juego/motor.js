@@ -84,8 +84,9 @@ const MOTOR = (() => {
   };
   // PAGARÉS, la bancarrota creativa (usuario, 04-12-2026): el arca nunca baja de cero; lo que falta se debe en pagarés
   // («vale por 4.000 monedas»). Mientras se deben, la popularidad baja un poco cada noche y lo primero que entra los salda.
-  // La tropa también cobra en pagarés hasta TOPE_PAGARES; pasado ese tope sí hay motín.
-  const TOPE_PAGARES = 100000;
+  // La tropa, en cambio, solo fía hasta TOPE_TROPA (usuario, 08-12-2026: con la paga semanal la invasión ya no pasaba nunca):
+  // si el día de paga se debe más, se queda sin cobrar y de morros toda la semana, y así las guerras se pierden.
+  const TOPE_PAGARES = 100000, TOPE_TROPA = 30000;
   // Lo que mueve cada implicado de una crisis (en la amenaza) y de la guerra (en el frente, de -100 a 100), y la guerra:
   // dura de 10 a 20 días, cuesta cada noche y el frente se mueve solo según el ejército, la paga y el miedo.
   const CRISIS_BIEN = 6, CRISIS_MAL = 4, TRAS = 3;           // TRAS: los días que vienen los implicados de una crisis pequeña
@@ -204,10 +205,11 @@ const MOTOR = (() => {
     const saldaPagares = () => { const p = Math.min(R.pagares, Math.max(0, R.tesoro)); R.pagares -= p; R.tesoro -= p; };
     const aPagares = () => { if (R.tesoro < 0) { R.pagares += -R.tesoro; R.tesoro = 0; } };
     aPagares(); saldaPagares();
-    // 3. La tropa cobra (con pagarés si no hay con qué, hasta el tope); los impuestos pasan factura
+    // 3. La tropa cobra el día de paga (con pagarés si no hay con qué, hasta su tope); los impuestos pasan factura
     const paga = cobro ? pagaTropa(R) : 0;
-    if (R.tesoro >= paga) { R.tesoro -= paga; R.sinCobrar = 0; }
-    else if (R.pagares + paga <= TOPE_PAGARES) { R.pagares += paga; R.sinCobrar = 0; }
+    if (!cobro) { if (R.sinCobrar > 0) mueve(R, "ejercito", -1); }
+    else if (R.tesoro >= paga) { R.tesoro -= paga; R.sinCobrar = 0; }
+    else if (R.pagares + paga <= TOPE_TROPA) { R.pagares += paga; R.sinCobrar = 0; }
     else { R.sinCobrar++; mueve(R, "ejercito", -2); mueve(R, "pueblos.orco", -1); mueve(R, "estamentos.armas", -1); }
     if (R.pagares > 0) { mueve(R, "popularidad", -Math.min(2, 0.3 + R.pagares / 30000) / 3); mueve(R, "ejercito", -0.1); }   // y a la tropa no le gusta cobrar en papel   // la gente no se fía de los pagarés
     if (R.impuestos > 65) { mueve(R, "popularidad", -0.5); mueve(R, "pueblos.humano", -0.3); }
@@ -305,7 +307,7 @@ const MOTOR = (() => {
       if (mov) { parte.push({ tipo: "novedad", clave: mov[0], dir: mov[1] > 0 ? "sube" : "baja" }); R.ultimo = mov[0]; }
     }
     aPagares(); saldaPagares();               // la guerra, la corrupción o el tributo también pueden dejar el arca a cero
-    R.cuentas = { recauda, tropa: paga, porPueblo, tasas: o.tasas || 0, premio: o.premio || 0, agujero, compromisos: Math.round(R.compromisos), gastado: o.gastado || 0, pagares: R.pagares };
+    R.cuentas = { recauda, tropa: R.sinCobrar > 0 ? 0 : paga, impago: R.sinCobrar > 0, porPueblo, tasas: o.tasas || 0, premio: o.premio || 0, agujero, compromisos: Math.round(R.compromisos), gastado: o.gastado || 0, pagares: R.pagares };
     return { parte: parte.slice(0, 2), caida };
   }
   const avisada = (R, k, dia) => R.rumor[k] && dia - R.rumor[k] >= 7;   // nada estalla sin una semana de rumor antes
