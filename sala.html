@@ -395,13 +395,14 @@
   #libro.manuscrito #libroCierra:active { transform: translate(-50%, calc(var(--um) * .6)); }
   /* EL ARCA ES LA CÁMARA DEL TESORO (usuario, 08-12-2026): en el suelo vacío (assets/iso/arca/camara.webp, 640x1138) hay
      el montón de monedas que toque según lo que haya (ver ARCA_MONTONES); sin goblin (usuario, 08-12-2026). Debajo,
-     «Entra» y «Sale» con su total: al tocarlas se despliega el detalle. */
+     «Entra» y «Sale» con su total: al tocarlas se despliega el detalle. El saldo va arriba y el detalle bajo él, para que ningún
+     cartel tape el dinero (usuario, 08-12-2026). */
   #libro.manuscrito.camara > .rollo { --mw: min(56.24cqh, 112cqw); height: calc(var(--mw) * 1138 / 640); background-image: url(assets/iso/arca/camara.webp?v=__VERSION__); }
   #libro.manuscrito.camara .rollo > .dentro { left: 0; top: 0; width: 100%; height: 100%; }
   #libro.manuscrito.camara #libroHoja { position: relative; overflow: hidden; font-size: calc(var(--um) * 5); }
   #libro.manuscrito.camara #libroCierra { top: 92.5%; }
   #libroHoja .arcaDibujo { position: absolute; transform: translate(-50%, -100%); image-rendering: pixelated; pointer-events: none; }
-  #libroHoja .arcaSaldo { position: absolute; left: 50%; top: 68.5%; transform: translate(-50%, -50%); margin: 0; white-space: nowrap; text-align: center; line-height: 1.05;
+  #libroHoja .arcaSaldo { position: absolute; left: 50%; top: 20.5%; transform: translate(-50%, -50%); margin: 0; white-space: nowrap; text-align: center; line-height: 1.05;
     padding: calc(var(--um) * 1.6) calc(var(--um) * 5); font-size: calc(var(--um) * 9); font-weight: 700; color: #3a2208; background: #d9a441;
     border: calc(var(--um) * 1) solid #4a2f10; box-shadow: inset 0 0 0 calc(var(--um) * .8) #f4cf6a, 0 calc(var(--um) * 1.4) 0 rgba(10, 5, 2, .6); }
   #libroHoja .arcaSaldo small { display: block; font-size: .55em; letter-spacing: .08em; }
@@ -414,7 +415,7 @@
   #libroHoja .tablilla b { font-size: calc(var(--um) * 9); color: #9be07a; line-height: 1; } #libroHoja .tablilla.sale b { color: #ff9c8c; }
   #libroHoja .tablilla small { font-size: calc(var(--um) * 3.8); color: #e8d3a8; }
   #libroHoja .tablilla.abierta { box-shadow: inset 0 0 0 calc(var(--um) * .7) #f4cf6a, 0 calc(var(--um) * 1.4) 0 rgba(10, 5, 2, .6); }
-  #libroHoja .arcaDetalle { position: absolute; left: 9.5%; right: 9.5%; bottom: 27%; max-height: 52%; overflow-y: auto; padding: calc(var(--um) * 2.6) calc(var(--um) * 3.4);
+  #libroHoja .arcaDetalle { position: absolute; left: 9.5%; right: 9.5%; top: 26%; max-height: 24%; overflow-y: auto; padding: calc(var(--um) * 2.6) calc(var(--um) * 3.4);
     background: #f3e4bd; border: calc(var(--um) * 1) solid #4a2f17; box-shadow: 0 calc(var(--um) * 1.4) 0 rgba(10, 5, 2, .6); color: #2a1b12; text-align: left; }
   #libroHoja .arcaDetalle[hidden] { display: none; }
   #libroHoja .arcaDetalle .mov:last-child { border-bottom: 0; }
