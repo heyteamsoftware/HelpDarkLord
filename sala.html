@@ -192,9 +192,6 @@
   #edictoHoja .titulo { color: #8a1a1a; font-size: calc(var(--u) * 6.4); letter-spacing: .04em; padding-top: calc(var(--u) * 5); }
   #edictoHoja .raya { width: 60%; margin: calc(var(--u) * 2.4) auto calc(var(--u) * 4); border-top: calc(var(--u) * .5) solid #8a1a1a; }
   #edictoHoja .texto { font-size: calc(var(--u) * 7.6); line-height: 1.16; letter-spacing: .02em; }
-  #edictoHoja .parte { color: #4e3f28; font-size: calc(var(--u) * 6.2); line-height: 1.16; }
-  #edictoHoja .parte:not(:empty) { margin-top: calc(var(--u) * 5); padding-top: calc(var(--u) * 3); border-top: calc(var(--u) * .4) dotted #9a8560; }
-  #edictoHoja .parte p { margin: 0 0 calc(var(--u) * 2); }
   /* El resumen del día: el pergamino del goblin político al acabar las audiencias. Poco y en letra grande. */
   #resumen { position: absolute; inset: 0; z-index: 6; display: flex; align-items: flex-start; justify-content: center; padding-top: calc(12% + var(--sobra, 0px) / 2); background: rgba(13, 10, 18, .74);
              cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -293,7 +290,6 @@
   #resumenHoja .manana { margin-top: calc(var(--u) * 5); padding-top: calc(var(--u) * 3.5); border-top: calc(var(--u) * .4) dotted #9a8560; font-size: calc(var(--u) * 7); line-height: 1.18; }
   #resumenHoja .manana b { display: block; color: #8a1a1a; font-size: calc(var(--u) * 4.6); letter-spacing: .08em; text-transform: uppercase; padding-bottom: calc(var(--u) * 1.5); }
   #resumenHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 4.4); color: #7a6846; letter-spacing: .06em; text-transform: uppercase; }
-  #edictoHoja .pie { margin-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 3); font-size: calc(var(--u) * 4.4); color: #7a6846; letter-spacing: .06em; }
   #libroCierra { align-self: center; margin: calc(var(--u) * 1.6) 0 calc(var(--u) * .6); border: calc(var(--u) * .7) solid #5a1010; background: #8a1a1a; color: #f6ecc9; padding: calc(var(--u) * 1.6) calc(var(--u) * 7);
                  letter-spacing: .06em; box-shadow: 0 calc(var(--u) * .8) 0 #3b0a0a; }      /* el lacre */
   #libro #libroCierra { font-size: calc(var(--u) * 4.8); }                 /* (#libro button le ponía la letra del texto) */
@@ -409,12 +405,12 @@
   #libro.manuscrito .titulo::first-letter, #edicto.manuscrito .titulo::first-letter, #resumen.manuscrito .titulo::first-letter {
     font-size: 1.5em; color: #f4cf6a; background: #4c2a63; box-shadow: 0 0 0 calc(var(--u) * .6) #c9962f; padding: 0 calc(var(--u) * 1); margin-right: calc(var(--u) * 1); }
   /* el botón (o el «toca para…»), una tablilla de madera en el muro, bajo las borlas */
-  #libro.manuscrito #libroCierra, #edicto.manuscrito .pie, #resumen.manuscrito .pie {
+  #libro.manuscrito #libroCierra, #resumen.manuscrito .pie {
     position: absolute; left: 50%; transform: translateX(-50%); width: max-content; max-width: none; margin: 0; padding: calc(var(--um) * 2) calc(var(--um) * 6);
     font-size: calc(var(--um) * 4.8); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #f6ecc9; background: #6b3f1f;
     border: calc(var(--um) * .8) solid #2a1609; box-shadow: inset 0 0 0 calc(var(--um) * .6) #a8703a, 0 calc(var(--um) * 1.2) 0 #0d0806; text-shadow: 0 calc(var(--um) * .5) 0 #2a1609; }
   #libro.manuscrito #libroCierra { top: 141.8%; }
-  #edicto.manuscrito .pie, #resumen.manuscrito .pie { top: 88.5%; }
+  #resumen.manuscrito .pie { top: 88.5%; }
   #libro.manuscrito #libroCierra:active { transform: translate(-50%, calc(var(--um) * .6)); }
   /* LA BARRA DE ARRIBA: el día a la izquierda, la hora (de verdad) en el centro y la ✕ para cerrar el juego a la
      derecha. Va en lo más alto de la pantalla, por debajo de la cámara del móvil (--hueco, lo dice la app). */
@@ -500,7 +496,7 @@
   <button id="zonaPolitico" aria-label="Ver cómo está la corte" hidden></button>
   <button id="zonaSenor" aria-label="Preguntar cuántos quedan" hidden></button>
   <div id="edicto" class="manuscrito" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
-    <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="parte"></div></div><div class="pie">Toca para empezar la audiencia</div></div>
+    <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div></div></div>
   </div>
   <div id="resumen" class="manuscrito" hidden role="button" aria-label="Resumen del día: toca para irse a dormir">
     <div id="resumenHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="quien">del goblin político</div><div class="raya"></div><div class="hoy"></div></div><div class="pie">Toca para irse a dormir</div></div>
@@ -3777,7 +3773,6 @@ function empiezaDia() {
   const cuantas = hoy.total > POR_DIA ? ` · hoy, ${hoy.total - hoy.n} audiencias` : "";    // con las acumuladas, se avisa
   hojaEdicto.querySelector(".dia").replaceChildren(`Día ${diaMandato()}${falta ? ` de ${DIAS}` : ""}`, Object.assign(document.createElement("small"), { textContent: (falta ? "para las elecciones" : "de mandato") + cuantas }));
   for (const [clase, texto] of [["titulo", edicto ? "Edicto del día" : ""], ["texto", edicto ? edicto.texto : ""]]) hojaEdicto.querySelector("." + clase).textContent = texto;
-  hojaEdicto.querySelector(".parte").replaceChildren(...(partida.parte || []).map(t => el("p", "", t)));   // el parte del reino: lo de anoche
   hojaEdicto.querySelector(".titulo").hidden = hojaEdicto.querySelector(".raya").hidden = !edicto;
   capaEdicto.classList.remove("fuera"); capaEdicto.hidden = true;     // a la vista cuando lo cante el pregonero (cantaEdicto)
   llegada = Infinity;
@@ -5413,9 +5408,9 @@ function pintaLibro() {
       }
       if (MOTOR.despierto("rival", partida.dia)) linea(MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais.", "aviso");
     } else linea("Aún no he hecho la ronda por los pueblos.", "gris");
-  } else if (pestana === "arca") {         // el tesorero: una sola frase con cómo está el arca
+  } else if (pestana === "arca") {         // el tesorero: el saldo y sus cuentas, sin frase al pie (usuario, 08-12-2026)
     linea("El arca", "titulo");
-    const total = gastadoHoy(), monedas = `${cifra(total)} ${total === 1 ? "moneda" : "monedas"}`, R = CON_REINO && partida.reino;
+    const R = CON_REINO && partida.reino;
     const mov = (txt, cant, clase) => { const f = el("p", "mov " + (clase || "")); f.append(el("span", "", txt), el("b", "", cant)); h.push(f); };
     if (R) {
       const saldo = saldoArca(), deuda = deudaArca();
@@ -5436,8 +5431,6 @@ function pintaLibro() {
       if (R.compromisos >= 1) mov("Pensiones y subvenciones, cada noche", `−${cifra(R.compromisos)}`);
       if (hoy.premio) mov("Premio por cumplir el edicto", `+${hoy.premio}`);
     }
-    const F = R && REINO.arcaFrase ? segun(R.tesoro, REINO.arcaFrase) : null;
-    linea(F ? (total ? F.con : F.sin).replace("{monedas}", monedas) : total ? `Hoy han salido ${monedas}.` : "Hoy no ha salido ni una moneda.", "frase");
   }
   libroHoja.replaceChildren(...h); libroHoja.scrollTop = 0;
   ajustaHoja();
