@@ -2,6 +2,8 @@
 
 Paquete: `com.heyteamsoftware.senoroscuroformulario` · Versión 1.0 (código 1)
 Precio: gratis (sin anuncios ni compras)
+Privacidad: https://myappsserver.duckdns.org/DarkLord/privacidad.html
+Contacto: heyteamsoftware@gmail.com
 
 ## Título (máximo 30 caracteres)
 Señor Oscuro: Falta Formulario
