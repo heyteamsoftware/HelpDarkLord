@@ -450,6 +450,8 @@
   #libro.manuscrito.mapa .rollo > .dentro { left: 0; top: 0; width: 100%; height: 100%; }
   #libro.manuscrito.mapa #libroHoja { position: relative; overflow: hidden; font-size: calc(var(--um) * 5); }
   #libro.manuscrito.mapa #libroCierra { top: 94%; }
+  /* las marcas de lo que pasa en el reino (huelgas, guerra), encima de cada pueblo */
+  #libro.mapa .marca { position: absolute; inset: auto; width: 13%; height: auto; transform: translate(-35%, -83%); pointer-events: none; image-rendering: pixelated; }
   #libro.manuscrito.plano #libroCierra { opacity: 0; pointer-events: none; }
   #libroHoja .mapaTitulo { position: absolute; left: 0; right: 0; top: 9.4%; transform: translateY(-50%); margin: 0; text-align: center;
     font-size: calc(var(--um) * 8.6); font-weight: 700; letter-spacing: .05em; color: #8a1a1a; }
@@ -4178,7 +4180,7 @@ function caprichoDeHoy() {
   if (pedidos.length >= C.length) pedidos = [];
   const x = azar(C.filter(c => !pedidos.includes(c.id)));
   partida.caprichos = [...pedidos, x.id];
-  return { ...x, id: "capricho", actor: "reina", quien: "La Reina", saludo: "Querido Señor Oscuro, esposo y, sin embargo, amo.",
+  return { ...x, id: "capricho", cual: x.id, actor: "reina", quien: "La Reina", saludo: "Querido Señor Oscuro, esposo y, sin embargo, amo.",
            texto: x.texto.replace("{coste}", cifra(x.precio)), efecto: { conceder: "reinaContenta", denegar: "reinaDolida" } };
 }
 // La oferta del tesorero, solo con el arca a reventar (JORNADA.ofertas): una cada MOTOR.OFERTA_CADA días
@@ -4219,6 +4221,7 @@ function decideCorte(d) {
       else MOTOR.capricho(partida.reino, d, def.precio);
       if (d === "conceder") {
         if (window.SFX) SFX.dinero(def.precio);
+        if (def.cual) partida.tiene = [...(partida.tiene || []).filter(x => x !== def.cual), def.cual];   // se queda en la sala
         hoy.gastos.push({ d, quien: def.quien, concepto: def.oferta ? "Ocurrencia del tesorero" : "Capricho de la Reina", monedas: def.precio });
         const t = actor("tesorero"), frases = def.oferta ? J.ofertaPagada : J.caprichoPagado;
         if (t && !t.oculto && frases) dicho(t, azar(frases).replace("{monedas}", `${cifra(def.precio)} monedas`), 2200);
@@ -5448,6 +5451,67 @@ const libroCierra = document.getElementById("libroCierra"), zonaEscriba = docume
 // Dónde va el cartel de cada pueblo en el mapa del reino (% de assets/iso/mapa_reino.webp)
 const ALDEAS = { humano: ["27%", "37.6%"], orco: ["74%", "42%"], goblin: ["50%", "52.5%"], enano: ["26%", "62.4%"], elfo: ["74%", "62.4%"],
                  mediano: ["25%", "78.6%"], troll: ["76%", "79.8%"], ejercito: ["50%", "89%"] };
+// LO QUE LE PASA AL REINO, EN LOS MAPAS (usuario, 08-12-2026): humo en el pueblo en huelga, bandera negra en el que ya no
+// pagará nunca, y en la frontera de arriba estandartes rojos cuando hay guerra (uno si solo se huele). En el mapa grande,
+// dibujos (assets/iso/marca_*.png); en el de la pared, píxeles (pintaMapaPared). Cada marca: [tipo, x, y] del mapa de 640x1138.
+const EN_EL_MAPA = { humano: [180, 330], orco: [472, 385], goblin: [320, 505], enano: [150, 600], elfo: [485, 590], mediano: [160, 815], troll: [505, 840] };
+const FRONTERA = [[320, 270], [140, 285], [500, 275]];
+function marcasDelReino() {
+  const R = CON_REINO && partida && partida.reino;
+  if (!R) return [];
+  const l = [];
+  for (const [p, [x, y]] of Object.entries(EN_EL_MAPA)) {
+    if (R.permanente && R.permanente[p]) l.push(["bandera", x, y]);
+    else if (R.boicot && R.boicot[p] > 0) l.push(["humo", x, y]);
+  }
+  if (R.guerra) l.push(...FRONTERA.map(([x, y]) => ["guerra", x, y]));
+  else if (R.amenazas.tension >= 60) l.push(["guerra", ...FRONTERA[0]]);
+  return l;
+}
+// El humo (con su brasa) y el estandarte, en píxeles gordos: los mismos en el mapa grande y en el de la pared
+function marca(k, tipo, x, y, t, fase) {
+  if (tipo === "humo") {                   // tres bocanadas que suben
+    for (let n = 0; n < 3; n++) {
+      const f = (t / 1400 + n / 3 + fase) % 1, s = f < 0.35 ? 1 : f < 0.7 ? 2 : 3;
+      k.fillStyle = `rgba(215, 210, 225, ${(0.95 - f * 0.75).toFixed(2)})`; k.fillRect(x + Math.round(Math.sin(f * 6)) - (s >> 1), y - 1 - Math.round(f * 8), s, s);
+    }
+    k.fillStyle = "#ff5a1f"; k.fillRect(x - 1, y, 3, 1); k.fillStyle = "#ffd23c"; k.fillRect(x, y - 1, 1, 1);
+  } else {                                 // rojo, de guerra; negro, de los que ya no pagan
+    const ondea = Math.floor(t / 300 + fase) % 2;
+    k.fillStyle = "#17101f"; k.fillRect(x, y - 7, 1, 8);
+    k.fillStyle = tipo === "guerra" ? "#ff2a2a" : "#0a0510"; k.fillRect(x + 1, y - 7, 4, 3); k.fillRect(x + 4, y - 7 + ondea, 2, 3);
+  }
+}
+function dibujaMarcas() {
+  return marcasDelReino().map(([tipo, x, y]) => {
+    const c = el("canvas", "marca " + tipo); c.width = c.height = 12;
+    c.style.left = x / 6.4 + "%"; c.style.top = y / 11.38 + "%";
+    const k = c.getContext("2d"), pinta = () => { if (!c.isConnected && c.dataset.puesta) return clearInterval(reloj); if (c.isConnected) c.dataset.puesta = 1; k.clearRect(0, 0, 12, 12); marca(k, tipo, 4, 10, performance.now(), x); };
+    const reloj = setInterval(pinta, 120); pinta();
+    return c;
+  });
+}
+// En el mapa de la pared, a su tamaño y en su perspectiva (los números de tools/mapa_pared.py)
+function pintaMapaPared(t) {
+  for (const [tipo, mx, my] of marcasDelReino()) {
+    const u = (mx - 16) / 610, v = (my - 188) / 862;
+    marca(g, tipo, Math.round(63 + u * 31), Math.round(43 + v * 46 - 0.47 * u * 31), t, mx);
+  }
+}
+// LO QUE SE QUEDA EN LA SALA (usuario, 08-12-2026): cada capricho concedido deja su trasto en el suelo, abajo a la
+// izquierda (los seis últimos), y cada elección ganada cuelga un trofeo debajo del mapa (hasta dos). Dibujos de Gemini
+// (assets/iso/capricho_<id>.png y trofeo_1/2.png); se pintan con el fondo, así que la gente pasa por delante.
+// PENDIENTE de dibujar: cuando estén, se apuntan en TRASTOS_DIBUJADOS (solo se cargan y se ven los apuntados).
+const TRASTOS_DIBUJADOS = [];
+const SITIOS_CAPRICHO = [[15, 252], [42, 266], [16, 281], [68, 280], [44, 291], [96, 290]];   // el pie de cada trasto, en la sala
+const SITIOS_TROFEO = [[70, 104], [87, 96]];
+function pintaPosesiones() {
+  if (!partida) return;
+  const pon = (n, [x, y]) => { const i = img[n]; if (i) g.drawImage(i, x - (i.width >> 1), y - i.height); };
+  for (let k = 0; k < Math.min(2, partida.ganadas || 0); k++) pon("trofeo_" + (k + 1), SITIOS_TROFEO[k]);
+  const tiene = (partida.tiene || []).slice(-SITIOS_CAPRICHO.length);
+  tiene.map((id, k) => [id, SITIOS_CAPRICHO[k]]).sort((a, b) => a[1][1] - b[1][1]).forEach(([id, sitio]) => pon("capricho_" + id, sitio));
+}
 // El montón de la cámara según lo que haya: [hasta cuánto, dibujo, ancho mínimo y máximo (% de la cámara)]
 const ARCA_MONTONES = [[3000, "monton1", 16, 24], [12000, "monton2", 24, 34], [30000, "monton3", 36, 46], [90000, "monton4", 46, 60], [200000, "monton5", 54, 62], [Infinity, "monton5", 62, 66]];
 const PESTANAS = [["hoy", "Hoy"], ["mazmorra", "Mazmorra"], ["corte", "Corte"], ["arca", "Arca"]];
@@ -5562,6 +5626,7 @@ function pintaLibro() {
     h.push(...celdasDibujadas());
   } else if (pestana === "plano") {        // el mapa colgado en la pared: solo su título
     linea("Mapa del reino", "mapaTitulo");
+    h.push(...dibujaMarcas());
   } else if (pestana === "corte") {        // el político: el mapa del reino, cada pueblo en su aldea con sus corazones
     if (CON_REINO && partida.reino) {
       const R = partida.reino, paga = MOTOR.aportes(R), RL = REINO.relaciones || {};
@@ -5579,6 +5644,7 @@ function pintaLibro() {
       for (const p of Object.keys(REINO.pueblos).filter(p => p in paga && p in ALDEAS))
         aldea(p, conMayuscula(REINO.pueblos[p].replace(/^los /, "")), R.pueblos[p], (R.permanente && R.permanente[p]) || (R.boicot && R.boicot[p] > 0) ? "en huelga" : "");
       aldea("ejercito", RL.ejercito || "Ejército", R.ejercito);
+      h.push(...dibujaMarcas());
       const avisos = el("div", "mapaAvisos"), n = MOTOR.hartos(R).length;
       if (n >= 2 && RL.hartos) avisos.append(el("p", "", RL.hartos.replace("{n}", n)));
       if (MOTOR.lastre(R) > 0.05) avisos.append(el("p", "", "Vuestros pagarés os están costando votos."));
@@ -5919,6 +5985,8 @@ function bucle(t) {
   if (img.techo) g.drawImage(img.techo, 0, -ARRIBA);
   g.drawImage(img.sala, 0, 0);
   g.clearRect(...MAPA_PARED);
+  pintaMapaPared(t);
+  pintaPosesiones();
   pintaRotulos();
   arde(t); pintaAntorchas(); pintaBichos(t, dt);
   vidaTele(t);
@@ -5977,7 +6045,7 @@ const MANIQUIES = new URLSearchParams(location.search).has("maniquies") ? { seno
 const DE_PIE = new Set(Object.values(PIE));                 // hojas de andar de la corte: están en ENT, pero no son súbditos
 const nombres = Object.keys(ENT).filter(n => !DE_PIE.has(n));
 const hojas = [...new Set(CORTE.filter(d => !DE_BAJA.includes(d.id)).flatMap(d => [d.hoja, d.mueble]).filter(Boolean))];
-Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "placa_si", "placa_no", "placa_uno", "placa_otro", ...Object.values(ROTULOS).flat().filter(r => !["si", "no", "uno", "otro"].includes(r)).map(r => "placa_" + r), "techo", "llamas", "delante", "cucaracha", ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
+Promise.all([...nombres, ...DE_PIE, ...Object.values(VACIO).filter(v => SPR[v]), ...(SPR.senor_duerme ? ["senor_duerme"] : []), "sala", "placa_si", "placa_no", "placa_uno", "placa_otro", ...Object.values(ROTULOS).flat().filter(r => !["si", "no", "uno", "otro"].includes(r)).map(r => "placa_" + r), "techo", "llamas", "delante", "cucaracha", ...TRASTOS_DIBUJADOS, ...(typeof OBJ_SPR !== "undefined" && Object.keys(OBJ_SPR).length ? ["objetos"] : []), ...hojas].map(carga)).then(() => {
   nombres.forEach(midaCabezas);
   for (const [hoja, doble] of Object.entries(MANIQUIES)) if (!img[hoja]) { img[hoja] = img[doble]; SPR[hoja] = ENT[doble]; }
   despierta(); colocaMusicos(); colocaEscriba(); colocaSenor();
