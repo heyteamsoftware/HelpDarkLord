@@ -5469,6 +5469,8 @@ function pintaLibro() {
     h.push(album);
   } else if (pestana === "mazmorra") {      // sin letras: se ve quién está dentro (usuario, 08-12-2026); se sale tocando
     h.push(...celdasDibujadas());
+  } else if (pestana === "plano") {        // el mapa colgado en la pared: solo su título
+    linea("Mapa del reino", "mapaTitulo");
   } else if (pestana === "corte") {        // el político: el mapa del reino, cada pueblo en su aldea con sus corazones
     if (CON_REINO && partida.reino) {
       const R = partida.reino, paga = MOTOR.aportes(R), RL = REINO.relaciones || {};
