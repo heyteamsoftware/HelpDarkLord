@@ -70,7 +70,7 @@ const MOTOR = (() => {
   const HUELGA_DIAS = 3, HUELGA_FIRMAS = 12;
   // LOS CAPRICHOS DE LA REINA (contenido/jornada.js, caprichos): cada CAPRICHO_CADA días (usuario, 08-12-2026: «muy caros»).
   // El dinero se apunta en el gasto del día; aquí, lo que le pasa a la Reina (y al tesorero).
-  const CAPRICHO_CADA = 7;
+  const CAPRICHO_CADA = 14;
   function capricho(R, d, monedas) {
     if (d === "conceder") { mueve(R, "torre.reina", 10); mueve(R, "torre.tesorero", -monedas / 20000); }
     else mueve(R, "torre.reina", -3);
