@@ -4173,15 +4173,11 @@ const EFECTOS = {
   reinaContenta() { partida.lealtad.reina += 2; },
   reinaDolida() { partida.lealtad.reina -= 2; },
 };
-// El capricho de la Reina que toca hoy (JORNADA.caprichos, muy caros): uno cada MOTOR.CAPRICHO_CADA días, sin repetir
-// hasta que los haya pedido todos. Se arma como una audiencia más, con su precio.
+// El capricho de la Reina (JORNADA.caprichos, muy caro): lo pide cada MOTOR.CAPRICHO_CADA días mientras no lo tenga
+// (partida.tiene). Se arma como una audiencia más, con su precio.
 function caprichoDeHoy() {
-  const C = J.caprichos || [], a = actor("reina");
-  if (!CON_REINO || partida.dia % MOTOR.CAPRICHO_CADA !== 3 || hoy.audiencias.capricho || hoy.n < 4 || !C.length || !a || a.ausente || a.ruta.length) return null;
-  let pedidos = partida.caprichos || [];
-  if (pedidos.length >= C.length) pedidos = [];
-  const x = azar(C.filter(c => !pedidos.includes(c.id)));
-  partida.caprichos = [...pedidos, x.id];
+  const x = (J.caprichos || []).find(c => !(partida.tiene || []).includes(c.id)), a = actor("reina");
+  if (!CON_REINO || !x || partida.dia % MOTOR.CAPRICHO_CADA !== 3 || hoy.audiencias.capricho || hoy.n < 4 || !a || a.ausente || a.ruta.length) return null;
   return { ...x, id: "capricho", cual: x.id, actor: "reina", quien: "La Reina", saludo: "Querido Señor Oscuro, esposo y, sin embargo, amo.",
            texto: x.texto.replace("{coste}", cifra(x.precio)), efecto: { conceder: "reinaContenta", denegar: "reinaDolida" } };
 }
@@ -4223,7 +4219,7 @@ function decideCorte(d) {
       else MOTOR.capricho(partida.reino, d, def.precio);
       if (d === "conceder") {
         if (window.SFX) SFX.dinero(def.precio);
-        if (def.cual) partida.tiene = [...(partida.tiene || []).filter(x => x !== def.cual), def.cual];   // se queda en la sala
+        if (def.cual) partida.tiene = [...(partida.tiene || []).filter(x => x !== def.cual), def.cual];   // ya es suyo: no lo vuelve a pedir
         hoy.gastos.push({ d, quien: def.quien, concepto: def.oferta ? "Ocurrencia del tesorero" : "Capricho de la Reina", monedas: def.precio });
         const t = actor("tesorero"), frases = def.oferta ? J.ofertaPagada : J.caprichoPagado;
         if (t && !t.oculto && frases) dicho(t, azar(frases).replace("{monedas}", `${cifra(def.precio)} monedas`), 2200);
@@ -5476,19 +5472,17 @@ function humo(clave) {
   setTimeout(pinta);
   return c;
 }
-// LO QUE SE QUEDA EN LA SALA (usuario, 08-12-2026): cada capricho concedido deja su trasto en el suelo, abajo a la
-// izquierda (los seis últimos), y cada elección ganada cuelga un trofeo debajo del mapa (hasta dos). Dibujos de Gemini
-// (assets/iso/capricho_<id>.png y trofeo_1/2.png); se pintan con el fondo, así que la gente pasa por delante.
-// PENDIENTE de dibujar: cuando estén, se apuntan en TRASTOS_DIBUJADOS (solo se cargan y se ven los apuntados).
+// LO QUE SE QUEDA EN LA SALA (usuario, 08-12-2026): cada elección ganada cuelga un trofeo debajo del mapa (hasta dos),
+// y el dragón de la Reina duerme a sus pies (ver EL DRAGONCITO). Los trofeos (assets/iso/trofeo_1/2.png) están
+// PENDIENTES de dibujar: cuando estén, se apuntan en TRASTOS_DIBUJADOS (solo se cargan y se ven los apuntados).
 const TRASTOS_DIBUJADOS = ["capricho_dragon"];
-const SITIOS_CAPRICHO = [[15, 252], [42, 266], [16, 281], [68, 280], [44, 291], [96, 290]];   // el pie de cada trasto, en la sala
 const SITIOS_TROFEO = [[70, 104], [87, 96]];
 function pintaPosesiones() {
   if (!partida) return;
-  const pon = (n, [x, y]) => { const i = img[n]; if (i) g.drawImage(i, x - (i.width >> 1), y - i.height); };
-  for (let k = 0; k < Math.min(2, partida.ganadas || 0); k++) pon("trofeo_" + (k + 1), SITIOS_TROFEO[k]);
-  const tiene = (partida.tiene || []).filter(id => id !== "dragon").slice(-SITIOS_CAPRICHO.length);   // el dragón va aparte
-  tiene.map((id, k) => [id, SITIOS_CAPRICHO[k]]).sort((a, b) => a[1][1] - b[1][1]).forEach(([id, sitio]) => pon("capricho_" + id, sitio));
+  for (let k = 0; k < Math.min(2, partida.ganadas || 0); k++) {
+    const i = img["trofeo_" + (k + 1)], [x, y] = SITIOS_TROFEO[k];
+    if (i) g.drawImage(i, x - (i.width >> 1), y - i.height);
+  }
 }
 // El montón de la cámara según lo que haya: [hasta cuánto, dibujo, ancho mínimo y máximo (% de la cámara)]
 const ARCA_MONTONES = [[3000, "monton1", 16, 24], [12000, "monton2", 24, 34], [30000, "monton3", 36, 46], [90000, "monton4", 46, 60], [200000, "monton5", 54, 62], [Infinity, "monton5", 62, 66]];

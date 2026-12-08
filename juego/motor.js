@@ -68,7 +68,7 @@ const MOTOR = (() => {
   // La tropa cobra cada noche según lo chulos que estén los vecinos (la tensión en la frontera): en paz, unas 1.400 monedas
   const pagaTropa = R => Math.round(1000 + 25 * R.amenazas.tension);
   const HUELGA_DIAS = 3, HUELGA_FIRMAS = 12;
-  // LOS CAPRICHOS DE LA REINA (contenido/jornada.js, caprichos): cada CAPRICHO_CADA días (usuario, 08-12-2026: «muy caros»).
+  // EL CAPRICHO DE LA REINA (contenido/jornada.js, caprichos): el dragón, cada CAPRICHO_CADA días hasta que lo tiene.
   // El dinero se apunta en el gasto del día; aquí, lo que le pasa a la Reina (y al tesorero).
   const CAPRICHO_CADA = 14;
   const DRAGON_COMIDA = 6000, DRAGON_COME = 1;   // el dragón concedido come cada semana (el día siguiente al cobro)

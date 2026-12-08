@@ -102,12 +102,14 @@ function partida(jugador) {
       MOTOR.sentencia(R, { ...x, monedas }, dd, { dia: dr, veces: veces[k], racha: rach.n, cumple: azar() < 0.5 ? null : azar() < 0.8, consejo });
     }
     semana.si += si; semana.no += no;
-    if (dr % MOTOR.CAPRICHO_CADA === 3) {                          // el capricho de la Reina: los prudentes, solo si sobra
+    if (dr % MOTOR.CAPRICHO_CADA === 3 && !R.dragon) {                          // el capricho de la Reina: los prudentes, solo si sobra
       const C = JORNADA.caprichos, x = C[Math.floor(azar() * C.length)];
       const si_ = jugador === "prudente" || jugador.includes("atento") ? R.tesoro >= 2 * x.precio : JUGADORES[jugador]({ monedas: x.precio }, { remedios: [], R, dia: dr }) === "conceder";
       MOTOR.capricho(R, si_ ? "conceder" : "denegar", x.precio);
+      if (si_) R.dragon = true;
       if (si_) gastado += x.precio;
     }
+    if (R.dragon && dr % MOTOR.SEMANA === MOTOR.DRAGON_COME) gastado += MOTOR.DRAGON_COMIDA;
     if (dr % MOTOR.OFERTA_CADA === 5) {                            // la oferta del tesorero, solo si el arca rebosa
       const caben = JORNADA.ofertas.filter(o => R.tesoro >= Math.max(MOTOR.RICO, o.precio) && (!o.desde || MOTOR.despierto(o.desde, dr)));
       if (caben.length) {

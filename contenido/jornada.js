@@ -1097,27 +1097,12 @@ corte: [
     efecto: { conceder: "chiste" }, responde: { conceder: "¡ERA UNA ESCALERA DE MANO!", denegar: "PUES ERA BUENÍSIMO" } },
 ],
 
-// LOS CAPRICHOS DE LA REINA (usuario, 08-12-2026: «que sean caras, muy caras»): cada MOTOR.CAPRICHO_CADA días pide uno.
-// Concederlo cuesta su precio ({coste} en el texto) y la deja feliz; denegarlo es gratis, pero se ofende. Sin voz: texto.
+// EL CAPRICHO DE LA REINA (usuario, 08-12-2026: «muy caro», y solo el dragón): lo pide cada MOTOR.CAPRICHO_CADA días
+// hasta que se le concede; ya con dragón, no vuelve a pedir. Concederlo cuesta su precio ({coste} en el texto) y la deja
+// feliz; denegarlo es gratis, pero se ofende. Sin voz: texto.
 caprichos: [
   { id: "dragon", precio: 45000, texto: "Quiero un dragón pequeño. Con establo, montura y seguro de incendios. Son {coste} monedas, y el heno aparte.",
     responde: { conceder: "LO QUIERO VERDE", denegar: "DUERMES EN LA TORRE" } },
-  { id: "torre", precio: 80000, texto: "Quiero una torre nueva. La vieja ya la ha visto todo el mundo. El albañil pide {coste} monedas y un bocadillo.",
-    responde: { conceder: "CON BALCÓN PARA ASOMARME ENFADADA", denegar: "PUES ME ENCIERRO EN LA VIEJA" } },
-  { id: "estatua", precio: 60000, texto: "Quiero una estatua mía de oro, a tamaño natural. Con un natural algo mejorado. Son {coste} monedas.",
-    responde: { conceder: "QUE LA NARIZ SEA PEQUEÑA", denegar: "NI DE CHOCOLATE ME QUIERES" } },
-  { id: "madre", precio: 55000, texto: "Mi madre viene a pasar el fin de semana. Solicito construirle un ala del castillo, muy lejos de la nuestra: {coste} monedas.",
-    responde: { conceder: "LE ENCANTARÁ NO VERTE", denegar: "PUES DUERME CONTIGO" } },
-  { id: "corona", precio: 30000, texto: "Necesito una corona de entretiempo. La de invierno me da calor y la de verano me hace cabezona. {coste} monedas, sin las piedras.",
-    responde: { conceder: "AHORA, UN ZAPATO A JUEGO", denegar: "IRÉ EN CABEZA. COMO UNA CUALQUIERA" } },
-  { id: "cisnes", precio: 40000, texto: "Quiero un lago con cisnes negros, y alguien que les recuerde ser negros todo el año. Presupuesto: {coste} monedas.",
-    responde: { conceder: "UNO SE LLAMARÁ COMO TÚ", denegar: "PUES SERÁN PATOS TRISTES" } },
-  { id: "baile", precio: 35000, texto: "Voy a dar un baile para quinientos y no invitar a ninguno, para que sepan lo que se pierden. Son {coste} monedas en canapés.",
-    responde: { conceder: "QUE SE MUERAN DE ENVIDIA", denegar: "BAILARÉ SOLA. HACIENDO RUIDO" } },
-  { id: "negro", precio: 50000, texto: "Hay que repintar el castillo. Está en negro, y yo quería negro, pero otro. El pintor pide {coste} monedas.",
-    responde: { conceder: "AHORA SÍ ES UN NEGRO ALEGRE", denegar: "VIVO EN UN NEGRO PASADO DE MODA" } },
-  { id: "luna", precio: 90000, texto: "Quiero mi retrato en la luna. En la de verdad. Hay un mago que lo hace por {coste} monedas y no admite devoluciones.",
-    responde: { conceder: "QUE SE ME VEA EL PERFIL BUENO", denegar: "NUNCA ME HAS BAJADO NI UNA ESTRELLA" } },
 ],
 // lo que dice el tesorero cuando se paga un capricho ({monedas})
 caprichoPagado: ["Mi señor, {monedas}. Me voy a tumbar un momento", "Mi malignidad, {monedas}. He oído llorar al arca",
