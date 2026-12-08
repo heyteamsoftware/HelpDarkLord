@@ -38,6 +38,9 @@
      la sala, y se ve por el rectángulo que se borra de ella (MAPA_PARED: los mismos números, en píxeles de sala.png). */
   #mapaPared { position: absolute; left: calc(100% * 56 / 201); top: calc(100% * 19 / 360); width: calc(100% * 44 / 201); height: calc(100% * 81 / 360); }
   #juego.tiembla canvas, #juego.tiembla #mapaPared { animation: tiembla .28s steps(4); }
+  /* tocarlo abre el mapa grande; por debajo de las zonas de los personajes, que mandan si alguno pasa por delante */
+  #zonaMapa { position: absolute; left: calc(100% * 61 / 201); top: calc(100% * 27 / 360); width: calc(100% * 35 / 201); height: calc(100% * 64 / 360);
+              background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 1; -webkit-tap-highlight-color: transparent; }
   @keyframes tiembla { 25% { transform: translate(calc(var(--u) * 1), 0); } 50% { transform: translate(calc(var(--u) * -1), calc(var(--u) * 1)); } 75% { transform: translate(0, calc(var(--u) * -1)); } }
 
   /* Pergamino: pieza aparte. Los bordes son fijos y el centro se estira, así que crece con el texto. Solo se ve
@@ -447,6 +450,7 @@
   #libro.manuscrito.mapa .rollo > .dentro { left: 0; top: 0; width: 100%; height: 100%; }
   #libro.manuscrito.mapa #libroHoja { position: relative; overflow: hidden; font-size: calc(var(--um) * 5); }
   #libro.manuscrito.mapa #libroCierra { top: 94%; }
+  #libro.manuscrito.plano #libroCierra { opacity: 0; pointer-events: none; }
   #libroHoja .mapaTitulo { position: absolute; left: 0; right: 0; top: 9.4%; transform: translateY(-50%); margin: 0; text-align: center;
     font-size: calc(var(--um) * 8.6); font-weight: 700; letter-spacing: .05em; color: #8a1a1a; }
   #libroHoja .aldea { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; row-gap: calc(var(--um) * .8);
@@ -541,6 +545,7 @@
   <button id="zonaEscriba" aria-label="Abrir el libro del escriba" hidden></button>
   <button id="zonaTesorero" aria-label="Ver las cuentas del arca" hidden></button>
   <button id="zonaPolitico" aria-label="Ver cómo está la corte" hidden></button>
+  <button id="zonaMapa" aria-label="Ver el mapa del reino"></button>
   <button id="zonaSenor" aria-label="Preguntar cuántos quedan" hidden></button>
   <div id="edicto" class="manuscrito" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
     <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div></div></div>
@@ -5355,7 +5360,7 @@ const ALDEAS = { humano: ["27%", "37.6%"], orco: ["74%", "42%"], goblin: ["50%",
 // El montón de la cámara según lo que haya: [hasta cuánto, dibujo, ancho mínimo y máximo (% de la cámara)]
 const ARCA_MONTONES = [[3000, "monton1", 16, 24], [12000, "monton2", 24, 34], [30000, "monton3", 36, 46], [90000, "monton4", 46, 60], [200000, "monton5", 54, 62], [Infinity, "monton5", 62, 66]];
 const PESTANAS = [["hoy", "Hoy"], ["mazmorra", "Mazmorra"], ["corte", "Corte"], ["arca", "Arca"]];
-const LIBROS = { escriba: ["hoy"], verdugo: ["mazmorra"], politico: ["corte"], tesorero: ["arca"] };
+const LIBROS = { escriba: ["hoy"], verdugo: ["mazmorra"], politico: ["corte"], tesorero: ["arca"], pared: [] };   // pared: el mapa colgado
 const gastadoHoy = () => hoy.gastos.reduce((s, g) => s + g.monedas, 0);
 // lo que sale de la caja hoy (matar no cuesta dinero: son los impuestos que ya no se cobrarán) y el saldo del arca contando
 // las tasas de hoy; si es negativo, lo que falta se debe en pagarés (juego/motor.js)
@@ -5446,7 +5451,8 @@ function pintaLibro() {
   const h = [], linea = (txt, clase) => h.push(el("p", clase, txt));
   libro.classList.add("manuscrito");       // a pantalla completa: los goblins, su manuscrito; el verdugo, el muro de la mazmorra
   libro.classList.toggle("calabozo", pestana === "mazmorra");
-  const mapa = pestana === "corte" && CON_REINO && !!partida.reino;
+  const mapa = pestana === "plano" || (pestana === "corte" && CON_REINO && !!partida.reino);
+  libro.classList.toggle("plano", pestana === "plano");
   const camara = pestana === "arca" && CON_REINO && !!partida.reino;
   libro.classList.toggle("mapa", mapa); libro.classList.toggle("camara", camara);
   libroHoja.className = pestana === "mazmorra" || mapa || camara ? "" : "grande";   // los papeles de los goblins, con letra grande (se leen de un vistazo)
@@ -5532,12 +5538,13 @@ function pintaLibro() {
   ajustaHoja();
 }
 libroCierra.onclick = cierraLibro;
-libro.addEventListener("click", () => { if (libro.classList.contains("calabozo")) cierraLibro(); });   // en la mazmorra no hay botón: tocar y salir
+libro.addEventListener("click", () => { if (libro.classList.contains("calabozo") || libro.classList.contains("plano")) cierraLibro(); });   // en la mazmorra y el mapa de la pared no hay botón: tocar y salir
 zonaEscriba.onclick = () => abreLibro("hoy");
 const zonaVerdugo = document.getElementById("zonaVerdugo"), zonaPolitico = document.getElementById("zonaPolitico"), zonaTesorero = document.getElementById("zonaTesorero");
 zonaVerdugo.onclick = () => { const v = actor("verdugo"); if (v && !v.oculto && !v.ruta.length) abreLibro("mazmorra", false, "verdugo"); };   // si ha salido, no hay a quién tocar
 zonaPolitico.onclick = () => { if (!avisaPlantado("politico")) abreLibro("corte", false, "politico"); };
 zonaTesorero.onclick = () => { if (!avisaPlantado("tesorero")) abreLibro("arca", false, "tesorero"); };
+document.getElementById("zonaMapa").onclick = () => abreLibro("plano", false, "pared");   // solo el dibujo, sin las relaciones (usuario, 08-12-2026)
 const zonaSenor = document.getElementById("zonaSenor");
 zonaSenor.onclick = () => {                // tocar al Señor Oscuro: pregunta cuántos quedan (y el escriba se lo dice)
   // dormido: solo el aviso de que duerme. Ya no se le despierta con un toque (usuario, 03-12-2026: «quita ya lo de
