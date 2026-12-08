@@ -5920,7 +5920,7 @@ tutorialSalta.addEventListener("click", ev => { ev.stopPropagation(); sigueTutor
 //  BUCLE
 // EL DRAGONCITO (usuario, 08-12-2026: «a los pies de la reina, anímalo»): duerme, se hincha al respirar, suelta humo
 // al roncar y le salen zetas. Se ordena por su y con la gente, como uno más. DRAGON_SITIO en unidades de la sala.
-const DRAGON_SITIO = [109, 129], DRAGON_NARIZ = [14, 21], DRAGON_RESPIRA = 4000;   // la nariz, en píxeles de su dibujo
+const DRAGON_SITIO = [109, 129], DRAGON_NARIZ = [10, 16], DRAGON_RESPIRA = 4000;   // la nariz, en píxeles de su dibujo
 const hayDragon = () => !!(partida && (partida.tiene || []).includes("dragon") && img.capricho_dragon);
 function pintaDragon(t) {
   const i = img.capricho_dragon, f = (t % DRAGON_RESPIRA) / DRAGON_RESPIRA;
@@ -5930,13 +5930,13 @@ function pintaDragon(t) {
   for (let n = 0; n < 4; n++) {                                                    // el humo, al soltar el aire
     const p = (f - 0.5 - n * 0.07) / 0.4;
     if (p < 0 || p >= 1) continue;
-    const r = Math.round(1 + p * 2);
+    const r = Math.round(1 + p * 1.4);
     g.fillStyle = `rgba(235, 232, 240, ${(0.9 * (1 - p)).toFixed(2)})`;
-    g.fillRect(Math.round(x + DRAGON_NARIZ[0] - p * 3 + 1.5 * Math.sin(p * 6 + n)), Math.round(y + DRAGON_NARIZ[1] - 2 - p * 18), r, r);
+    g.fillRect(Math.round(x + DRAGON_NARIZ[0] - p * 3 + 1.5 * Math.sin(p * 6 + n)), Math.round(y + DRAGON_NARIZ[1] - 2 - p * 14), r, r);
   }
   for (let n = 0; n < 3; n++) {                                                    // las zetas
     const p = (f + n / 3) % 1, s = p < 0.4 ? 3 : 4;
-    const zx = Math.round(x + 8 - p * 8), zy = Math.round(y + 3 - p * 15);
+    const zx = Math.round(x + 6 - p * 7), zy = Math.round(y + 2 - p * 13);
     g.fillStyle = `rgba(235, 235, 245, ${Math.min(1, p * 5, (1 - p) * 3).toFixed(2)})`;
     g.fillRect(zx, zy, s, 1); g.fillRect(zx, zy + s - 1, s, 1);
     for (let k = 1; k < s - 1; k++) g.fillRect(zx + s - 1 - k, zy + k, 1, 1);
