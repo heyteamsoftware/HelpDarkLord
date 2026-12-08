@@ -47,3 +47,10 @@ No contiene anuncios.
 
 ## Público objetivo
 13 años o más (no dirigido a niños).
+
+## Estado en Play Console (8 de diciembre de 2026)
+Las 10 declaraciones de contenido, la categoría (Simulación), el correo y los textos de la ficha están guardados, sin enviar.
+Clasificación obtenida: PEGI 16, Google Play 16+, ESRB 10+, USK 12, ClassInd 10.
+Respondido: violencia fantástica pixelada sin sangre; referencias a alcohol y tabaco (casi nunca); sin sexo, apuestas,
+lenguaje ofensivo ni compras.
+Falta: icono, cabecera, capturas, el paquete (.aab) y enviar a revisión.
