@@ -385,6 +385,37 @@
      de cursiva ni de letra fina, que en Tiny5 pequeña se emborronan). */
   .rollo { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
   .rollo i, .rollo em { font-style: normal; }
+  /* EL MANUSCRITO DE LOS GOBLINS (usuario, 08-12-2026): los papeles del escriba (edicto y libro), del político (relaciones
+     y resumen) y del tesorero (arca) salen a pantalla completa, como un manuscrito iluminado colgado en el muro
+     (assets/iso/manuscrito.webp, de Gemini, 640x1137). El dibujo mide --mw de ancho: todo el alto de la pantalla, sin
+     que el pergamino se salga por los lados; el texto va en su hueco y la letra se mide con él (--um) y encoge (--k,
+     ver encaja) si no cabe. La mazmorra del verdugo y el manual siguen en su rollo. */
+  #libro.manuscrito, #edicto.manuscrito, #resumen.manuscrito { display: block; padding: 0; background: #17100e; container-type: size; overflow: hidden; }
+  #libro.manuscrito[hidden], #edicto.manuscrito[hidden], #resumen.manuscrito[hidden] { display: none; }
+  #libro.manuscrito.fuera, #edicto.manuscrito.fuera, #resumen.manuscrito.fuera { opacity: 0; transition: opacity .22s; }
+  #libro.manuscrito > .rollo, #edicto.manuscrito > .rollo, #resumen.manuscrito > .rollo {
+    --mw: min(56.29cqh, 129cqw); --um: calc(var(--mw) / 165); --u: var(--um);
+    position: absolute; display: block; left: 50%; top: 50%; right: auto; bottom: auto; margin: 0; width: var(--mw); height: calc(var(--mw) * 1137 / 640);
+    min-height: 0; max-height: none; border: 0; border-image: none; box-sizing: border-box; transform: translate(-50%, -50%);
+    background: url(assets/iso/manuscrito.webp?v=__VERSION__) 0 0 / 100% 100% no-repeat; animation: cuelgaManuscrito .36s steps(8); }
+  #libro.manuscrito.fuera > #libroRollo, #edicto.manuscrito.fuera > #edictoHoja, #resumen.manuscrito.fuera > #resumenHoja { animation: none; }
+  @keyframes cuelgaManuscrito { from { opacity: 0; transform: translate(-50%, -56%); } }
+  #libro.manuscrito .rollo > .dentro, #edicto.manuscrito .rollo > .dentro, #resumen.manuscrito .rollo > .dentro {
+    --u: calc(var(--um) * var(--k, 1)); position: absolute; left: 25.8%; width: 48.2%; top: 20.5%; height: 48.3%; padding: 0; font-size: calc(var(--u) * 6); }
+  #libro.manuscrito .rollo > .dentro { overflow: visible; display: flex; flex-direction: column; }
+  #edicto.manuscrito .rollo > .dentro, #resumen.manuscrito .rollo > .dentro { overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; }
+  #edicto.manuscrito .dentro > *, #resumen.manuscrito .dentro > * { flex: none; }
+  #libro.manuscrito #libroHoja { padding: 0; }
+  #libro.manuscrito .titulo::first-letter, #edicto.manuscrito .titulo::first-letter, #resumen.manuscrito .titulo::first-letter {
+    font-size: 1.5em; color: #f4cf6a; background: #4c2a63; box-shadow: 0 0 0 calc(var(--u) * .6) #c9962f; padding: 0 calc(var(--u) * 1); margin-right: calc(var(--u) * 1); }
+  /* el botón (o el «toca para…»), una tablilla de madera en el muro, bajo las borlas */
+  #libro.manuscrito #libroCierra, #edicto.manuscrito .pie, #resumen.manuscrito .pie {
+    position: absolute; left: 50%; transform: translateX(-50%); width: max-content; max-width: none; margin: 0; padding: calc(var(--um) * 2) calc(var(--um) * 6);
+    font-size: calc(var(--um) * 4.8); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #f6ecc9; background: #6b3f1f;
+    border: calc(var(--um) * .8) solid #2a1609; box-shadow: inset 0 0 0 calc(var(--um) * .6) #a8703a, 0 calc(var(--um) * 1.2) 0 #0d0806; text-shadow: 0 calc(var(--um) * .5) 0 #2a1609; }
+  #libro.manuscrito #libroCierra { top: 141.8%; }
+  #edicto.manuscrito .pie, #resumen.manuscrito .pie { top: 88.5%; }
+  #libro.manuscrito #libroCierra:active { transform: translate(-50%, calc(var(--um) * .6)); }
   /* LA BARRA DE ARRIBA: el día a la izquierda, la hora (de verdad) en el centro y la ✕ para cerrar el juego a la
      derecha. Va en lo más alto de la pantalla, por debajo de la cámara del móvil (--hueco, lo dice la app). */
   #barra { position: absolute; left: 0; right: 0; top: calc(-1 * var(--sobra, 0px)); z-index: 4; box-sizing: content-box;
@@ -468,11 +499,11 @@
   <button id="zonaTesorero" aria-label="Ver las cuentas del arca" hidden></button>
   <button id="zonaPolitico" aria-label="Ver cómo está la corte" hidden></button>
   <button id="zonaSenor" aria-label="Preguntar cuántos quedan" hidden></button>
-  <div id="edicto" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
-    <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="parte"></div><div class="pie">Toca para empezar la audiencia</div></div></div>
+  <div id="edicto" class="manuscrito" hidden role="button" aria-label="Empieza el día: toca para abrir la audiencia">
+    <div id="edictoHoja" class="rollo"><div class="dentro"><div class="dia"></div><div class="titulo"></div><div class="raya"></div><div class="texto"></div><div class="parte"></div></div><div class="pie">Toca para empezar la audiencia</div></div>
   </div>
-  <div id="resumen" hidden role="button" aria-label="Resumen del día: toca para irse a dormir">
-    <div id="resumenHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="quien">del goblin político</div><div class="raya"></div><div class="hoy"></div><div class="pie">Toca para irse a dormir</div></div></div>
+  <div id="resumen" class="manuscrito" hidden role="button" aria-label="Resumen del día: toca para irse a dormir">
+    <div id="resumenHoja" class="rollo"><div class="dentro"><div class="titulo"></div><div class="quien">del goblin político</div><div class="raya"></div><div class="hoy"></div></div><div class="pie">Toca para irse a dormir</div></div>
   </div>
   <div id="cuadro" hidden role="button" aria-label="Cuadro: toca para seguir">
     <div id="cuadroMarco"><img id="cuadroPintura" alt=""><div id="cuadroFx"></div><img id="cuadroMarcoImg" src="assets/iso/cuadros/marco.webp" alt=""></div>
@@ -5295,8 +5326,23 @@ function cierraLibro() {                   // se enrolla y, si era el acta del d
 }
 // Que la hoja del libro quepa entera en pantalla (usuario, 04-12-2026): si se desborda, se encoge la letra (y las caras, que
 // van en em) hasta que quepa. Se mide con el rollo ya desenrollado (si no, el alto es el de la animación) y al girar/redimensionar.
+// En el manuscrito de los goblins, lo que no quepa en su hueco encoge la letra (--k)
+function encaja(dentro, caja = dentro) {
+  let k = 1; dentro.style.setProperty("--k", k);
+  while (k > .55 && caja.scrollHeight > caja.clientHeight + 1) dentro.style.setProperty("--k", k -= .04);
+}
+for (const id of ["edicto", "resumen"]) {   // se rellenan y se abren desde varios sitios: se miden al cambiar
+  const capa = document.getElementById(id), dentro = capa.querySelector(".dentro");
+  const cambia = () => { if (!capa.hidden && !capa.classList.contains("fuera")) encaja(dentro); };
+  new MutationObserver(cambia).observe(dentro, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(cambia).observe(capa, { attributes: true, attributeFilter: ["hidden"] });
+  addEventListener("resize", cambia);
+}
 function ajustaHoja() {
   const mide = () => {
+    const dentro = libroRollo.querySelector(".dentro");
+    if (libro.classList.contains("manuscrito")) { libroHoja.style.fontSize = ""; encaja(dentro, libroHoja); return; }
+    dentro.style.removeProperty("--k");
     libroHoja.style.fontSize = "";
     for (let k = 1; k > 0.5 && libroHoja.scrollHeight > libroHoja.clientHeight + 1; ) { k -= 0.04; libroHoja.style.fontSize = (pestana === "mazmorra" ? 1 : 1.1) * k + "em"; }
   };
@@ -5314,6 +5360,7 @@ function pintaLibro() {
   }));
   libroCierra.textContent = acta ? "A dormir" : cuaderno === "escriba" ? "Cerrar el libro" : "Cerrar";
   const h = [], linea = (txt, clase) => h.push(el("p", clase, txt));
+  libro.classList.toggle("manuscrito", cuaderno !== "verdugo");   // los goblins, en su manuscrito a pantalla completa
   libroHoja.className = pestana === "mazmorra" ? "" : "grande";   // los papeles de los goblins, con letra grande (se leen de un vistazo)
   if (pestana === "hoy") {                 // el escriba: el edicto del día y su álbum de formularios absurdos (ver RAREZAS)
     linea(`Día ${diaMandato()} de ${DIAS}`, "titulo");
