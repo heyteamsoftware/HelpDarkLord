@@ -5323,7 +5323,7 @@ const libroCierra = document.getElementById("libroCierra"), zonaEscriba = docume
 const ALDEAS = { humano: ["27%", "37.6%"], orco: ["74%", "42%"], goblin: ["50%", "52.5%"], enano: ["26%", "62.4%"], elfo: ["74%", "62.4%"],
                  mediano: ["25%", "78.6%"], troll: ["76%", "79.8%"], ejercito: ["50%", "89%"] };
 // El montón de la cámara según lo que haya: [hasta cuánto, dibujo, ancho mínimo y máximo (% de la cámara)]
-const ARCA_MONTONES = [[3000, "monton1", 16, 24], [12000, "monton2", 24, 34], [30000, "monton3", 36, 46], [90000, "monton4", 46, 60], [200000, "monton5", 58, 70], [Infinity, "monton5", 72, 80]];
+const ARCA_MONTONES = [[3000, "monton1", 16, 24], [12000, "monton2", 24, 34], [30000, "monton3", 36, 46], [90000, "monton4", 46, 60], [200000, "monton5", 54, 62], [Infinity, "monton5", 62, 66]];
 const PESTANAS = [["hoy", "Hoy"], ["mazmorra", "Mazmorra"], ["corte", "Corte"], ["arca", "Arca"]];
 const LIBROS = { escriba: ["hoy"], verdugo: ["mazmorra"], politico: ["corte"], tesorero: ["arca"] };
 const gastadoHoy = () => hoy.gastos.reduce((s, g) => s + g.monedas, 0);
@@ -5435,8 +5435,9 @@ function pintaLibro() {
       const dibujo = (nombre, x, y, ancho) => { const i = el("img", "arcaDibujo"); i.alt = ""; i.src = `assets/iso/arca/${nombre}.webp?v=${VERSION}`; i.style.left = x + "%"; i.style.top = y + "%"; i.style.width = ancho + "%"; h.push(i); };
       if (hay > 0) {                       // el montón crece con lo que haya; con mucho, se juntan más montones
         const k = ARCA_MONTONES.findIndex(([tope]) => hay < tope), [tope, nombre, min, max] = ARCA_MONTONES[k], antes = k ? ARCA_MONTONES[k - 1][0] : 0;
-        if (hay >= ARCA_MONTONES[3][0]) { dibujo("monton3", 26, 60, 34); dibujo("monton4", 73, 61, 40); }
-        dibujo(nombre, 50, 65.5, Math.round(min + (max - min) * Math.min(1, (hay - antes) / (Math.min(tope, antes * 3) - antes || tope))));
+        if (hay >= ARCA_MONTONES[3][0]) dibujo("monton4", 75, 62, 36);   // todo a la derecha del barril, sin taparlo (usuario, 08-12-2026)
+        dibujo(nombre, 55, 69, Math.round(min + (max - min) * Math.min(1, (hay - antes) / (Math.min(tope, antes * 3) - antes || tope))));
+        if (hay >= ARCA_MONTONES[3][0]) dibujo("monton3", 45, 72.5, 28);
       }
       const placa = el("p", "arcaSaldo" + (deuda > 0 ? " rojo" : ""), cifra(deuda > 0 ? deuda : saldo));
       placa.append(el("small", "", deuda > 0 ? "debemos en pagarés" : saldo === 1 ? "moneda" : "monedas")); h.push(placa);
