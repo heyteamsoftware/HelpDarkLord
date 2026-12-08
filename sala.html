@@ -2756,6 +2756,32 @@ function peticionTroll() {
 // tienen su salida: conceder, el formulario de duelo de cuarenta páginas; denegar, se va indignado; matar, el rayo de
 // siempre (y la profecía sin cumplir); mazmorra, a la cola de la mazmorra.
 const HEROE_CADA = 4, A_HEROE = 0.4;       // días que pasan como poco entre dos héroes · probabilidad de que venga, pasados esos
+// LOS FAVORES DEVUELTOS: partida.favores guarda a quién se le concedió algo (ver anota); días después vuelve con un regalo
+function peticionFavor(f) {
+  const F = R_ && R_.favor;
+  if (!F || !f || !nombres.includes(f.hoja)) return null;
+  const [raza, clase, sexo] = figuraDe(f.hoja), regalo = azar(F.regalos);
+  return { hoja: f.hoja, raza: f.raza || raza, clase, sexo, rara: "favor", regalo, quien: f.quien, saludo: azar(F.saludo), texto: regalo.texto, responde: "conceder" };
+}
+// LAS VISITAS ILUSTRES: cada VISITA_CADA días, alguien del reino vecino en persona; sin repetir hasta que hayan venido todos
+const VISITA_CADA = 30;
+function peticionVisita() {
+  const V = R_ && R_.visita;
+  if (!V || !CON_REINO || !partida.reino) return null;
+  let vistas = partida.visitas || [];
+  const con = V.quienes.map(v => ({ ...v, hoja: hojaDeRaza(v.raza, v.clase, v.sexo) })).filter(v => v.hoja);
+  if (vistas.length >= con.length) vistas = [];
+  const v = azar(con.filter(x => !vistas.includes(x.quien)));
+  if (!v) return null;
+  partida.visitas = [...vistas, v.quien];
+  return { hoja: v.hoja, raza: v.raza, clase: v.clase, sexo: v.sexo, rara: "visita", visita: v, conjunta: true, quien: v.quien, saludo: v.saludo, texto: v.texto, responde: "conceder" };
+}
+function llegaVisita(c) {
+  const V = R_.visita;
+  trompeta();
+  comentaCola(V.cola, 1400);
+  dicho(actor("escriba"), azar(V.escriba), 2200, { aguanta: 7000, vale: () => fila[0] === c && !ocupado });
+}
 function peticionHeroe() {
   const H = R_ && R_.heroe, hoja = azar([hojaDeRaza("humano", "heroe"), hojaDeRaza("humano", "caballero")].filter(Boolean)) || hojaDeRaza("humano", "soldado");
   if (!H || !hoja) return null;
@@ -2822,12 +2848,22 @@ function preparaRarezas() {
     if (p) { partida.heroeDia = dia; pon(p, entero(4, 15)); }
   }
   partida.difuntos = partida.difuntos.filter(d => dia - d.dia <= 7);
+  const deben = (partida.favores || []).filter(f => dia - f.dia >= 3);
+  if (deben.length && Math.random() < 0.5) {
+    const f = deben[0], p = peticionFavor(f);
+    partida.favores = partida.favores.filter(x => x !== f);
+    pon(p, entero(3, 15));
+  }
+  if (dia >= 8 && dia - (partida.visitaDia || -99) >= VISITA_CADA) {   // la visita ilustre del mes
+    const p = peticionVisita();
+    if (p) { partida.visitaDia = dia; pon(p, entero(5, 12)); }
+  }
 }
 let forzarRara = null;                     // window.__rareza("troll"): la próxima que entre (para probar)
 function siguienteRara() {
   if (!R_) return null;
   if (forzarRara) {
-    const f = { gremio: peticionGremio, pareja: peticionPareja, troll: peticionTroll, vaciar: peticionVaciar, heroe: peticionHeroe, heredero: () => peticionHeredero(partida.difuntos.slice(-1)[0] || { raza: "humano", figura: "Campesino" }),
+    const f = { favor: () => peticionFavor((partida.favores || [])[0] || { hoja: azarHoja(), quien: "Un vecino agradecido" }), visita: peticionVisita, gremio: peticionGremio, pareja: peticionPareja, troll: peticionTroll, vaciar: peticionVaciar, heroe: peticionHeroe, heredero: () => peticionHeredero(partida.difuntos.slice(-1)[0] || { raza: "humano", figura: "Campesino" }),
       difunto: () => peticionFantasma(partida.difuntos.slice(-1)[0] || { hoja: azarHoja(), figura: "Un cualquiera" }) }[forzarRara];
     forzarRara = null;
     const p = f && f();
@@ -2845,6 +2881,20 @@ function despuesRara(c, d, t) {
   const p = c.pide, k = p.rara || (p.vacia ? "vaciar" : null);
   if (!k || !R_) return;
   if (k === "heroe") { despuesHeroe(c, d); return; }
+  if (k === "favor") {                     // aceptado, el regalo se nota en el reino
+    const x = p.regalo;
+    if (d === "conceder" && CON_REINO && partida.reino) MOTOR.oferta(partida.reino, x.efectos);
+    grita_(c, d === "conceder" ? x.aceptado : x.rechazado, d === "conceder" ? 1600 : 700);
+    return;
+  }
+  if (k === "visita") {                    // la frontera se entera, pulse lo que pulse
+    const V = R_.visita;
+    if (CON_REINO && partida.reino) MOTOR.oferta(partida.reino, V.efectos[d] || []);
+    dicho(actor("escriba"), azar(V.escribaDespues[d]), 1200, { aguanta: 8000 });
+    const f = p.visita.despues[d];
+    if (f) grita_(c, f, d === "denegar" ? 700 : 1600);
+    return;
+  }
   if (k === "tobias") { if (d !== "matar" && typeof TOBIAS !== "undefined") grita_(c, azar(TOBIAS.despues[d] || []), d === "denegar" ? 700 : 1600); return; }
   if (k === "boicot") {                    // conceder a los que protestan acaba la huelga de impuestos
     if (partida.reino && partida.reino.boicot) {
@@ -3383,7 +3433,7 @@ function afinaBaraja(dia) {
 const nuevoHoy = () => ({ n: 0, total: POR_DIA, tasas: 0, premio: 0, quiebra: false, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, reinaDa: 0, reinaSigue: 0, llena: 0, registro: [], gastos: [], audiencias: {} });
 // Lo que lleva la semana (para el consejo de ministros): se suma cada día al cerrarse (ver apuntaSemana).
 const semanaNueva = () => ({ dias: 0, n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, reinaDa: 0, reinaSigue: 0, llena: 0, desalojos: 0, gastado: 0, gastoPor: { conceder: 0, mazmorra: 0, matar: 0 }, razas: {} });
-const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], difuntos: [], formularios: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
+const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], difuntos: [], favores: [], formularios: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
   archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] }, semana: semanaNueva(), consejo: null,
   baraja: barajaEdictos(),                  // el orden de los edictos de esta partida (ver edictoDe)
   semilla: typeof REPARTO !== "undefined" ? REPARTO.nuevaSemilla() : 0 });   // la de esta partida: su año y su reino (juego/reparto.js)
@@ -3946,6 +3996,7 @@ function presenta(p, t) {
   if (G && G.tipo === "troll") grita_(p, azar(G.grunidos), 150);                      // el troll gruñe; el pergamino lo lee el intérprete
   if (G && G.segundo && p.sequito) grita_(p.sequito[0], azar(G.segundo), 5200);       // la pareja: el otro mete baza
   if (p.fantasma && R_) comentaCola(R_.difunto.cola, 1600);
+  if (p.pide.rara === "visita" && R_ && R_.visita) { llegaVisita(p); return; }
   if (p.pide.rara === "heroe" && R_ && R_.heroe) { llegaHeroe(p); return; }        // el héroe: la corte ya tiene bastante que decir
   if (R_ && !hoy.disculpa && hoy.n === hoy.total - 1 && !G) { hoy.disculpa = true; grita_(p, azar(R_.hora.ultimo), 200); }   // el último, de noche
   const r = p.rival;
@@ -3986,6 +4037,8 @@ const esDeDinero = c => (c.pide.temas || []).some(x => TEMAS_DINERO.includes(x))
 function cuesta(c, d) {
   const A = J.arca || {}, precios = A.conceder || {};
   if (c.pide.rara === "boicot" && d === "conceder") return { concepto: "Contentar a la huelga", monedas: COSTE_HUELGA };
+  if (c.pide.rara === "visita") return d === "conceder" ? { concepto: "Contentar al reino vecino", monedas: c.pide.visita.precio } : null;
+  if (c.pide.rara === "favor" && d === "conceder") return null;      // aceptar un regalo no cuesta
   if (d === "conceder" && esDeDinero(c)) {
     const tema = (c.pide.temas || []).find(x => precios[x]) || "otro";
     return precios[tema] ? { concepto: (A.concepto || {})[tema] || "Gasto concedido", monedas: precios[tema] } : null;
@@ -4043,6 +4096,7 @@ function anota(c, d, t) {
   hoy.registro.push({ n, d, raza: c.nombre, quien: c.pide.quien || "", texto: c.pide.texto, cumple });
   const gasto = cuesta(c, d);
   if (gasto) hoy.gastos.push({ d, quien: c.pide.quien || c.nombre, ...gasto });
+  if (gasto && d === "conceder" && window.SFX) SFX.dinero(gasto.monedas);
   hoy.tasas = (hoy.tasas || 0) + DIN.tasa;                     // cada formulario paga su tasa
   if (gasto && gasto.d !== "matar" && CON_REINO && partida.reino && saldoArca() < 0 && !hoy.quiebra) hoy.quiebra = "ahora";   // el arca a cero: bancarrota creativa
   if (CON_REINO && partida.reino) {          // y el reino se entera (ver juego/motor.js)
@@ -4076,6 +4130,8 @@ function anota(c, d, t) {
     partida.presos.push({ quien: c.pide.quien || c.nombre, raza: c.nombre, dia: partida.dia });
     if (celdasDe(c) > 1) for (const s of c.sequito) partida.presos.push({ quien: s.pide.quien || s.nombre, raza: s.nombre, dia: partida.dia });   // la pareja, dos celdas
   }
+  if (d === "conceder" && c.pide.quien && !c.pide.rara && !c.pide.cadena && !c.fantasma && !c.pide.grupo && Math.random() < 0.12)   // quizá vuelva a agradecerlo
+    partida.favores = [...(partida.favores || []), { hoja: c.nombre, raza: expediente(c).raza, quien: c.pide.quien, dia: partida.dia }].slice(-8);
   if (c.pide.tobias) c.sobrevive = true;   // a Tobías los rayos le rebotan
   if (d === "matar" && c.pide.quien && !c.sobrevive) partida.muertos.push(c.pide.quien);
   if (d === "matar" && !c.sobrevive && !c.fantasma && !c.pide.grupo) {     // los muertos de verdad: mañana, su fantasma puede recurrir; luego, sus herederos
@@ -4162,6 +4218,7 @@ function decideCorte(d) {
       if (def.oferta) { if (d === "conceder") MOTOR.oferta(partida.reino, def.efectos); }
       else MOTOR.capricho(partida.reino, d, def.precio);
       if (d === "conceder") {
+        if (window.SFX) SFX.dinero(def.precio);
         hoy.gastos.push({ d, quien: def.quien, concepto: def.oferta ? "Ocurrencia del tesorero" : "Capricho de la Reina", monedas: def.precio });
         const t = actor("tesorero"), frases = def.oferta ? J.ofertaPagada : J.caprichoPagado;
         if (t && !t.oculto && frases) dicho(t, azar(frases).replace("{monedas}", `${cifra(def.precio)} monedas`), 2200);
@@ -4193,6 +4250,7 @@ function llegaCarta(t) {
   const carta = azar(quedan);
   partida.cartas.leidas.push(carta.id); hoy.carta = carta.id;
   audiencia = { carta, a: e, pide: { saludo: azar(CAR.remite), texto: carta.texto, quien: "Carta del reino vecino" } };
+  if (window.SFX) SFX.cuervo();
   dicho(e, azar(CAR.llega), 0, { antes: true, aguanta: 6000 });
   const r = actor("reina"), f = r && Math.random() < 0.35 && nuevaDe("reina", CAR.reina);
   if (f) dicho(r, f, 5500, { aguanta: 6000, vale: () => !!audiencia && audiencia.carta === carta });
@@ -4344,6 +4402,7 @@ function cuentaDia() {
     parte = r.parte; partida.parte = parte.map(textoParte).filter(Boolean);
     const b = parte.find(a => a.tipo === "boicot"); if (b) partida.protestaDe = b.clave;   // mañana vienen en masa a protestar
     if (r.caida) partida.caida = r.caida;
+    if (parte.some(a => a.tipo === "empieza" || a.tipo === "estalla")) partida.alarma = true;   // por la mañana, a rebato
     if (parte.some(a => a.tipo === "superada" && a.clave === "bancarrota") && partida.planton && partida.planton.fuera.length) {   // convenio: vuelven todos
       partida.planton.fuera = []; partida.planton.novedad = null;
     }
@@ -5371,6 +5430,7 @@ function cantaEdicto() {
     if (teleOn()) lineas.unshift(...((J.teletrabajo || {}).pregon || []));
     if (edicto) lineas.push(D.anuncia);
     const di = () => seguidas(lineas.filter(Boolean), () => { quitaCorte(); muestra(); });
+    if (partida.alarma) { partida.alarma = false; if (window.SFX) SFX.alarma(); }
     setTimeout(() => { if (dormido) { despiertaSenor(); setTimeout(di, 2600); } else di(); }, 1900);   // cuando acaba la trompeta
   };
   const semana = dormido ? null : semanaDeFoto();                 // ¿toca la foto de la semana antes del pregón?

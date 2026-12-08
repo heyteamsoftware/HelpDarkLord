@@ -5,6 +5,8 @@
 //   denegar     el suspiro de la cola · matar: el «ooh» de la cola (el rayo lo pone ejecuta)
 //   murmullo    el rumor de la cola, más alto cuanta más gente espera (suena solo, mientras se juega)
 //   ronquido    el Señor Oscuro durmiendo (de noche y la siesta del día 1)
+//   dinero      lo que sale del arca, según cuánto: un tintineo, un puñado o un derrumbe (y el tesorero suspira)
+//   cuervo      llega la carta del reino vecino · alarma: la campana de la mañana en que estalla una crisis
 // SFX.verbo() se llama desde decide() (sala.html) con la sentencia: denegar, mazmorra, matar.
 "use strict";
 window.SFX = (() => {
@@ -83,6 +85,37 @@ window.SFX = (() => {
     soplo(c, t + 0.95, 1.0, "lowpass", 330, 150, 0.7, 0.04, 0.05);
   };
 
+  // LO QUE SALE DEL ARCA (usuario, 08-12-2026): suena según lo que cueste. Con lo gordo, el derrumbe, el golpe del saco y
+  // el suspiro del tesorero.
+  const dinero = monedas => {
+    const c = sonido(); if (!c || !(monedas > 0)) return;
+    const t = c.currentTime + 0.35, gordo = monedas >= 20000, n = Math.max(3, Math.min(60, Math.round(monedas / (gordo ? 1500 : 600))));
+    const dura = gordo ? 1.7 : Math.min(0.9, 0.18 + n * 0.05);
+    for (let i = 0; i < n; i++) clin(c, t + dura * (gordo ? Math.pow(i / n, 1.4) : i / n) + Math.random() * 0.04, (gordo ? 0.03 : 0.022) * (1 - 0.4 * i / n));
+    if (gordo) { tono(c, t + dura, 0.4, "sine", 110, 40, 0.2, 0.01); soplo(c, t + dura, 0.3, "lowpass", 600, 150, 0.7, 0.14, 0.005); }
+    if (monedas >= 5000) {                                         // «ay…», agudo, de goblin
+      const o = tono(c, t + dura + 0.35, 0.85, "triangle", 520, 250, 0.05, 0.12, 1500);
+      o.detune.value = 8; soplo(c, t + dura + 0.35, 0.85, "bandpass", 1400, 600, 1.4, 0.03, 0.2);
+    }
+  };
+  const cuervo = () => {                                             // «¡craac! ¡craac!»
+    const c = sonido(); if (!c) return;
+    for (const d of [0.05, 0.5]) {
+      const t = c.currentTime + d, o = tono(c, t, 0.3, "sawtooth", 640, 410, 0.09, 0.02, 2200);
+      const lfo = c.createOscillator(), amp = c.createGain();        // la garganta que rasca
+      lfo.type = "square"; lfo.frequency.value = 55; amp.gain.value = 90; lfo.connect(amp); amp.connect(o.frequency); lfo.start(t); lfo.stop(t + 0.35);
+      soplo(c, t, 0.3, "bandpass", 1700, 900, 1.2, 0.06, 0.02);
+    }
+  };
+  const alarma = () => {                                             // la campana de rebato
+    const c = sonido(); if (!c) return;
+    for (let i = 0; i < 7; i++) {
+      const t = c.currentTime + 0.05 + i * 0.26;
+      for (const [hz, v] of [[523, 0.07], [1244, 0.04], [1865, 0.022], [2637, 0.012]]) tono(c, t, 0.55, "sine", hz * (i % 2 ? 1 : 1.012), hz, v, 0.003);
+      soplo(c, t, 0.05, "highpass", 3000, 3000, 1, 0.04, 0.001);
+    }
+  };
+
   // el murmullo de la cola: un ruido grave y suave que sube con la gente que espera; arranca con la primera pulsación
   const hayContexto = () => typeof ctxSon !== "undefined" && !!ctxSon;     // no crear el contexto sin pulsación: así queda mudo en el móvil
   const rumor = () => {
@@ -107,5 +140,5 @@ window.SFX = (() => {
     ronquido();
   }, 4200);
 
-  return { rayoFinal, mazmorra, suspiro, ooh, ronquido, denegar: suspiro, matar: gasp };
+  return { rayoFinal, mazmorra, suspiro, ooh, ronquido, dinero, cuervo, alarma, denegar: suspiro, matar: gasp };
 })();

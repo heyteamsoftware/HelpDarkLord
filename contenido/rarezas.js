@@ -294,6 +294,53 @@ const RAREZAS = (() => {
     // cada pocos días) entra en la cola un héroe con espada que viene a acabar con el Señor Oscuro... y se atasca en la
     // burocracia. La figura: la heroína o el caballero de contenido/npcs.js. Lo del escriba al Señor («Mi señor, …»)
     // tiene voz (tools/voz_goblin.py); lo de la Reina, solo texto; lo del héroe y la cola, bocadillo.
+    // --- LOS FAVORES DEVUELTOS (usuario, 08-12-2026): a quien se le concedió algo vuelve días después con un regalo.
+    // CONCEDER es aceptarlo (efectos: lo que mueve en el reino); lo demás, no. Texto y bocadillo, sin voz.
+    favor: {
+      saludo: ["Señor Oscuro, ¿os acordáis de mí? Yo de vos, todas las noches.", "Oh, Señor Oscuro, el único que un día me dijo que sí.",
+        "Señor Oscuro, vengo agradecido. Es la primera vez, perdonad si me sale raro."],
+      regalos: [
+        { texto: "Os traigo una cabra. Muerde, pero con cariño.", efectos: [["despensa", 10]], aceptado: "SE LLAMA ENRIQUETA", rechazado: "NO SE LO DIGÁIS A ELLA" },
+        { texto: "Os regalo a mi hijo para el ejército. Come poco y obedece menos.", efectos: [["ejercito", 8]], aceptado: "HIJO, DEVUELVE LA CUCHARA", rechazado: "PUES A CASA NO VUELVE" },
+        { texto: "He tejido una bufanda para vuestro yelmo. Mide catorce metros.", efectos: [["popularidad", 5]], aceptado: "ABRIGA TAMBIÉN A LA REINA", rechazado: "ME LA PONDRÉ YO. ENTERA" },
+        { texto: "Os traigo mermelada de ortigas. Quien la prueba os teme para siempre.", efectos: [["miedo", 9]], aceptado: "UNTADLA SIN MIRAR", rechazado: "SE LA DOY A MI SUEGRO" },
+        { texto: "He bordado vuestro nombre en cuarenta calzoncillos del pueblo.", efectos: [["popularidad", 5], ["legitimidad", 4]], aceptado: "OS LLEVAMOS MUY CERCA", rechazado: "YA ESTÁN PUESTOS" },
+        { texto: "Os regalo el nabo más grande de la comarca. Ha costado tres vecinos arrancarlo.", efectos: [["despensa", 12]], aceptado: "LOS VECINOS VAN DENTRO", rechazado: "¿Y AHORA DÓNDE LO PONGO?" },
+        { texto: "Os he compuesto una oda que dura tres días. He empezado ya, hace dos.", efectos: [["legitimidad", 7]], aceptado: "ESTROFA CUATROCIENTAS UNA…", rechazado: "LA ACABO EN VUESTRA PUERTA" },
+        { texto: "Mi cuñado vigilará la mazmorra gratis. Yo pago por no verlo.", efectos: [["orden", 10]], aceptado: "NO LE DEIS CONVERSACIÓN", rechazado: "POR FAVOR. POR FAVOR" },
+      ],
+    },
+    // --- LAS VISITAS ILUSTRES (usuario, 08-12-2026): una vez al mes viene en persona alguien del reino vecino. Pesa el
+    // doble y valen los cuatro botones: cada uno mueve la frontera (efectos). Conceder cuesta `precio`.
+    visita: {
+      escriba: ["Mi señor, visita ilustre. Sentaos derecho", "Mi señor, el reino vecino en persona. Disimulad la alfombra", "Mi señor, viene alguien importante. No lo fulminéis sin pensarlo dos veces"],
+      cola: ["¡ES DE LA REALEZA!", "SE HA COLADO. PERO CON CORONA", "HUELE A JABÓN"],
+      efectos: {
+        conceder: [["amenazas.tension", -22], ["legitimidad", 3]], denegar: [["amenazas.tension", 12], ["miedo", 4]],
+        mazmorra: [["amenazas.tension", 22], ["miedo", 8]], matar: [["amenazas.tension", 35], ["miedo", 14], ["legitimidad", -6]],
+      },
+      escribaDespues: {
+        conceder: ["Mi señor, el vecino se va contento. Es rarísimo"], denegar: ["Mi señor, se va ofendido. Contad con una carta"],
+        mazmorra: ["Mi señor, habéis encarcelado a la realeza. Preparo el rescate y las excusas"], matar: ["Mi señor, eso en diplomacia se llama «incidente»"],
+      },
+      quienes: [
+        { raza: "humano", clase: "noble", sexo: "m", quien: "El rey del reino vecino", saludo: "Primo Señor Oscuro, vengo en persona porque las cartas me las contestáis fatal.", precio: 18000,
+          texto: "Quiero que me prestéis vuestro trono los fines de semana. El mío tiene una astilla.",
+          despues: { conceder: "LO TRAERÉ BARRIDO", denegar: "MI ASTILLA OS RECORDARÁ" } },
+        { raza: "humano", clase: "noble", sexo: "f", quien: "La reina del reino vecino", saludo: "Querido Señor Oscuro, qué castillo tan… castillo.", precio: 22000,
+          texto: "Vuestra esposa lleva el mismo vestido que yo. Solicito que uno de los dos reinos cambie de color, y pagáis vos.",
+          despues: { conceder: "EL MÍO ERA PRIMERO IGUAL", denegar: "HABRÁ GUERRA DE MODISTAS" } },
+        { raza: "humano", clase: "principe", sexo: "m", quien: "El príncipe heredero vecino", saludo: "Señor Oscuro, mi padre dice que aprenda de vos. No sabe lo que dice.", precio: 12000,
+          texto: "Quiero hacer las prácticas de tirano aquí. Tres semanas, con merienda y un rayo de aprendiz.",
+          despues: { conceder: "¡MAMÁ, YA SOY MALO!", denegar: "SERÉ BUENO. POR VUESTRA CULPA" } },
+        { raza: "elfo", clase: "embajador", sexo: "f", quien: "La embajadora de los elfos del otro lado", saludo: "Señor Oscuro, vengo con mil años de educación y un enfado reciente.", precio: 15000,
+          texto: "Vuestro humo cruza la frontera y nos ahúma las canciones. Solicitamos indemnización por cada estribillo.",
+          despues: { conceder: "CANTAREMOS EN VUESTRO HONOR", denegar: "CANTAREMOS EN VUESTRA CONTRA" } },
+        { raza: "enano", clase: "embajador", sexo: "m", quien: "El embajador de los enanos del otro lado", saludo: "Señor Oscuro, traigo saludos de mi rey. Cortos, como él.", precio: 16000,
+          texto: "Hemos cavado un túnel hasta vuestra despensa sin querer. Solicitamos quedárnoslo, con lo que pille por delante.",
+          despues: { conceder: "GRACIAS POR EL QUESO", denegar: "EL QUESO YA NO VUELVE" } },
+      ],
+    },
     heroe: {
       quien: { m: ["El caballero de la profecía", "Un héroe con espada", "El elegido, según él"], f: ["La heroína de la profecía", "Una heroína con espada", "La elegida, según ella"] },
       saludo: ["¡Tiembla, Señor Oscuro!", "¡Tu reinado de terror acaba hoy!", "¡En guardia, tirano!", "¡Ha llegado tu hora, Señor Oscuro!"],
