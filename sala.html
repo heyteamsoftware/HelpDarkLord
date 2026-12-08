@@ -358,6 +358,7 @@
   #rolloModo button { margin-bottom: calc(var(--u) * 1); }
   #rolloModo .nota { font-size: calc(var(--u) * 5.4); line-height: 1.15; color: #5a4632; text-transform: none; font-weight: 700; margin: 0 auto calc(var(--u) * 2.6); width: 92%; }
   #opcVersion { font-size: calc(var(--u) * 3.3); color: #5a4632; text-transform: none; font-weight: 400; padding-bottom: calc(var(--u) * 1.5); }
+  #opcPrivacidad { display: inline-block; font-size: calc(var(--u) * 3.3); color: #8a1a1a; text-transform: none; font-weight: 700; text-decoration: underline; padding: calc(var(--u) * .5) calc(var(--u) * 3) calc(var(--u) * 2); cursor: pointer; }
   /* hay versión nueva bajada: un sello en OPCIONES (y dentro, el botón para ponerla) */
   #menuOpciones.nueva::after { content: "¡Versión nueva!"; position: absolute; right: -19%; top: 8%; padding: calc(var(--u) * .5) calc(var(--u) * 1.4);
                                font: inherit; font-weight: 700; font-size: calc(var(--u) * 3); text-transform: uppercase; white-space: nowrap; color: #f3e8c8;
@@ -598,6 +599,7 @@
       <button id="opcBorra" class="gris"></button>
       <button id="opcVuelve">Volver</button>
       <div id="opcVersion"></div>
+      <a id="opcPrivacidad" href="https://myappsserver.duckdns.org/DarkLord/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>
     </div></div>
     <div class="rollo" id="rolloModo" hidden><div class="dentro">
       <div class="titulo">Nueva partida</div><div class="raya"></div>
