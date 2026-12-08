@@ -1123,6 +1123,20 @@ caprichos: [
 caprichoPagado: ["Mi señor, {monedas}. Me voy a tumbar un momento", "Mi malignidad, {monedas}. He oído llorar al arca",
   "Vuestra Oscuridad, {monedas}. Con eso se pagaba a la tropa hasta que se jubilara", "Mi señor, apunto {monedas} en «amor». No tenemos otra columna"],
 
+// LAS OFERTAS DEL TESORERO: solo cuando el arca rebosa (MOTOR.RICO). Conceder paga el precio y mueve el reino (efectos);
+// denegar no hace nada. «desde»: lo que tiene que estar despierto para que tenga sentido ofrecerla.
+ofertas: [
+  { id: "cestas", precio: 60000, efectos: [["pueblos", 7]], texto: "El arca no cierra, mi señor. Propongo regalar una cesta a cada súbdito, con su nabo. Cuesta {coste} monedas y os querrán más.",
+    responde: { conceder: "VOY A BUSCAR NABOS", denegar: "PUES COMERÁN SU CARIÑO" } },
+  { id: "fiestas", precio: 80000, efectos: [["popularidad", 12], ["legitimidad", 6]], texto: "Mi señor, nos sobra tanto oro que propongo tres días de fiestas en vuestro honor, con aplauso obligatorio: {coste} monedas.",
+    responde: { conceder: "ENSAYARÉ EL APLAUSO", denegar: "APLAUDIRÉ YO SOLO" } },
+  { id: "tropa", precio: 50000, efectos: [["ejercito", 12], ["amenazas.tension", -15], ["amenazas.nostalgicos", -10]], texto: "Mi señor, con una paga extra de {coste} monedas la tropa desfilaría mirando al frente. Al frente de verdad.",
+    responde: { conceder: "YA SE ESTÁN PEINANDO", denegar: "DESFILARÁN DE ESPALDAS" } },
+  { id: "campana", precio: 100000, efectos: [["amenazas.rival", -30]], desde: "rival", texto: "Mi señor, por {coste} monedas empapelo el reino con vuestra cara. Vuestro rival no tendrá dónde pegar la suya.",
+    responde: { conceder: "OS PONGO SONRIENDO. MAL, PERO SONRIENDO", denegar: "PUES QUE SE VEA LA SUYA" } },
+],
+ofertaPagada: ["Mi señor, {monedas} bien gastadas. Creo. Es la primera vez que lo digo", "Mi malignidad, {monedas} menos. Ya cierra la tapa del arca"],
+
 // PETICIONES ENFRENTADAS: el segundo de la fila protesta. Conceder al primero es denegar al segundo, y al revés;
 // si al primero se lo llevan (matar o mazmorra), el segundo gana por incomparecencia. Los dos se van juntos.
 enfrentadas: [

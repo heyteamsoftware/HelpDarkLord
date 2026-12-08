@@ -61,7 +61,7 @@ const JUGADORES = {
 const MAL_CASO = 0.3, BUEN_CASO = 0.5;
 const conTobias = (jugador, d) => jugador.includes("atento") || jugador === "prudente" ? (azar() < 0.5 ? "conceder" : "mazmorra") : d;
 function partida(jugador) {
-  const out = { ganadas: 0, caidas: {}, primera: null, rachaMax: 0 };
+  const out = { ganadas: 0, caidas: {}, primera: null, rachaMax: 0, arca: 0, debe: 0, noches: 0 };
   let R = null, porDia = null, presos = [], dm = 0, mandato = 0, racha = 0, remedios = [], semana = { si: 0, no: 0 }, fuera = 0, tobias = -99;
   const empieza = () => { R = REPARTO.reinoAlAzar(MOTOR.nuevo(), semilla); presos = []; dm = 0; remedios = []; semana = { si: 0, no: 0 }; fuera = 0; tobias = -99; };
   const cae = (k, dia) => { out.caidas[k] = (out.caidas[k] || 0) + 1; if (!out.primera) out.primera = [k, dia]; racha = 0; empieza(); };
@@ -108,9 +108,17 @@ function partida(jugador) {
       MOTOR.capricho(R, si_ ? "conceder" : "denegar", x.precio);
       if (si_) gastado += x.precio;
     }
+    if (dr % MOTOR.OFERTA_CADA === 5) {                            // la oferta del tesorero, solo si el arca rebosa
+      const caben = JORNADA.ofertas.filter(o => R.tesoro >= Math.max(MOTOR.RICO, o.precio) && (!o.desde || MOTOR.despierto(o.desde, dr)));
+      if (caben.length) {
+        const o = caben[Math.floor(azar() * caben.length)];
+        if (jugador === "prudente" || jugador.includes("atento") || JUGADORES[jugador]({ monedas: o.precio }, { remedios: [], R, dia: dr }) === "conceder") { MOTOR.oferta(R, o.efectos); gastado += o.precio; }
+      }
+    }
     const r = MOTOR.noche(R, { dia: dr, gastado, tasas: lista.slice(0, POR_DIA).length * 200, presos: presos.length, azar });
     presos.splice(0, SUELTAN);
     if (r.parte.some(a => a.tipo === "superada" && a.clave === "bancarrota")) fuera = 0;   // convenio: vuelven todos
+    out.arca += R.tesoro; out.debe += R.pagares; out.noches++;
     if (r.caida) { cae(r.caida, dia); continue; }
     if (dm % DIAS === 0) {                                          // las elecciones
       const e = MOTOR.elecciones(R, azar);
@@ -128,5 +136,7 @@ if (require.main === module) for (const j of SOLO ? [SOLO] : Object.keys(JUGADOR
   if (process.env.JSON) { fs.writeFileSync(process.env.JSON, JSON.stringify({ j, l })); continue; }
   const n = l.length, sin = l.filter(p => !p.primera).length, gana1 = l.filter(p => p.ganadas > 0).length;
   console.log(`== ${j}: en ${AÑOS} años, mandatos ganados ${(l.reduce((s, p) => s + p.ganadas, 0) / n).toFixed(2)} · ganan alguno ${Math.round(100 * gana1 / n)} % · nunca caen ${Math.round(100 * sin / n)} %`);
+  const media = k => Math.round(l.reduce((s, p) => s + p[k] / p.noches, 0) / n);
+  console.log(`   de media, en el arca ${media("arca")} y en pagarés ${media("debe")}`);
   console.log(`   caídas por partida: ${fmt(Object.assign({}, ...[]), 1) && fmt(l.reduce((o, p) => { for (const [k, v] of Object.entries(p.caidas)) o[k] = (o[k] || 0) + v; return o; }, {}), n)}`);
 }

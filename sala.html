@@ -4125,9 +4125,19 @@ function caprichoDeHoy() {
   return { ...x, id: "capricho", actor: "reina", quien: "La Reina", saludo: "Querido Señor Oscuro, esposo y, sin embargo, amo.",
            texto: x.texto.replace("{coste}", cifra(x.precio)), efecto: { conceder: "reinaContenta", denegar: "reinaDolida" } };
 }
+// La oferta del tesorero, solo con el arca a reventar (JORNADA.ofertas): una cada MOTOR.OFERTA_CADA días
+function ofertaDeHoy() {
+  const O = J.ofertas || [], a = actor("tesorero");
+  if (!CON_REINO || !partida.reino || partida.dia % MOTOR.OFERTA_CADA !== 5 || hoy.audiencias.oferta || hoy.n < 6 || !a || a.ausente || a.oculto || a.ruta.length) return null;
+  const caben = O.filter(x => saldoArca() >= Math.max(MOTOR.RICO, x.precio) && (!x.desde || MOTOR.despierto(x.desde, partida.dia)));
+  if (!caben.length) return null;
+  const x = azar(caben);
+  return { ...x, id: "oferta", oferta: true, actor: "tesorero", quien: "El tesorero", saludo: "Oh, Señor Oscuro, dueño de más monedas que dedos.",
+           texto: x.texto.replace("{coste}", cifra(x.precio)) };
+}
 function pideLaCorte(t) {
   if (hoy.n < 2 || hoy.n >= hoy.total - 1) return false;
-  const def = caprichoDeHoy() || (J.corte || []).find(x => { const a = actor(x.actor); return !hoy.audiencias[x.id] && a && !a.ausente && !a.ruta.length && x.cuando(hoy); });
+  const def = caprichoDeHoy() || ofertaDeHoy() || (J.corte || []).find(x => { const a = actor(x.actor); return !hoy.audiencias[x.id] && a && !a.ausente && !a.ruta.length && x.cuando(hoy); });
   if (!def) return false;
   hoy.audiencias[def.id] = true;
   const a = actor(def.actor);
@@ -4148,12 +4158,13 @@ function decideCorte(d) {
     const efecto = EFECTOS[(def.efecto || {})[d]];
     if (efecto) efecto();
     dicho(a, (def.responde || {})[d], 350);
-    if (def.precio) {                      // el capricho: se paga del arca (si no llega, en pagarés) y la Reina lo nota
-      MOTOR.capricho(partida.reino, d, def.precio);
+    if (def.precio) {                      // capricho de la Reina u oferta del tesorero: se paga del arca (si no llega, en pagarés)
+      if (def.oferta) { if (d === "conceder") MOTOR.oferta(partida.reino, def.efectos); }
+      else MOTOR.capricho(partida.reino, d, def.precio);
       if (d === "conceder") {
-        hoy.gastos.push({ d, quien: def.quien, concepto: "Capricho de la Reina", monedas: def.precio });
-        const t = actor("tesorero");
-        if (t && !t.oculto && J.caprichoPagado) dicho(t, azar(J.caprichoPagado).replace("{monedas}", `${cifra(def.precio)} monedas`), 2200);
+        hoy.gastos.push({ d, quien: def.quien, concepto: def.oferta ? "Ocurrencia del tesorero" : "Capricho de la Reina", monedas: def.precio });
+        const t = actor("tesorero"), frases = def.oferta ? J.ofertaPagada : J.caprichoPagado;
+        if (t && !t.oculto && frases) dicho(t, azar(frases).replace("{monedas}", `${cifra(def.precio)} monedas`), 2200);
       }
     }
     audiencia = null; ocupado = false; guarda();
@@ -5510,6 +5521,7 @@ function pintaLibro() {
       aldea("ejercito", RL.ejercito || "Ejército", R.ejercito);
       const avisos = el("div", "mapaAvisos"), n = MOTOR.hartos(R).length;
       if (n >= 2 && RL.hartos) avisos.append(el("p", "", RL.hartos.replace("{n}", n)));
+      if (MOTOR.lastre(R) > 0.05) avisos.append(el("p", "", "Vuestros pagarés os están costando votos."));
       if (MOTOR.despierto("rival", partida.dia)) avisos.append(el("p", "", MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais."));
       h.push(avisos);
     } else { linea("Relaciones", "titulo"); linea("Aún no he hecho la ronda por los pueblos.", "gris"); }

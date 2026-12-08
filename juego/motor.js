@@ -71,6 +71,12 @@ const MOTOR = (() => {
   // LOS CAPRICHOS DE LA REINA (contenido/jornada.js, caprichos): cada CAPRICHO_CADA días (usuario, 08-12-2026: «muy caros»).
   // El dinero se apunta en el gasto del día; aquí, lo que le pasa a la Reina (y al tesorero).
   const CAPRICHO_CADA = 14;
+  // LAS OFERTAS DEL TESORERO (usuario, 08-12-2026: en qué gastar, «solo para quien tiene mucho dinero»): con más de RICO
+  // en el arca, cada OFERTA_CADA días propone una (contenido/jornada.js, ofertas). efectos: [[clave, cuánto]]; «pueblos» es todos.
+  const RICO = 150000, OFERTA_CADA = 10;
+  function oferta(R, efectos) {
+    for (const [k, dv] of efectos) for (const c of k === "pueblos" ? Object.keys(PUEBLOS).map(p => "pueblos." + p) : [k]) mueve(R, c, dv);
+  }
   function capricho(R, d, monedas) {
     if (d === "conceder") { mueve(R, "torre.reina", 10); mueve(R, "torre.tesorero", -monedas / 20000); }
     else mueve(R, "torre.reina", -3);
@@ -313,6 +319,7 @@ const MOTOR = (() => {
         .map(([k, u]) => [k, (lee(R, k) - antes[k]) / u]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
       if (mov) { parte.push({ tipo: "novedad", clave: mov[0], dir: mov[1] > 0 ? "sube" : "baja" }); R.ultimo = mov[0]; }
     }
+    R.moroso = (R.moroso || 0) * 0.975 + (R.pagares || 0) * 0.025;
     aPagares(); saldaPagares();               // la guerra, la corrupción o el tributo también pueden dejar el arca a cero
     R.cuentas = { recauda, tropa: R.sinCobrar > 0 ? 0 : paga, impago: R.sinCobrar > 0, porPueblo, tasas: o.tasas || 0, premio: o.premio || 0, agujero, compromisos: Math.round(R.compromisos), gastado: o.gastado || 0, pagares: R.pagares };
     return { parte: parte.slice(0, 2), caida };
@@ -341,6 +348,7 @@ const MOTOR = (() => {
     const amenaza = (k, ministro, remedio) => { if (vivo(k) && A[k] >= 45) l.push({ id: k, ministro, peso: A[k] + (R.crisis && R.crisis.id === k ? 50 : 0), remedio }); };
     if (R.crisis && R.crisis.id === "bancarrota") l.push({ id: "huelga_goblin", ministro: "tesorero", peso: 200, remedio: { d: "conceder", razas: ["goblin"] } });   // la huelga: firmar
     else amenaza("bancarrota", "tesorero", { d: "denegar", dinero: true });
+    if (lastre(R) > 0.05) l.push({ id: "deuda", ministro: "tesorero", peso: 70 + 100 * lastre(R), remedio: { d: "denegar", dinero: true } });
     amenaza("resistencia", "politico", { d: "conceder", razas: hartos(R).length ? hartos(R) : peores(R, 3) });
     amenaza("elegido", "escriba", { d: "conceder", asuntos: ["cultura", "honor", "escuela", "fiestas"] });
     amenaza("tension", "politico", { d: "conceder", asuntos: ["ejercito"] });
@@ -364,13 +372,18 @@ const MOTOR = (() => {
 
   // --- Las elecciones (al acabar las audiencias del día 365). Vota cada pueblo vivo según lo que os quiere; el voto
   // por miedo cuenta la mitad; con corrupción alta el recuento se tuerce y con poca fama de justo os lo impugnan.
+  // LA DEUDA PASA FACTURA (usuario, 08-12-2026: concediéndolo todo se ganaba siempre): los pagarés que pasan de
+  // DEUDA.libre restan apoyo en todos los pueblos, hasta DEUDA.tope. Cuenta la fama de moroso (R.moroso: la deuda media
+  // de las últimas semanas), no la de esa noche: ni salda un día de paga ni condena un apuro suelto.
+  const DEUDA = { libre: 90000, escala: 100000, tope: 0.75 };
+  const lastre = R => Math.min(DEUDA.tope, Math.max(0, (R.moroso || 0) - DEUDA.libre) / DEUDA.escala);
   function votos(R) {
     const pueblos = {};
     let total = 0, si = 0;
     for (const p of Object.keys(PUEBLOS)) {
       if (MUERTOS.includes(p)) continue;
       const quiere = R.pueblos[p] / 100, teme = R.miedo > 50 ? (R.miedo - 50) / 100 * 0.5 * (1 - quiere) : 0;
-      const apoyo = Math.max(0, Math.min(1, 0.24 + quiere + teme + (R.popularidad - 50) / 400 + (R.legitimidad - 30) / 400 - R.amenazas.rival / 800));
+      const apoyo = Math.max(0, Math.min(1, 0.27 + quiere + teme + (R.popularidad - 50) / 400 + (R.legitimidad - 30) / 400 - R.amenazas.rival / 800)) - lastre(R);
       const peso = POBLACION[p] * (p === "humano" ? R.censo / 100 : 1);
       pueblos[p] = apoyo; total += peso; si += peso * apoyo;
     }
@@ -382,6 +395,7 @@ const MOTOR = (() => {
     let pct = v.pct;
     if (R.amenazas.corrupcion > 60) { const t = (azar() - 0.5) * 8; pct += t; notas.push(t >= 0 ? "corrupcion_a_favor" : "corrupcion_en_contra"); }
     if (R.justo < 30) { pct -= 3; notas.push("impugnaciones"); }
+    if (lastre(R) >= 0.05) notas.push("pagares");
     if (R.miedo > 70) notas.push("miedo");
     return { pct: Math.round(pct * 10) / 10, gana: pct >= 50, pueblos: v.pueblos, notas };
   }
@@ -400,7 +414,7 @@ const MOTOR = (() => {
   // La huelga goblin, sin rumor: los goblins de la corte ya se han ido de sus mesas (sala.html, LOS GOBLINS SE PLANTAN)
   function empiezaHuelga(R) { R.crisis = { id: "bancarrota", dias: 0, firmas: 0, planton: true }; R.guerra = null; }
   function reeleccion(R) { R.amenazas.rival = 0; R.rumor.encuesta = false; }
-  const api = { SEMANA, CAPRICHO_CADA, capricho, empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
+  const api = { SEMANA, RICO, OFERTA_CADA, oferta, lastre, CAPRICHO_CADA, capricho, empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
     PUEBLOS, POBLACION, MUERTOS, ESTAMENTOS, TORRE, AMENAZAS, CAIDA, ESTALLA, DESPIERTA, DURA_CRISIS, GUERRA };
   return api;
 })();
