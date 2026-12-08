@@ -110,7 +110,7 @@ function partida(jugador) {
       const monedas = dd === "conceder" ? x.monedas : 0;
       gastado += monedas;
       if (dd === "mazmorra") presos.push(dr);
-      if (dd === "conceder" && p.quien && !p.cadena && !p.conjunta && azar() < 0.12) favores = [...favores, dr].slice(-8);
+      if (dd === "conceder" && p.quien && !p.cadena && !p.conjunta && azar() < 0.02) favores = [...favores, dr].slice(-8);
       const k = p.raza + dd; veces[k] = (veces[k] || 0) + 1;
       rach = rach.d === dd ? { d: dd, n: rach.n + 1 } : { d: dd, n: 1 };
       const consejo = azar() < 0.3 ? (azar() < 0.4 ? "seguido" : "desoido") : null;

@@ -4134,7 +4134,7 @@ function anota(c, d, t) {
     partida.presos.push({ quien: c.pide.quien || c.nombre, raza: c.nombre, dia: partida.dia });
     if (celdasDe(c) > 1) for (const s of c.sequito) partida.presos.push({ quien: s.pide.quien || s.nombre, raza: s.nombre, dia: partida.dia });   // la pareja, dos celdas
   }
-  if (d === "conceder" && c.pide.quien && !c.pide.rara && !c.pide.cadena && !c.fantasma && !c.pide.grupo && Math.random() < 0.12)   // quizá vuelva a agradecerlo
+  if (d === "conceder" && c.pide.quien && !c.pide.rara && !c.pide.cadena && !c.fantasma && !c.pide.grupo && Math.random() < 0.02)   // quizá vuelva a agradecerlo (uno por semana, más o menos)
     partida.favores = [...(partida.favores || []), { hoja: c.nombre, raza: expediente(c).raza, quien: c.pide.quien, dia: partida.dia }].slice(-8);
   if (c.pide.tobias) c.sobrevive = true;   // a Tobías los rayos le rebotan
   if (d === "matar" && c.pide.quien && !c.sobrevive) partida.muertos.push(c.pide.quien);

@@ -74,7 +74,7 @@ const MOTOR = (() => {
   const DRAGON_COMIDA = 6000, DRAGON_COME = 1;   // el dragón concedido come cada semana (el día siguiente al cobro)
   // LAS OFERTAS DEL TESORERO (usuario, 08-12-2026: en qué gastar, «solo para quien tiene mucho dinero»): con más de RICO
   // en el arca, cada OFERTA_CADA días propone una (contenido/jornada.js, ofertas). efectos: [[clave, cuánto]]; «pueblos» es todos.
-  const RICO = 150000, OFERTA_CADA = 10;
+  const RICO = 90000, OFERTA_CADA = 10;
   function oferta(R, efectos) {
     for (const [k, dv] of efectos) for (const c of k === "pueblos" ? Object.keys(PUEBLOS).map(p => "pueblos." + p) : [k]) mueve(R, c, dv);
   }
@@ -373,10 +373,12 @@ const MOTOR = (() => {
 
   // --- Las elecciones (al acabar las audiencias del día 365). Vota cada pueblo vivo según lo que os quiere; el voto
   // por miedo cuenta la mitad; con corrupción alta el recuento se tuerce y con poca fama de justo os lo impugnan.
+  // Equilibrio del 08-12-2026 (tres rondas de simulación): tasa 280, deuda desde 50.000, apoyo base 0,11 → el jugador
+  // corriente gana 2 de 3 mandatos y el que lo concede todo, menos de 1.
   // LA DEUDA PASA FACTURA (usuario, 08-12-2026: concediéndolo todo se ganaba siempre): los pagarés que pasan de
   // DEUDA.libre restan apoyo en todos los pueblos, hasta DEUDA.tope. Cuenta la fama de moroso (R.moroso: la deuda media
   // de las últimas semanas), no la de esa noche: ni salda un día de paga ni condena un apuro suelto.
-  const DEUDA = { libre: 90000, escala: 100000, tope: 0.75 };
+  const DEUDA = { libre: 50000, escala: 35000, tope: 0.75 };
   const lastre = R => Math.min(DEUDA.tope, Math.max(0, (R.moroso || 0) - DEUDA.libre) / DEUDA.escala);
   function votos(R) {
     const pueblos = {};
@@ -384,7 +386,7 @@ const MOTOR = (() => {
     for (const p of Object.keys(PUEBLOS)) {
       if (MUERTOS.includes(p)) continue;
       const quiere = R.pueblos[p] / 100, teme = R.miedo > 50 ? (R.miedo - 50) / 100 * 0.5 * (1 - quiere) : 0;
-      const apoyo = Math.max(0, Math.min(1, 0.19 + quiere + teme + (R.popularidad - 50) / 400 + (R.legitimidad - 30) / 400 - R.amenazas.rival / 800)) - lastre(R);
+      const apoyo = Math.max(0, Math.min(1, 0.11 + quiere + teme + (R.popularidad - 50) / 400 + (R.legitimidad - 30) / 400 - R.amenazas.rival / 800)) - lastre(R);
       const peso = POBLACION[p] * (p === "humano" ? R.censo / 100 : 1);
       pueblos[p] = apoyo; total += peso; si += peso * apoyo;
     }

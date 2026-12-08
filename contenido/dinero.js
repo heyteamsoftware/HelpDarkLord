@@ -2,7 +2,7 @@
 // tesorero cuando el arca se queda a cero y se paga con pagarés (la «bancarrota creativa»). No es JSON estricto.
 // Las cuentas están en juego/motor.js (aportes de cada pueblo, pagarés) y se ven en el libro del tesorero y en el del político.
 const DINERO = {
-  tasa: 200,       // monedas que paga cada súbdito por el formulario, se sentencie lo que se sentencie
+  tasa: 280,       // monedas que paga cada súbdito por el formulario, se sentencie lo que se sentencie
   premio: 2500,    // si en todo el día no se rompe el edicto
   // al conceder algo que cuesta cuando ya no queda ni una moneda ({monedas}: lo que vale)
   pagare: [
