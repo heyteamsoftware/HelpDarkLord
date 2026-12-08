@@ -74,6 +74,7 @@ const MOTOR = (() => {
   // IMPUESTOS POR PUEBLO (usuario, 04-12-2026): cada pueblo vivo paga según los que son y lo contento que está con vos
   // (de 0,3 veces su parte si os odia a 1,7 si os adora; a 50, la parte justa). Los muertos no pagan: lo han recurrido.
   // Y como lo que se le da a uno enfada a su rival (FRICCION), no pueden estar todos contentos a la vez.
+  const SEMANA = 7;                      // cada cuántos días pagan los impuestos
   const aportes = R => {
     const vivos = Object.keys(PUEBLOS).filter(p => !MUERTOS.includes(p)), pob = vivos.reduce((s, p) => s + POBLACION[p], 0);
     const base = RECAUDA * (R.impuestos / 50) * (R.censo / 100) * (1 + Math.max(-30, Math.min(60, R.comercio)) / 100);
@@ -193,7 +194,9 @@ const MOTOR = (() => {
     R.zombis = R.zombis.filter(([cuando, dr]) => { if (cuando > dia) return true; mueve(R, "pueblos.zombi", dr); return false; });
     // 1. El arca
     R.pagares = R.pagares || 0;
-    const porPueblo = aportes(R), recauda = R.efectos.huelga > 0 ? 0 : Object.values(porPueblo).reduce((s, v) => s + v, 0);
+    const porPueblo = aportes(R), cobro = dia % SEMANA === 0;     // los pueblos pagan una vez a la semana (usuario, 08-12-2026: a diario entraba muchísimo)
+    const recauda = !cobro || R.efectos.huelga > 0 ? 0 : Object.values(porPueblo).reduce((s, v) => s + v, 0);
+    if (cobro) R.ultimaRecauda = recauda;
     const agujero = R.amenazas.corrupcion > 50 ? Math.round(recauda * (R.amenazas.corrupcion - 50) / 200) : 0;
     const entra = recauda + (o.tasas || 0) + (o.premio || 0);     // los impuestos de los pueblos, las tasas de los formularios y el premio del edicto
     R.tesoro += entra - Math.round(R.compromisos) - (o.gastado || 0) - agujero;
@@ -202,11 +205,11 @@ const MOTOR = (() => {
     const aPagares = () => { if (R.tesoro < 0) { R.pagares += -R.tesoro; R.tesoro = 0; } };
     aPagares(); saldaPagares();
     // 3. La tropa cobra (con pagarés si no hay con qué, hasta el tope); los impuestos pasan factura
-    const paga = pagaTropa(R);
+    const paga = cobro ? pagaTropa(R) : 0;
     if (R.tesoro >= paga) { R.tesoro -= paga; R.sinCobrar = 0; }
     else if (R.pagares + paga <= TOPE_PAGARES) { R.pagares += paga; R.sinCobrar = 0; }
     else { R.sinCobrar++; mueve(R, "ejercito", -2); mueve(R, "pueblos.orco", -1); mueve(R, "estamentos.armas", -1); }
-    if (R.pagares > 0) { mueve(R, "popularidad", -Math.min(2, 0.3 + R.pagares / 30000)); mueve(R, "ejercito", -0.3); }   // y a la tropa no le gusta cobrar en papel   // la gente no se fía de los pagarés
+    if (R.pagares > 0) { mueve(R, "popularidad", -Math.min(2, 0.3 + R.pagares / 30000) / 3); mueve(R, "ejercito", -0.1); }   // y a la tropa no le gusta cobrar en papel   // la gente no se fía de los pagarés
     if (R.impuestos > 65) { mueve(R, "popularidad", -0.5); mueve(R, "pueblos.humano", -0.3); }
     else if (R.impuestos < 35) { mueve(R, "popularidad", 0.3); mueve(R, "pueblos.humano", 0.2); }
     // 2. La despensa
@@ -226,7 +229,7 @@ const MOTOR = (() => {
     // 11. Los jueves, la madre de la Reina pasa revista
     if (dia % 7 === 4 && vivo("suegra")) mueve(R, "torre.reina", (R.torre.suegra - 30) / 10 - (R.tesoro <= 0 ? 2 : 0));
     // 12. El rival suma un poco de todo lo que va mal (cuenta todo el año; se ve desde el mes 12)
-    const rojos = Object.values(R.pueblos).filter(v => v < 25).length + (R.popularidad < 30) + (R.tesoro <= 0) + (R.justo < 30) + (R.legitimidad < 20)
+    const rojos = Object.values(R.pueblos).filter(v => v < 25).length + (R.popularidad < 30) + (R.pagares > TOPE_PAGARES / 2) + (R.justo < 30) + (R.legitimidad < 20)
       + Object.entries(R.amenazas).filter(([k, v]) => k !== "rival" && v >= 60).length;
     mueve(R, "amenazas.rival", rojos * 0.1 - 0.25);
     for (const k in R.efectos) if (R.efectos[k] > 0) R.efectos[k]--;
@@ -302,7 +305,7 @@ const MOTOR = (() => {
       if (mov) { parte.push({ tipo: "novedad", clave: mov[0], dir: mov[1] > 0 ? "sube" : "baja" }); R.ultimo = mov[0]; }
     }
     aPagares(); saldaPagares();               // la guerra, la corrupción o el tributo también pueden dejar el arca a cero
-    R.cuentas = { recauda, porPueblo, tasas: o.tasas || 0, premio: o.premio || 0, agujero, compromisos: Math.round(R.compromisos), gastado: o.gastado || 0, pagares: R.pagares };
+    R.cuentas = { recauda, tropa: paga, porPueblo, tasas: o.tasas || 0, premio: o.premio || 0, agujero, compromisos: Math.round(R.compromisos), gastado: o.gastado || 0, pagares: R.pagares };
     return { parte: parte.slice(0, 2), caida };
   }
   const avisada = (R, k, dia) => R.rumor[k] && dia - R.rumor[k] >= 7;   // nada estalla sin una semana de rumor antes
@@ -358,7 +361,7 @@ const MOTOR = (() => {
     for (const p of Object.keys(PUEBLOS)) {
       if (MUERTOS.includes(p)) continue;
       const quiere = R.pueblos[p] / 100, teme = R.miedo > 50 ? (R.miedo - 50) / 100 * 0.5 * (1 - quiere) : 0;
-      const apoyo = Math.max(0, Math.min(1, 0.22 + quiere + teme + (R.popularidad - 50) / 400 + (R.legitimidad - 30) / 400 - R.amenazas.rival / 800));
+      const apoyo = Math.max(0, Math.min(1, 0.24 + quiere + teme + (R.popularidad - 50) / 400 + (R.legitimidad - 30) / 400 - R.amenazas.rival / 800));
       const peso = POBLACION[p] * (p === "humano" ? R.censo / 100 : 1);
       pueblos[p] = apoyo; total += peso; si += peso * apoyo;
     }
@@ -388,7 +391,7 @@ const MOTOR = (() => {
   // La huelga goblin, sin rumor: los goblins de la corte ya se han ido de sus mesas (sala.html, LOS GOBLINS SE PLANTAN)
   function empiezaHuelga(R) { R.crisis = { id: "bancarrota", dias: 0, firmas: 0, planton: true }; R.guerra = null; }
   function reeleccion(R) { R.amenazas.rival = 0; R.rumor.encuesta = false; }
-  const api = { empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
+  const api = { SEMANA, empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
     PUEBLOS, POBLACION, MUERTOS, ESTAMENTOS, TORRE, AMENAZAS, CAIDA, ESTALLA, DESPIERTA, DURA_CRISIS, GUERRA };
   return api;
 })();

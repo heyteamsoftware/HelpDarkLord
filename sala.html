@@ -151,11 +151,6 @@
   #libroHoja .colea b { color: #5a2a12; }
   #libroHoja .mov { display: flex; justify-content: space-between; column-gap: calc(var(--u) * 2); margin: 0; padding: calc(var(--u) * .7) 0; border-bottom: calc(var(--u) * .3) dotted #b79c63; }
   #libroHoja .mov b { white-space: nowrap; }
-  #libroHoja .saldo { font-size: 1.5em; font-weight: 700; text-align: center; color: #2f7a28; margin-bottom: calc(var(--u) * 2); }
-  #libroHoja .saldo.rojo { color: #b3242f; }
-  #libroHoja .barras { display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * .8); height: calc(var(--u) * 14); margin: 0 auto calc(var(--u) * 2); }
-  #libroHoja .barras i { flex: 0 0 calc(var(--u) * 3.2); background: #b79c63; border: calc(var(--u) * .3) solid #6e5a32; image-rendering: pixelated; }
-  #libroHoja .barras i.hoy { background: #d9a82b; }
   #libroHoja .q0 { color: #8a1a1a; } #libroHoja .q1 { color: #a8361c; } #libroHoja .q2 { color: #9a5a14; } #libroHoja .q3 { color: #6e5a32; }
   #libroHoja .q4 { color: #4f6e1e; } #libroHoja .q5 { color: #2f7a28; } #libroHoja .q6 { color: #1c6b2e; }
   #libroHoja .aviso { margin-top: calc(var(--u) * 3); text-align: center; font-weight: 700; }
@@ -398,6 +393,31 @@
   #libro.manuscrito #libroCierra { top: 141.8%; }
   #resumen.manuscrito .pie { top: 88.5%; }
   #libro.manuscrito #libroCierra:active { transform: translate(-50%, calc(var(--um) * .6)); }
+  /* EL ARCA ES LA CÁMARA DEL TESORO (usuario, 08-12-2026): en el suelo vacío (assets/iso/arca/camara.webp, 640x1138) hay
+     el montón de monedas que toque según lo que haya (ver ARCA_MONTONES); sin goblin (usuario, 08-12-2026). Debajo,
+     «Entra» y «Sale» con su total: al tocarlas se despliega el detalle. */
+  #libro.manuscrito.camara > .rollo { --mw: min(56.24cqh, 112cqw); height: calc(var(--mw) * 1138 / 640); background-image: url(assets/iso/arca/camara.webp?v=__VERSION__); }
+  #libro.manuscrito.camara .rollo > .dentro { left: 0; top: 0; width: 100%; height: 100%; }
+  #libro.manuscrito.camara #libroHoja { position: relative; overflow: hidden; font-size: calc(var(--um) * 5); }
+  #libro.manuscrito.camara #libroCierra { top: 92.5%; }
+  #libroHoja .arcaDibujo { position: absolute; transform: translate(-50%, -100%); image-rendering: pixelated; pointer-events: none; }
+  #libroHoja .arcaSaldo { position: absolute; left: 50%; top: 68.5%; transform: translate(-50%, -50%); margin: 0; white-space: nowrap; text-align: center; line-height: 1.05;
+    padding: calc(var(--um) * 1.6) calc(var(--um) * 5); font-size: calc(var(--um) * 9); font-weight: 700; color: #3a2208; background: #d9a441;
+    border: calc(var(--um) * 1) solid #4a2f10; box-shadow: inset 0 0 0 calc(var(--um) * .8) #f4cf6a, 0 calc(var(--um) * 1.4) 0 rgba(10, 5, 2, .6); }
+  #libroHoja .arcaSaldo small { display: block; font-size: .55em; letter-spacing: .08em; }
+  #libroHoja .arcaSaldo.rojo { background: #8a1a1a; color: #f6ecc9; box-shadow: inset 0 0 0 calc(var(--um) * .8) #c8453c, 0 calc(var(--um) * 1.4) 0 rgba(10, 5, 2, .6); }
+  #libro #libroHoja .tablilla { position: absolute; top: 74.5%; width: 39%; height: 13%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 0 calc(var(--um) * 1.4);
+    background: #6b3f1f; border: calc(var(--um) * 1) solid #2a1609; box-shadow: inset 0 0 0 calc(var(--um) * .7) #a8703a, 0 calc(var(--um) * 1.4) 0 rgba(10, 5, 2, .6); color: #f6ecc9; font-size: calc(var(--um) * 5); }
+  #libro #libroHoja .tablilla.entra { left: 9.5%; } #libro #libroHoja .tablilla.sale { right: 9.5%; }
+  #libroHoja .tablilla span { align-self: stretch; padding: calc(var(--um) * 1) 0; background: #2f6b2a; letter-spacing: .12em; }
+  #libroHoja .tablilla.sale span { background: #8a1a1a; }
+  #libroHoja .tablilla b { font-size: calc(var(--um) * 9); color: #9be07a; line-height: 1; } #libroHoja .tablilla.sale b { color: #ff9c8c; }
+  #libroHoja .tablilla small { font-size: calc(var(--um) * 3.8); color: #e8d3a8; }
+  #libroHoja .tablilla.abierta { box-shadow: inset 0 0 0 calc(var(--um) * .7) #f4cf6a, 0 calc(var(--um) * 1.4) 0 rgba(10, 5, 2, .6); }
+  #libroHoja .arcaDetalle { position: absolute; left: 9.5%; right: 9.5%; bottom: 27%; max-height: 52%; overflow-y: auto; padding: calc(var(--um) * 2.6) calc(var(--um) * 3.4);
+    background: #f3e4bd; border: calc(var(--um) * 1) solid #4a2f17; box-shadow: 0 calc(var(--um) * 1.4) 0 rgba(10, 5, 2, .6); color: #2a1b12; text-align: left; }
+  #libroHoja .arcaDetalle[hidden] { display: none; }
+  #libroHoja .arcaDetalle .mov:last-child { border-bottom: 0; }
   /* RELACIONES ES UN MAPA (usuario, 08-12-2026): cada pueblo en su aldea y el ejército en el castillo, con su nombre y de
      0 a 5 corazones (de medio en medio), sin cifras de dinero. El mapa (assets/iso/mapa_reino.webp, de Gemini, 640x1138)
      cambia al manuscrito en la hoja del político. */
@@ -5301,6 +5321,8 @@ const libroCierra = document.getElementById("libroCierra"), zonaEscriba = docume
 // Dónde va el cartel de cada pueblo en el mapa del reino (% de assets/iso/mapa_reino.webp)
 const ALDEAS = { humano: ["27%", "37.6%"], orco: ["74%", "42%"], goblin: ["50%", "52.5%"], enano: ["26%", "62.4%"], elfo: ["74%", "62.4%"],
                  mediano: ["25%", "78.6%"], troll: ["76%", "79.8%"], ejercito: ["50%", "89%"] };
+// El montón de la cámara según lo que haya: [hasta cuánto, dibujo, ancho mínimo y máximo (% de la cámara)]
+const ARCA_MONTONES = [[3000, "monton1", 16, 24], [12000, "monton2", 24, 34], [30000, "monton3", 36, 46], [90000, "monton4", 46, 60], [200000, "monton5", 58, 70], [Infinity, "monton5", 72, 80]];
 const PESTANAS = [["hoy", "Hoy"], ["mazmorra", "Mazmorra"], ["corte", "Corte"], ["arca", "Arca"]];
 const LIBROS = { escriba: ["hoy"], verdugo: ["mazmorra"], politico: ["corte"], tesorero: ["arca"] };
 const gastadoHoy = () => hoy.gastos.reduce((s, g) => s + g.monedas, 0);
@@ -5337,7 +5359,7 @@ for (const id of ["edicto", "resumen"]) {   // se rellenan y se abren desde vari
 function ajustaHoja() {
   const mide = () => {
     const dentro = libroRollo.querySelector(".dentro");
-    if (libro.classList.contains("mapa")) { libroHoja.style.fontSize = ""; dentro.style.removeProperty("--k"); return; }   // el mapa no encoge
+    if (libro.classList.contains("mapa") || libro.classList.contains("camara")) { libroHoja.style.fontSize = ""; dentro.style.removeProperty("--k"); return; }   // el mapa y la cámara no encogen
     if (libro.classList.contains("manuscrito")) { libroHoja.style.fontSize = ""; encaja(dentro, libroHoja); return; }
     dentro.style.removeProperty("--k");
     libroHoja.style.fontSize = "";
@@ -5359,8 +5381,9 @@ function pintaLibro() {
   const h = [], linea = (txt, clase) => h.push(el("p", clase, txt));
   libro.classList.toggle("manuscrito", cuaderno !== "verdugo");   // los goblins, en su manuscrito a pantalla completa
   const mapa = pestana === "corte" && CON_REINO && !!partida.reino;
-  libro.classList.toggle("mapa", mapa);
-  libroHoja.className = pestana === "mazmorra" || mapa ? "" : "grande";   // los papeles de los goblins, con letra grande (se leen de un vistazo)
+  const camara = pestana === "arca" && CON_REINO && !!partida.reino;
+  libro.classList.toggle("mapa", mapa); libro.classList.toggle("camara", camara);
+  libroHoja.className = pestana === "mazmorra" || mapa || camara ? "" : "grande";   // los papeles de los goblins, con letra grande (se leen de un vistazo)
   if (pestana === "hoy") {                 // el escriba: el edicto del día y su álbum de formularios absurdos (ver RAREZAS)
     linea(`Día ${diaMandato()} de ${DIAS}`, "titulo");
     linea("Edicto del día", "sub");
@@ -5403,29 +5426,47 @@ function pintaLibro() {
       if (MOTOR.despierto("rival", partida.dia)) avisos.append(el("p", "", MOTOR.encuesta(R) >= 50 ? "Si las elecciones fueran hoy, las ganaríais." : "Si las elecciones fueran hoy, las perderíais."));
       h.push(avisos);
     } else { linea("Relaciones", "titulo"); linea("Aún no he hecho la ronda por los pueblos.", "gris"); }
-  } else if (pestana === "arca") {         // el tesorero: el saldo y sus cuentas, sin frase al pie (usuario, 08-12-2026)
-    linea("El arca", "titulo");
+  } else if (pestana === "arca") {         // el tesorero: la cámara con las monedas que haya, y «Entra» y «Sale» desplegables
     const R = CON_REINO && partida.reino;
-    const mov = (txt, cant, clase) => { const f = el("p", "mov " + (clase || "")); f.append(el("span", "", txt), el("b", "", cant)); h.push(f); };
     if (R) {
-      const saldo = saldoArca(), deuda = deudaArca();
-      linea(deuda > 0 ? `Pagarés: debemos ${cifra(deuda)}` : `Saldo: ${cifra(saldo)} ${saldo === 1 ? "moneda" : "monedas"}`, deuda > 0 ? "saldo rojo" : "saldo");
-      const hist = [...(partida.arcaHist || []), Math.max(0, saldo)].slice(-14), tope = Math.max(1, ...hist);
-      const barras = el("div", "barras");
-      hist.forEach((v, i) => { const b = el("i", i === hist.length - 1 ? "hoy" : ""); b.style.height = Math.max(4, Math.round(v / tope * 100)) + "%"; b.title = `${cifra(v)} monedas`; barras.append(b); });
-      h.push(barras);
-      if (deuda <= 0 && REINO.arca) linea(segun(R.tesoro, REINO.arca), "gris centro");
-      linea("Entradas", "sub");
-      const C = R.cuentas;
-      mov("Impuestos de anoche", C ? `+${C.recauda}` : "—");
-      mov(`Tasas de hoy (${hoy.n} formularios)`, `+${cifra(hoy.tasas || 0)}`);
-      linea("Salidas", "sub");
+      const saldo = saldoArca(), deuda = deudaArca(), hay = deuda > 0 ? 0 : Math.max(0, saldo), C = R.cuentas;
+      linea("El arca", "mapaTitulo");
+      const dibujo = (nombre, x, y, ancho) => { const i = el("img", "arcaDibujo"); i.alt = ""; i.src = `assets/iso/arca/${nombre}.webp?v=${VERSION}`; i.style.left = x + "%"; i.style.top = y + "%"; i.style.width = ancho + "%"; h.push(i); };
+      if (hay > 0) {                       // el montón crece con lo que haya; con mucho, se juntan más montones
+        const k = ARCA_MONTONES.findIndex(([tope]) => hay < tope), [tope, nombre, min, max] = ARCA_MONTONES[k], antes = k ? ARCA_MONTONES[k - 1][0] : 0;
+        if (hay >= ARCA_MONTONES[3][0]) { dibujo("monton3", 26, 60, 34); dibujo("monton4", 73, 61, 40); }
+        dibujo(nombre, 50, 65.5, Math.round(min + (max - min) * Math.min(1, (hay - antes) / (Math.min(tope, antes * 3) - antes || tope))));
+      }
+      const placa = el("p", "arcaSaldo" + (deuda > 0 ? " rojo" : ""), cifra(deuda > 0 ? deuda : saldo));
+      placa.append(el("small", "", deuda > 0 ? "debemos en pagarés" : saldo === 1 ? "moneda" : "monedas")); h.push(placa);
+
       const caja = hoy.gastos.filter(g => g.d !== "matar");
-      for (const g of caja) mov(`${g.concepto} · ${g.quien}`, `−${cifra(g.monedas)}`);
-      if (!caja.length) linea("Hoy no ha salido ni una moneda.", "gris");
-      if (R.compromisos >= 1) mov("Pensiones y subvenciones, cada noche", `−${cifra(R.compromisos)}`);
-      if (hoy.premio) mov("Premio por cumplir el edicto", `+${hoy.premio}`);
-    }
+      // Los impuestos y la paga de la tropa van por semanas (juego/motor.js): suman la mañana siguiente al cobro; el resto, cuándo toca
+      const faltan = (MOTOR.SEMANA - partida.dia % MOTOR.SEMANA) % MOTOR.SEMANA, cuando = faltan === 0 ? "esta noche" : faltan === 1 ? "mañana por la noche" : `en ${faltan} días`;
+      const entra = [C && C.recauda ? ["Impuestos de la semana, anoche", C.recauda] : [`Impuestos de los pueblos: ${cuando}`, null],
+                     [`Tasas de hoy (${hoy.n} formularios)`, hoy.tasas || 0]];
+      if (hoy.premio) entra.push(["Premio por cumplir el edicto", hoy.premio]);
+      const sale = caja.map(g => [`${g.concepto} · ${g.quien}`, g.monedas]);
+      sale.push(C && C.tropa ? ["Paga semanal de la tropa, anoche", C.tropa] : [`Paga de la tropa: ${cuando}`, null]);
+      if (R.compromisos >= 1) sale.push(["Pensiones y subvenciones, cada noche", Math.round(R.compromisos)]);
+      if (C && C.agujero) sale.push(["Perdido por el camino anoche", C.agujero]);
+      const detalle = el("div", "arcaDetalle"); detalle.hidden = true;
+      const tablillas = [["entra", "Entra", "+", entra], ["sale", "Sale", "−", sale]].map(([clase, nombre, signo, filas]) => {
+        const b = el("button", "tablilla " + clase);
+        b.append(el("span", "", nombre), el("b", "", (total => (total ? signo : "") + cifra(total))(filas.reduce((t, f) => t + (f[1] || 0), 0))), el("small", "", "ver detalle"));
+        b.setAttribute("aria-expanded", "false");
+        b.onclick = () => {                // se despliega el suyo; tocándola otra vez, se recoge
+          const abre = b.getAttribute("aria-expanded") !== "true";
+          for (const t of tablillas) { t.classList.remove("abierta"); t.setAttribute("aria-expanded", "false"); }
+          detalle.hidden = !abre; if (!abre) return;
+          b.classList.add("abierta"); b.setAttribute("aria-expanded", "true");
+          detalle.replaceChildren(...filas.map(([txt, n]) => { const f = el("p", "mov"); f.append(el("span", "", txt), el("b", "", n === null ? "—" : signo + cifra(n))); return f; }));
+          detalle.scrollTop = 0;
+        };
+        return b;
+      });
+      h.push(...tablillas, detalle);
+    } else { linea("El arca", "titulo"); linea("Aún no he contado las monedas.", "gris"); }
   }
   libroHoja.replaceChildren(...h); libroHoja.scrollTop = 0;
   ajustaHoja();
