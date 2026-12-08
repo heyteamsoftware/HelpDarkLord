@@ -45,6 +45,13 @@ public class HeyKingPlugin extends Plugin {
 
     @PluginMethod
     public void version(PluginCall call) {
+        if (BuildConfig.TIENDA) {            // la de Google Play: solo su versión; el juego esconde «Buscar versión nueva»
+            JSObject r = new JSObject();
+            r.put("tienda", true);
+            r.put("apk", BuildConfig.VERSION_NAME);
+            call.resolve(r);
+            return;
+        }
         Actualizador u = actualizador();
         if (u == null) { call.reject("sin actualizador"); return; }
         call.resolve(u.estado());

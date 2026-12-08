@@ -22,9 +22,9 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(HeyKingPlugin.class);    // la cámara de arriba y cerrar el juego (ver HeyKingPlugin)
-        Actualizador.elige(this);               // el juego bajado del servidor, si es más nuevo que el del APK (ver Actualizador)
+        if (!BuildConfig.TIENDA) Actualizador.elige(this);   // el juego bajado del servidor, si es más nuevo que el del APK (ver Actualizador)
         super.onCreate(savedInstanceState);
-        actualizador = new Actualizador(this);
+        if (!BuildConfig.TIENDA) actualizador = new Actualizador(this);   // en la de Google Play solo actualiza la tienda
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         pantallaCompleta();
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

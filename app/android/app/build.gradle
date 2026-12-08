@@ -16,6 +16,23 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Dos canales (08-12-2026): «pruebas», el APK de siempre, que se actualiza solo desde el servidor y se instala a mano;
+    // «tienda», la de Google Play: otro nombre de paquete, sin autoactualización ni permiso para instalar (tools/tienda.sh).
+    buildFeatures { buildConfig true }
+    flavorDimensions "canal"
+    productFlavors {
+        pruebas {
+            dimension "canal"
+            buildConfigField "boolean", "TIENDA", "false"
+        }
+        tienda {
+            dimension "canal"
+            applicationId "com.heyteamsoftware.senoroscuroformulario"
+            versionCode 1
+            versionName "1.0"
+            buildConfigField "boolean", "TIENDA", "true"
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false

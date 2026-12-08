@@ -6317,7 +6317,7 @@ function menuPrincipal(entra) {
   const pintaVersion = () => {
     verTxt.textContent = (habiaPartida ? `Modo ${esContinuo() ? "continuo" : "diario"} · ` : "") + (estado && estado.apk ? `Versión ${estado.apk} · ` : conApp ? "Versión: " : "Versión web · ") + ((f => f === "en pruebas" ? "juego en pruebas" : `juego del ${f}`)(fechaVersion((estado && estado.juego) || VERSION_JUEGO)));
     $("menuOpciones").classList.toggle("nueva", !!(estado && (estado.nueva || estado.apkNuevo)));
-    actu.hidden = !conApp;
+    actu.hidden = !conApp || !estado || !!estado.tienda;   // en la app de Google Play, las versiones las trae la tienda
     actu.textContent = bajandoApk ? "Bajando el APK…" : estado && estado.apkNuevo ? (avisoApk || `¡Instalar el APK nuevo! · ${estado.apkNuevo}`) : buscando ? "Buscando versión nueva…" : estado && estado.nueva ? `¡Poner la versión nueva! · ${fechaVersion(estado.nueva)}` : aviso || ("Buscar versión nueva" + (estado && estado.apk ? ` · tienes la ${estado.apk}` : ""));
   };
   const leeVersion = () => { if (conApp) APP.version().then(r => { estado = r; pintaVersion(); }).catch(() => {}); pintaVersion(); };

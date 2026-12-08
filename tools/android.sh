@@ -16,7 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SDK="${ANDROID_HOME:-$LOCALAPPDATA/Android/Sdk}"
 export ANDROID_HOME="$SDK"
-[ -n "${JAVA_HOME:-}" ] || export JAVA_HOME="C:/Java/jdk-17.0.12+7"
+[ -x "${JAVA_HOME:-}/bin/java" ] || export JAVA_HOME="C:/Java/jdk-17.0.12+7"   # el de Android Studio puede estar a medias
 ADB="$SDK/platform-tools/adb.exe"
 VERSION=$(date +%Y%m%d%H%M%S)
 
@@ -46,8 +46,8 @@ PY
 cd app
 npx cap sync android
 cd android
-./gradlew assembleDebug -q
-APK=app/build/outputs/apk/debug/app-debug.apk
+./gradlew assemblePruebasDebug -q "-Dorg.gradle.java.home=$JAVA_HOME"
+APK=app/build/outputs/apk/pruebas/debug/app-pruebas-debug.apk
 ls -la "$APK"
 APK="$(pwd -W)/$APK"                          # con la ruta entera: se vuelve a la raíz
 cd ../..
