@@ -34,7 +34,10 @@
   /* El lienzo del juego lleva encima de la sala el techo (assets/iso/techo.png, 120 filas): sobresale por arriba del
      marco del juego, sobre #muro, y se ve lo que quepa en la pantalla. La sala sigue en sus coordenadas de siempre. */
   #c { top: calc(-100% / 3); height: calc(100% * 4 / 3); }
-  #juego.tiembla canvas { animation: tiembla .28s steps(4); }
+  /* El mapa de los pueblos colgado en la pared (tools/mapa_pared.py): va debajo del lienzo, a tres veces la resolución de
+     la sala, y se ve por el rectángulo que se borra de ella (MAPA_PARED: los mismos números, en píxeles de sala.png). */
+  #mapaPared { position: absolute; left: calc(100% * 56 / 201); top: calc(100% * 19 / 360); width: calc(100% * 44 / 201); height: calc(100% * 81 / 360); }
+  #juego.tiembla canvas, #juego.tiembla #mapaPared { animation: tiembla .28s steps(4); }
   @keyframes tiembla { 25% { transform: translate(calc(var(--u) * 1), 0); } 50% { transform: translate(calc(var(--u) * -1), calc(var(--u) * 1)); } 75% { transform: translate(0, calc(var(--u) * -1)); } }
 
   /* Pergamino: pieza aparte. Los bordes son fijos y el centro se estira, así que crece con el texto. Solo se ve
@@ -517,6 +520,7 @@
 <div id="muro"></div>
 <div id="juego">
   <div id="carga"><div class="pct">0%</div><div class="barra"><i></i></div><div class="que">Buscando el formulario…</div></div>
+  <img id="mapaPared" src="assets/iso/mapa_pared.png?v=__VERSION__" alt="">
   <canvas id="c" width="201" height="480"></canvas>
   <div id="barra"><div id="dia"></div><div id="hora"></div><div class="der"><button id="pausar" aria-label="Pausa"><i></i><i></i></button><button id="salir" aria-label="Cerrar el juego">✕</button></div></div>
   <div id="pergamino" class="vacio"><div id="texto"></div></div>
@@ -888,6 +892,7 @@ function sombra(x, y, ancho = 9) {
 //  saltos irregulares de forma (se estira o se encoge una fila, la punta se va a un lado) y de brillo. Las luces
 //  (la antorcha y la lámpara entera) aclaran la penumbra a su alrededor y la antorcha suelta alguna chispa.
 // ====================================================================================================
+const MAPA_PARED = [56, 19, 44, 81];        // el hueco de la pared por el que se ve el mapa (#mapaPared)
 const ARRIBA = 120;                        // filas del lienzo por encima de la sala (el techo: assets/iso/techo.png)
 const FUEGOS = (typeof LLAMAS !== "undefined" ? LLAMAS : []).map((l, i) => ({ ...l, y: l.y - ARRIBA, lado: 0, alto: 0, brillo: 0, cambia: 0, fase: i * 1.7 }));
 // luces: la antorcha alumbra su trozo de pared y suelta chispas; cada vela, un corro pequeño
@@ -5812,6 +5817,7 @@ function bucle(t) {
   g.setTransform(1, 0, 0, 1, 0, ARRIBA);   // (0, 0) sigue siendo la esquina de la sala; el techo queda en y < 0
   if (img.techo) g.drawImage(img.techo, 0, -ARRIBA);
   g.drawImage(img.sala, 0, 0);
+  g.clearRect(...MAPA_PARED);
   pintaRotulos();
   arde(t); pintaAntorchas(); pintaBichos(t, dt);
   vidaTele(t);
