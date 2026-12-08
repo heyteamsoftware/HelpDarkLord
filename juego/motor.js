@@ -384,7 +384,7 @@ const MOTOR = (() => {
     for (const p of Object.keys(PUEBLOS)) {
       if (MUERTOS.includes(p)) continue;
       const quiere = R.pueblos[p] / 100, teme = R.miedo > 50 ? (R.miedo - 50) / 100 * 0.5 * (1 - quiere) : 0;
-      const apoyo = Math.max(0, Math.min(1, 0.27 + quiere + teme + (R.popularidad - 50) / 400 + (R.legitimidad - 30) / 400 - R.amenazas.rival / 800)) - lastre(R);
+      const apoyo = Math.max(0, Math.min(1, 0.19 + quiere + teme + (R.popularidad - 50) / 400 + (R.legitimidad - 30) / 400 - R.amenazas.rival / 800)) - lastre(R);
       const peso = POBLACION[p] * (p === "humano" ? R.censo / 100 : 1);
       pueblos[p] = apoyo; total += peso; si += peso * apoyo;
     }
