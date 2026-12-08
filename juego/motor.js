@@ -68,6 +68,13 @@ const MOTOR = (() => {
   // La tropa cobra cada noche según lo chulos que estén los vecinos (la tensión en la frontera): en paz, unas 1.400 monedas
   const pagaTropa = R => Math.round(1000 + 25 * R.amenazas.tension);
   const HUELGA_DIAS = 3, HUELGA_FIRMAS = 12;
+  // LOS CAPRICHOS DE LA REINA (contenido/jornada.js, caprichos): cada CAPRICHO_CADA días (usuario, 08-12-2026: «muy caros»).
+  // El dinero se apunta en el gasto del día; aquí, lo que le pasa a la Reina (y al tesorero).
+  const CAPRICHO_CADA = 7;
+  function capricho(R, d, monedas) {
+    if (d === "conceder") { mueve(R, "torre.reina", 10); mueve(R, "torre.tesorero", -monedas / 20000); }
+    else mueve(R, "torre.reina", -3);
+  }
   // TOBÍAS EL ELEGIDO viene a la cola (sala.html): lo que se le sentencia mueve la amenaza. Los rayos le rebotan.
   const TOBIAS = { conceder: -8, mazmorra: -12, denegar: 5, matar: 10 };
   const RECAUDA = 7000, OLVIDO = 0.04, DERIVA = 0.03, DURA_CRISIS = 7;
@@ -393,7 +400,7 @@ const MOTOR = (() => {
   // La huelga goblin, sin rumor: los goblins de la corte ya se han ido de sus mesas (sala.html, LOS GOBLINS SE PLANTAN)
   function empiezaHuelga(R) { R.crisis = { id: "bancarrota", dias: 0, firmas: 0, planton: true }; R.guerra = null; }
   function reeleccion(R) { R.amenazas.rival = 0; R.rumor.encuesta = false; }
-  const api = { SEMANA, empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
+  const api = { SEMANA, CAPRICHO_CADA, capricho, empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
     PUEBLOS, POBLACION, MUERTOS, ESTAMENTOS, TORRE, AMENAZAS, CAIDA, ESTALLA, DESPIERTA, DURA_CRISIS, GUERRA };
   return api;
 })();

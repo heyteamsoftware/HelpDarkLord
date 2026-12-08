@@ -102,7 +102,13 @@ function partida(jugador) {
       MOTOR.sentencia(R, { ...x, monedas }, dd, { dia: dr, veces: veces[k], racha: rach.n, cumple: azar() < 0.5 ? null : azar() < 0.8, consejo });
     }
     semana.si += si; semana.no += no;
-    const r = MOTOR.noche(R, { dia: dr, gastado, tasas: 40, presos: presos.length, azar });
+    if (dr % MOTOR.CAPRICHO_CADA === 3) {                          // el capricho de la Reina: los prudentes, solo si sobra
+      const C = JORNADA.caprichos, x = C[Math.floor(azar() * C.length)];
+      const si_ = jugador === "prudente" || jugador.includes("atento") ? R.tesoro >= 2 * x.precio : JUGADORES[jugador]({ monedas: x.precio }, { remedios: [], R, dia: dr }) === "conceder";
+      MOTOR.capricho(R, si_ ? "conceder" : "denegar", x.precio);
+      if (si_) gastado += x.precio;
+    }
+    const r = MOTOR.noche(R, { dia: dr, gastado, tasas: lista.slice(0, POR_DIA).length * 200, presos: presos.length, azar });
     presos.splice(0, SUELTAN);
     if (r.parte.some(a => a.tipo === "superada" && a.clave === "bancarrota")) fuera = 0;   // convenio: vuelven todos
     if (r.caida) { cae(r.caida, dia); continue; }

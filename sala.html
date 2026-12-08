@@ -4113,9 +4113,21 @@ const EFECTOS = {
   reinaContenta() { partida.lealtad.reina += 2; },
   reinaDolida() { partida.lealtad.reina -= 2; },
 };
+// El capricho de la Reina que toca hoy (JORNADA.caprichos, muy caros): uno cada MOTOR.CAPRICHO_CADA días, sin repetir
+// hasta que los haya pedido todos. Se arma como una audiencia más, con su precio.
+function caprichoDeHoy() {
+  const C = J.caprichos || [], a = actor("reina");
+  if (!CON_REINO || partida.dia % MOTOR.CAPRICHO_CADA !== 3 || hoy.audiencias.capricho || hoy.n < 4 || !C.length || !a || a.ausente || a.ruta.length) return null;
+  let pedidos = partida.caprichos || [];
+  if (pedidos.length >= C.length) pedidos = [];
+  const x = azar(C.filter(c => !pedidos.includes(c.id)));
+  partida.caprichos = [...pedidos, x.id];
+  return { ...x, id: "capricho", actor: "reina", quien: "La Reina", saludo: "Querido Señor Oscuro, esposo y, sin embargo, amo.",
+           texto: x.texto.replace("{coste}", cifra(x.precio)), efecto: { conceder: "reinaContenta", denegar: "reinaDolida" } };
+}
 function pideLaCorte(t) {
   if (hoy.n < 2 || hoy.n >= hoy.total - 1) return false;
-  const def = (J.corte || []).find(x => { const a = actor(x.actor); return !hoy.audiencias[x.id] && a && !a.ausente && !a.ruta.length && x.cuando(hoy); });
+  const def = caprichoDeHoy() || (J.corte || []).find(x => { const a = actor(x.actor); return !hoy.audiencias[x.id] && a && !a.ausente && !a.ruta.length && x.cuando(hoy); });
   if (!def) return false;
   hoy.audiencias[def.id] = true;
   const a = actor(def.actor);
@@ -4136,6 +4148,14 @@ function decideCorte(d) {
     const efecto = EFECTOS[(def.efecto || {})[d]];
     if (efecto) efecto();
     dicho(a, (def.responde || {})[d], 350);
+    if (def.precio) {                      // el capricho: se paga del arca (si no llega, en pagarés) y la Reina lo nota
+      MOTOR.capricho(partida.reino, d, def.precio);
+      if (d === "conceder") {
+        hoy.gastos.push({ d, quien: def.quien, concepto: "Capricho de la Reina", monedas: def.precio });
+        const t = actor("tesorero");
+        if (t && !t.oculto && J.caprichoPagado) dicho(t, azar(J.caprichoPagado).replace("{monedas}", `${cifra(def.precio)} monedas`), 2200);
+      }
+    }
     audiencia = null; ocupado = false; guarda();
   }, 750);
 }
