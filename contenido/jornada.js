@@ -1123,6 +1123,9 @@ caprichos: [
 caprichoPagado: ["Mi señor, {monedas}. Me voy a tumbar un momento", "Mi malignidad, {monedas}. He oído llorar al arca",
   "Vuestra Oscuridad, {monedas}. Con eso se pagaba a la tropa hasta que se jubilara", "Mi señor, apunto {monedas} en «amor». No tenemos otra columna"],
 
+// lo que se apunta en el arca cada vez que come el dragón
+comidaDragon: ["Heno del dragón (no lo quiere)", "Un carro de chuletas", "Pienso ignífugo, saco grande", "La cena del dragón y la del que se la llevó"],
+
 // LAS OFERTAS DEL TESORERO: solo cuando el arca rebosa (MOTOR.RICO). Conceder paga el precio y mueve el reino (efectos);
 // denegar no hace nada. «desde»: lo que tiene que estar despierto para que tenga sentido ofrecerla.
 ofertas: [

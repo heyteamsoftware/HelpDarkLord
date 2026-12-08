@@ -3842,6 +3842,8 @@ function empiezaDia() {
   if (!sigue) {
     const sopa = (J.arca || {}).mazmorra, presos = partida.presos.length;      // los que amanecen en la mazmorra hay que mantenerlos
     if (sopa && presos) hoy.gastos.push({ d: "mazmorra", quien: "La mazmorra", concepto: `Sopa y paja de ${presos} ${presos === 1 ? "preso" : "presos"}`, monedas: sopa * presos });
+    if ((partida.tiene || []).includes("dragon") && partida.dia % MOTOR.SEMANA === MOTOR.DRAGON_COME)   // la comida del dragón, una vez a la semana
+      hoy.gastos.push({ d: "dragon", quien: "El dragón", concepto: azar(J.comidaDragon), monedas: MOTOR.DRAGON_COMIDA });
     afinaBaraja(diaMandato());                                // si el de hoy no tocaría a nadie, se cambia por uno que sí (se guarda abajo)
   }
   edicto = edictoDe(diaMandato());
@@ -5478,14 +5480,14 @@ function humo(clave) {
 // izquierda (los seis últimos), y cada elección ganada cuelga un trofeo debajo del mapa (hasta dos). Dibujos de Gemini
 // (assets/iso/capricho_<id>.png y trofeo_1/2.png); se pintan con el fondo, así que la gente pasa por delante.
 // PENDIENTE de dibujar: cuando estén, se apuntan en TRASTOS_DIBUJADOS (solo se cargan y se ven los apuntados).
-const TRASTOS_DIBUJADOS = [];
+const TRASTOS_DIBUJADOS = ["capricho_dragon"];
 const SITIOS_CAPRICHO = [[15, 252], [42, 266], [16, 281], [68, 280], [44, 291], [96, 290]];   // el pie de cada trasto, en la sala
 const SITIOS_TROFEO = [[70, 104], [87, 96]];
 function pintaPosesiones() {
   if (!partida) return;
   const pon = (n, [x, y]) => { const i = img[n]; if (i) g.drawImage(i, x - (i.width >> 1), y - i.height); };
   for (let k = 0; k < Math.min(2, partida.ganadas || 0); k++) pon("trofeo_" + (k + 1), SITIOS_TROFEO[k]);
-  const tiene = (partida.tiene || []).slice(-SITIOS_CAPRICHO.length);
+  const tiene = (partida.tiene || []).filter(id => id !== "dragon").slice(-SITIOS_CAPRICHO.length);   // el dragón va aparte
   tiene.map((id, k) => [id, SITIOS_CAPRICHO[k]]).sort((a, b) => a[1][1] - b[1][1]).forEach(([id, sitio]) => pon("capricho_" + id, sitio));
 }
 // El montón de la cámara según lo que haya: [hasta cuánto, dibujo, ancho mínimo y máximo (% de la cámara)]
@@ -5649,6 +5651,10 @@ function pintaLibro() {
       if (hoy.premio) entra.push(["Premio por cumplir el edicto", hoy.premio]);
       const sale = caja.map(g => [`${g.concepto} · ${g.quien}`, g.monedas]);
       sale.push(C && C.tropa ? ["Paga semanal de la tropa, anoche", C.tropa] : [C && C.impago ? "La tropa está sin cobrar (ya no fía)" : `Paga de la tropa: ${cuando}`, null]);
+      if ((partida.tiene || []).includes("dragon") && !caja.some(g => g.d === "dragon")) {
+        const d = (MOTOR.DRAGON_COME - partida.dia % MOTOR.SEMANA + MOTOR.SEMANA) % MOTOR.SEMANA || MOTOR.SEMANA;
+        sale.push([`Comida del dragón: ${d === 1 ? "mañana" : `en ${d} días`}`, null]);
+      }
       if (R.compromisos >= 1) sale.push(["Pensiones y subvenciones, cada noche", Math.round(R.compromisos)]);
       if (C && C.agujero) sale.push(["Perdido por el camino anoche", C.agujero]);
       const detalle = el("div", "arcaDetalle"); detalle.hidden = true;
@@ -5912,6 +5918,30 @@ tutorialSalta.addEventListener("click", ev => { ev.stopPropagation(); sigueTutor
 
 // ====================================================================================================
 //  BUCLE
+// EL DRAGONCITO (usuario, 08-12-2026: «a los pies de la reina, anímalo»): duerme, se hincha al respirar, suelta humo
+// al roncar y le salen zetas. Se ordena por su y con la gente, como uno más. DRAGON_SITIO en unidades de la sala.
+const DRAGON_SITIO = [109, 129], DRAGON_NARIZ = [14, 21], DRAGON_RESPIRA = 4000;   // la nariz, en píxeles de su dibujo
+const hayDragon = () => !!(partida && (partida.tiene || []).includes("dragon") && img.capricho_dragon);
+function pintaDragon(t) {
+  const i = img.capricho_dragon, f = (t % DRAGON_RESPIRA) / DRAGON_RESPIRA;
+  const sube = Math.round(1 - Math.cos(2 * Math.PI * f));                          // 0 → 2 → 0 píxeles
+  const x = px(DRAGON_SITIO[0]) - (i.width >> 1), y = px(DRAGON_SITIO[1]) - i.height;
+  g.drawImage(i, x, y - sube, i.width, i.height + sube);
+  for (let n = 0; n < 4; n++) {                                                    // el humo, al soltar el aire
+    const p = (f - 0.5 - n * 0.07) / 0.4;
+    if (p < 0 || p >= 1) continue;
+    const r = Math.round(1 + p * 2);
+    g.fillStyle = `rgba(235, 232, 240, ${(0.9 * (1 - p)).toFixed(2)})`;
+    g.fillRect(Math.round(x + DRAGON_NARIZ[0] - p * 3 + 1.5 * Math.sin(p * 6 + n)), Math.round(y + DRAGON_NARIZ[1] - 2 - p * 18), r, r);
+  }
+  for (let n = 0; n < 3; n++) {                                                    // las zetas
+    const p = (f + n / 3) % 1, s = p < 0.4 ? 3 : 4;
+    const zx = Math.round(x + 8 - p * 8), zy = Math.round(y + 3 - p * 15);
+    g.fillStyle = `rgba(235, 235, 245, ${Math.min(1, p * 5, (1 - p) * 3).toFixed(2)})`;
+    g.fillRect(zx, zy, s, 1); g.fillRect(zx, zy + s - 1, s, 1);
+    for (let k = 1; k < s - 1; k++) g.fillRect(zx + s - 1 - k, zy + k, 1, 1);
+  }
+}
 // ====================================================================================================
 let antes = 0;
 function bucle(t) {
@@ -5988,6 +6018,7 @@ function bucle(t) {
   const escena = [...fila, ...fuera].flatMap(c => [c, ...(c.sequito || [])]).map(c => ({ y: c.y, pinta: () => pintaSubdito(c, t) }))
     .concat((muevenManif(t, dt), manif).map(m => ({ y: m.y, pinta: () => pintaManif(m, t) })))
     .concat(corte.map(a => ({ y: a.y, pinta: () => pintaActor(a) })), cucas.map(c => ({ y: c.y, pinta: () => pintaCuca(c, t) })));
+  if (hayDragon()) escena.push({ y: DRAGON_SITIO[1], pinta: () => pintaDragon(t) });
   pintaEfectos(t, true);
   escena.sort((a, b) => a.y - b.y).forEach(o => o.pinta());
   pintaEfectos(t); pintaChispas(t, dt);

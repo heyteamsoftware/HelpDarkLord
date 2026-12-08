@@ -71,6 +71,7 @@ const MOTOR = (() => {
   // LOS CAPRICHOS DE LA REINA (contenido/jornada.js, caprichos): cada CAPRICHO_CADA días (usuario, 08-12-2026: «muy caros»).
   // El dinero se apunta en el gasto del día; aquí, lo que le pasa a la Reina (y al tesorero).
   const CAPRICHO_CADA = 14;
+  const DRAGON_COMIDA = 6000, DRAGON_COME = 1;   // el dragón concedido come cada semana (el día siguiente al cobro)
   // LAS OFERTAS DEL TESORERO (usuario, 08-12-2026: en qué gastar, «solo para quien tiene mucho dinero»): con más de RICO
   // en el arca, cada OFERTA_CADA días propone una (contenido/jornada.js, ofertas). efectos: [[clave, cuánto]]; «pueblos» es todos.
   const RICO = 150000, OFERTA_CADA = 10;
@@ -414,7 +415,7 @@ const MOTOR = (() => {
   // La huelga goblin, sin rumor: los goblins de la corte ya se han ido de sus mesas (sala.html, LOS GOBLINS SE PLANTAN)
   function empiezaHuelga(R) { R.crisis = { id: "bancarrota", dias: 0, firmas: 0, planton: true }; R.guerra = null; }
   function reeleccion(R) { R.amenazas.rival = 0; R.rumor.encuesta = false; }
-  const api = { SEMANA, RICO, OFERTA_CADA, oferta, lastre, CAPRICHO_CADA, capricho, empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
+  const api = { SEMANA, RICO, OFERTA_CADA, oferta, lastre, CAPRICHO_CADA, capricho, DRAGON_COMIDA, DRAGON_COME, empiezaHuelga, reeleccion, pagaTropa, hartos, HUELGA_DIAS, HUELGA_FIRMAS, TOBIAS, nuevo, sentencia, noche, perdona, aportes, TOPE_PAGARES, problemas, elecciones, encuesta, mesDe, despierto, estamentoDe, implicados,
     PUEBLOS, POBLACION, MUERTOS, ESTAMENTOS, TORRE, AMENAZAS, CAIDA, ESTALLA, DESPIERTA, DURA_CRISIS, GUERRA };
   return api;
 })();
