@@ -336,6 +336,13 @@
                         color: #f4e7c3; font-family: "Tiny5", monospace; font-weight: 700; letter-spacing: .04em; line-height: 1; pointer-events: none;
                         text-shadow: .09em 0 #2a1810, -.09em 0 #2a1810, 0 .09em #2a1810, 0 -.09em #2a1810, .09em .12em #2a1810; }
   #menuInicia.continuar .rotulo { display: flex; }
+  /* el cartelito «Versión final» (usuario, 09-12-2026): una tablilla de madera colgada sobre el arco; solo en la versión web */
+  #menuFinal { position: absolute; left: 27.5%; top: 24.2%; width: 45%; height: 4.6%; display: flex; align-items: center; justify-content: center; transform: rotate(-2deg);
+               background: linear-gradient(#7a5233, #5e3d25 55%, #4d3120); border: calc(var(--u) * .7) solid #2a1810; box-shadow: 0 calc(var(--u) * .9) 0 #1c0f0a, inset 0 calc(var(--u) * .5) 0 rgba(255, 220, 160, .25);
+               color: #f4d36b; font-family: "Tiny5", monospace; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1; white-space: nowrap; pointer-events: none;
+               font-size: calc(var(--u) * 6.4); text-shadow: .09em 0 #2a1810, -.09em 0 #2a1810, 0 .09em #2a1810, 0 -.09em #2a1810, .09em .12em #2a1810; animation: cartelBalanceo 3.2s ease-in-out infinite; }
+  #menuFinal[hidden] { display: none; }
+  @keyframes cartelBalanceo { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(1.2deg); } }
   /* el papel del cuaderno que el goblin enseña al Señor Oscuro */
   #menuDia { position: absolute; left: 37.76%; top: 65.55%; width: 7.55%; height: 5.3%; display: flex; flex-direction: column; align-items: center; justify-content: center;
              color: #3a2414; text-transform: uppercase; line-height: .9; pointer-events: none; }
@@ -587,6 +594,7 @@
       <canvas id="menuVida"></canvas>
       <div id="menuDice" class="bocadillo" hidden></div>
       <div id="menuDia"><span class="que">Día</span><span class="cual"></span></div>
+      <div id="menuFinal" hidden>Versión final</div>
       <button class="botonMenu" id="menuInicia" aria-label="Iniciar"><span class="rotulo">Continuar</span></button>
       <button class="botonMenu" id="menuOpciones" aria-label="Opciones"></button>
     </div>
@@ -3437,7 +3445,10 @@ function afinaBaraja(dia) {
 const nuevoHoy = () => ({ n: 0, total: POR_DIA, tasas: 0, premio: 0, quiebra: false, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, enfrentadas: 0, desalojos: 0, recuerdos: 0, reinaDa: 0, reinaSigue: 0, llena: 0, registro: [], gastos: [], audiencias: {} });
 // Lo que lleva la semana (para el consejo de ministros): se suma cada día al cerrarse (ver apuntaSemana).
 const semanaNueva = () => ({ dias: 0, n: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, cumplidas: 0, rotas: 0, tocadas: 0, reinaDa: 0, reinaSigue: 0, llena: 0, desalojos: 0, gastado: 0, gastoPor: { conceder: 0, mazmorra: 0, matar: 0 }, razas: {} });
-const partidaNueva = () => ({ dia: 1, presos: [], muertos: [], difuntos: [], favores: [], formularios: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
+// LA VERSIÓN FINAL (usuario, 09-12-2026): todos tienen que empezar una partida nueva. Cada partida guarda su «gen»; la que no
+// lleva la de ahora (todas las anteriores) se descarta al abrir el juego. Para volver a reiniciar a todos, súbela.
+const GEN_PARTIDA = 2;
+const partidaNueva = () => ({ gen: GEN_PARTIDA, dia: 1, presos: [], muertos: [], difuntos: [], favores: [], formularios: [], cadenas: {}, lealtad: { reina: 0, visir: 0 },
   archivo: { dias: 0, conceder: 0, denegar: 0, matar: 0, mazmorra: 0, desalojos: 0, gastado: 0, razas: {}, edictos: [] }, semana: semanaNueva(), consejo: null,
   baraja: barajaEdictos(),                  // el orden de los edictos de esta partida (ver edictoDe)
   semilla: typeof REPARTO !== "undefined" ? REPARTO.nuevaSemilla() : 0 });   // la de esta partida: su año y su reino (juego/reparto.js)
@@ -3448,7 +3459,8 @@ const CLAVE_PARTIDA = "heyking.partida" + (PRUEBA === null ? "" : ".prueba" + PR
 let partida = partidaNueva(), habiaPartida = false;   // habiaPartida: ya se había jugado (el menú dice «Continuar»)
 try {
   const g = JSON.parse(localStorage.getItem(CLAVE_PARTIDA));
-  if (g && g.dia && g.archivo) { partida = { ...partida, ...g, lealtad: { ...partida.lealtad, ...g.lealtad }, archivo: { ...partida.archivo, ...g.archivo } }; habiaPartida = true; }
+  if (g && g.gen !== GEN_PARTIDA) localStorage.removeItem(CLAVE_PARTIDA);   // partida de antes de la versión final: se pierde
+  else if (g && g.dia && g.archivo) { partida = { ...partida, ...g, lealtad: { ...partida.lealtad, ...g.lealtad }, archivo: { ...partida.archivo, ...g.archivo } }; habiaPartida = true; }
 } catch (e) { /* sin partida guardada: día 1 */ }
 // EL MODO (usuario, 03-12-2026), que se elige al empezar una partida (menú): «diario», 20 súbditos y a esperar al día
 // siguiente (el reloj de verdad manda: noche, medianoche, días sin jugar); o «continuo», todos los días seguidos: al
@@ -6300,6 +6312,7 @@ function menuPrincipal(entra) {
     juega();
   };
   $("menuOpciones").onclick = () => { seguro = false; pinta(); hoja.hidden = false; };
+  $("menuFinal").hidden = EN_APP;           // el cartelito solo en la versión web
   $("opcVuelve").onclick = () => { hoja.hidden = true; };
   $("opcIntro").onclick = () => { hoja.hidden = true; muestraIntro(null); };
   $("opcModo").onclick = () => { partida.modo = esContinuo() ? "diario" : "continuo"; guarda(); pinta(); pintaVersion(); };   // la intro otra vez, encima del menú
